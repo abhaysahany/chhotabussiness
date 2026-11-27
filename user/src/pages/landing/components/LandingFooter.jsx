@@ -50,13 +50,25 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.82rem', color: '#475569' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Mail size={15} color="#0F4C81" /> support@addnet.com
+                <Mail size={15} color="#0F4C81" />
+                <a
+                  href="mailto:support@vyaparadnet.com"
+                  style={{ color: 'inherit', textDecoration: 'none' }}
+                >
+                  support@vyaparadnet.com
+                </a>
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Phone size={15} color="#0F4C81" /> +91 (800) 194-2026 (Mon-Sat, 9AM - 7PM)
+                <Phone size={15} color="#0F4C81" />
+                <a
+                  href="tel:+919897282660"
+                  style={{ color: 'inherit', textDecoration: 'none' }}
+                >
+                  +91 9897282660
+                </a>
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <MapPin size={15} color="#0F4C81" /> Corporate Tower, Tech Hub, Mumbai & Bengaluru, India
+                <MapPin size={15} color="#0F4C81" /> Subhash Nagar, Meerut, UP, India
               </span>
             </div>
           </div>
