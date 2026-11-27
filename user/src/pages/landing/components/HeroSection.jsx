@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   Search,
 } from 'lucide-react';
-import heroIllustration from '../../../assets/vyapar-adnet-3d-hero.png';
+import heroIllustration from '../../../assets/vyapar-adnet-3d-hero-trimmed.png';
 
 function HeroSection({ onFindServicesClick, onBecomePartnerClick }) {
   const { appName } = useBranding();
