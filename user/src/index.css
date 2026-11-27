@@ -5391,3 +5391,116 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
     font-size: 0.78rem !important;
   }
 }
+
+/* ==========================================================================
+   VYAPAR ADNET — GLOBAL FLOATING BACKGROUND WATERMARK (PUBLIC PAGES)
+   ========================================================================== */
+
+.van-public-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+/* Watermark Container: Centered, Fixed in Viewport, Behind Content */
+.van-public-watermark-wrap {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(72vw, 680px);
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.07;
+  user-select: none;
+  animation: vanWatermarkFloat 8.5s ease-in-out infinite alternate;
+}
+
+/* Watermark Image: Preserves True Aspect Ratio & Vibrant Brand Colors */
+.van-public-watermark-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Foreground Content: Stays Cleanly Above Watermark */
+.van-public-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Slow, Gentle, Smooth Floating Up and Down */
+@keyframes vanWatermarkFloat {
+  0% {
+    transform: translate(-50%, -50%) translateY(-22px);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(22px);
+  }
+}
+
+/* Accessibility: Disable Animation for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .van-public-watermark-wrap {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Responsive Watermark Sizing */
+@media (max-width: 1024px) {
+  .van-public-watermark-wrap {
+    width: min(80vw, 520px);
+    opacity: 0.065;
+  }
+}
+
+@media (max-width: 768px) {
+  .van-public-watermark-wrap {
+    width: min(88vw, 360px);
+    opacity: 0.06;
+  }
+}
+
+/* Ensure Public Page Wrapper Backgrounds Allow Watermark to Shine Through */
+.van-public-shell .cb-landing-wrapper {
+  background-color: transparent !important;
+}
+
+.van-public-shell .cb-hero-section {
+  background: transparent !important;
+}
+
+.van-public-shell .cb-categories-section,
+.van-public-shell .cb-how-it-works-section,
+.van-public-shell .cb-infographic-section,
+.van-public-shell .cb-benefits-section,
+.van-public-shell .cb-why-us-section,
+.van-public-shell .cb-stats-section,
+.van-public-shell .cb-testimonials-section,
+.van-public-shell .cb-about-us-section,
+.van-public-shell .cb-pricing-section,
+.van-public-shell .cb-faq-section {
+  background-color: transparent !important;
+}
+
+.van-public-shell .cb-auth-page {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.van-public-shell .van-legal-shell,
+.van-public-shell .van-legal-page,
+.van-public-shell .terms-page-container,
+.van-public-shell .privacy-page-container {
+  background-color: transparent !important;
+}
