@@ -283,8 +283,8 @@
 
 .cb-hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.75rem;
   align-items: center;
 }
 
@@ -336,6 +336,24 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: #334155;
+}
+
+/* Hero 3D Illustration Media */
+.cb-hero-media-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+}
+
+.cb-hero-illustration-img {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
 }
 
 /* Category Grid */
@@ -776,6 +794,13 @@
   .cb-hero-trust-chips {
     justify-content: center;
   }
+  .cb-hero-media-wrap {
+    margin-top: 1rem;
+  }
+  .cb-hero-illustration-img {
+    max-width: 480px;
+    margin: 0 auto;
+  }
   .cb-pricing-grid {
     grid-template-columns: 1fr;
     max-width: 480px;
@@ -804,6 +829,13 @@
   }
   .cb-hero-headline {
     font-size: 2.4rem;
+  }
+  .cb-hero-media-wrap {
+    margin-top: 0.5rem;
+  }
+  .cb-hero-illustration-img {
+    max-width: 100%;
+    margin: 0 auto;
   }
   .cb-section-title {
     font-size: 1.85rem;
