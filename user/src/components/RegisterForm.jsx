@@ -472,22 +472,22 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
       <main className="cb-auth-main">
         <div className="cb-auth-container">
           
-          {/* Left Column: AddNet Value Showcase (Desktop) */}
+          {/* Left Column: Vyapar AdNET Value Showcase (Desktop) */}
           <div className="cb-auth-showcase">
             <div>
               {/* Top Pill Badge */}
               <div className="cb-showcase-badge">
                 <Sparkles size={13} />
-                <span>Zero Upfront Fee • High-Intent Deals</span>
+                <span>Your Business, Our Marketing!</span>
               </div>
 
               {/* Title */}
               <h2 className="cb-showcase-title">
-                Grow Your Business with <span className="text-orange">Quality Customers</span>
+                Grow Your <span className="text-orange">Network &amp; Business</span>
               </h2>
 
               <p className="cb-showcase-desc">
-                Join India's premier nationwide business promoter network. Connect with software clients, agency contracts, and service buyers with zero marketing risk.
+                Join {appName || 'Vyapar AdNET'} — a Business Growth and Marketing Platform focused on network marketing, digital marketing, and creating business opportunities.
               </p>
 
               {/* 3 Key Value Points */}
@@ -497,8 +497,8 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <Briefcase size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Pay Only When You Close</h4>
-                    <p>Zero upfront fees. You only pay a minor success-based commission when clients pay you.</p>
+                    <h4>Digital &amp; Network Marketing</h4>
+                    <p>Promote your services, products, and packages to expand business reach and generate opportunities.</p>
                   </div>
                 </div>
 
@@ -507,8 +507,8 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <ShieldCheck size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>100% Direct Customer Settlements</h4>
-                    <p>Clients pay directly into your company bank account. Complete cash flow independence.</p>
+                    <h4>Entity Panel Coordination</h4>
+                    <p>Contact the Entity Panel for service, package, or project requests coordinated smoothly with providers and freelancers.</p>
                   </div>
                 </div>
 
@@ -517,8 +517,8 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <Users size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Verified Sponsor & Downline Credits</h4>
-                    <p>Build your promoter team and earn ongoing referral incentives across all verified sales.</p>
+                    <h4>Partner Program &amp; Profit Sharing</h4>
+                    <p>Connect businesses with the platform and earn applicable business profit processed by Admin per terms.</p>
                   </div>
                 </div>
               </div>
@@ -532,13 +532,13 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                 ))}
               </div>
               <p className="cb-testimonial-quote">
-                "Signing up as a verified partner opened up corporate client leads we couldn't reach on our own. Transparent, simple, and high return."
+                "Joining {appName || 'Vyapar AdNET'} helped us connect with business owners and promote our packages seamlessly through an organized network."
               </p>
               <div className="cb-testimonial-author">
                 <div className="cb-author-avatar">A</div>
                 <div className="cb-author-info">
                   <span className="cb-author-name">Anand Kulkarni</span>
-                  <span className="cb-author-role">Director, Cloud & App Services</span>
+                  <span className="cb-author-role">Verified Partner Program Member</span>
                 </div>
               </div>
             </div>
@@ -686,7 +686,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                         setName(e.target.value);
                         clearFieldError('name');
                       }}
-                      placeholder="e.g. Rajesh Sharma / WebTech Agency"
+                      placeholder="e.g. Rajesh Sharma / Apex Enterprises"
                       autoComplete="name"
                       required
                     />
@@ -718,7 +718,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                         clearFieldError('email');
                         setShowLoginPrompt(false);
                       }}
-                      placeholder="partner@yourcompany.com"
+                      placeholder="partner@vyaparadnet.com"
                       autoComplete="email"
                       required
                     />
@@ -998,7 +998,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
 
       {/* 3. Bottom Legal Footer */}
       <footer className="cb-auth-bottom-footer">
-        <span>© {new Date().getFullYear()} {appName} Pvt. Ltd. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {appName}. All rights reserved.</span>
         <div style={{ display: 'flex', gap: '1.25rem' }}>
           <a
             href="#terms"
@@ -1085,7 +1085,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     {legalModalTab === 'terms' ? 'Terms and Conditions' : 'Privacy Policy'}
                   </h3>
                   <p style={{ margin: 0, fontSize: '0.75rem', color: '#cbd5e1' }}>
-                    {appName} Legal & Affiliate Operating Standards
+                    {appName} Legal &amp; Partner Operating Standards
                   </p>
                 </div>
               </div>
@@ -1193,36 +1193,36 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                   >
                     <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
                     <span>
-                      <strong>Mandatory Acceptance:</strong> You must agree to these terms before registering as an active promoter partner.
+                      <strong>Mandatory Acceptance:</strong> You must agree to these terms before registering as a partner user.
                     </span>
                   </div>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    1. Acceptance & Member Eligibility
+                    1. Acceptance &amp; Member Eligibility
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
                     By creating an account, you represent that you are at least 18 years old and entering with a valid, database-verified Sponsor ID. Accounts found with fraudulent or duplicate identities will be immediately deactivated.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    2. Genealogy Tree & Commission Distribution
+                    2. Business Network &amp; Profit Allocation
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    Affiliate commissions and referral rewards are calculated transparently based on verified product sales and team sales volume. Cross-sponsoring, poaching, or fraudulent order placement is strictly prohibited.
+                    Business profit allocations and network rewards are calculated transparently only when coordinated business generates profit, in accordance with platform business terms. No profits are guaranteed.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    3. Payouts & Mandatory KYC Compliance
+                    3. Admin Payouts &amp; Mandatory KYC Compliance
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    All commission payouts are subject to statutory Tax Deducted at Source (TDS) regulations. Users must complete full KYC (PAN Card and verified Bank Account) to submit payout requests.
+                    When business generates profit, applicable profit is calculated and payment is processed by the Admin under statutory Tax Deducted at Source (TDS) regulations. Users must complete full KYC (PAN Card and verified Bank Account) to submit payout requests.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    4. Marketplace Purchases & Returns
+                    4. Entity Coordination &amp; Service Packages
                   </h4>
                   <p style={{ margin: '0' }}>
-                    Products purchased via the platform are fulfilled by verified business entities. Return and replacement requests are subject to the 7-day inspection policy.
+                    Service, business package, and project requests contacted via the Entity Panel are coordinated through relevant independent service providers and freelancers under applicable package terms.
                   </p>
                 </>
               ) : (
@@ -1251,14 +1251,14 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     1. Information We Collect
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    We collect your name, verified email, phone number, PAN Card, and Bank details for required statutory TDS tax compliance and commission transfers.
+                    We collect your name, verified email, phone number, PAN Card, and Bank details for required statutory TDS tax compliance and Admin-processed business profit transfers.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
                     2. How We Use Data
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    Your data is used strictly for account management, genealogy reward calculation, order deliveries, and fraud prevention. We never sell your personal information.
+                    Your data is used strictly for account management, business network reward calculation, Entity Panel coordination, and fraud prevention. We never sell your personal information.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
@@ -1269,10 +1269,10 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    4. User Rights & Data Protection
+                    4. User Rights &amp; Data Protection
                   </h4>
                   <p style={{ margin: '0' }}>
-                    You have the right to review, update, or request deletion of your account data. Inquiries can be directed to our compliance team at <strong>privacy@addnet.com</strong>.
+                    You have the right to review, update, or request deletion of your account data. Inquiries can be directed to our compliance team at <strong>support@vyaparadnet.com</strong>.
                   </p>
                 </>
               )}

@@ -8,38 +8,38 @@ function TermsAndConditionsPage({ onNavigate, onAccept }) {
     {
       id: 'acceptance',
       title: '1. Acceptance of Terms & Eligibility',
-      content: `By registering, accessing, or using the AddNet Platform (including web portals, mobile interfaces, and associated services), you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree with any part of these terms, you must not register or use the platform.
+      content: `By registering, accessing, or using the Vyapar AdNET Platform (including web portals, mobile interfaces, and associated services), you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree with any part of these terms, you must not register or use the platform.
       
-To register as an Affiliate Partner or Community Member, you must be at least 18 years of age and legally capable of entering into binding contracts under applicable laws. Registration requires a verified Sponsor ID and a validated Email Address OTP code.`,
+To register as a Business Partner or Registered User, you must be at least 18 years of age and legally capable of entering into binding contracts under applicable laws. Registration requires a verified Sponsor ID and a validated Email Address OTP code.`,
     },
     {
       id: 'accounts',
-      title: '2. User Accounts, Sponsor Genealogy & Referral Network',
+      title: '2. User Accounts, Sponsor Network & Business Connections',
       content: `Each user is permitted one primary registered account. Multi-accounting, artificial placement manipulation, or fake referrals are strictly prohibited.
       
-Your position in the affiliate referral tree is permanent upon registration with your verified Sponsor. Transferring sponsors, cross-recruiting, or poaching members from other active network legs is grounds for immediate account suspension and forfeiture of accumulated bonuses.`,
+Your position in the business referral network is recorded upon registration with your verified Sponsor. Transferring sponsors or soliciting members away from existing active network connections is grounds for immediate account suspension and forfeiture of accumulated platform profit allocations.`,
     },
 
     {
       id: 'commissions',
-      title: '3. Commissions, TDS Deductions & Payout Guidelines',
-      content: `Commissions and reward points are calculated based on genuine sales volume and verified team network performance. 
-      
-All payouts are subject to statutory Tax Deducted at Source (TDS) compliance under Indian Income Tax regulations. Members must complete mandatory KYC verification (PAN Card and Bank Account validation) before requesting payouts or withdrawals. Minimum withdrawal thresholds and scheduled payout processing cycles apply as displayed in your payment ledger.`,
+      title: '3. Business Profit Calculation, Tax Compliance & Payouts',
+      content: `Business profit allocations and rewards are calculated strictly when coordinated business activities generate real profit through the platform, according to Vyapar AdNET business terms.
+
+No profit or earnings are guaranteed. When business generates profit, the applicable profit is calculated and payment is processed by the Admin after mandatory KYC verification (PAN Card, Aadhaar, and Bank Account validation) and is subject to statutory Tax Deducted at Source (TDS) compliance under applicable Indian Income Tax regulations. Minimum withdrawal thresholds and scheduled payout processing cycles apply as displayed in your payment ledger.`,
     },
     {
       id: 'purchases',
-      title: '4. Product & Service Orders, Pricing & Refunds',
-      content: `Prices for products and services listed on the marketplace are subject to applicable GST and shipping costs. Orders are fulfilled through verified Business Entities and Freelance Partners.
-      
-Refunds, cancellations, and replacement requests must adhere to our standardized Return & Refund Policy (typically 7-day inspection window from date of delivery for eligible physical merchandise). Digital services and subscription fees are non-refundable once activated.`,
+      title: '4. Service Requests, Entity Coordination & Packages',
+      content: `Vyapar AdNET operates as a Business Growth and Marketing Platform focused on marketing, business promotion, networking, and growth—not as a direct IT development firm.
+
+Registered Users contact the Entity Panel to request services, business packages, or projects. The Entity coordinates fulfillment through relevant independent service providers and freelancers. Applicable GST, cancellation terms, and refund policies are governed by the respective package terms coordinated via the Entity Panel.`,
     },
     {
       id: 'conduct',
       title: '5. Prohibited Conduct & Anti-Spam Policy',
       content: `Users agree not to:
 • Use automated bots, scrapers, or unauthorized API scripts.
-• Send unsolicited spam marketing messages or make false income claims regarding the affiliate earnings potential.
+• Send unsolicited spam marketing messages, make guaranteed profit or guaranteed earnings claims, or represent Vyapar AdNET as a job or recruitment portal.
 • Engage in fraudulent, misleading, or deceptive marketing practices.
 • Harass other members, entities, or platform support personnel.`,
     },
@@ -48,14 +48,14 @@ Refunds, cancellations, and replacement requests must adhere to our standardized
       title: '6. Data Privacy, Confidentiality & Intellectual Property',
       content: `We take privacy seriously. Your personal information, payment credentials, and KYC documentation are encrypted and processed strictly in accordance with our Privacy Policy.
       
-All logos, branding, trademarks, design elements, and proprietary software architecture belong exclusively to AddNet. Users may not copy, reverse-engineer, or commercially exploit platform assets without prior written consent.`,
+All logos, branding, trademarks, design elements, and proprietary software architecture belong exclusively to Vyapar AdNET. Users may not copy, reverse-engineer, or commercially exploit platform assets without prior written consent.`,
     },
     {
       id: 'liability',
       title: '7. Limitation of Liability, Disclaimers & Termination',
-      content: `AddNet provides the platform on an "as is" and "as available" basis without warranties of uninterrupted service. We are not liable for indirect, incidental, or consequential damages arising from business disruptions or network latency.
+      content: `Vyapar AdNET provides the platform on an "as is" and "as available" basis without warranties of uninterrupted service. We are not liable for indirect, incidental, or consequential damages arising from business disruptions or network latency.
       
-AddNet reserves the right to suspend or terminate accounts that violate these terms, fail compliance audits, or engage in illegal activities.`,
+Vyapar AdNET reserves the right to suspend or terminate accounts that violate these terms, fail compliance audits, or engage in illegal activities.`,
     },
   ];
 
@@ -86,7 +86,7 @@ AddNet reserves the right to suspend or terminate accounts that violate these te
               Terms and Conditions
             </h1>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '650px', margin: 0 }}>
-              Please review the membership, affiliate governance, and platform operational guidelines for AddNet.
+              Please review the membership, partner program governance, and platform operational guidelines for Vyapar AdNET.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ AddNet reserves the right to suspend or terminate accounts that violate these te
         <div style={{ marginTop: '1.5rem', position: 'relative' }}>
           <input
             type="text"
-            placeholder="Search clauses (e.g. commission, sponsor, payout, refund, privacy)..."
+            placeholder="Search clauses (e.g. profit, entity, sponsor, payout, privacy)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{ width: '100%', padding: '0.75rem 1rem', paddingLeft: '2.5rem', borderRadius: '10px', border: '1px solid #334155', background: '#0f172a', color: '#ffffff', fontSize: '0.875rem' }}
@@ -156,7 +156,7 @@ AddNet reserves the right to suspend or terminate accounts that violate these te
               ✓ Registration Acknowledgment
             </h4>
             <p style={{ color: '#64748b', fontSize: '0.85rem', lineHeight: '1.6', margin: '0 0 1rem 0' }}>
-              By submitting the registration form on AddNet, you formally confirm that you have read and unconditionally accepted all the operating policies outlined above.
+              By submitting the registration form on Vyapar AdNET, you formally confirm that you have read and unconditionally accepted all the operating policies outlined above.
             </p>
             {onNavigate && (
               <button

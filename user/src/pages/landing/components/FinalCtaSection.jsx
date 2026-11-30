@@ -28,15 +28,15 @@ function FinalCtaSection({ onRegisterClick, onContactClick }) {
           />
 
           <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fed7aa', padding: '4px 14px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-            ⚡ Fast-Track Your Client Inflow
+            Your Business, Our Marketing!
           </span>
 
           <h2>
-            Ready To Grow Your Business With Quality Customers?
+            Join {appName || 'Vyapar AdNET'} and Create New Business Opportunities!
           </h2>
 
           <p>
-            Join over 1,000+ verified software developers, IT companies, digital agencies, and consultants scaling their turnover with {appName || 'Vyapar AdNET'}.
+            Grow your network, grow your business! Connect with business owners, promote your services and packages through digital marketing, and participate in structured business growth.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
@@ -46,7 +46,7 @@ function FinalCtaSection({ onRegisterClick, onContactClick }) {
               className="cb-btn-secondary"
               style={{ padding: '0.95rem 2.25rem', fontSize: '1.05rem', boxShadow: '0 8px 25px rgba(255, 122, 0, 0.4)' }}
             >
-              <span>Register as a Partner Now</span>
+              <span>Join Partner Program</span>
               <ArrowRight size={18} />
             </button>
 
@@ -69,20 +69,20 @@ function FinalCtaSection({ onRegisterClick, onContactClick }) {
               }}
             >
               <PhoneCall size={18} />
-              <span>Contact Promoter Desk</span>
+              <span>View Platform FAQs</span>
             </button>
           </div>
 
           {/* Guarantee Badges */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', marginTop: '2.5rem', fontSize: '0.85rem', color: '#cbd5e1' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <CheckCircle2 size={16} color="#16A34A" /> Free Partner Registration
+              <CheckCircle2 size={16} color="#16A34A" /> Business Network &amp; Connections
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <CheckCircle2 size={16} color="#16A34A" /> 100% Direct Customer Billing
+              <CheckCircle2 size={16} color="#16A34A" /> Entity Panel Coordination
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <CheckCircle2 size={16} color="#16A34A" /> PAN & Aadhaar KYC Verified Network
+              <CheckCircle2 size={16} color="#16A34A" /> Admin Profit Settlements per Terms
             </span>
           </div>
         </div>

@@ -17,52 +17,52 @@ function HowItWorksSection({ onRegisterClick }) {
   const steps = [
     {
       number: '01',
-      title: 'Register Business',
-      desc: 'Sign up in under 2 minutes with basic business and KYC details.',
+      title: 'Register as a User',
+      desc: `A person registers on ${appName || 'Vyapar AdNET'} as a User with basic profile and verified Sponsor details.`,
       icon: <UserPlus size={22} color="#0F4C81" />,
-      tag: 'Quick Setup',
+      tag: 'Onboarding',
     },
     {
       number: '02',
-      title: 'Create Profile & Catalog',
-      desc: 'Add your service packages, portfolio links, pricing, and specialties.',
+      title: 'Contact Entity Panel',
+      desc: 'The user contacts the Entity Panel to request a service, business package, or project.',
       icon: <FileSpreadsheet size={22} color="#0F4C81" />,
-      tag: 'Publish',
+      tag: 'Request',
     },
     {
       number: '03',
-      title: `${appName || 'Vyapar AdNET'} Promotes`,
-      desc: 'We launch targeted ad campaigns, SEO outreach, and social promotion.',
+      title: 'Entity Coordination',
+      desc: 'The Entity coordinates the required service or package through relevant service providers and freelancers.',
       icon: <Share2 size={22} color="#FF7A00" />,
-      tag: 'Ad Network',
+      tag: 'Coordination',
     },
     {
       number: '04',
-      title: 'Customers Discover',
-      desc: 'High-intent clients find your services across India.',
+      title: 'Marketing & Promotion',
+      desc: `${appName || 'Vyapar AdNET'} focuses on digital marketing, business promotion, networking, and business growth.`,
       icon: <Search size={22} color="#0F4C81" />,
-      tag: 'Traffic',
+      tag: 'Promotion',
     },
     {
       number: '05',
-      title: 'Direct Client Contact',
-      desc: 'Customers call, WhatsApp, or message you directly without middlemen.',
+      title: 'Expand Business Network',
+      desc: 'Connect with business owners and service providers to build strong connections and create new business opportunities.',
       icon: <PhoneCall size={22} color="#059669" />,
-      tag: 'Direct Leads',
+      tag: 'Networking',
     },
     {
       number: '06',
-      title: 'Direct 100% Payment',
-      desc: 'Customer pays full project cost directly to your bank account or UPI.',
+      title: 'Business Profit Generation',
+      desc: 'Effective marketing, networking, and package coordination help generate real customers and business profit.',
       icon: <CreditCard size={22} color="#16A34A" />,
-      tag: 'You Get Paid',
+      tag: 'Growth',
     },
     {
       number: '07',
-      title: 'Success Commission',
-      desc: `Pay a small performance commission to ${appName || 'Vyapar AdNET'} upon completion.`,
+      title: 'Admin Profit Processing',
+      desc: `When business generates profit, applicable profit is calculated and payment is processed by Admin per ${appName || 'Vyapar AdNET'} business terms.`,
       icon: <Percent size={22} color="#FF7A00" />,
-      tag: 'Win-Win',
+      tag: 'Settlement',
     },
   ];
 
@@ -73,13 +73,13 @@ function HowItWorksSection({ onRegisterClick }) {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-orange">
             <Sparkles size={13} />
-            <span>Simple 7-Step Workflow</span>
+            <span>Clear Platform Workflow</span>
           </div>
           <h2 className="cb-section-title">
             How {appName || 'Vyapar AdNET'} Works
           </h2>
           <p className="cb-section-subtitle">
-            From registration to direct customer payments, here is how our advertising network powers your business growth.
+            From user registration and Entity Panel coordination to marketing promotion and Admin profit processing, discover our complete business workflow.
           </p>
         </div>
 
@@ -130,7 +130,7 @@ function HowItWorksSection({ onRegisterClick }) {
             className="cb-btn-secondary"
             style={{ padding: '0.85rem 2.25rem', fontSize: '1rem' }}
           >
-            <span>Start Partnering Today</span>
+            <span>Join Partner Program Today</span>
             <ArrowRight size={17} />
           </button>
         </div>

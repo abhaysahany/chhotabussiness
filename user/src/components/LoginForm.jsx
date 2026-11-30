@@ -353,13 +353,13 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
       <main className="cb-auth-main">
         <div className="cb-auth-container">
           
-          {/* Left Column: AddNet Value Showcase (Desktop) */}
+          {/* Left Column: Vyapar AdNET Value Showcase (Desktop) */}
           <div className="cb-auth-showcase">
             <div>
               {/* Pill Badge */}
               <div className="cb-showcase-badge">
                 <Sparkles size={13} />
-                <span>Zero Upfront Cost • Pay On Deals</span>
+                <span>Business Growth &amp; Marketing Platform</span>
               </div>
 
               {/* Title */}
@@ -368,7 +368,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
               </h2>
 
               <p className="cb-showcase-desc">
-                Access your real-time promoter network, monitor closing sales, track multi-tier commission payouts, and scale your client base across India.
+                Access your business network, coordinate service and package requests with the Entity Panel, track business profit generation, and grow your reach across India.
               </p>
 
               {/* 3 Key Value Points */}
@@ -378,8 +378,8 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     <Briefcase size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Pay Only When You Close</h4>
-                    <p>No monthly subscription or advertising risk. Pay a small commission only on closed revenue.</p>
+                    <h4>Entity Panel Coordination</h4>
+                    <p>Contact the Entity Panel to coordinate requested services, business packages, and projects with relevant providers and freelancers.</p>
                   </div>
                 </div>
 
@@ -388,8 +388,8 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     <ShieldCheck size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Direct Customer Settlements</h4>
-                    <p>Clients pay 100% directly to your company account. Full financial control always.</p>
+                    <h4>Admin Profit Processing</h4>
+                    <p>When business generates profit, applicable profit is calculated and processed by Admin according to business terms.</p>
                   </div>
                 </div>
 
@@ -398,8 +398,8 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     <Users size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Multi-Tier Network Earnings</h4>
-                    <p>Transparent genealogy tree tracking and instant TDS-compliant tax summaries.</p>
+                    <h4>Business Network &amp; Growth</h4>
+                    <p>Expand your business connections, monitor network growth, and review transparent TDS-compliant tax summaries.</p>
                   </div>
                 </div>
               </div>
@@ -413,13 +413,13 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 ))}
               </div>
               <p className="cb-testimonial-quote">
-                "{appName} connected our software development agency with over 28 genuine corporate clients within the first 60 days."
+                "{appName} helped us connect with business owners, promote our service packages, and grow our market network steadily."
               </p>
               <div className="cb-testimonial-author">
                 <div className="cb-author-avatar">R</div>
                 <div className="cb-author-info">
                   <span className="cb-author-name">Rajesh Sharma</span>
-                  <span className="cb-author-role">Enterprise IT Solutions Partner</span>
+                  <span className="cb-author-role">Business Growth &amp; Network Partner</span>
                 </div>
               </div>
             </div>
@@ -521,7 +521,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     className="cb-input-field"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setFieldErrors(prev => ({ ...prev, email: null })); }}
-                    placeholder="partner@addnet.com"
+                    placeholder="partner@vyaparadnet.com"
                     autoComplete="email"
                     required
                   />
@@ -655,7 +655,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
 
       {/* 3. Bottom Legal Footer */}
       <footer className="cb-auth-bottom-footer">
-        <span>© {new Date().getFullYear()} {appName} Pvt. Ltd. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {appName}. All rights reserved.</span>
         <div style={{ display: 'flex', gap: '1.25rem' }}>
           <a
             href="#terms"
@@ -928,7 +928,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                       className="cb-input-field"
                       value={forgotLogin}
                       onChange={(e) => setForgotLogin(e.target.value)}
-                      placeholder="e.g. partner@addnet.com or AD12345"
+                      placeholder="e.g. partner@vyaparadnet.com or CB100001"
                       required
                       autoFocus
                     />

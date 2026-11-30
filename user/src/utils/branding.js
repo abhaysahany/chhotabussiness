@@ -75,7 +75,7 @@ export function useBranding() {
         name
       );
       if (!document.title.includes(name)) {
-        document.title = `${name} - Business Promoter Network`;
+        document.title = `${name} - Business Growth & Marketing Platform`;
       }
     }
   }, []);

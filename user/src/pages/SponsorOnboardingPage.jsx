@@ -186,7 +186,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                   </div>
                   <div className="cb-showcase-feature-text">
                     <h4>Instant Partner Activation</h4>
-                    <p>Your partner portal, referral code, and income tracking activate as soon as you proceed.</p>
+                    <p>Your user portal, referral link, and business growth tracking activate as soon as you proceed.</p>
                   </div>
                 </div>
 
@@ -196,7 +196,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                   </div>
                   <div className="cb-showcase-feature-text">
                     <h4>Verified Sponsor Connection</h4>
-                    <p>Enter a valid Sponsor ID to link your account directly under your upline team leader.</p>
+                    <p>Enter a valid Sponsor ID to link your account directly under your upline network partner.</p>
                   </div>
                 </div>
 
@@ -219,13 +219,13 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                 ))}
               </div>
               <p className="cb-testimonial-quote">
-                &quot;{appName} made our partner onboarding effortless with instant Google setup and transparent network tracking.&quot;
+                &quot;{appName} made our partner onboarding effortless with instant Google setup and transparent business network tracking.&quot;
               </p>
               <div className="cb-testimonial-author">
                 <div className="cb-author-avatar">R</div>
                 <div className="cb-author-info">
                   <span className="cb-author-name">Rajesh Sharma</span>
-                  <span className="cb-author-role">Enterprise IT Solutions Partner</span>
+                  <span className="cb-author-role">Business Network Partner</span>
                 </div>
               </div>
             </div>
@@ -394,7 +394,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
 
       {/* 3. Bottom Legal Footer (Matches Login Page Footer) */}
       <footer className="cb-auth-bottom-footer">
-        <span>© {new Date().getFullYear()} {appName} Pvt. Ltd. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {appName}. All rights reserved.</span>
       </footer>
     </div>
   );

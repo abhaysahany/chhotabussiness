@@ -7,25 +7,25 @@ function PrivacyPolicyPage({ onNavigate }) {
     {
       id: 'collection',
       title: '1. Information We Collect',
-      content: `We collect information necessary to provide e-commerce, affiliate genealogy tracking, order fulfillment, and commission payout services:
+      content: `We collect information necessary to provide business networking, digital marketing promotion, Entity Panel coordination, and business profit payout services:
       
-• Personal & Contact Information: Full name, verified email address, mobile phone number, and residential/shipping address.
-• KYC & Financial Data: Permanent Account Number (PAN Card), Aadhaar/government photo ID, and Bank Account details (Account Number, IFSC code) required for mandatory Tax Deducted at Source (TDS) compliance and commission bank transfers.
+• Personal & Contact Information: Full name, verified email address, mobile phone number, and residential/business address.
+• KYC & Financial Data: Permanent Account Number (PAN Card), Aadhaar/government photo ID, and Bank Account details (Account Number, IFSC code) required for statutory Tax Deducted at Source (TDS) compliance and Admin-processed business profit transfers.
 • Social Login Profile Data: Public profile identifiers, avatar photo URLs, and authorized email addresses retrieved via Google OAuth or Facebook Graph API.
-• Transaction & Order Records: Order items, invoices, payment reference IDs, reward point earnings, and referral network volume.
+• Transaction & Package Records: Package requests, service inquiries, invoices, payment reference IDs, business profit records, and network activity.
 • Technical & Device Information: IP address, browser type, operating system version, and session timestamps.`,
     },
     {
       id: 'usage',
       title: '2. How We Use Your Information',
-      content: `AddNet utilizes collected information for legitimate business purposes:
+      content: `Vyapar AdNET utilizes collected information for legitimate business purposes:
       
 • Account Creation & Authentication: Provisioning your unique Member Code (e.g. CB100001), managing passwords, and verifying email OTPs.
-• Genealogy & Commission Calculations: Computing affiliate rewards, direct sponsor bonuses, and team commissions.
+• Network & Profit Calculations: Computing business profit allocations and partner program rewards according to applicable business terms.
 
-• Order Fulfillment & Deliveries: Sharing shipping details with verified merchant business entities and logistics partners.
-• Tax Compliance & Legal Invoicing: Reporting TDS deductions to tax authorities and issuing GST-compliant sales invoices.
-• Security & Fraud Prevention: Detecting multi-accounting, unauthorized bot traffic, sponsor poaching, and payment chargeback abuse.`,
+• Entity Panel Coordination: Sharing service, package, or project request details with the Entity Panel and relevant independent service providers and freelancers.
+• Tax Compliance & Legal Invoicing: Reporting TDS deductions to tax authorities and issuing GST-compliant tax invoices.
+• Security & Fraud Prevention: Detecting multi-accounting, unauthorized bot traffic, spam outreach, and fraudulent requests.`,
     },
     {
       id: 'social',
@@ -40,11 +40,11 @@ function PrivacyPolicyPage({ onNavigate }) {
     {
       id: 'sharing',
       title: '4. Information Sharing & Third-Party Processors',
-      content: `We do not sell, rent, or trade your personal data to third-party advertisers. We share data solely with trusted service providers under strict confidentiality agreements:
+      content: `We do not sell, rent, or trade your personal data to third-party advertisers. We share data solely with trusted platform participants under strict confidentiality agreements:
       
-• Payment Gateways & Banking Partners: For processing credit cards, UPI, net banking transactions, and payout settlements.
-• Courier & Logistics Partners: For delivering physical goods purchased on the marketplace.
-• Verified Business Entities & Freelancers: For executing client services and custom fulfillment requests.
+• Payment Gateways & Banking Partners: For processing authorized transactions and Admin-approved business profit settlements.
+• Entity Panel Coordination Partners: For coordinating requested services and business packages smoothly.
+• Verified Service Providers & Freelancers: For executing client service and package requests coordinated through the Entity Panel.
 • Regulatory & Law Enforcement Authorities: When mandated by subpoena, court order, or statutory tax reporting requirements.`,
     },
     {
@@ -60,9 +60,9 @@ function PrivacyPolicyPage({ onNavigate }) {
     {
       id: 'rights',
       title: '6. Your Privacy Rights & Data Control',
-      content: `As a registered user of AddNet, you have the right to:
+      content: `As a registered user of Vyapar AdNET, you have the right to:
       
-• Access & Review: Inspect your personal profile data, KYC verification status, and commission payout ledgers.
+• Access & Review: Inspect your personal profile data, KYC verification status, and business profit payout ledgers.
 • Rectification: Update or correct outdated contact information, bank account numbers, or address details.
 • Consent Withdrawal: Opt out of marketing newsletters and non-essential promotional communications.
 • Account Deletion: Request account deactivation and data purging subject to statutory tax ledger retention laws.`,
@@ -77,9 +77,9 @@ function PrivacyPolicyPage({ onNavigate }) {
       title: '8. Grievance Officer & Privacy Inquiries',
       content: `In accordance with the Information Technology Act and Digital Personal Data Protection standards, for any privacy concerns, data inquiries, or grievance redressals, please reach out to our designated Data Protection & Grievance Officer:
       
-• Email: privacy@addnet.com / compliance@addnet.com
+• Email: support@vyaparadnet.com
 • Portal: Submit a Ticket via the Helpdesk & Support Center
-• Address: AddNet Platform Compliance Unit, Tower B, Business Tech Park, Sector 62, Noida, India.`,
+• Address: Vyapar AdNET Compliance Unit, Subhash Nagar, Meerut, UP, India.`,
     },
   ];
 
@@ -104,7 +104,7 @@ function PrivacyPolicyPage({ onNavigate }) {
               Privacy Policy
             </h1>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '650px', margin: 0 }}>
-              Learn how AddNet collects, protects, processes, and respects your personal and financial information.
+              Learn how Vyapar AdNET collects, protects, processes, and respects your personal and financial information.
             </p>
           </div>
 
@@ -175,7 +175,7 @@ function PrivacyPolicyPage({ onNavigate }) {
                 Also review our Operating Terms
               </h4>
               <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
-                Check the complete AddNet affiliate governance rules and agreements.
+                Check the complete Vyapar AdNET partner program governance rules and agreements.
               </p>
             </div>
             {onNavigate && (
@@ -218,7 +218,7 @@ function PrivacyPolicyPage({ onNavigate }) {
 
           <div style={{ borderTop: '1px solid #f1f5f9', marginTop: '1.25rem', paddingTop: '1.25rem' }}>
             <div style={{ fontSize: '0.78rem', color: '#64748b', lineHeight: '1.5' }}>
-              🔒 <strong>Compliance Guaranteed:</strong> DPDP Act (2023) & IT Act Standards Compliant.
+              🔒 <strong>Compliance Standards:</strong> DPDP Act (2023) &amp; IT Act Standards Compliant.
             </div>
           </div>
         </div>
