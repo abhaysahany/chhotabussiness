@@ -49,6 +49,7 @@ import LevelIncomePage from './pages/income/LevelIncomePage';
 import LevelIncomeDetailsPage from './pages/income/LevelIncomeDetailsPage';
 import MyIncomePage from './pages/income/MyIncomePage';
 import SponsorOnboardingPage from './pages/SponsorOnboardingPage';
+import publicWatermarkLogo from './assets/vyapar-adnet.png';
 import {
   getSystemStatus,
   getUserInfo,
@@ -251,7 +252,7 @@ function ProtectedRoute({ user, loading, appName }) {
   return <Outlet />;
 }
 
-// Public Route Guard (redirects already authenticated users)
+// Public Route Guard with Global Floating Background Watermark for All Public Pages
 function PublicRoute({ user, loading, appName, redirectIfAuthenticated = true }) {
   if (loading) {
     return <LoadingScreen appName={appName} />;
@@ -264,7 +265,21 @@ function PublicRoute({ user, loading, appName, redirectIfAuthenticated = true })
     return <Navigate to="/dashboard" replace />;
   }
 
-  return <Outlet />;
+  return (
+    <div className="van-public-shell">
+      {/* Global Floating Centered Background Watermark for All Public Pages */}
+      <div className="van-public-watermark-wrap" aria-hidden="true">
+        <img
+          src={publicWatermarkLogo}
+          alt=""
+          className="van-public-watermark-logo"
+        />
+      </div>
+      <div className="van-public-content">
+        <Outlet />
+      </div>
+    </div>
+  );
 }
 
 // Master Layout Wrapper for User Panel
