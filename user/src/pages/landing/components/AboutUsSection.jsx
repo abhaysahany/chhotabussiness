@@ -13,15 +13,15 @@ import {
 function AboutUsSection() {
   const { appName } = useBranding();
   const values = [
-    { title: 'Zero Vendor Conflict', desc: 'We never deliver services ourselves. We exist solely to promote and empower our verified partner providers.' },
-    { title: 'Radical Transparency', desc: 'Direct client communication and direct payments. No hidden brokerage deductions or escrow holds.' },
-    { title: 'Performance Accountability', desc: 'We earn our share only when our advertising network brings you real, paying customer deals.' },
+    { title: 'Marketing & Promotion Focus', desc: 'We do not develop software or IT services ourselves; we focus on marketing and promoting third-party services, products, and packages.' },
+    { title: 'Entity Panel Coordination', desc: 'Registered Users contact our Entity Panel for requests, which coordinates execution smoothly with relevant providers and freelancers.' },
+    { title: 'Admin Profit Processing', desc: 'When business generates profit, applicable profit is calculated transparently and processed by the Admin per business terms.' },
   ];
 
   const milestones = [
-    { year: '2024', title: 'Network Foundation', desc: 'Launched advertising engine focused on local IT and software developers.' },
-    { year: '2025', title: 'Pan-India Expansion', desc: 'Expanded across 50+ tier-1 & tier-2 cities with over 500 verified partner businesses.' },
-    { year: '2026', title: 'National B2B Promoter Network', desc: '1,000+ active partner firms, automated commission ledger, and enterprise buyer discovery.' },
+    { year: '2024', title: 'Network Foundation', desc: 'Built a structured business networking and digital marketing model to help enterprises expand market reach.' },
+    { year: '2025', title: 'Entity & Partner Expansion', desc: 'Introduced Entity Panel coordination and the Partner Program to connect businesses and service providers across cities.' },
+    { year: '2026', title: 'Vyapar AdNET Growth Platform', desc: 'Scaled multi-sector business promotion, collaborative networking, and transparent Admin-managed profit settlements.' },
   ];
 
   return (
@@ -31,13 +31,13 @@ function AboutUsSection() {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-primary">
             <Sparkles size={13} />
-            <span>Our Identity & Mission</span>
+            <span>Our Identity &amp; Mission</span>
           </div>
           <h2 className="cb-section-title">
             About {appName || 'Vyapar AdNET'}
           </h2>
           <p className="cb-section-subtitle">
-            We are a high-performance coalition of digital promoters, growth marketers, and advertisers committed to scaling India's service economy.
+            {appName || 'Vyapar AdNET'} is a Business Growth and Marketing Platform committed to helping business owners, service providers, and package providers grow through marketing and networking.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ function AboutUsSection() {
               Who We Are
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--cb-text-muted)', lineHeight: 1.6, margin: 0 }}>
-              {appName || 'Vyapar AdNET'} is <strong>NOT</strong> a service provider. We are an advertising and lead generation powerhouse that brings paying clients to IT firms, software developers, marketing agencies, and corporate consultants.
+              {appName || 'Vyapar AdNET'} is a Business Growth &amp; Marketing Platform — <strong>NOT</strong> an IT service development company. We promote third-party businesses, services, products, and packages through digital marketing and network marketing.
             </p>
           </div>
 
@@ -65,7 +65,7 @@ function AboutUsSection() {
               Our Mission
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--cb-text-muted)', lineHeight: 1.6, margin: 0 }}>
-              To democratize business growth for service enterprises of all sizes by connecting them with verified, high-value customer leads through cost-effective digital marketing and advertising.
+              Your Business, Our Marketing! To help enterprises expand reach, generate new business opportunities, and participate in structured profit generation through effective marketing and networking.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ function AboutUsSection() {
               Our Vision
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--cb-text-muted)', lineHeight: 1.6, margin: 0 }}>
-              To build India's most transparent and trusted service promoter network where service providers keep 100% direct customer payments and grow sustainably.
+              To cultivate India's most reliable Business Network where users, service providers, freelancers, and partners collaborate seamlessly via the Entity Panel under transparent business terms.
             </p>
           </div>
         </div>

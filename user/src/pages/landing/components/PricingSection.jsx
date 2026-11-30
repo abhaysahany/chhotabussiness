@@ -17,69 +17,69 @@ function PricingSection({ onSelectPlan }) {
   const plans = [
     {
       id: 'provider',
-      name: 'Service Providers',
-      subtitle: 'Developers, IT Firms, Agencies & Consultants',
-      badge: 'Pay ONLY On Business Generated',
+      name: 'Business Network',
+      subtitle: 'Business Owners, Service & Package Providers',
+      badge: 'Build Connections',
       price: '₹0',
-      period: 'No Registration Fee • Zero Upfront Cost',
-      description: 'List your services for free. You ONLY pay a nominal commission when you get actual business through AddNet.',
+      period: 'User Registration • Network Access',
+      description: 'Connect with business owners and service providers to expand your business network and create new opportunities.',
       icon: <Briefcase size={22} color="#0F4C81" />,
       iconBg: '#e8f1f8',
       features: [
-        'Free Business & Catalog Registration',
-        'Pay ONLY When You Get Business Through Us',
-        'Zero Monthly, Upfront, or Listing Fees',
-        '100% Direct Customer Payment to Your Bank/UPI',
-        'Receive High-Intent Verified Leads',
-        'Zero Business Generated = ₹0 Fee Guarantee',
+        'Connect with Business Owners & Service Providers',
+        'Build Verified Business Connections Across Regions',
+        'Expand Your Business Network Organically',
+        'Request Packages & Services via Entity Panel',
+        'Entity Coordinates with Relevant Providers & Freelancers',
+        'Create Collaborative Business Opportunities',
       ],
       featured: false,
-      ctaText: 'Register as Provider (Free)',
+      ctaText: 'Join Business Network',
       ctaStyle: 'cb-btn-outline',
 
     },
     {
       id: 'promoter',
-      name: 'Promoters & Advertisers',
-      subtitle: 'Digital Marketers, Affiliates & Business Promoters',
-      badge: 'Free & High Earning ⭐',
+      name: 'Partner Program',
+      subtitle: 'Business Partners & Growth Associates',
+      badge: 'Core Partner Program',
       price: '₹0',
-      period: 'Free Affiliate Onboarding • Daily Payouts',
-      description: 'Promote verified service packages through our advertising tools and earn referral commissions.',
+      period: 'Partner Onboarding • Profit Opportunities',
+      description: 'Join Vyapar AdNET as a business partner, bring projects, services, and packages, and earn profit per business terms.',
       icon: <Megaphone size={22} color="#FF7A00" />,
       iconBg: '#fff3e6',
       features: [
-        'Free Promoter & Affiliate Account',
-        'Access to High-Converting Ad Creatives & Banners',
-        'Multi-Tier Direct & Team Commission Earnings',
-        'Automated Real-Time Tracking Dashboard',
-        'Fast Payouts with Instant Bank & UPI Withdrawals',
-        'Dedicated Promoter Training & Support',
+        'Join Vyapar AdNET as a Business Partner',
+        'Connect Businesses Directly with the Platform',
+        'Bring Business Projects, Services & Packages',
+        'Participate in Business Growth Opportunities',
+        'Coordinated Delivery via Entity Panel',
+        'Admin Calculates & Processes Profit per Business Terms',
       ],
       featured: true,
-      ctaText: 'Join as Promoter (Free)',
+      ctaText: 'Join Partner Program',
       ctaStyle: 'cb-btn-secondary',
     },
     {
       id: 'customer',
-      name: 'End Customers & Buyers',
-      subtitle: 'Startups, Businesses & Individual Clients',
-      badge: 'Always 100% Free',
+      name: 'Business Growth',
+      subtitle: 'Marketing, Promotion & Reach Expansion',
+      badge: 'Digital Marketing',
       price: '₹0',
-      period: 'Zero Platform Markup • Free Search',
-      description: 'Discover, compare, and hire verified service providers across 50+ categories with zero broker fees.',
+      period: 'Marketing Promotion • Growth Focus',
+      description: 'Grow your business through digital marketing and promote your services, products, and packages effectively.',
       icon: <Users size={22} color="#16A34A" />,
       iconBg: '#dcfce7',
       features: [
-        '100% Free Directory Search & Provider Comparison',
-        'Direct Phone & WhatsApp Contact with Providers',
-        'Zero Hidden Intermediary or Booking Charges',
-        'Direct Payments with Full GST Tax Invoices',
-        'Verified KYC & Credibility Background Checks',
-        'Dedicated Client Assistance Desk',
+        'Grow Your Business Through Digital Marketing',
+        'Expand Your Business Reach & Brand Visibility',
+        'Promote Your Services, Products & Packages',
+        'Generate Customer Inquiries & Business Opportunities',
+        'Structured Profit Generation from Real Business',
+        'Dedicated Platform & Entity Panel Support',
       ],
       featured: false,
-      ctaText: 'Find Providers (Free)',
+      ctaText: 'Start Business Growth',
       ctaStyle: 'cb-btn-outline',
     },
   ];
@@ -91,13 +91,13 @@ function PricingSection({ onSelectPlan }) {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-orange">
             <Sparkles size={13} />
-            <span>Zero Joining Fee • 100% Free For Everyone</span>
+            <span>Business Network • Business Growth • Partner Program</span>
           </div>
           <h2 className="cb-section-title">
-            Simple, Performance-Driven Model
+            Grow Together with {appName || 'Vyapar AdNET'}
           </h2>
           <p className="cb-section-subtitle">
-            Joining {appName || 'Vyapar AdNET'} is <strong>completely free of cost</strong> for Service Providers, Advertisers/Promoters, and End Customers. No hidden subscriptions or upfront fees.
+            Register on {appName || 'Vyapar AdNET'} to access our Business Network, promote offerings through Business Growth campaigns, or participate in our Partner Program according to platform business terms.
           </p>
         </div>
 
@@ -134,7 +134,7 @@ function PricingSection({ onSelectPlan }) {
                       {p.price}
                     </span>
                     <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#16A34A', background: '#dcfce7', padding: '2px 8px', borderRadius: '6px' }}>
-                      Free Forever
+                      User Onboarding
                     </span>
                   </div>
                   <span style={{ fontSize: '0.76rem', color: '#64748b', display: 'block', marginTop: '0.2rem' }}>
@@ -172,18 +172,18 @@ function PricingSection({ onSelectPlan }) {
         {/* Bottom Assurance Strip */}
         <div style={{ marginTop: '3rem', background: '#ffffff', border: '1px solid var(--cb-border)', borderRadius: '16px', padding: '1.5rem 2rem', display: 'flex', justifyContent: 'space-around', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', textAlign: 'center' }}>
           <div>
-            <strong style={{ fontSize: '1.1rem', color: '#0F4C81', display: 'block' }}>₹0 Upfront Registration</strong>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>No setup or listing fees</span>
+            <strong style={{ fontSize: '1.1rem', color: '#0F4C81', display: 'block' }}>Business Networking</strong>
+            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Connect owners, providers &amp; partners</span>
           </div>
           <div className="cb-pricing-divider" style={{ width: '1px', height: '35px', background: '#e2e8f0' }} />
           <div>
-            <strong style={{ fontSize: '1.1rem', color: '#16A34A', display: 'block' }}>100% Direct Client Payment</strong>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Client pays directly to provider</span>
+            <strong style={{ fontSize: '1.1rem', color: '#16A34A', display: 'block' }}>Entity Coordination</strong>
+            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Coordinated service &amp; package delivery</span>
           </div>
           <div className="cb-pricing-divider" style={{ width: '1px', height: '35px', background: '#e2e8f0' }} />
           <div>
-            <strong style={{ fontSize: '1.1rem', color: '#FF7A00', display: 'block' }}>Pure Performance Model</strong>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Commission only when you earn</span>
+            <strong style={{ fontSize: '1.1rem', color: '#FF7A00', display: 'block' }}>Admin Profit Processing</strong>
+            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Calculated per applicable business terms</span>
           </div>
         </div>
       </div>

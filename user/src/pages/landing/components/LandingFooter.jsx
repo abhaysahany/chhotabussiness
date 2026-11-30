@@ -45,7 +45,7 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
             </div>
 
             <p style={{ fontSize: '0.85rem', color: '#64748b', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              {appName || 'Vyapar AdNET'} is an advertising & promotional marketplace network empowering IT companies, developers, agencies, and service providers to get genuine customers.
+              {appName || 'Vyapar AdNET'} is a Business Growth and Marketing Platform helping business owners, service providers, and package providers grow through network marketing and digital marketing.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.82rem', color: '#475569' }}>
@@ -115,35 +115,35 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
             </div>
           </div>
 
-          {/* Column 2: Key Service Sectors */}
+          {/* Column 2: Key Focus Areas */}
           <div>
-            <h4>Service Categories</h4>
+            <h4>Core Categories</h4>
             <ul className="cb-footer-links">
-              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Software & Mobile App Dev</a></li>
-              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>IT Infrastructure & Cloud</a></li>
-              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Digital Marketing & SEO</a></li>
-              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Corporate Tour & Travel</a></li>
-              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Tax, GST & Legal Advisory</a></li>
-              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Startup Incubation & MVP</a></li>
+              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Business Network</a></li>
+              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Business Growth</a></li>
+              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Partner Program</a></li>
+              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Digital Marketing &amp; Promotion</a></li>
+              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Business Packages &amp; Services</a></li>
+              <li><a href="#categories" onClick={() => onScrollToSection && onScrollToSection('categories')}>Network Marketing &amp; Referrals</a></li>
             </ul>
           </div>
 
           {/* Column 3: Quick Navigation */}
           <div>
-            <h4>Platform & Model</h4>
+            <h4>Platform &amp; Model</h4>
             <ul className="cb-footer-links">
-              <li><a href="#how-it-works" onClick={() => onScrollToSection && onScrollToSection('how-it-works')}>How It Works (7 Steps)</a></li>
-              <li><a href="#infographic" onClick={() => onScrollToSection && onScrollToSection('infographic')}>Business Flow Infographic</a></li>
-              <li><a href="#benefits" onClick={() => onScrollToSection && onScrollToSection('benefits')}>Provider & Client Benefits</a></li>
+              <li><a href="#how-it-works" onClick={() => onScrollToSection && onScrollToSection('how-it-works')}>How It Works</a></li>
+              <li><a href="#infographic" onClick={() => onScrollToSection && onScrollToSection('infographic')}>Business Growth Model</a></li>
+              <li><a href="#benefits" onClick={() => onScrollToSection && onScrollToSection('benefits')}>Network &amp; Partner Benefits</a></li>
               <li><a href="#why-us" onClick={() => onScrollToSection && onScrollToSection('why-us')}>Why Choose {appName || 'Vyapar AdNET'}</a></li>
-              <li><a href="#pricing" onClick={() => onScrollToSection && onScrollToSection('pricing')}>Pricing & Partner Plans</a></li>
+              <li><a href="#pricing" onClick={() => onScrollToSection && onScrollToSection('pricing')}>Growth &amp; Partner Programs</a></li>
               <li><a href="#faq" onClick={() => onScrollToSection && onScrollToSection('faq')}>Frequently Asked Questions</a></li>
             </ul>
           </div>
 
           {/* Column 4: Account & Legal */}
           <div>
-            <h4>Account & Compliance</h4>
+            <h4>Account &amp; Compliance</h4>
             <ul className="cb-footer-links">
               <li>
                 <button
@@ -169,7 +169,7 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
                   onClick={() => onNavigateLegal && onNavigateLegal('terms')}
                   style={{ background: 'none', border: 'none', padding: 0, color: '#64748b', cursor: 'pointer', fontSize: '0.88rem' }}
                 >
-                  Terms & Conditions
+                  Terms &amp; Conditions
                 </button>
               </li>
               <li>
@@ -178,12 +178,12 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
                   onClick={() => onNavigateLegal && onNavigateLegal('privacy')}
                   style={{ background: 'none', border: 'none', padding: 0, color: '#64748b', cursor: 'pointer', fontSize: '0.88rem' }}
                 >
-                  Privacy & Data Policy
+                  Privacy &amp; Data Policy
                 </button>
               </li>
               <li>
                 <span style={{ fontSize: '0.78rem', color: '#16a34a', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.5rem' }}>
-                  <ShieldCheck size={14} /> Section 194H TDS Compliant
+                  <ShieldCheck size={14} /> KYC &amp; Business Terms Compliant
                 </span>
               </li>
             </ul>
@@ -193,10 +193,10 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
         {/* Bottom Bar */}
         <div className="cb-footer-bottom">
           <div>
-            © {new Date().getFullYear()} <strong>{appName || 'Vyapar AdNET'} Promoters Network Ltd</strong>. All rights reserved.
+            © {new Date().getFullYear()} <strong>{appName || 'Vyapar AdNET'}</strong>. All rights reserved.
           </div>
           <div style={{ display: 'flex', gap: '1.5rem', color: '#64748b' }}>
-            <span>Made with precision for Indian Enterprises</span>
+            <span>Built for Business Growth &amp; Marketing Excellence</span>
           </div>
         </div>
       </div>

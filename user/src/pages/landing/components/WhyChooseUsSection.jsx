@@ -15,38 +15,38 @@ function WhyChooseUsSection() {
   const { appName } = useBranding();
   const features = [
     {
-      title: 'Genuine Verified Leads',
-      desc: 'Our AI and human verification filter out fake inquiries, delivering only high-intent buyers ready to purchase.',
+      title: 'Strong Business Network',
+      desc: 'Connect with verified business owners, service providers, and package providers to expand your network and create opportunities.',
       icon: <Target size={24} color="#0F4C81" />,
       bg: '#e8f1f8',
     },
     {
-      title: 'Accelerated Business Growth',
-      desc: 'Double your project pipelines in 90 days by leveraging our national business promotional campaigns.',
+      title: 'Business Growth Through Marketing',
+      desc: 'A new beginning of business growth using digital marketing and network marketing to expand your market reach.',
       icon: <TrendingUp size={24} color="#16A34A" />,
       bg: '#dcfce7',
     },
     {
-      title: 'Omni-Channel Ad Network',
-      desc: 'We promote your brand across Google, Meta, LinkedIn, B2B industry portals, and offline business hubs.',
+      title: 'Pure Marketing & Promotion Focus',
+      desc: 'We focus strictly on promoting services, products, and packages from independent businesses—not competing as an IT developer.',
       icon: <Share2 size={24} color="#FF7A00" />,
       bg: '#fff3e6',
     },
     {
-      title: 'Trusted B2B Marketplace',
-      desc: 'Build instant buyer confidence with verified KYC compliance, documented case studies, and transparent ratings.',
+      title: 'Entity Panel Coordination',
+      desc: 'Users contact the Entity Panel for projects or packages, and Entity coordinates execution through relevant providers and freelancers.',
       icon: <ShieldCheck size={24} color="#0F4C81" />,
       bg: '#e8f1f8',
     },
     {
-      title: '100% Direct Transactions',
-      desc: 'Clients pay your company directly without escrow delays. You maintain complete financial independence.',
+      title: 'Rewarding Partner Program',
+      desc: 'Join as a business partner, connect businesses with our platform, bring projects and packages, and grow together.',
       icon: <CreditCard size={24} color="#059669" />,
       bg: '#ecfdf5',
     },
     {
-      title: 'Performance Based Model',
-      desc: 'Zero hefty upfront agency retainers. Pay nominal promotion commission only when deals are successfully closed.',
+      title: 'Admin-Managed Profit Settlement',
+      desc: 'When business generates profit, applicable profit is calculated transparently and payments are processed by Admin per business terms.',
       icon: <Percent size={24} color="#FF7A00" />,
       bg: '#fff3e6',
     },
@@ -59,13 +59,13 @@ function WhyChooseUsSection() {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-orange">
             <Sparkles size={13} />
-            <span>Market Advantages</span>
+            <span>Platform Strengths</span>
           </div>
           <h2 className="cb-section-title">
             Why Choose {appName || 'Vyapar AdNET'}?
           </h2>
           <p className="cb-section-subtitle">
-            We operate on a pure win-win promoter model designed to scale your client base with maximum efficiency.
+            Your Business, Our Marketing! We combine digital marketing, business networking, and structured Entity coordination to help businesses grow.
           </p>
         </div>
 
