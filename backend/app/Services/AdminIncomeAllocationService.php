@@ -521,88 +521,86 @@ class AdminIncomeAllocationService
             $totalApprovedDumpCut = round(($dumpGrossSum * $orderCommissionRate) / 100, 2);
         }
 
-        $maxLevel = !empty($config['levels']) ? (int) max(array_column($config['levels'], 'level')) : 5;
-        $levelPcts = [];
-        foreach ($config['levels'] as $lvl) {
-            $levelPcts[(int) $lvl['level']] = (float) $lvl['percent'];
+        $lvl2Pct = (float) ($config['level_percents_map'][2] ?? 0.0);
+        if ($lvl2Pct <= 0) {
+            return collect();
         }
 
         $latestPayment = SalePayment::where('sales_record_id', $order->id)->latest('id')->first();
         $paymentType = $latestPayment?->payment_type ?? 'advance';
 
-        $summaries = collect();
+        // Resolve strictly to Level 2 (Level 1 uses Direct Income; Levels 3..5 removed)
         $currSponsorCode = $customer->sponsor_id ?: $order->sponsor;
+        if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
+            return collect();
+        }
 
-        for ($level = 1; $level <= $maxLevel; $level++) {
-            if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
-                break;
-            }
+        $level1Sponsor = User::where('user_code', $currSponsorCode)->orWhere('id', $currSponsorCode)->first();
+        if (!$level1Sponsor) {
+            return collect();
+        }
 
-            $upline = User::where('user_code', $currSponsorCode)->orWhere('id', $currSponsorCode)->first();
-            if (!$upline) {
-                break;
-            }
+        $level2SponsorCode = $level1Sponsor->sponsor_id;
+        if (empty($level2SponsorCode) || strtolower(trim((string) $level2SponsorCode)) === 'root') {
+            return collect();
+        }
 
-            $lvlPct = (float) ($levelPcts[$level] ?? 0.0);
-            $currSponsorCode = $upline->sponsor_id;
+        $upline = User::where('user_code', $level2SponsorCode)->orWhere('id', $level2SponsorCode)->first();
+        if (!$upline) {
+            return collect();
+        }
 
-            if ($lvlPct <= 0) {
-                continue;
-            }
+        $level = 2;
+        $lvlExpected = round(($expectedOrderAdminCut * $lvl2Pct) / 100, 2);
 
-            $lvlExpected = round(($expectedOrderAdminCut * $lvlPct) / 100, 2);
+        $lvlPaid = (float) round(
+            LevelIncome::where(function ($q) use ($order) {
+                $q->where('order_id', $order->id)
+                  ->orWhere('invoice_number', $order->invoice_number);
+            })
+            ->where('user_code', $upline->user_code)
+            ->where('level', $level)
+            ->sum('amount'),
+            2
+        );
 
-            $lvlPaid = (float) round(
-                LevelIncome::where(function ($q) use ($order) {
-                    $q->where('order_id', $order->id)
-                      ->orWhere('invoice_number', $order->invoice_number);
-                })
-                ->where('user_code', $upline->user_code)
-                ->where('level', $level)
-                ->sum('amount'),
-                2
-            );
+        $lvlDump = round(($totalApprovedDumpCut * $lvl2Pct) / 100, 2);
+        $lvlBalance = max(0.0, round($lvlExpected - $lvlPaid - $lvlDump, 2));
 
-            $lvlDump = round(($totalApprovedDumpCut * $lvlPct) / 100, 2);
-            $lvlBalance = max(0.0, round($lvlExpected - $lvlPaid - $lvlDump, 2));
+        $tli = TotalLevelIncome::lockForUpdate()
+            ->where('order_id', $order->id)
+            ->where('user_code', $upline->user_code)
+            ->where('level', (string) $level)
+            ->first();
 
+        if (!$tli && !empty($order->invoice_number)) {
             $tli = TotalLevelIncome::lockForUpdate()
-                ->where('order_id', $order->id)
+                ->where('invoice_number', $order->invoice_number)
                 ->where('user_code', $upline->user_code)
                 ->where('level', (string) $level)
                 ->first();
-
-            if (!$tli && !empty($order->invoice_number)) {
-                $tli = TotalLevelIncome::lockForUpdate()
-                    ->where('invoice_number', $order->invoice_number)
-                    ->where('user_code', $upline->user_code)
-                    ->where('level', (string) $level)
-                    ->first();
-            }
-
-            $data = [
-                'order_id' => $order->id,
-                'invoice_number' => $order->invoice_number,
-                'user_code' => $upline->user_code,
-                'level_id' => $customer->user_code,
-                'level' => (string) $level,
-                'payment_type' => $paymentType,
-                'total_amount' => $lvlExpected,
-                'paid_amount' => $lvlPaid,
-                'balance_amount' => $lvlBalance,
-                'dump_amount' => $lvlDump,
-            ];
-
-            if ($tli) {
-                $tli->update($data);
-            } else {
-                $tli = TotalLevelIncome::create($data);
-            }
-
-            $summaries->push($tli->fresh());
         }
 
-        return $summaries;
+        $data = [
+            'order_id' => $order->id,
+            'invoice_number' => $order->invoice_number,
+            'user_code' => $upline->user_code,
+            'level_id' => $customer->user_code,
+            'level' => (string) $level,
+            'payment_type' => $paymentType,
+            'total_amount' => $lvlExpected,
+            'paid_amount' => $lvlPaid,
+            'balance_amount' => $lvlBalance,
+            'dump_amount' => $lvlDump,
+        ];
+
+        if ($tli) {
+            $tli->update($data);
+        } else {
+            $tli = TotalLevelIncome::create($data);
+        }
+
+        return collect([$tli->fresh()]);
     }
 
     /**

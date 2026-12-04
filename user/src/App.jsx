@@ -10,6 +10,8 @@ import DirectConnectionsPage from './pages/network/DirectConnectionsPage';
 import TeamConnectionsPage from './pages/network/TeamConnectionsPage';
 import GenealogyTreePage from './pages/network/GenealogyTreePage';
 import ReferralLinkPage from './pages/network/ReferralLinkPage';
+import WhatsAppGroupPage from './pages/social/WhatsAppGroupPage';
+import BusinessLinksPage from './pages/social/BusinessLinksPage';
 import PersonalProfile from './components/settings/PersonalProfile';
 import SecurityPassword from './components/settings/SecurityPassword';
 import KycVerification from './components/settings/KycVerification';
@@ -108,6 +110,21 @@ export const pageToRouteMap = {
   'network-referral': '/network/referral',
   'connections-referral': '/network/referral',
 
+  // Social Networks
+  'social-networks': '/social-networks/whatsapp-group',
+  'social-networks/whatsapp-group': '/social-networks/whatsapp-group',
+  'social-networks-whatsapp-group': '/social-networks/whatsapp-group',
+  'whatsapp-group': '/social-networks/whatsapp-group',
+  'social-networks/business-group': '/social-networks/whatsapp-group',
+  'social-networks-business-group': '/social-networks/whatsapp-group',
+  'business-group': '/social-networks/whatsapp-group',
+  'social-networks/social-platform': '/social-networks/social-platform',
+  'social-networks-social-platform': '/social-networks/social-platform',
+  'social-platform': '/social-networks/social-platform',
+  'social-networks/business-links': '/social-networks/business-links',
+  'social-networks-business-links': '/social-networks/business-links',
+  'business-links': '/social-networks/business-links',
+
   // Settings & Profile
   profile: '/profile',
   'profile/security': '/profile/security',
@@ -184,9 +201,9 @@ export const pageToRouteMap = {
   'content-media': '/content/library',
   'content-banners': '/content/library',
   'content-posts': '/content/library',
-  'content/social-platforms': '/content/social-platforms',
-  'content-social-platforms': '/content/social-platforms',
-  'social-platforms': '/content/social-platforms',
+  'content/social-platforms': '/social-networks/social-platform',
+  'content-social-platforms': '/social-networks/social-platform',
+  'social-platforms': '/social-networks/social-platform',
   'content/support': '/content/support',
   'content-support': '/content/support',
   'content-faq': '/content/support',
@@ -736,6 +753,24 @@ function AppContent() {
           <Route path="/network-referral" element={<Navigate to="/network/referral" replace />} />
           <Route path="/connections-referral" element={<Navigate to="/network/referral" replace />} />
 
+          {/* 3b. Social Networks */}
+          <Route path="/social-networks" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/social-networks/whatsapp-group" element={<WhatsAppGroupPage user={user} />} />
+          <Route path="/social-networks-whatsapp-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/whatsapp-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/social-networks/business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/social-networks-business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+
+          <Route path="/social-networks/social-platform" element={<UserSocialPlatformsPage user={user} onNavigate={handleNavigate} />} />
+          <Route path="/social-networks-social-platform" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-networks/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-platform" element={<Navigate to="/social-networks/social-platform" replace />} />
+
+          <Route path="/social-networks/business-links" element={<BusinessLinksPage user={user} />} />
+          <Route path="/social-networks-business-links" element={<Navigate to="/social-networks/business-links" replace />} />
+          <Route path="/business-links" element={<Navigate to="/social-networks/business-links" replace />} />
+
           {/* 4. Settings & Profile */}
           <Route path="/profile" element={<PersonalProfile user={user} onNavigate={handleNavigate} onUpdateUser={setUser} />} />
           <Route path="/profile/security" element={<SecurityPassword user={user} onNavigate={handleNavigate} />} />
@@ -827,9 +862,9 @@ function AppContent() {
           <Route path="/content-banners" element={<Navigate to="/content/library" replace />} />
           <Route path="/content-posts" element={<Navigate to="/content/library" replace />} />
 
-          <Route path="/content/social-platforms" element={<UserSocialPlatformsPage user={user} onNavigate={handleNavigate} />} />
-          <Route path="/content-social-platforms" element={<Navigate to="/content/social-platforms" replace />} />
-          <Route path="/social-platforms" element={<Navigate to="/content/social-platforms" replace />} />
+          <Route path="/content/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/content-social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
 
           <Route path="/content/support" element={<UserContentSupportPage user={user} onNavigate={handleNavigate} />} />
           <Route path="/content-support" element={<Navigate to="/content/support" replace />} />

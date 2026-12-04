@@ -109,7 +109,7 @@ function levelIncome(
         return [];
     }
 
-    // 2. Resolve per-level payout amounts dynamically from the active Global Commission Settings snapshot
+    // 2. Resolve Level 2 payout amount from the active Global Commission Settings snapshot (only Level 2 generates Level Income)
     if ($perLevelAmounts === null) {
         $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
         $totalLevelPercent = (float) $configSnapshot['level_total_percent'];
@@ -117,165 +117,166 @@ function levelIncome(
             return [];
         }
 
-        $perLevelAmounts = [];
-        foreach ($configSnapshot['levels'] as $lvl) {
-            $lvlNum = (int) $lvl['level'];
-            $lvlPct = (float) $lvl['percent'];
-            $perLevelAmounts[$lvlNum] = $lvlPct > 0
-                ? round($levelIncomePool * ($lvlPct / $totalLevelPercent), 2)
-                : 0.0;
-        }
+        $lvl2Pct = (float) ($configSnapshot['level_percents_map'][2] ?? 0.0);
+        $level2Amount = $lvl2Pct > 0
+            ? round($levelIncomePool * ($lvl2Pct / $totalLevelPercent), 2)
+            : 0.0;
+    } else {
+        $level2Amount = round((float) ($perLevelAmounts[2] ?? 0.0), 2);
     }
 
-    $maxLevel = !empty($perLevelAmounts) ? (int) max(array_keys($perLevelAmounts)) : 0;
-    if ($maxLevel <= 0) {
+    if ($level2Amount <= 0) {
         return [];
     }
 
     $distributed = [];
     $currSponsorCode = $buyer->sponsor_id;
 
-    // 3. Walk dynamically across all configured upline levels (1..N)
-    for ($level = 1; $level <= $maxLevel; $level++) {
-        // Stop if sponsor is Root, empty, or null
-        if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
-            break;
-        }
-
-        // Find upline user
-        $upline = User::where('user_code', $currSponsorCode)
+    // 3. Walk strictly to Level 2 (Level 1 receives Direct Income; Levels 3+ do not receive Level Income)
+    $level1Sponsor = null;
+    if (!empty($currSponsorCode) && strtolower(trim((string) $currSponsorCode)) !== 'root') {
+        $level1Sponsor = User::where('user_code', $currSponsorCode)
             ->orWhere('id', $currSponsorCode)
             ->first();
+    }
 
-        if (!$upline) {
-            break;
-        }
+    if (!$level1Sponsor) {
+        return [];
+    }
 
-        $incomeAmount = round((float) ($perLevelAmounts[$level] ?? 0.0), 2);
+    $currSponsorCode = $level1Sponsor->sponsor_id;
+    if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
+        return [];
+    }
 
-            if ($incomeAmount > 0) {
-                // Rule: If this is the same project, find and update the existing total_level_incomes record.
-                // If it is a new project arriving from an entity, create a new total_level_incomes record.
-                $existingTLI = null;
+    $upline = User::where('user_code', $currSponsorCode)
+        ->orWhere('id', $currSponsorCode)
+        ->first();
 
-                if ($isNewProject !== true) {
-                    if ($orderId !== null) {
-                        $existingTLI = TotalLevelIncome::where('order_id', $orderId)
-                            ->where('user_code', $upline->user_code)
-                            ->where('level', $level)
-                            ->first();
-                    }
+    if (!$upline) {
+        return [];
+    }
 
-                    if (!$existingTLI && $invoiceNumber !== null) {
-                        $existingTLI = TotalLevelIncome::where('invoice_number', $invoiceNumber)
-                            ->where('user_code', $upline->user_code)
-                            ->where('level', $level)
-                            ->first();
-                    }
+    $level = 2;
+    $incomeAmount = $level2Amount;
 
-                    // Fallback for same project without order_id: check if balance payment or explicitly not new
-                    if (!$existingTLI && (strtolower(trim($paymentType)) === 'balance' || $isNewProject === false)) {
-                        $existingTLI = TotalLevelIncome::where('user_code', $upline->user_code)
-                            ->where('level_id', $buyer->user_code ?: (string) $buyerUserCode)
-                            ->where('level', $level)
-                            ->latest('id')
-                            ->first();
-                    }
-                }
+    if ($incomeAmount > 0) {
+        // Rule: If this is the same project, find and update the existing total_level_incomes record.
+        // If it is a new project arriving from an entity, create a new total_level_incomes record.
+        $existingTLI = null;
 
-                if ($existingTLI) {
-                    // Update existing project's total_level_incomes record
-                    $existingTLI->paid_amount = round((float) $existingTLI->paid_amount + $incomeAmount, 2);
-                    if ((float) $existingTLI->total_amount < (float) $existingTLI->paid_amount) {
-                        $existingTLI->total_amount = $existingTLI->paid_amount;
-                    }
-                    $existingTLI->balance_amount = max(0.0, round((float) $existingTLI->total_amount - (float) $existingTLI->paid_amount - (float) $existingTLI->dump_amount, 2));
-                    $existingTLI->payment_type = $paymentType;
-                    if ($orderId !== null && empty($existingTLI->order_id)) {
-                        $existingTLI->order_id = $orderId;
-                    }
-                    if ($invoiceNumber !== null && empty($existingTLI->invoice_number)) {
-                        $existingTLI->invoice_number = $invoiceNumber;
-                    }
-                    $existingTLI->save();
-                    $totalLevelRecord = $existingTLI;
-                } else {
-                    // Resolve expected order-level amount if parent order is known
-                    $order = $orderId ? Order::find($orderId) : null;
-                    if (!$order && $invoiceNumber) {
-                        $order = Order::where('invoice_number', $invoiceNumber)->first();
-                    }
-                    $expectedLvlAmount = $incomeAmount;
-                    if ($order && (float) ($order->gross_amount ?? 0) > 0) {
-                        $commRate = (float) ($order->admin_commission_percent ?: 15.0);
-                        $orderCut = (float) ($order->admin_commission_cut > 0 ? $order->admin_commission_cut : round(($order->gross_amount * $commRate) / 100, 2));
-                        $lvlPct = (float) ($perLevelAmounts[$level] ?? 0.0);
-                        $cfgSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
-                        $lvlDef = collect($cfgSnapshot['levels'] ?? [])->firstWhere('level', $level);
-                        $configuredPct = (float) ($lvlDef['percent'] ?? 0.0);
-                        if ($configuredPct > 0) {
-                            $expectedLvlAmount = round(($orderCut * $configuredPct) / 100, 2);
-                        }
-                    }
-
-                    // Create new total_level_incomes record for project
-                    $totalLevelRecord = new TotalLevelIncome();
-                    if ($orderId !== null) {
-                        $totalLevelRecord->order_id = $orderId;
-                    }
-                    if ($invoiceNumber !== null) {
-                        $totalLevelRecord->invoice_number = $invoiceNumber;
-                    }
-                    $totalLevelRecord->user_code = $upline->user_code;
-                    $totalLevelRecord->level_id = $buyer->user_code ?: (string) $buyerUserCode;
-                    $totalLevelRecord->level = (string) $level;
-                    $totalLevelRecord->payment_type = $paymentType;
-                    $totalLevelRecord->total_amount = $expectedLvlAmount;
-                    $totalLevelRecord->paid_amount = $incomeAmount;
-                    $totalLevelRecord->dump_amount = 0.00;
-                    $totalLevelRecord->balance_amount = max(0.0, round($expectedLvlAmount - $incomeAmount, 2));
-                    $totalLevelRecord->save();
-                }
-
-                // 2. Insert distribution record into level_incomes table with the correct amount
-                $distributionRecord = new LevelIncome();
-                $distributionRecord->user_code = $upline->user_code;
-                $distributionRecord->level_id = $buyer->user_code ?: (string) $buyerUserCode;
-                $distributionRecord->level = $level;
-                $distributionRecord->payment_type = $paymentType;
-                $distributionRecord->amount = $incomeAmount;
-                if ($orderId !== null) {
-                    $distributionRecord->order_id = $orderId;
-                }
-                if ($invoiceNumber !== null) {
-                    $distributionRecord->invoice_number = $invoiceNumber;
-                }
-                if ($paymentId !== null) {
-                    $distributionRecord->payment_id = $paymentId;
-                }
-                $distributionRecord->save();
-
-                // 3. Update recipient wallet balance
-                $oldWallet = (float) $upline->commission_balance;
-                $newWallet = round($oldWallet + $incomeAmount, 2);
-                $upline->commission_balance = $newWallet;
-                $upline->save();
-
-                // 4. Record in wallet_transfers
-                walletTransfer(
-                    $upline->user_code,
-                    $incomeAmount,
-                    'credit',
-                    $newWallet,
-                    'Level Income',
-                    "Level {$level} Income credited from member {$buyer->user_code}. Record #{$totalLevelRecord->id}"
-                );
-
-                $distributed[] = $totalLevelRecord;
+        if ($isNewProject !== true) {
+            if ($orderId !== null) {
+                $existingTLI = TotalLevelIncome::where('order_id', $orderId)
+                    ->where('user_code', $upline->user_code)
+                    ->where('level', $level)
+                    ->first();
             }
 
-        // Move to next sponsor in upline
-        $currSponsorCode = $upline->sponsor_id;
+            if (!$existingTLI && $invoiceNumber !== null) {
+                $existingTLI = TotalLevelIncome::where('invoice_number', $invoiceNumber)
+                    ->where('user_code', $upline->user_code)
+                    ->where('level', $level)
+                    ->first();
+            }
+
+            // Fallback for same project without order_id: check if balance payment or explicitly not new
+            if (!$existingTLI && (strtolower(trim($paymentType)) === 'balance' || $isNewProject === false)) {
+                $existingTLI = TotalLevelIncome::where('user_code', $upline->user_code)
+                    ->where('level_id', $buyer->user_code ?: (string) $buyerUserCode)
+                    ->where('level', $level)
+                    ->latest('id')
+                    ->first();
+            }
+        }
+
+        if ($existingTLI) {
+            // Update existing project's total_level_incomes record
+            $existingTLI->paid_amount = round((float) $existingTLI->paid_amount + $incomeAmount, 2);
+            if ((float) $existingTLI->total_amount < (float) $existingTLI->paid_amount) {
+                $existingTLI->total_amount = $existingTLI->paid_amount;
+            }
+            $existingTLI->balance_amount = max(0.0, round((float) $existingTLI->total_amount - (float) $existingTLI->paid_amount - (float) $existingTLI->dump_amount, 2));
+            $existingTLI->payment_type = $paymentType;
+            if ($orderId !== null && empty($existingTLI->order_id)) {
+                $existingTLI->order_id = $orderId;
+            }
+            if ($invoiceNumber !== null && empty($existingTLI->invoice_number)) {
+                $existingTLI->invoice_number = $invoiceNumber;
+            }
+            $existingTLI->save();
+            $totalLevelRecord = $existingTLI;
+        } else {
+            // Resolve expected order-level amount if parent order is known
+            $order = $orderId ? Order::find($orderId) : null;
+            if (!$order && $invoiceNumber) {
+                $order = Order::where('invoice_number', $invoiceNumber)->first();
+            }
+            $expectedLvlAmount = $incomeAmount;
+            if ($order && (float) ($order->gross_amount ?? 0) > 0) {
+                $commRate = (float) ($order->admin_commission_percent ?: 15.0);
+                $orderCut = (float) ($order->admin_commission_cut > 0 ? $order->admin_commission_cut : round(($order->gross_amount * $commRate) / 100, 2));
+                $cfgSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
+                $configuredPct = (float) ($cfgSnapshot['level_percents_map'][$level] ?? 0.0);
+                if ($configuredPct > 0) {
+                    $expectedLvlAmount = round(($orderCut * $configuredPct) / 100, 2);
+                }
+            }
+
+            // Create new total_level_incomes record for project
+            $totalLevelRecord = new TotalLevelIncome();
+            if ($orderId !== null) {
+                $totalLevelRecord->order_id = $orderId;
+            }
+            if ($invoiceNumber !== null) {
+                $totalLevelRecord->invoice_number = $invoiceNumber;
+            }
+            $totalLevelRecord->user_code = $upline->user_code;
+            $totalLevelRecord->level_id = $buyer->user_code ?: (string) $buyerUserCode;
+            $totalLevelRecord->level = (string) $level;
+            $totalLevelRecord->payment_type = $paymentType;
+            $totalLevelRecord->total_amount = $expectedLvlAmount;
+            $totalLevelRecord->paid_amount = $incomeAmount;
+            $totalLevelRecord->dump_amount = 0.00;
+            $totalLevelRecord->balance_amount = max(0.0, round($expectedLvlAmount - $incomeAmount, 2));
+            $totalLevelRecord->save();
+        }
+
+        // 2. Insert distribution record into level_incomes table with the correct amount
+        $distributionRecord = new LevelIncome();
+        $distributionRecord->user_code = $upline->user_code;
+        $distributionRecord->level_id = $buyer->user_code ?: (string) $buyerUserCode;
+        $distributionRecord->level = $level;
+        $distributionRecord->payment_type = $paymentType;
+        $distributionRecord->amount = $incomeAmount;
+        if ($orderId !== null) {
+            $distributionRecord->order_id = $orderId;
+        }
+        if ($invoiceNumber !== null) {
+            $distributionRecord->invoice_number = $invoiceNumber;
+        }
+        if ($paymentId !== null) {
+            $distributionRecord->payment_id = $paymentId;
+        }
+        $distributionRecord->save();
+
+        // 3. Update recipient wallet balance
+        $oldWallet = (float) $upline->commission_balance;
+        $newWallet = round($oldWallet + $incomeAmount, 2);
+        $upline->commission_balance = $newWallet;
+        $upline->save();
+
+        // 4. Record in wallet_transfers
+        walletTransfer(
+            $upline->user_code,
+            $incomeAmount,
+            'credit',
+            $newWallet,
+            'Level Income',
+            "Level {$level} Income credited from member {$buyer->user_code}. Record #{$totalLevelRecord->id}"
+        );
+
+        $distributed[] = $totalLevelRecord;
     }
 
     return $distributed;

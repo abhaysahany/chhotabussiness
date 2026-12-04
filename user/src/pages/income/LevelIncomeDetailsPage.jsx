@@ -198,18 +198,12 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
     perPage !== 10
   );
 
-  // Level Badge configuration (40/30/20/10 pool shares)
+  // Level Badge configuration (Level 2 only)
   const getLevelBadge = (level) => {
     const lvl = Number(level);
     switch (lvl) {
       case 2:
         return { label: 'Level 2', share: '40% Pool', bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' };
-      case 3:
-        return { label: 'Level 3', share: '30% Pool', bg: '#ecfdf5', text: '#047857', border: '#a7f3d0' };
-      case 4:
-        return { label: 'Level 4', share: '20% Pool', bg: '#fffbeb', text: '#b45309', border: '#fde68a' };
-      case 5:
-        return { label: 'Level 5', share: '10% Pool', bg: '#faf5ff', text: '#7e22ce', border: '#e9d5ff' };
       default:
         return { label: `Level ${lvl}`, share: 'Team Pool', bg: '#f1f5f9', text: '#334155', border: '#e2e8f0' };
     }
@@ -237,7 +231,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
               Level Income Full Details
             </h1>
             <p className="van-catalog-hero-desc">
-              Detailed transaction records across Level 2 (40%), Level 3 (30%), Level 4 (20%), and Level 5 (10%) allocations.
+              Detailed transaction records for your Level 2 (40% Level Pool) allocations.
             </p>
           </div>
         </div>
@@ -257,7 +251,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val">40% Pool</div>
-              <div className="van-catalog-stat-chip-lbl">Levels 2 to 5</div>
+              <div className="van-catalog-stat-chip-lbl">Level 2 Only</div>
             </div>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
@@ -546,7 +540,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
             <div
               className="van-3d-kpi-icon van-3d-icon-purple"
               style={{ animationDelay: '1.2s' }}
-              title="Across Levels 2 through 5 allocations"
+              title="Level 2 team allocations"
             >
               <Sparkles size={22} strokeWidth={2.4} />
             </div>
@@ -556,10 +550,10 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Across Level 2 to 5 pools
+              Level 2 indirect pool
             </span>
             <span className="van-card-badge-pill purple">
-              L2–L5 Pools
+              Level 2 Pool
             </span>
           </div>
         </div>
@@ -637,11 +631,8 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
               value={levelFilter}
               onChange={handleLevelChange}
             >
-              <option value="all">All Levels (2 to 5)</option>
+              <option value="all">All Records (Level 2)</option>
               <option value="2">Level 2 (40% Pool)</option>
-              <option value="3">Level 3 (30% Pool)</option>
-              <option value="4">Level 4 (20% Pool)</option>
-              <option value="5">Level 5 (10% Pool)</option>
             </select>
           </div>
 
@@ -827,7 +818,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                     <div style={{ fontSize: '0.85rem', color: '#64748b', maxWidth: '500px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
                       {hasActiveFilters
                         ? 'No records matched your search or filter criteria. Try resetting filters to view all entries.'
-                        : 'There are currently no Level Income distributions recorded for your account. When team downlines in Levels 2 to 5 make eligible purchases, your level income will appear here.'}
+                        : 'There are currently no Level Income distributions recorded for your account. When downline members at Level 2 make eligible purchases, your level income will appear here.'}
                     </div>
                     {hasActiveFilters && (
                       <button
@@ -1093,7 +1084,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           <Info size={18} />
         </div>
         <div>
-          <strong style={{ color: '#1e293b' }}>Accounting Note:</strong> Level Income entries represent indirect team allocations distributed from eligible purchases: Level 2 (40%), Level 3 (30%), Level 4 (20%), and Level 5 (10%). Level 1 members receive Direct Income and are excluded from Level Income pools. All rows reflect verified records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.
+          <strong style={{ color: '#1e293b' }}>Accounting Note:</strong> Level Income entries represent indirect team allocations distributed from the 40% Level Pool to Level 2 uplines. Level 1 members receive Direct Income and are excluded from Level Income pools. All rows reflect verified records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.
         </div>
       </div>
     </div>

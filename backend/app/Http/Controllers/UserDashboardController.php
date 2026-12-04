@@ -74,8 +74,9 @@ class UserDashboardController extends Controller
                 ->whereDate('created_at', Carbon::today('Asia/Kolkata'))
                 ->sum('total_amount');
 
-            $levelIncomeTotal = (float) LevelIncome::where('user_code', $userCode)->sum('amount');
+            $levelIncomeTotal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->sum('amount');
             $todayLevelIncome = (float) LevelIncome::where('user_code', $userCode)
+                ->where('level', 2)
                 ->whereDate('created_at', Carbon::today('Asia/Kolkata'))
                 ->sum('amount');
         }
@@ -124,7 +125,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$mStart, $mEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereBetween('created_at', [$mStart, $mEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$mStart, $mEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -138,7 +139,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$wStart, $wEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereBetween('created_at', [$wStart, $wEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$wStart, $wEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -153,7 +154,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$dStart, $dEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereBetween('created_at', [$dStart, $dEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$dStart, $dEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -251,7 +252,7 @@ class UserDashboardController extends Controller
                     'type' => 'income',
                 ];
             }
-            $recentLevels = LevelIncome::where('user_code', $userCode)->latest()->take(3)->get();
+            $recentLevels = LevelIncome::where('user_code', $userCode)->where('level', 2)->latest()->take(3)->get();
             foreach ($recentLevels as $rl) {
                 $activityFeed[] = [
                     'id' => 'li_' . $rl->id,

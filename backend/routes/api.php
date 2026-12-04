@@ -101,6 +101,7 @@ Route::get('/user/dashboard/stats', [UserDashboardController::class, 'getDashboa
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\SocialNetworkController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminSupportController;
 use App\Http\Controllers\Admin\EntityCategoryController;
@@ -386,6 +387,7 @@ Route::get('/settings', [SystemSettingController::class, 'getSettings']);
 Route::post('/settings', [SystemSettingController::class, 'saveSettings']);
 Route::get('/settings/social-links', [SystemSettingController::class, 'getSocialLinks']);
 Route::post('/settings/social-links', [SystemSettingController::class, 'saveSocialLinks']);
+Route::get('/business-links', [SocialNetworkController::class, 'getBusinessLinks']);
 Route::get('/branding', [SystemSettingController::class, 'getBranding']);
 
 
@@ -445,6 +447,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user/profile', [UserProfileController::class, 'getProfile']);
     Route::post('/user/profile', [UserProfileController::class, 'updateProfile']);
     Route::put('/user/profile', [UserProfileController::class, 'updateProfile']);
+
+    // User Social Networks — WhatsApp Group Routes
+    Route::get('/user/whatsapp-group', [SocialNetworkController::class, 'getBusinessGroup']);
+    Route::get('/user/whatsapp-group/{id}', [SocialNetworkController::class, 'showBusinessGroup']);
+    Route::post('/user/whatsapp-group', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::put('/user/whatsapp-group/{id?}', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::get('/user/business-group', [SocialNetworkController::class, 'getBusinessGroup']);
+    Route::get('/user/business-group/{id}', [SocialNetworkController::class, 'showBusinessGroup']);
+    Route::post('/user/business-group', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::put('/user/business-group/{id?}', [SocialNetworkController::class, 'saveBusinessGroup']);
     Route::post('/user/profile/photo', [UserProfileController::class, 'uploadPhoto']);
     Route::post('/user/profile-photo', [UserProfileController::class, 'uploadPhoto']);
     Route::delete('/user/profile/photo', [UserProfileController::class, 'removePhoto']);

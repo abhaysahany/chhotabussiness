@@ -361,7 +361,7 @@ function AdminLevelIncomeDetailsModal({ orderId, onClose }) {
                 >
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#7c3aed' }} />
-                    Multi-Level Allocation Breakdown (total_level_incomes)
+                    Level 2 Allocation Breakdown (total_level_incomes)
                   </div>
                   <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
                     {levels.length} Level Beneficiaries
