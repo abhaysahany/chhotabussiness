@@ -141,4 +141,6 @@ return [
 
     'embed_logo' => env('MAIL_EMBED_LOGO', true),
 
+    'enquiry_recipient' => env('ENQUIRY_RECIPIENT_EMAIL', 'abhaysahany1982@gmail.com'),
+
 ];

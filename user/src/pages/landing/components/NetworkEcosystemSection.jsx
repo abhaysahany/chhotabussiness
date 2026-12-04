@@ -1,6 +1,7 @@
 import { Store, Briefcase, Users, Info } from 'lucide-react';
 import useInView from '../hooks/useInView';
 import BrandLogo from '../../../components/common/BrandLogo';
+import vyaparLogo from '../../../assets/vyapar-logo.webp';
 import {
   WhatsAppIcon,
   FacebookIcon,
@@ -89,7 +90,7 @@ function NetworkEcosystemSection() {
           {/* Center Hub: Official VYAPAR ADNET Branding */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
             <div className="va-ecosystem-hub">
-              <BrandLogo size={46} mobileSize={38} maxWidth={170} alt="VYAPAR ADNET Hub" />
+              <BrandLogo logoUrl={vyaparLogo} size={46} mobileSize={38} maxWidth={170} alt="VYAPAR ADNET Hub" />
               <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#FF7A00', marginTop: '0.55rem' }}>
                 Advertise. Connect. Earn.
               </div>

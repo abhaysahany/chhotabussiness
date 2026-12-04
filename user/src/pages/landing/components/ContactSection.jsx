@@ -95,22 +95,22 @@ function ContactSection() {
     try {
       const cleanMobile = formData.mobile.trim();
       const cleanCity = formData.city.trim();
-      const res = await api.post('/support/tickets', {
-        user_name: formData.fullName.trim(),
-        user_email: formData.email.trim(),
-        subject: `Homepage Enquiry - ${cleanCity} (${cleanMobile})`,
-        category: 'Homepage Enquiry',
-        message: `Mobile: ${cleanMobile}\nCity: ${cleanCity}\n\nEnquiry:\n${formData.message.trim()}`,
+      const res = await api.post('/public/enquiry', {
+        full_name: formData.fullName.trim(),
+        mobile: cleanMobile,
+        email: formData.email.trim(),
+        city: cleanCity,
+        message: formData.message.trim(),
       });
 
-      const ticketCode = res.data?.ticket?.ticket_code;
+      const ticketCode = res.data?.ticket_code || res.data?.ticket?.ticket_code;
       setLastSubmitAt(Date.now());
       setSubmitStatus({
         type: 'success',
         ticketCode,
         text: ticketCode
-          ? `Thank you! Your enquiry (${ticketCode}) has been submitted successfully. Our team will contact you shortly.`
-          : 'Thank you! Your enquiry has been submitted successfully. Our team will contact you shortly.',
+          ? `Thank you! Your enquiry (${ticketCode}) has been sent successfully. Our team will contact you shortly.`
+          : 'Thank you! Your enquiry has been sent successfully. Our team will contact you shortly.',
       });
 
       setFormData({

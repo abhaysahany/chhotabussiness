@@ -102,6 +102,7 @@ Route::get('/user/dashboard/stats', [UserDashboardController::class, 'getDashboa
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\SocialNetworkController;
+use App\Http\Controllers\PublicEnquiryController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminSupportController;
 use App\Http\Controllers\Admin\EntityCategoryController;
@@ -115,7 +116,8 @@ Route::post('/admin/forgot-password', [AdminAuthController::class, 'forgotPasswo
 Route::post('/admin/verify-otp', [AdminAuthController::class, 'verifyOtp']);
 Route::post('/admin/reset-password', [AdminAuthController::class, 'resetPassword']);
 
-// Public Support Ticket Submission
+// Public Support Ticket & Homepage Enquiry Submission
+Route::post('/public/enquiry', [PublicEnquiryController::class, 'store']);
 Route::post('/support/tickets', [AdminSupportController::class, 'store']);
 Route::get('/admin/support/tickets', [AdminSupportController::class, 'index']);
 Route::get('/admin/support/tickets/{id}', [AdminSupportController::class, 'show']);
