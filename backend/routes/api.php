@@ -500,6 +500,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/admin/level-income/overview', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getLevelIncomeOverview']);
     Route::get('/admin/level-income/orders', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderLevelIncomeList']);
     Route::get('/admin/level-income/orders/{orderId}', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderLevelIncomeDetails']);
+
+    // Admin Social WhatsApp Group Management
+    Route::get('/admin/whatsapp-groups', [SocialNetworkController::class, 'getAdminBusinessGroups']);
+    Route::put('/admin/whatsapp-groups/{id}', [SocialNetworkController::class, 'updateAdminBusinessGroup']);
 });
 
 

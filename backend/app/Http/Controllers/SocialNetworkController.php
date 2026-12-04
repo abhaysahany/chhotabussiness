@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin;
 use App\Models\BusinessGroup;
 use App\Models\BusinessLink;
 use App\Models\SystemSetting;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class SocialNetworkController extends Controller
 {
@@ -307,6 +310,142 @@ class SocialNetworkController extends Controller
         return response()->json([
             'status' => 'success',
             'links' => $links->concat($tableLinks)->values(),
+        ]);
+    }
+
+    /**
+     * Enforce strict active Admin authentication for Admin endpoints.
+     */
+    private function verifyAdminAccess(Request $request): Admin|JsonResponse
+    {
+        $user = $request->user();
+
+        if (!$user && $request->bearerToken()) {
+            if (class_exists(PersonalAccessToken::class)) {
+                $token = PersonalAccessToken::findToken($request->bearerToken());
+                if ($token && $token->tokenable) {
+                    $user = $token->tokenable;
+                }
+            }
+        }
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthenticated. Please log in with admin credentials.',
+            ], 401);
+        }
+
+        if (!($user instanceof Admin) && (!is_object($user) || get_class($user) !== 'App\\Models\\Admin')) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Forbidden. Admin credentials required.',
+            ], 403);
+        }
+
+        if ($user->status !== 'active') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Forbidden. Admin account is inactive.',
+            ], 403);
+        }
+
+        return $user;
+    }
+
+    /**
+     * List all user-submitted WhatsApp Business Groups for the Admin Panel table.
+     */
+    public function getAdminBusinessGroups(Request $request): JsonResponse
+    {
+        $admin = $this->verifyAdminAccess($request);
+        if ($admin instanceof JsonResponse) {
+            return $admin;
+        }
+
+        $query = BusinessGroup::with('user:id,name,email,user_code,phone')
+            ->orderByDesc('id');
+
+        $statusFilter = trim((string) $request->query('status', ''));
+        if (in_array($statusFilter, ['active', 'inactive'], true)) {
+            $query->where('status', $statusFilter);
+        }
+
+        $search = trim((string) $request->query('search', ''));
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('group_name', 'like', "%{$search}%")
+                    ->orWhereHas('user', function ($uq) use ($search) {
+                        $uq->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('user_code', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%");
+                    });
+
+                if (ctype_digit($search)) {
+                    $q->orWhere('id', (int) $search);
+                }
+            });
+        }
+
+        $groups = $query->get();
+
+        return response()->json([
+            'status' => 'success',
+            'groups' => $groups,
+            'stats' => [
+                'total_groups' => BusinessGroup::count(),
+                'active_groups' => BusinessGroup::where('status', 'active')->count(),
+                'inactive_groups' => BusinessGroup::where('status', 'inactive')->count(),
+                'total_members' => (int) BusinessGroup::sum('member_count'),
+            ],
+        ]);
+    }
+
+    /**
+     * Allow Admin to edit a user's WhatsApp Business Group record.
+     */
+    public function updateAdminBusinessGroup(Request $request, $id): JsonResponse
+    {
+        $admin = $this->verifyAdminAccess($request);
+        if ($admin instanceof JsonResponse) {
+            return $admin;
+        }
+
+        $group = BusinessGroup::find($id);
+        if (!$group) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'WhatsApp Group record not found.',
+            ], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'group_name' => 'required|string|min:2|max:180',
+            'member_count' => 'required|integer|min:1|max:1000000',
+            'status' => 'nullable|in:active,inactive',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Validation failed. Please check the fields below.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $group->group_name = trim((string) $request->input('group_name'));
+        $group->member_count = (int) $request->input('member_count');
+        if ($request->filled('status')) {
+            $group->status = $request->input('status');
+        }
+        $group->save();
+        $group->load('user:id,name,email,user_code,phone');
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'WhatsApp Group updated successfully.',
+            'group' => $group,
         ]);
     }
 }

@@ -1,0 +1,1193 @@
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  Users,
+  MessageSquare,
+  Search,
+  Edit3,
+  RefreshCw,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  X,
+  Save,
+  RotateCcw,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+} from 'lucide-react';
+import {
+  getAdminWhatsAppGroups,
+  updateAdminWhatsAppGroup,
+} from '../../api/adminContentService';
+import {
+  isRequired,
+  isValidNumber,
+  extractBackendErrors,
+  FieldError,
+  getInputErrorStyle,
+} from '../../utils/validation';
+import { formatDateTime } from '../../utils/timezone';
+
+export default function AdminWhatsAppGroupsPage() {
+  const [groups, setGroups] = useState([]);
+  const [stats, setStats] = useState({
+    total_groups: 0,
+    active_groups: 0,
+    inactive_groups: 0,
+    total_members: 0,
+  });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [toast, setToast] = useState(null);
+
+  // Filters & Pagination
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(10);
+
+  // Edit Modal State
+  const [editingGroup, setEditingGroup] = useState(null);
+  const [formData, setFormData] = useState({
+    group_name: '',
+    member_count: '',
+    status: 'active',
+  });
+  const [formErrors, setFormErrors] = useState({});
+  const [modalError, setModalError] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+
+  const showToast = useCallback((type, message) => {
+    setToast({ type, message });
+    setTimeout(() => {
+      setToast((prev) => (prev?.message === message ? null : prev));
+    }, 3500);
+  }, []);
+
+  const applyGroupsResponse = useCallback((res) => {
+    if (res && res.status === 'success') {
+      setGroups(Array.isArray(res.groups) ? res.groups : []);
+      if (res.stats) {
+        setStats({
+          total_groups: Number(res.stats.total_groups || 0),
+          active_groups: Number(res.stats.active_groups || 0),
+          inactive_groups: Number(res.stats.inactive_groups || 0),
+          total_members: Number(res.stats.total_members || 0),
+        });
+      }
+    } else {
+      setError(res?.message || 'Unable to load WhatsApp groups.');
+    }
+  }, []);
+
+  const fetchGroups = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const res = await getAdminWhatsAppGroups();
+      applyGroupsResponse(res);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          'Failed to load Social WhatsApp Group records from server.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [applyGroupsResponse]);
+
+  useEffect(() => {
+    let active = true;
+    getAdminWhatsAppGroups()
+      .then((res) => {
+        if (active) applyGroupsResponse(res);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(
+          err.response?.data?.message ||
+            'Failed to load Social WhatsApp Group records from server.'
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [applyGroupsResponse]);
+
+  // Filter rows in real time from loaded dataset
+  const filteredGroups = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return groups.filter((group) => {
+      if (statusFilter !== 'all' && group.status !== statusFilter) {
+        return false;
+      }
+      if (!query) return true;
+      const user = group.user || {};
+      const haystack = [
+        String(group.id || ''),
+        group.group_name || '',
+        String(group.member_count ?? ''),
+        user.name || '',
+        user.user_code || '',
+        user.email || '',
+        user.phone || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [groups, search, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredGroups.length / perPage));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedGroups = useMemo(() => {
+    const startIdx = (safePage - 1) * perPage;
+    return filteredGroups.slice(startIdx, startIdx + perPage);
+  }, [filteredGroups, safePage, perPage]);
+
+  const handleOpenEdit = (group) => {
+    setEditingGroup(group);
+    setFormData({
+      group_name: group.group_name || '',
+      member_count:
+        group.member_count !== undefined && group.member_count !== null
+          ? String(group.member_count)
+          : '',
+      status: group.status === 'inactive' ? 'inactive' : 'active',
+    });
+    setFormErrors({});
+    setModalError('');
+  };
+
+  const handleCloseEdit = () => {
+    if (isSaving) return;
+    setEditingGroup(null);
+    setFormErrors({});
+    setModalError('');
+  };
+
+  const validateForm = () => {
+    const nextErrors = {};
+    const trimmedName = formData.group_name.trim();
+
+    if (!isRequired(trimmedName)) {
+      nextErrors.group_name = 'Group name is required.';
+    } else if (trimmedName.length < 2) {
+      nextErrors.group_name = 'Group name must be at least 2 characters.';
+    } else if (trimmedName.length > 180) {
+      nextErrors.group_name = 'Group name cannot exceed 180 characters.';
+    }
+
+    if (!isRequired(formData.member_count)) {
+      nextErrors.member_count = 'Group member count is required.';
+    } else if (
+      !isValidNumber(formData.member_count, {
+        min: 1,
+        max: 1000000,
+        integerOnly: true,
+      })
+    ) {
+      nextErrors.member_count =
+        'Member count must be a whole number between 1 and 1,000,000.';
+    }
+
+    if (!['active', 'inactive'].includes(formData.status)) {
+      nextErrors.status = 'Status must be active or inactive.';
+    }
+
+    setFormErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    if (!editingGroup) return;
+    setModalError('');
+
+    if (!validateForm()) return;
+
+    setIsSaving(true);
+    try {
+      const payload = {
+        group_name: formData.group_name.trim(),
+        member_count: Number(formData.member_count),
+        status: formData.status,
+      };
+      const res = await updateAdminWhatsAppGroup(editingGroup.id, payload);
+      if (res && res.status === 'success') {
+        setEditingGroup(null);
+        await fetchGroups();
+        showToast(
+          'success',
+          `WhatsApp Group "${payload.group_name}" updated successfully.`
+        );
+      } else {
+        setModalError(res?.message || 'Unable to update WhatsApp Group.');
+      }
+    } catch (err) {
+      const extracted = extractBackendErrors(err);
+      if (extracted.errors && Object.keys(extracted.errors).length > 0) {
+        setFormErrors(extracted.errors);
+      }
+      setModalError(extracted.message);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setStatusFilter('all');
+    setCurrentPage(1);
+  };
+
+  const formatNumber = (val) =>
+    Number(val || 0).toLocaleString('en-IN');
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      {/* Toast Feedback */}
+      {toast && (
+        <div
+          role="status"
+          style={{
+            position: 'fixed',
+            top: '1.5rem',
+            right: '1.5rem',
+            zIndex: 2500,
+            backgroundColor: toast.type === 'error' ? '#dc2626' : '#059669',
+            color: '#ffffff',
+            padding: '0.85rem 1.3rem',
+            borderRadius: '12px',
+            fontWeight: 700,
+            fontSize: '0.86rem',
+            boxShadow: '0 12px 28px -6px rgba(15, 23, 42, 0.35)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+          }}
+        >
+          {toast.type === 'error' ? <AlertTriangle size={17} /> : <CheckCircle2 size={17} />}
+          <span>{toast.message}</span>
+        </div>
+      )}
+
+      {/* Hero Header Banner */}
+      <div className="adm-hero-banner">
+        <div className="adm-hero-top-row">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', flex: 1, minWidth: 'min(100%, 280px)' }}>
+            <div
+              className="adm-hero-pod-3d"
+              style={{
+                background: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
+                color: '#ffffff',
+              }}
+            >
+              <MessageSquare size={26} strokeWidth={2.3} />
+            </div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
+                <span
+                  style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: '#059669',
+                    background: 'rgba(16, 185, 129, 0.1)',
+                    padding: '3px 10px',
+                    borderRadius: '9999px',
+                    border: '1px solid rgba(16, 185, 129, 0.25)',
+                  }}
+                >
+                  ● CONTENT MANAGEMENT • SOCIAL WHATSAPP GROUP
+                </span>
+                <span
+                  style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    color: '#334155',
+                    background: '#f1f5f9',
+                    padding: '3px 10px',
+                    borderRadius: '9999px',
+                    border: '1px solid #cbd5e1',
+                  }}
+                >
+                  {formatNumber(stats.total_groups)} Total Records
+                </span>
+              </div>
+
+              <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+                Social WhatsApp Group
+              </h1>
+              <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
+                View all WhatsApp Business Groups submitted by members and edit group names, member counts, or active status directly from the Admin Panel.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.65rem', flexShrink: 0, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="adm-hero-btn-primary"
+              onClick={fetchGroups}
+              disabled={loading}
+              style={{ padding: '0.75rem 1.35rem', fontSize: '0.84rem' }}
+            >
+              <RefreshCw size={15} strokeWidth={2.4} className={loading ? 'animate-spin' : ''} />
+              <span>{loading ? 'Refreshing...' : 'Refresh List'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* KPI Summary Cards */}
+      <div className="adm-kpi-grid-4">
+        <div className="adm-kpi-card adm-kpi-card-steel">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: 800,
+                  color: '#3b82f6',
+                  background: 'rgba(59, 130, 246, 0.1)',
+                  padding: '2.5px 8px',
+                  borderRadius: '5px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  display: 'inline-block',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                ● SUBMISSIONS
+              </span>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
+                TOTAL WHATSAPP GROUPS
+              </div>
+            </div>
+            <div className="adm-3d-pod adm-pod-indigo" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
+              <Layers size={19} strokeWidth={2.4} />
+            </div>
+          </div>
+          <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
+            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0f172a' }}>
+              {loading ? '—' : formatNumber(stats.total_groups)}
+            </div>
+          </div>
+          <div className="adm-kpi-footer">
+            <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
+              Member-submitted groups
+            </span>
+          </div>
+        </div>
+
+        <div className="adm-kpi-card adm-kpi-card-emerald">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: 800,
+                  color: '#059669',
+                  background: 'rgba(16, 185, 129, 0.1)',
+                  padding: '2.5px 8px',
+                  borderRadius: '5px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  display: 'inline-block',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                ● ACTIVE STATUS
+              </span>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
+                ACTIVE GROUPS
+              </div>
+            </div>
+            <div className="adm-3d-pod adm-pod-emerald" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
+              <CheckCircle2 size={19} strokeWidth={2.4} />
+            </div>
+          </div>
+          <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
+            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#059669' }}>
+              {loading ? '—' : formatNumber(stats.active_groups)}
+            </div>
+          </div>
+          <div className="adm-kpi-footer">
+            <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
+              Enabled in platform
+            </span>
+          </div>
+        </div>
+
+        <div className="adm-kpi-card adm-kpi-card-amber">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: 800,
+                  color: '#d97706',
+                  background: 'rgba(245, 158, 11, 0.1)',
+                  padding: '2.5px 8px',
+                  borderRadius: '5px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  display: 'inline-block',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                ● INACTIVE STATUS
+              </span>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
+                INACTIVE GROUPS
+              </div>
+            </div>
+            <div className="adm-3d-pod adm-pod-amber" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
+              <XCircle size={19} strokeWidth={2.4} />
+            </div>
+          </div>
+          <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
+            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+              {loading ? '—' : formatNumber(stats.inactive_groups)}
+            </div>
+          </div>
+          <div className="adm-kpi-footer">
+            <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
+              Paused / hidden records
+            </span>
+          </div>
+        </div>
+
+        <div className="adm-kpi-card adm-kpi-card-purple">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: 800,
+                  color: '#7c3aed',
+                  background: 'rgba(124, 58, 237, 0.1)',
+                  padding: '2.5px 8px',
+                  borderRadius: '5px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  display: 'inline-block',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                ● COMBINED REACH
+              </span>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
+                TOTAL GROUP MEMBERS
+              </div>
+            </div>
+            <div className="adm-3d-pod adm-pod-purple" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
+              <Users size={19} strokeWidth={2.4} />
+            </div>
+          </div>
+          <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
+            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#7c3aed' }}>
+              {loading ? '—' : formatNumber(stats.total_members)}
+            </div>
+          </div>
+          <div className="adm-kpi-footer">
+            <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
+              Sum of reported member counts
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Toolbar: Search, Status Filter, Per Page */}
+      <div className="adm-toolbar-card">
+        <div className="adm-toolbar-filters">
+          <div style={{ position: 'relative', minWidth: 'min(100%, 280px)', flex: 1 }}>
+            <Search
+              size={15}
+              style={{
+                position: 'absolute',
+                left: '12px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: '#94a3b8',
+              }}
+            />
+            <input
+              type="text"
+              className="adm-toolbar-input"
+              placeholder="Search by Group Name, Group ID, Member Name, User Code, or Email..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setCurrentPage(1);
+              }}
+              style={{ paddingLeft: '2.25rem', width: '100%' }}
+            />
+          </div>
+
+          <select
+            className="adm-toolbar-select"
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            aria-label="Filter by group status"
+          >
+            <option value="all">All Status</option>
+            <option value="active">Active Only</option>
+            <option value="inactive">Inactive Only</option>
+          </select>
+
+          <select
+            className="adm-toolbar-select"
+            value={perPage}
+            onChange={(e) => {
+              setPerPage(Number(e.target.value));
+              setCurrentPage(1);
+            }}
+            aria-label="Rows per page"
+          >
+            <option value={10}>10 / page</option>
+            <option value={25}>25 / page</option>
+            <option value={50}>50 / page</option>
+          </select>
+
+          {(search || statusFilter !== 'all') && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              style={{
+                padding: '0.48rem 0.85rem',
+                borderRadius: '8px',
+                border: '1px solid #cbd5e1',
+                background: '#ffffff',
+                color: '#475569',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+              }}
+            >
+              <RotateCcw size={13} />
+              <span>Reset</span>
+            </button>
+          )}
+        </div>
+
+        <div className="adm-toolbar-actions">
+          <span
+            style={{
+              fontSize: '0.78rem',
+              color: '#334155',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              padding: '0.45rem 0.9rem',
+              borderRadius: '8px',
+              fontWeight: 800,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Showing {filteredGroups.length} of {groups.length} groups
+          </span>
+        </div>
+      </div>
+
+      {/* Data Table Card */}
+      <div
+        style={{
+          backgroundColor: '#ffffff',
+          borderRadius: '18px',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 8px 26px -6px rgba(15, 23, 42, 0.08)',
+          overflow: 'hidden',
+        }}
+      >
+        {error ? (
+          <div style={{ padding: '2.75rem', textAlign: 'center', color: '#dc2626' }}>
+            <AlertTriangle size={32} style={{ margin: '0 auto 0.65rem auto', display: 'block' }} />
+            <div style={{ fontWeight: 800, fontSize: '0.98rem' }}>{error}</div>
+            <button
+              type="button"
+              onClick={fetchGroups}
+              style={{
+                marginTop: '0.85rem',
+                padding: '0.55rem 1.25rem',
+                borderRadius: '8px',
+                background: '#dc2626',
+                color: '#ffffff',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: 700,
+                fontSize: '0.82rem',
+              }}
+            >
+              Retry
+            </button>
+          </div>
+        ) : loading ? (
+          <div style={{ padding: '3.25rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
+            <RefreshCw size={28} className="animate-spin" style={{ margin: '0 auto 0.65rem auto', display: 'block', color: '#059669' }} />
+            <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Loading WhatsApp Group submissions...</div>
+          </div>
+        ) : paginatedGroups.length === 0 ? (
+          <div style={{ padding: '3.25rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
+            <MessageSquare size={32} style={{ margin: '0 auto 0.65rem auto', display: 'block', color: '#94a3b8' }} />
+            <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#0f172a' }}>
+              No WhatsApp Group Records Found
+            </div>
+            <div style={{ fontSize: '0.82rem', marginTop: '0.25rem' }}>
+              {groups.length === 0
+                ? 'Members have not submitted any WhatsApp Business Groups yet.'
+                : 'No records match your current search or status filters.'}
+            </div>
+          </div>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '880px' }}>
+              <thead>
+                <tr
+                  style={{
+                    background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
+                    color: '#f8fafc',
+                    textAlign: 'left',
+                  }}
+                >
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Group ID
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Submitted By (Member)
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    WhatsApp Group Name
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Member Count
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Status
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Submitted
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Updated
+                  </th>
+                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'right' }}>
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedGroups.map((group) => {
+                  const user = group.user || {};
+                  const isActive = group.status === 'active';
+                  return (
+                    <tr key={group.id} className="adm-table-row" style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                        <span className="adm-code-chip">#{group.id}</span>
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                        <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.86rem' }}>
+                          {user.name || `User #${group.user_id}`}
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.2rem', fontSize: '0.74rem', color: '#64748b' }}>
+                          {user.user_code && (
+                            <span style={{ fontWeight: 700, color: '#4338ca' }}>
+                              {user.user_code}
+                            </span>
+                          )}
+                          {user.email && <span>{user.email}</span>}
+                          {!user.email && user.phone && <span>{user.phone}</span>}
+                        </div>
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <span
+                            style={{
+                              width: '30px',
+                              height: '30px',
+                              borderRadius: '9px',
+                              background: 'rgba(16, 185, 129, 0.1)',
+                              color: '#059669',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                            }}
+                          >
+                            <MessageSquare size={15} />
+                          </span>
+                          <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.88rem' }}>
+                            {group.group_name}
+                          </span>
+                        </div>
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem',
+                            padding: '0.32rem 0.72rem',
+                            borderRadius: '9999px',
+                            backgroundColor: '#eff6ff',
+                            color: '#1d4ed8',
+                            border: '1px solid #bfdbfe',
+                            fontWeight: 800,
+                            fontSize: '0.8rem',
+                          }}
+                        >
+                          <Users size={13} />
+                          <span>{formatNumber(group.member_count)}</span>
+                        </span>
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            padding: '0.3rem 0.72rem',
+                            borderRadius: '9999px',
+                            fontSize: '0.75rem',
+                            fontWeight: 800,
+                            textTransform: 'capitalize',
+                            backgroundColor: isActive ? '#dcfce7' : '#f1f5f9',
+                            color: isActive ? '#15803d' : '#475569',
+                            border: `1px solid ${isActive ? '#bbf7d0' : '#cbd5e1'}`,
+                          }}
+                        >
+                          <span
+                            style={{
+                              width: '6px',
+                              height: '6px',
+                              borderRadius: '50%',
+                              backgroundColor: isActive ? '#16a34a' : '#64748b',
+                            }}
+                          />
+                          {group.status || 'active'}
+                        </span>
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle', fontSize: '0.78rem', color: '#475569', whiteSpace: 'nowrap' }}>
+                        {formatDateTime(group.created_at)}
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle', fontSize: '0.78rem', color: '#475569', whiteSpace: 'nowrap' }}>
+                        {formatDateTime(group.updated_at)}
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle', textAlign: 'right' }}>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEdit(group)}
+                          style={{
+                            padding: '0.45rem 0.9rem',
+                            borderRadius: '9px',
+                            border: '1.5px solid #c7d2fe',
+                            background: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
+                            color: '#3730a3',
+                            fontSize: '0.78rem',
+                            fontWeight: 800,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem',
+                          }}
+                        >
+                          <Edit3 size={14} />
+                          <span>Edit</span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Pagination Bar */}
+        {!loading && !error && filteredGroups.length > 0 && (
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
+              padding: '0.9rem 1.2rem',
+              background: '#f8fafc',
+              borderTop: '1px solid #e2e8f0',
+            }}
+          >
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
+              Page {safePage} of {totalPages} • {filteredGroups.length} matching records
+            </span>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={safePage <= 1}
+                style={{
+                  padding: '0.42rem 0.78rem',
+                  borderRadius: '8px',
+                  border: '1px solid #cbd5e1',
+                  background: safePage <= 1 ? '#f1f5f9' : '#ffffff',
+                  color: safePage <= 1 ? '#94a3b8' : '#334155',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  cursor: safePage <= 1 ? 'not-allowed' : 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.25rem',
+                }}
+              >
+                <ChevronLeft size={14} />
+                <span>Prev</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={safePage >= totalPages}
+                style={{
+                  padding: '0.42rem 0.78rem',
+                  borderRadius: '8px',
+                  border: '1px solid #cbd5e1',
+                  background: safePage >= totalPages ? '#f1f5f9' : '#ffffff',
+                  color: safePage >= totalPages ? '#94a3b8' : '#334155',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  cursor: safePage >= totalPages ? 'not-allowed' : 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.25rem',
+                }}
+              >
+                <span>Next</span>
+                <ChevronRight size={14} />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Edit WhatsApp Group Modal */}
+      {editingGroup && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-whatsapp-group-title"
+          onClick={handleCloseEdit}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.58)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+            zIndex: 2400,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '520px',
+              backgroundColor: '#ffffff',
+              borderRadius: '18px',
+              overflow: 'hidden',
+              boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.35)',
+              border: '1px solid #e2e8f0',
+            }}
+          >
+            {/* Modal Header */}
+            <div
+              className="adm-modal-head"
+              style={{
+                background: 'linear-gradient(135deg, #312e81 0%, #4338ca 100%)',
+                color: '#ffffff',
+                padding: '1.15rem 1.4rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <MessageSquare size={20} />
+                <div>
+                  <h2
+                    id="edit-whatsapp-group-title"
+                    style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}
+                  >
+                    Edit WhatsApp Group
+                  </h2>
+                  <div style={{ fontSize: '0.74rem', color: '#c7d2fe', marginTop: '0.1rem' }}>
+                    Record #{editingGroup.id}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCloseEdit}
+                disabled={isSaving}
+                aria-label="Close modal"
+                style={{
+                  background: 'rgba(255,255,255,0.14)',
+                  border: 'none',
+                  borderRadius: '8px',
+                  width: '32px',
+                  height: '32px',
+                  color: '#ffffff',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            {/* Modal Form Body */}
+            <form onSubmit={handleSaveEdit} className="adm-modal-body" style={{ padding: '1.4rem' }}>
+              {/* Member Info Summary */}
+              <div
+                style={{
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '12px',
+                  padding: '0.8rem 1rem',
+                  marginBottom: '1rem',
+                  fontSize: '0.8rem',
+                  color: '#334155',
+                }}
+              >
+                <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.15rem' }}>
+                  Member: {editingGroup.user?.name || `User #${editingGroup.user_id}`}
+                </div>
+                <div style={{ color: '#64748b', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  {editingGroup.user?.user_code && <span>Code: {editingGroup.user.user_code}</span>}
+                  {editingGroup.user?.email && <span>Email: {editingGroup.user.email}</span>}
+                </div>
+              </div>
+
+              {modalError && (
+                <div
+                  role="alert"
+                  style={{
+                    backgroundColor: '#fef2f2',
+                    border: '1px solid #fecaca',
+                    color: '#b91c1c',
+                    padding: '0.72rem 0.9rem',
+                    borderRadius: '10px',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    marginBottom: '1rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                  }}
+                >
+                  <AlertTriangle size={16} />
+                  <span>{modalError}</span>
+                </div>
+              )}
+
+              <div style={{ marginBottom: '1rem' }}>
+                <label
+                  htmlFor="admin-edit-group-name"
+                  style={{
+                    display: 'block',
+                    fontSize: '0.76rem',
+                    fontWeight: 800,
+                    color: '#334155',
+                    marginBottom: '0.4rem',
+                  }}
+                >
+                  WhatsApp Group Name <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+                <input
+                  id="admin-edit-group-name"
+                  name="group_name"
+                  type="text"
+                  value={formData.group_name}
+                  onChange={(e) => {
+                    setFormData((prev) => ({ ...prev, group_name: e.target.value }));
+                    if (formErrors.group_name) {
+                      setFormErrors((prev) => ({ ...prev, group_name: '' }));
+                    }
+                  }}
+                  placeholder="Enter WhatsApp Group Name"
+                  maxLength={180}
+                  style={{
+                    width: '100%',
+                    padding: '0.62rem 0.85rem',
+                    borderRadius: '10px',
+                    border: '1.5px solid #cbd5e1',
+                    fontSize: '0.86rem',
+                    fontWeight: 600,
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                    ...getInputErrorStyle(!!formErrors.group_name),
+                  }}
+                />
+                <FieldError error={formErrors.group_name} />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.9rem', marginBottom: '1.35rem' }}>
+                <div>
+                  <label
+                    htmlFor="admin-edit-member-count"
+                    style={{
+                      display: 'block',
+                      fontSize: '0.76rem',
+                      fontWeight: 800,
+                      color: '#334155',
+                      marginBottom: '0.4rem',
+                    }}
+                  >
+                    Group Member Count <span style={{ color: '#ef4444' }}>*</span>
+                  </label>
+                  <input
+                    id="admin-edit-member-count"
+                    name="member_count"
+                    type="number"
+                    min={1}
+                    max={1000000}
+                    step={1}
+                    value={formData.member_count}
+                    onChange={(e) => {
+                      setFormData((prev) => ({ ...prev, member_count: e.target.value }));
+                      if (formErrors.member_count) {
+                        setFormErrors((prev) => ({ ...prev, member_count: '' }));
+                      }
+                    }}
+                    placeholder="e.g. 250"
+                    style={{
+                      width: '100%',
+                      padding: '0.62rem 0.85rem',
+                      borderRadius: '10px',
+                      border: '1.5px solid #cbd5e1',
+                      fontSize: '0.86rem',
+                      fontWeight: 600,
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                      ...getInputErrorStyle(!!formErrors.member_count),
+                    }}
+                  />
+                  <FieldError error={formErrors.member_count} />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="admin-edit-status"
+                    style={{
+                      display: 'block',
+                      fontSize: '0.76rem',
+                      fontWeight: 800,
+                      color: '#334155',
+                      marginBottom: '0.4rem',
+                    }}
+                  >
+                    Status
+                  </label>
+                  <select
+                    id="admin-edit-status"
+                    name="status"
+                    value={formData.status}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, status: e.target.value }))
+                    }
+                    style={{
+                      width: '100%',
+                      padding: '0.62rem 0.85rem',
+                      borderRadius: '10px',
+                      border: '1.5px solid #cbd5e1',
+                      fontSize: '0.86rem',
+                      fontWeight: 700,
+                      backgroundColor: '#ffffff',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                      ...getInputErrorStyle(!!formErrors.status),
+                    }}
+                  >
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                  <FieldError error={formErrors.status} />
+                </div>
+              </div>
+
+              {/* Modal Footer Buttons */}
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.65rem' }}>
+                <button
+                  type="button"
+                  onClick={handleCloseEdit}
+                  disabled={isSaving}
+                  style={{
+                    padding: '0.62rem 1.15rem',
+                    borderRadius: '10px',
+                    border: '1.5px solid #cbd5e1',
+                    backgroundColor: '#ffffff',
+                    color: '#475569',
+                    fontWeight: 700,
+                    fontSize: '0.84rem',
+                    cursor: isSaving ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={isSaving}
+                  style={{
+                    padding: '0.62rem 1.3rem',
+                    borderRadius: '10px',
+                    border: 'none',
+                    background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)',
+                    color: '#ffffff',
+                    fontWeight: 800,
+                    fontSize: '0.84rem',
+                    cursor: isSaving ? 'not-allowed' : 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    boxShadow: '0 4px 12px rgba(79, 70, 229, 0.3)',
+                  }}
+                >
+                  <Save size={15} />
+                  <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

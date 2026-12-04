@@ -56,6 +56,7 @@ import AdminRewardsClaimPage from './components/users/AdminRewardsClaimPage';
 // Import Content Management Pages
 import AdminContentLibraryPage from './components/content/AdminContentLibraryPage';
 import AdminContentSupportUploadsPage from './components/content/AdminContentSupportUploadsPage';
+import AdminWhatsAppGroupsPage from './components/content/AdminWhatsAppGroupsPage';
 import AdminSettingsPage from './components/settings/AdminSettingsPage';
 import AdminProfilePage from './components/profile/AdminProfilePage';
 import AdminDashboardOverview from './components/dashboard/AdminDashboardOverview';
@@ -165,6 +166,7 @@ function App() {
       'content-library': '/content/library',
       'content-upload': '/content/library',
       'content-support-uploads': '/content/support',
+      'content-whatsapp-group': '/content/whatsapp-group',
       'support-notifications': '/notifications',
       notifications: '/notifications',
       'support-tickets': '/support/tickets',
@@ -368,6 +370,10 @@ function App() {
       <Route
         path="/content/support"
         element={wrapProtected(<AdminContentSupportUploadsPage />)}
+      />
+      <Route
+        path="/content/whatsapp-group"
+        element={wrapProtected(<AdminWhatsAppGroupsPage />)}
       />
 
       {/* Support System Suite */}

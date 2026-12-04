@@ -585,6 +585,19 @@ function AdminSidebar({
             </div>
             {!isCollapsed && <span className="menu-item-label">Content Support</span>}
           </NavLink>
+
+          <NavLink
+            to="/content/whatsapp-group"
+            onClick={handleMobileNavClick}
+            className={({ isActive }) => `menu-item ${isActive ? 'active' : ''}`}
+            style={{ textDecoration: 'none' }}
+            title="Social WhatsApp Group"
+          >
+            <div className="adm-nav-pod-3d adm-nav-pod-emerald">
+              <Users size={16} strokeWidth={2.4} />
+            </div>
+            {!isCollapsed && <span className="menu-item-label">Social WhatsApp Group</span>}
+          </NavLink>
         </div>
 
         {/* SUPPORT SYSTEM GROUP */}
