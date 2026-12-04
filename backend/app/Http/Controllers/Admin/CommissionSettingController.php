@@ -8,6 +8,7 @@ use App\Models\CommissionSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 
 class CommissionSettingController extends Controller
@@ -174,6 +175,15 @@ class CommissionSettingController extends Controller
             $lvlPct = round((float) $request->input($key), 2);
             $savePayload[$key] = $lvlPct;
             $totalBasisPoints += (int) round($lvlPct * 100);
+        }
+
+        // Keep legacy inactive level columns (Level 1 and removed Levels 3..5) zeroed in DB
+        $activeLevelKeys = array_column($levelColumns, 'key');
+        $schemaColumns = Schema::connection((new CommissionSetting())->getConnectionName())->getColumnListing('commission_settings');
+        foreach ($schemaColumns as $schemaCol) {
+            if (preg_match('/^level_\d+_percent$/', $schemaCol) && !in_array($schemaCol, $activeLevelKeys, true)) {
+                $savePayload[$schemaCol] = 0.00;
+            }
         }
 
         if ($totalBasisPoints !== 10000) {

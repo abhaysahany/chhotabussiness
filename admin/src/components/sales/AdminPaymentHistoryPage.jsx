@@ -523,7 +523,7 @@ function AdminPaymentHistoryPage() {
           <div className="adm-kpi-footer">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, fontSize: '0.74rem', color: '#64748b' }}>
               <Share2 size={13} color="#d97706" />
-              <span>Levels 2–5 Team Pool</span>
+              <span>Level 2 Team Pool</span>
             </span>
             <span style={{ color: '#d97706', fontWeight: 800, fontSize: '0.74rem', whiteSpace: 'nowrap' }}>
               ● Distributed
@@ -602,7 +602,7 @@ function AdminPaymentHistoryPage() {
               {formatCurrency(totalLevelIncome)}
             </div>
             <div style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 600 }}>
-              Allocated across Levels 2–5 genealogy
+              Allocated to Level 2 genealogy
             </div>
           </div>
         </div>

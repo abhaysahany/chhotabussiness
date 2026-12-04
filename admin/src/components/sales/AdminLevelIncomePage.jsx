@@ -267,7 +267,7 @@ function AdminLevelIncomePage() {
                   border: '1px solid rgba(124, 58, 237, 0.25)',
                 }}
               >
-                ● UPLINE TIERS (LEVEL 2 - 5)
+                ● LEVEL 2 INCOME (UPLINE TIER)
               </span>
               <span
                 style={{
@@ -302,10 +302,10 @@ function AdminLevelIncomePage() {
             </div>
 
             <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
-              Level Income – Multi-Tier Overview
+              Level Income – Level 2 Overview
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
-              Monitor multi-level commission allocations across upline network tiers (Level 2 to Level 5) and incremental installment payouts.
+              Monitor Level 2 commission allocations and incremental installment payouts across active orders.
             </p>
           </div>
 
@@ -404,7 +404,7 @@ function AdminLevelIncomePage() {
             <ShieldCheck size={20} strokeWidth={2.4} />
           </div>
           <div style={{ fontSize: '0.83rem', color: '#312e81', lineHeight: 1.45 }}>
-            <strong>Multi-Level Network Engine (Upline Tiers Level 2 to Level 5):</strong> Cross-reconciled distributions from <code>total_level_incomes</code> and <code>level_incomes</code>. To inspect orders or trigger commission distributions, use <strong>Sidebar → Orders &amp; Payments → Order Management</strong>.
+            <strong>Level Income Engine (Level 2 Only):</strong> Cross-reconciled Level 2 distributions from <code>total_level_incomes</code> and <code>level_incomes</code>. Direct Income remains active at Level 1. To inspect orders or trigger commission distributions, use <strong>Sidebar → Orders &amp; Payments → Order Management</strong>.
           </div>
         </div>
 
@@ -496,7 +496,7 @@ function AdminLevelIncomePage() {
                   whiteSpace: 'nowrap',
                 }}
               >
-                ● UPLINE TIERS SHARE
+                ● LEVEL 2 SHARE
               </span>
               <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569', letterSpacing: '0.03em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 EXPECTED LEVEL
@@ -514,7 +514,7 @@ function AdminLevelIncomePage() {
           <div className="adm-kpi-footer">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
               <Zap size={13} color="#7c3aed" />
-              <span>Multi-Level Network Pool</span>
+              <span>Level 2 Network Pool</span>
             </span>
             <span style={{ color: '#7c3aed', fontWeight: 800, fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
               ● Target
@@ -830,7 +830,7 @@ function AdminLevelIncomePage() {
             </div>
             <div>
               <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
-                Multi-Level Cross-Reconciliation Health
+                Level 2 Cross-Reconciliation Health
               </div>
               <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem' }}>
                 Synchronized audit across <code>total_level_incomes</code>, <code>level_incomes</code> installments, and wallet transfer credits.
@@ -972,11 +972,8 @@ function AdminLevelIncomePage() {
               flexShrink: 0,
             }}
           >
-            <option value="all">All Levels (L2 – L5)</option>
+            <option value="all">All Records (Level 2)</option>
             <option value="2">Level 2 Tier</option>
-            <option value="3">Level 3 Tier</option>
-            <option value="4">Level 4 Tier</option>
-            <option value="5">Level 5 Tier</option>
           </select>
 
           {/* Entity Type Dropdown */}

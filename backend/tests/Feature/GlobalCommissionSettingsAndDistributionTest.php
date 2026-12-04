@@ -165,7 +165,9 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
         $this->assertEquals('global', $data['setting_key']);
         $this->assertEquals(100.0, (float) $data['total_percent']);
         $this->assertIsArray($data['levels']);
-        $this->assertCount(5, $data['levels']);
+        $this->assertCount(1, $data['levels']);
+        $this->assertEquals(2, (int) $data['levels'][0]['level']);
+        $this->assertEquals('level_2_percent', $data['levels'][0]['key']);
         $this->assertEquals(1, CommissionSetting::count());
     }
 
@@ -175,11 +177,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
 
         $payload = [
             'direct_percent' => 37.5,
-            'level_1_percent' => 12.5,
-            'level_2_percent' => 10.0,
-            'level_3_percent' => 10.0,
-            'level_4_percent' => 5.0,
-            'level_5_percent' => 5.0,
+            'level_2_percent' => 42.5,
             'reward_level_1_percent' => 15.0,
             'reward_level_2_percent' => 5.0,
         ];
@@ -199,23 +197,19 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
 
         $d1 = $res1->json('data');
         $this->assertEquals(37.5, (float) $d1['direct_percent']);
-        $this->assertEquals(12.5, (float) $d1['level_1_percent']);
-        $this->assertEquals(10.0, (float) $d1['level_2_percent']);
-        $this->assertEquals(10.0, (float) $d1['level_3_percent']);
-        $this->assertEquals(5.0, (float) $d1['level_4_percent']);
-        $this->assertEquals(5.0, (float) $d1['level_5_percent']);
+        $this->assertEquals(42.5, (float) $d1['level_2_percent']);
+        $this->assertArrayNotHasKey('level_1_percent', $d1);
+        $this->assertArrayNotHasKey('level_3_percent', $d1);
+        $this->assertArrayNotHasKey('level_4_percent', $d1);
+        $this->assertArrayNotHasKey('level_5_percent', $d1);
         $this->assertEquals(20.0, (float) $d1['reward_percent']);
         $this->assertEquals(42.5, (float) $d1['level_total_percent']);
         $this->assertEquals(100.0, (float) $d1['total_percent']);
 
-        // Second save updates the exact same row rather than creating duplicates
+        // Second save updates the exact same row rather than creating duplicates and keeps inactive columns zeroed
         $payload2 = [
             'direct_percent' => 40,
-            'level_1_percent' => 15,
-            'level_2_percent' => 10,
-            'level_3_percent' => 15,
-            'level_4_percent' => 0,
-            'level_5_percent' => 0,
+            'level_2_percent' => 40,
             'reward_level_1_percent' => 15,
             'reward_level_2_percent' => 5,
         ];
@@ -227,6 +221,11 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             ->assertJsonPath('data.id', $existingId);
 
         $this->assertEquals(1, CommissionSetting::count());
+        $dbRow = DB::table('commission_settings')->where('id', $existingId)->first();
+        $this->assertEquals(0.0, (float) $dbRow->level_1_percent);
+        $this->assertEquals(0.0, (float) $dbRow->level_3_percent);
+        $this->assertEquals(0.0, (float) $dbRow->level_4_percent);
+        $this->assertEquals(0.0, (float) $dbRow->level_5_percent);
     }
 
     public function test_validation_rejects_negative_over_100_empty_and_non_100_totals(): void
@@ -235,26 +234,18 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
         $resBadBounds = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => -5,
-                'level_1_percent' => 105,
-                'level_2_percent' => 0,
-                'level_3_percent' => 0,
-                'level_4_percent' => 0,
-                'level_5_percent' => 0,
+                'level_2_percent' => 105,
                 'reward_level_1_percent' => 0,
                 'reward_level_2_percent' => 0,
             ]);
         $resBadBounds->assertStatus(422)
-            ->assertJsonValidationErrors(['direct_percent', 'level_1_percent']);
+            ->assertJsonValidationErrors(['direct_percent', 'level_2_percent']);
 
         // Total below 100% (95%)
         $resBelow = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 40,
-                'level_1_percent' => 15,
-                'level_2_percent' => 10,
-                'level_3_percent' => 10,
-                'level_4_percent' => 0,
-                'level_5_percent' => 0,
+                'level_2_percent' => 35,
                 'reward_level_1_percent' => 15,
                 'reward_level_2_percent' => 5,
             ]);
@@ -265,11 +256,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
         $resAbove = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 45,
-                'level_1_percent' => 15,
-                'level_2_percent' => 10,
-                'level_3_percent' => 15,
-                'level_4_percent' => 0,
-                'level_5_percent' => 0,
+                'level_2_percent' => 40,
                 'reward_level_1_percent' => 15,
                 'reward_level_2_percent' => 5,
             ]);
@@ -280,7 +267,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
         $resEmpty = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', []);
         $resEmpty->assertStatus(422)
-            ->assertJsonValidationErrors(['direct_percent', 'level_1_percent', 'reward_level_1_percent', 'reward_level_2_percent']);
+            ->assertJsonValidationErrors(['direct_percent', 'level_2_percent', 'reward_level_1_percent', 'reward_level_2_percent']);
     }
 
     public function test_unauthorized_user_and_entities_cannot_view_or_update_commission_settings(): void
@@ -308,11 +295,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
 
         $validPayload = [
             'direct_percent' => 40,
-            'level_1_percent' => 15,
-            'level_2_percent' => 10,
-            'level_3_percent' => 15,
-            'level_4_percent' => 0,
-            'level_5_percent' => 0,
+            'level_2_percent' => 40,
             'reward_level_1_percent' => 15,
             'reward_level_2_percent' => 5,
         ];
@@ -336,15 +319,11 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
 
     public function test_dynamic_distribution_uses_saved_settings_and_preserves_historical_records(): void
     {
-        // Step 1: Save Configuration A (40% Direct, L1=15%, L2=10%, L3=15%, L4=0%, L5=0%, Reward L1=15%, Reward L2=5%)
+        // Step 1: Save Configuration A (40% Direct, Level 2 = 40%, Reward L1=15%, Reward L2=5%)
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 40,
-                'level_1_percent' => 15,
-                'level_2_percent' => 10,
-                'level_3_percent' => 15,
-                'level_4_percent' => 0,
-                'level_5_percent' => 0,
+                'level_2_percent' => 40,
                 'reward_level_1_percent' => 15,
                 'reward_level_2_percent' => 5,
             ])->assertStatus(200);
@@ -362,41 +341,37 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             ->assertJsonPath('allocated.total_allocated', 10000);
 
         // Verify exact per-recipient credits for Config A on ₹10,000 base:
-        // Direct Sponsor u1 receives ₹4,000 Direct + ₹1,500 Level 1 = ₹5,500
+        // Direct Sponsor u1 receives ₹4,000 Direct ONLY; u2 receives ₹4,000 Level 2; Levels 3-5 receive ₹0
         $this->u1->refresh();
         $this->u2->refresh();
         $this->u3->refresh();
         $this->u4->refresh();
         $this->u5->refresh();
 
-        $this->assertEquals(5500.00, (float) $this->u1->commission_balance);
-        $this->assertEquals(1000.00, (float) $this->u2->commission_balance); // Level 2 = 10%
-        $this->assertEquals(1500.00, (float) $this->u3->commission_balance); // Level 3 = 15%
-        $this->assertEquals(0.00, (float) $this->u4->commission_balance);    // Level 4 = 0%
-        $this->assertEquals(0.00, (float) $this->u5->commission_balance);    // Level 5 = 0%
+        $this->assertEquals(4000.00, (float) $this->u1->commission_balance);
+        $this->assertEquals(4000.00, (float) $this->u2->commission_balance); // Level 2 = 40%
+        $this->assertEquals(0.00, (float) $this->u3->commission_balance);    // Level 3 removed
+        $this->assertEquals(0.00, (float) $this->u4->commission_balance);    // Level 4 removed
+        $this->assertEquals(0.00, (float) $this->u5->commission_balance);    // Level 5 removed
 
         $p1DirectRow = DirectIncome::where('user_code', $this->u1->user_code)->latest('id')->first();
         $this->assertNotNull($p1DirectRow);
         $this->assertEquals(4000.00, (float) $p1DirectRow->total_amount);
 
-        $p1L1Row = LevelIncome::where('user_code', $this->u1->user_code)->where('level', 1)->first();
-        $this->assertNotNull($p1L1Row);
-        $this->assertEquals(1500.00, (float) $p1L1Row->total_amount);
+        $p1L2Row = LevelIncome::where('user_code', $this->u2->user_code)->where('level', 2)->first();
+        $this->assertNotNull($p1L2Row);
+        $this->assertEquals(4000.00, (float) $p1L2Row->total_amount);
 
         // Duplicate call must be blocked (idempotency preserved)
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson("/api/admin/payments/{$payment1->id}/income-allocation")
             ->assertStatus(422);
 
-        // Step 2: Update Configuration to Configuration B (25% Direct, L1=5%, L2=20%, L3=15%, L4=10%, L5=10%, Reward L1=10%, Reward L2=5%)
+        // Step 2: Update Configuration to Configuration B (25% Direct, Level 2 = 60%, Reward L1=10%, Reward L2=5%)
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 25,
-                'level_1_percent' => 5,
-                'level_2_percent' => 20,
-                'level_3_percent' => 15,
-                'level_4_percent' => 10,
-                'level_5_percent' => 10,
+                'level_2_percent' => 60,
                 'reward_level_1_percent' => 10,
                 'reward_level_2_percent' => 5,
             ])->assertStatus(200);
@@ -405,13 +380,13 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
         $payment1->refresh();
         $order1->refresh();
         $p1DirectRow->refresh();
-        $p1L1Row->refresh();
+        $p1L2Row->refresh();
         $this->assertEquals(4000.00, (float) $payment1->direct_income_amount);
         $this->assertEquals(4000.00, (float) $payment1->level_income_amount);
         $this->assertEquals(2000.00, (float) $payment1->reward_income_amount);
         $this->assertEquals(4000.00, (float) $order1->direct_income_amount);
         $this->assertEquals(4000.00, (float) $p1DirectRow->total_amount);
-        $this->assertEquals(1500.00, (float) $p1L1Row->total_amount);
+        $this->assertEquals(4000.00, (float) $p1L2Row->total_amount);
 
         // Preview on already-completed Payment 1 must preserve stored historical amounts
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
@@ -439,16 +414,14 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
         $this->u4->refresh();
         $this->u5->refresh();
 
-        // u1 gained ₹2,500 Direct + ₹500 L1 = +₹3,000 => total ₹8,500
-        $this->assertEquals(8500.00, (float) $this->u1->commission_balance);
-        // u2 gained +₹2,000 => total ₹3,000
-        $this->assertEquals(3000.00, (float) $this->u2->commission_balance);
-        // u3 gained +₹1,500 => total ₹3,000
-        $this->assertEquals(3000.00, (float) $this->u3->commission_balance);
-        // u4 gained +₹1,000
-        $this->assertEquals(1000.00, (float) $this->u4->commission_balance);
-        // u5 gained +₹1,000
-        $this->assertEquals(1000.00, (float) $this->u5->commission_balance);
+        // u1 gained ₹2,500 Direct => total ₹6,500
+        $this->assertEquals(6500.00, (float) $this->u1->commission_balance);
+        // u2 gained +₹6,000 Level 2 => total ₹10,000
+        $this->assertEquals(10000.00, (float) $this->u2->commission_balance);
+        // Levels 3-5 remain ₹0
+        $this->assertEquals(0.00, (float) $this->u3->commission_balance);
+        $this->assertEquals(0.00, (float) $this->u4->commission_balance);
+        $this->assertEquals(0.00, (float) $this->u5->commission_balance);
     }
 
     public function test_missing_or_invalid_global_configuration_fails_safely_without_hardcoded_fallback(): void

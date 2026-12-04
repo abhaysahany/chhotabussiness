@@ -167,14 +167,14 @@ class UserIncomeController extends Controller
             ], 401);
         }
 
-        // Query level_incomes by user_code
+        // Query Level 2 records in level_incomes by user_code
         $records = $user->user_code
-            ? LevelIncome::where('user_code', $user->user_code)->orderBy('id', 'desc')->get()
+            ? LevelIncome::where('user_code', $user->user_code)->where('level', 2)->orderBy('id', 'desc')->get()
             : collect([]);
 
-        // Query total_level_incomes summaries by user_code for order-level expected, paid, balance, and dump amounts
+        // Query Level 2 total_level_incomes summaries by user_code for order-level expected, paid, balance, and dump amounts
         $totalLevelSummaries = $user->user_code
-            ? TotalLevelIncome::where('user_code', $user->user_code)->get()
+            ? TotalLevelIncome::where('user_code', $user->user_code)->where('level', '2')->get()
             : collect([]);
 
         // Calculate cumulative totals across level records
@@ -196,20 +196,17 @@ class UserIncomeController extends Controller
 
         $recordsByLevel = $records->groupBy('level');
 
-        // Determine active level numbers dynamically (including Level 1 when configured > 0 or earned)
-        $globalSetting = CommissionSetting::getGlobalRecord();
+        // Determine active level numbers dynamically (only Level 2 is active for Level Income)
         $levelColumns = CommissionSetting::getLevelColumns();
         $levelNumbers = [];
         foreach ($levelColumns as $col) {
             $lvlNum = (int) $col['level'];
-            $lvlPct = (float) ($globalSetting?->{$col['key']} ?? 0);
-            if ($lvlNum === 1 && $lvlPct <= 0 && !$recordsByLevel->has(1)) {
-                continue;
+            if ($lvlNum === 2) {
+                $levelNumbers[] = $lvlNum;
             }
-            $levelNumbers[] = $lvlNum;
         }
         if (empty($levelNumbers)) {
-            $levelNumbers = [2, 3, 4, 5];
+            $levelNumbers = [2];
         }
 
         // Build per-level breakdown dynamically
@@ -360,8 +357,8 @@ class UserIncomeController extends Controller
         $userCode = $user->user_code;
 
         $directIncomes = $userCode ? DirectIncome::where('user_code', $userCode)->get() : collect([]);
-        $levelIncomes = $userCode ? LevelIncome::where('user_code', $userCode)->get() : collect([]);
-        $totalLevelSummaries = $userCode ? TotalLevelIncome::where('user_code', $userCode)->get() : collect([]);
+        $levelIncomes = $userCode ? LevelIncome::where('user_code', $userCode)->where('level', 2)->get() : collect([]);
+        $totalLevelSummaries = $userCode ? TotalLevelIncome::where('user_code', $userCode)->where('level', '2')->get() : collect([]);
 
         $directTotal = (float) $directIncomes->sum('total_amount');
         $directPaid = (float) $directIncomes->sum('paid_amount');

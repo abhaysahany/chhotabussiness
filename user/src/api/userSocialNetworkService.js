@@ -1,7 +1,7 @@
 import api from './axios';
 
 /**
- * Fetch the logged-in user's previously submitted WhatsApp group.
+ * Fetch all WhatsApp groups submitted by the logged-in user.
  */
 export const getUserWhatsAppGroup = async () => {
   const response = await api.get('/user/whatsapp-group');
@@ -9,15 +9,27 @@ export const getUserWhatsAppGroup = async () => {
 };
 
 /**
- * Create or update the logged-in user's WhatsApp group submission.
+ * Fetch a specific WhatsApp group owned by the logged-in user.
  */
-export const saveUserWhatsAppGroup = async (payload) => {
+export const getUserWhatsAppGroupById = async (id) => {
+  const response = await api.get(`/user/whatsapp-group/${id}`);
+  return response.data;
+};
+
+/**
+ * Create a new WhatsApp group submission, or update an existing group when id is supplied.
+ */
+export const saveUserWhatsAppGroup = async (payload, id = null) => {
+  if (id !== null && id !== undefined && id !== '') {
+    const response = await api.put(`/user/whatsapp-group/${id}`, payload);
+    return response.data;
+  }
   const response = await api.post('/user/whatsapp-group', payload);
   return response.data;
 };
 
 /**
- * Fetch active business links configured in Admin Platform Master Settings.
+ * Fetch active business/social platform links configured in Admin Platform Master Settings.
  */
 export const getBusinessLinks = async () => {
   const response = await api.get('/business-links');

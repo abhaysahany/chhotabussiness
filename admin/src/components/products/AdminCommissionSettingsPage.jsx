@@ -71,7 +71,7 @@ function AdminCommissionSettingsPage() {
   };
 
   const applyServerDataToState = useCallback((resData, recordExists) => {
-    const levels = Array.isArray(resData?.levels) ? resData.levels : [];
+    const levels = (Array.isArray(resData?.levels) ? resData.levels : []).filter((l) => Number(l.level) === 2);
     setLevelsMeta(
       levels.map((l) => ({
         level: l.level,
@@ -345,7 +345,7 @@ function AdminCommissionSettingsPage() {
               Commission &amp; Revenue Settings
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
-              System-wide MLM income distribution matrix controlling Direct Sponsor, Multi-tier Level Income, and Diamond Reward allocations.
+              System-wide MLM income distribution matrix controlling Direct Sponsor (Level 1), Level Income (Level 2), and Diamond Reward allocations.
             </p>
           </div>
 
@@ -430,10 +430,10 @@ function AdminCommissionSettingsPage() {
                   whiteSpace: 'nowrap',
                 }}
               >
-                ● MULTI-TIER POOL
+                ● LEVEL INCOME POOL
               </span>
               <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569', letterSpacing: '0.03em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                LEVEL TIERS POOL
+                LEVEL 2 INCOME POOL
               </div>
             </div>
             <div className="adm-3d-pod adm-pod-amber" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
@@ -448,10 +448,10 @@ function AdminCommissionSettingsPage() {
           <div className="adm-kpi-footer">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
               <Layers size={13} color="#d97706" />
-              <span>{levelsMeta.length} Tiers active</span>
+              <span>Level 2 Active Only</span>
             </span>
             <span style={{ color: '#d97706', fontWeight: 800, fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
-              ● Multi-Tier
+              ● Level 2
             </span>
           </div>
         </div>
@@ -625,7 +625,7 @@ function AdminCommissionSettingsPage() {
                   </h2>
                 </div>
                 <p style={{ margin: '0.35rem 0 0 0', fontSize: '0.84rem', color: '#64748b', lineHeight: 1.5 }}>
-                  Configure the single global split across Direct Income, all Level Income tiers, and Diamond Rewards. Combined allocations must equal exactly 100%.
+                  Configure the single global split across Direct Income (Level 1), Level 2 Income, and Diamond Rewards. Combined allocations must equal exactly 100%.
                 </p>
               </div>
 
@@ -872,15 +872,15 @@ function AdminCommissionSettingsPage() {
                     </div>
                     <div>
                       <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#92400e' }}>
-                        2. Multi-tier Level Income Grid
+                        2. Level Income (Level 2 Only)
                       </span>
                       <div style={{ fontSize: '0.76rem', color: '#78350f', marginTop: '1px' }}>
-                        Dynamic level matrix from MySQL schema. Each tier receives its assigned percentage from total distributable base.
+                        Level 1 receives Direct Income; only Level 2 generates Level Income from total distributable base.
                       </div>
                     </div>
                   </div>
                   <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#b45309', background: '#fef3c7', border: '1px solid #fde68a', padding: '3px 10px', borderRadius: '8px' }}>
-                    Levels Subtotal: {liveSummary.levelTotalPercent.toFixed(1).replace(/\.0$/, '')}%
+                    Level 2 Share: {liveSummary.levelTotalPercent.toFixed(1).replace(/\.0$/, '')}%
                   </span>
                 </div>
 

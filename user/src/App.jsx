@@ -117,6 +117,9 @@ export const pageToRouteMap = {
   'social-networks/business-group': '/social-networks/whatsapp-group',
   'social-networks-business-group': '/social-networks/whatsapp-group',
   'business-group': '/social-networks/whatsapp-group',
+  'social-networks/social-platform': '/social-networks/social-platform',
+  'social-networks-social-platform': '/social-networks/social-platform',
+  'social-platform': '/social-networks/social-platform',
   'social-networks/business-links': '/social-networks/business-links',
   'social-networks-business-links': '/social-networks/business-links',
   'business-links': '/social-networks/business-links',
@@ -197,9 +200,9 @@ export const pageToRouteMap = {
   'content-media': '/content/library',
   'content-banners': '/content/library',
   'content-posts': '/content/library',
-  'content/social-platforms': '/content/social-platforms',
-  'content-social-platforms': '/content/social-platforms',
-  'social-platforms': '/content/social-platforms',
+  'content/social-platforms': '/social-networks/social-platform',
+  'content-social-platforms': '/social-networks/social-platform',
+  'social-platforms': '/social-networks/social-platform',
   'content/support': '/content/support',
   'content-support': '/content/support',
   'content-faq': '/content/support',
@@ -713,6 +716,11 @@ function AppContent() {
           <Route path="/social-networks-business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
           <Route path="/business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
 
+          <Route path="/social-networks/social-platform" element={<UserSocialPlatformsPage user={user} onNavigate={handleNavigate} />} />
+          <Route path="/social-networks-social-platform" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-networks/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-platform" element={<Navigate to="/social-networks/social-platform" replace />} />
+
           <Route path="/social-networks/business-links" element={<BusinessLinksPage user={user} />} />
           <Route path="/social-networks-business-links" element={<Navigate to="/social-networks/business-links" replace />} />
           <Route path="/business-links" element={<Navigate to="/social-networks/business-links" replace />} />
@@ -808,9 +816,9 @@ function AppContent() {
           <Route path="/content-banners" element={<Navigate to="/content/library" replace />} />
           <Route path="/content-posts" element={<Navigate to="/content/library" replace />} />
 
-          <Route path="/content/social-platforms" element={<UserSocialPlatformsPage user={user} onNavigate={handleNavigate} />} />
-          <Route path="/content-social-platforms" element={<Navigate to="/content/social-platforms" replace />} />
-          <Route path="/social-platforms" element={<Navigate to="/content/social-platforms" replace />} />
+          <Route path="/content/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/content-social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
 
           <Route path="/content/support" element={<UserContentSupportPage user={user} onNavigate={handleNavigate} />} />
           <Route path="/content-support" element={<Navigate to="/content/support" replace />} />

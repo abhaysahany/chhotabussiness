@@ -450,11 +450,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // User Social Networks — WhatsApp Group Routes
     Route::get('/user/whatsapp-group', [SocialNetworkController::class, 'getBusinessGroup']);
+    Route::get('/user/whatsapp-group/{id}', [SocialNetworkController::class, 'showBusinessGroup']);
     Route::post('/user/whatsapp-group', [SocialNetworkController::class, 'saveBusinessGroup']);
-    Route::put('/user/whatsapp-group', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::put('/user/whatsapp-group/{id?}', [SocialNetworkController::class, 'saveBusinessGroup']);
     Route::get('/user/business-group', [SocialNetworkController::class, 'getBusinessGroup']);
+    Route::get('/user/business-group/{id}', [SocialNetworkController::class, 'showBusinessGroup']);
     Route::post('/user/business-group', [SocialNetworkController::class, 'saveBusinessGroup']);
-    Route::put('/user/business-group', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::put('/user/business-group/{id?}', [SocialNetworkController::class, 'saveBusinessGroup']);
     Route::post('/user/profile/photo', [UserProfileController::class, 'uploadPhoto']);
     Route::post('/user/profile-photo', [UserProfileController::class, 'uploadPhoto']);
     Route::delete('/user/profile/photo', [UserProfileController::class, 'removePhoto']);

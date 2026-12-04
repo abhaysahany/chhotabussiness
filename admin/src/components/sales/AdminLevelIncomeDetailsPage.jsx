@@ -463,10 +463,10 @@ function AdminLevelIncomeDetailsPage() {
             >
               <div>
                 <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
-                  Multi-Level Earnings Allocation (total_level_incomes)
+                  Level 2 Earnings Allocation (total_level_incomes)
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>
-                  Authoritative multi-tier upline breakdown (Level 2 to Level 5) for this transaction.
+                  Authoritative Level 2 upline allocation breakdown for this transaction.
                 </p>
               </div>
               <span

@@ -12,14 +12,15 @@ class CommissionSetting extends Model
     use HasFactory;
 
     public const GLOBAL_SETTING_KEY = 'global';
+    public const ACTIVE_LEVEL_NUMBERS = [2];
 
     protected $table = 'commission_settings';
 
     protected $guarded = ['id'];
 
     /**
-     * Dynamically discover all level_N_percent columns from the database schema,
-     * sorted numerically by level number.
+     * Discover active Level Income percentage columns from the database schema.
+     * Level 1 uses Direct Income; Levels 3, 4, and 5 are removed, leaving only Level 2.
      *
      * @return array<int, array{level: int, key: string, label: string}>
      */
@@ -32,6 +33,9 @@ class CommissionSetting extends Model
         foreach ($columns as $column) {
             if (preg_match('/^level_(\d+)_percent$/', $column, $matches)) {
                 $levelNum = (int) $matches[1];
+                if (!in_array($levelNum, self::ACTIVE_LEVEL_NUMBERS, true)) {
+                    continue;
+                }
                 $levels[] = [
                     'level' => $levelNum,
                     'key' => $column,
@@ -46,7 +50,7 @@ class CommissionSetting extends Model
     }
 
     /**
-     * Dynamically include percentage casts for all discovered level columns.
+     * Dynamically include percentage casts for all level columns in schema.
      */
     public function getCasts(): array
     {
@@ -58,8 +62,11 @@ class CommissionSetting extends Model
             'updated_by_admin_id' => 'integer',
         ]);
 
-        foreach (self::getLevelColumns() as $levelCol) {
-            $casts[$levelCol['key']] = 'float';
+        $columns = Schema::connection($this->getConnectionName())->getColumnListing($this->getTable());
+        foreach ($columns as $column) {
+            if (preg_match('/^level_\d+_percent$/', $column)) {
+                $casts[$column] = 'float';
+            }
         }
 
         return $casts;
