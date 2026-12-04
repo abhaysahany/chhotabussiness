@@ -1,17 +1,13 @@
-import React from 'react';
 import LandingNavbar from './components/LandingNavbar';
 import HeroSection from './components/HeroSection';
-import CategoriesSection from './components/CategoriesSection';
+import WhatIsVyaparSection from './components/WhatIsVyaparSection';
 import HowItWorksSection from './components/HowItWorksSection';
-import InfographicSection from './components/InfographicSection';
-import BenefitsSection from './components/BenefitsSection';
-import WhyChooseUsSection from './components/WhyChooseUsSection';
-import StatsSection from './components/StatsSection';
-import TestimonialsSection from './components/TestimonialsSection';
-import AboutUsSection from './components/AboutUsSection';
-import PricingSection from './components/PricingSection';
-import FaqSection from './components/FaqSection';
+import WhyJoinSection from './components/WhyJoinSection';
+import NetworkEcosystemSection from './components/NetworkEcosystemSection';
+import BusinessCategoriesSection from './components/BusinessCategoriesSection';
+import PerformanceEarningSection from './components/PerformanceEarningSection';
 import FinalCtaSection from './components/FinalCtaSection';
+import ContactSection from './components/ContactSection';
 import LandingFooter from './components/LandingFooter';
 import './landing.css';
 
@@ -24,63 +20,50 @@ function LandingPage({ onLoginClick, onRegisterClick, onNavigateLegal }) {
   };
 
   return (
-    <div className="cb-landing-wrapper">
-      {/* 1. Sticky Header Navbar */}
+    <div className="va-landing-wrapper">
+      {/* Navigation Bar */}
       <LandingNavbar
         onLoginClick={onLoginClick}
         onRegisterClick={onRegisterClick}
         onNavigateSection={scrollToSection}
       />
 
-      {/* 2. Hero Section */}
-      <HeroSection
-        onFindServicesClick={() => scrollToSection('categories')}
-        onBecomePartnerClick={onRegisterClick}
-      />
+      <main>
+        {/* Section 1: Premium Hero Section */}
+        <HeroSection
+          onStartNetworkClick={onRegisterClick}
+          onHowItWorksClick={() => scrollToSection('how-it-works')}
+        />
 
-      {/* 3. Trusted Categories */}
-      <CategoriesSection
-        onCategorySelect={() => scrollToSection('how-it-works')}
-      />
+        {/* Section 2: Introduction – What Is Vyapar Adnet? */}
+        <WhatIsVyaparSection />
 
-      {/* 4. How It Works (7-Step Timeline) */}
-      <HowItWorksSection
-        onRegisterClick={onRegisterClick}
-      />
+        {/* Section 3: How It Works */}
+        <HowItWorksSection />
 
-      {/* 5. Business Flow Infographic */}
-      <InfographicSection />
+        {/* Section 4: Why Join VYAPAR ADNET? */}
+        <WhyJoinSection />
 
-      {/* 6. Benefits Section (Two-Column Provider vs Client) */}
-      <BenefitsSection />
+        {/* Section 5: Your Social Network Is Your Business Network */}
+        <NetworkEcosystemSection />
 
-      {/* 7. Why Choose Us (6 Feature Cards) */}
-      <WhyChooseUsSection />
+        {/* Section 6: Businesses and Services You Can Promote */}
+        <BusinessCategoriesSection />
 
-      {/* 8. Success Stats (Counters) */}
-      <StatsSection />
+        {/* Section 7: Performance-Based Earning Opportunity */}
+        <PerformanceEarningSection />
 
-      {/* 9. Testimonials (Provider & Customer Reviews) */}
-      <TestimonialsSection />
+        {/* Section 8: Call to Action */}
+        <FinalCtaSection
+          onRegisterClick={onRegisterClick}
+          onContactClick={() => scrollToSection('contact')}
+        />
 
-      {/* 10. About Us (Company, Mission, Vision, Trajectory) */}
-      <AboutUsSection />
+        {/* Section 9: Contact Section */}
+        <ContactSection />
+      </main>
 
-      {/* 11. Pricing Section (3 Plan Cards) */}
-      <PricingSection
-        onSelectPlan={onRegisterClick}
-      />
-
-      {/* 12. FAQ Section (Accordion) */}
-      <FaqSection />
-
-      {/* 13. Final CTA Banner */}
-      <FinalCtaSection
-        onRegisterClick={onRegisterClick}
-        onContactClick={() => scrollToSection('faq')}
-      />
-
-      {/* 14. Footer */}
+      {/* Section 10: Premium Footer */}
       <LandingFooter
         onLoginClick={onLoginClick}
         onRegisterClick={onRegisterClick}

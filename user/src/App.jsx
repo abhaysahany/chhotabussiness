@@ -42,6 +42,7 @@ import UserContentSupportPage from './pages/UserContentSupportPage';
 import UserNotificationsPage from './pages/UserNotificationsPage';
 import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import DisclaimerPage from './pages/DisclaimerPage';
 import LandingPage from './pages/landing/LandingPage';
 import DirectIncomePage from './pages/income/DirectIncomePage';
 import MemberDirectIncomeDetailsPage from './pages/income/MemberDirectIncomeDetailsPage';
@@ -211,6 +212,7 @@ export const pageToRouteMap = {
   'terms-conditions': '/terms',
   privacy: '/privacy',
   'privacy-policy': '/privacy',
+  disclaimer: '/disclaimer',
   empty: '/empty',
 };
 
@@ -495,7 +497,15 @@ function AppContent() {
               <LandingPage
                 onLoginClick={() => handleNavigate('/login')}
                 onRegisterClick={() => handleNavigate('/register')}
-                onNavigateLegal={(page) => handleNavigate(page === 'terms' || page === 'terms-conditions' ? '/terms' : '/privacy')}
+                onNavigateLegal={(page) =>
+                  handleNavigate(
+                    page === 'terms' || page === 'terms-conditions'
+                      ? '/terms'
+                      : page === 'disclaimer'
+                        ? '/disclaimer'
+                        : '/privacy'
+                  )
+                }
               />
             )
           }
@@ -577,6 +587,42 @@ function AppContent() {
           }
         />
         <Route path="/terms-conditions" element={<Navigate to="/terms" replace />} />
+
+        <Route
+          path="/disclaimer"
+          element={
+            <div className="van-legal-shell">
+              <div className="van-legal-topbar">
+                <div className="van-legal-topbar-actions">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate(user ? '/dashboard' : '/')}
+                    style={{ background: '#071B49', color: '#ffffff', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                  >
+                    ← {user ? 'Back to Dashboard' : 'Back to Homepage'}
+                  </button>
+                  {!user && (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate('/register')}
+                      style={{ background: '#13C66A', color: '#06132F', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '8px', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      Get Started
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('/terms')}
+                  style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', padding: '0.6rem 1rem', borderRadius: '8px', fontWeight: '600', fontSize: '0.82rem', cursor: 'pointer' }}
+                >
+                  View Terms & Conditions →
+                </button>
+              </div>
+              <DisclaimerPage onNavigate={(page) => handleNavigate(page === 'dashboard' ? (user ? '/dashboard' : '/register') : `/${page}`)} />
+            </div>
+          }
+        />
       </Route>
 
       {/* Auth Entry Routes (Redirect to /dashboard if already logged in) */}

@@ -1,89 +1,75 @@
-import { useBranding } from '../../../utils/branding';
-import React from 'react';
-import {
-  ArrowRight,
-  Sparkles,
-  PhoneCall,
-  ShieldCheck,
-  CheckCircle2,
-} from 'lucide-react';
+import { ArrowRight, PhoneCall, Sparkles } from 'lucide-react';
+import useInView from '../hooks/useInView';
 
 function FinalCtaSection({ onRegisterClick, onContactClick }) {
-  const { appName } = useBranding();
+  const [sectionRef, isVisible] = useInView();
+
   return (
-    <section style={{ padding: '5.5rem 0', background: '#F8FAFC' }}>
-      <div className="cb-container">
-        <div className="cb-cta-section">
-          {/* Subtle Background Radial */}
+    <section ref={sectionRef} className="va-section va-section-alt" style={{ paddingTop: '3.5rem', paddingBottom: '3.5rem' }}>
+      <div className="va-container">
+        <div className={`va-cta-banner va-reveal ${isVisible ? 'is-visible' : ''}`}>
           <div
+            aria-hidden="true"
             style={{
               position: 'absolute',
-              top: '-50px',
-              right: '-50px',
-              width: '300px',
-              height: '300px',
-              background: 'radial-gradient(circle, rgba(255, 122, 0, 0.25) 0%, transparent 70%)',
+              inset: 0,
+              backgroundImage:
+                'radial-gradient(circle at 20% 25%, rgba(19, 198, 106, 0.16) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(32, 183, 255, 0.16) 0%, transparent 45%)',
               pointerEvents: 'none',
             }}
           />
 
-          <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fed7aa', padding: '4px 14px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-            Your Business, Our Marketing!
-          </span>
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: '820px', margin: '0 auto' }}>
+            <span className="va-eyebrow va-eyebrow-dark">
+              <Sparkles size={14} />
+              <span>Advertise. Connect. Earn.</span>
+            </span>
 
-          <h2>
-            Join {appName || 'Vyapar AdNET'} and Create New Business Opportunities!
-          </h2>
-
-          <p>
-            Grow your network, grow your business! Connect with business owners, promote your services and packages through digital marketing, and participate in structured business growth.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={onRegisterClick}
-              className="cb-btn-secondary"
-              style={{ padding: '0.95rem 2.25rem', fontSize: '1.05rem', boxShadow: '0 8px 25px rgba(255, 122, 0, 0.4)' }}
-            >
-              <span>Join Partner Program</span>
-              <ArrowRight size={18} />
-            </button>
-
-            <button
-              type="button"
-              onClick={onContactClick}
+            <h2
               style={{
-                background: 'rgba(255,255,255,0.12)',
                 color: '#ffffff',
-                border: '1.5px solid rgba(255,255,255,0.3)',
-                padding: '0.95rem 1.8rem',
-                borderRadius: '12px',
-                fontWeight: 700,
-                fontSize: '1.05rem',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                transition: 'all 0.2s ease',
+                fontSize: 'clamp(1.65rem, 3.2vw, 2.55rem)',
+                fontWeight: 900,
+                lineHeight: 1.22,
+                margin: '1.15rem 0 0.9rem',
               }}
             >
-              <PhoneCall size={18} />
-              <span>View Platform FAQs</span>
-            </button>
-          </div>
+              YOUR WHATSAPP GROUP CAN BE THE START OF YOUR BUSINESS NETWORK!
+            </h2>
 
-          {/* Guarantee Badges */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', marginTop: '2.5rem', fontSize: '0.85rem', color: '#cbd5e1' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <CheckCircle2 size={16} color="#16A34A" /> Business Network &amp; Connections
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <CheckCircle2 size={16} color="#16A34A" /> Entity Panel Coordination
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <CheckCircle2 size={16} color="#16A34A" /> Admin Profit Settlements per Terms
-            </span>
+            <p
+              style={{
+                color: '#cbd5e1',
+                fontSize: '1.08rem',
+                lineHeight: 1.65,
+                maxWidth: '640px',
+                margin: '0 auto 2rem',
+              }}
+            >
+              Don&apos;t just build a community. Explore new business opportunities with VYAPAR ADNET.
+            </p>
+
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={onRegisterClick}
+                className="va-btn va-btn-orange"
+                style={{ padding: '0.98rem 2.1rem', fontSize: '0.98rem' }}
+              >
+                <span>GET STARTED TODAY</span>
+                <ArrowRight size={18} />
+              </button>
+
+              <button
+                type="button"
+                onClick={onContactClick}
+                className="va-btn va-btn-ghost-dark"
+                style={{ padding: '0.95rem 1.85rem', fontSize: '0.98rem' }}
+              >
+                <PhoneCall size={18} />
+                <span>CONTACT US</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

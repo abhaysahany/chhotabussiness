@@ -1,138 +1,78 @@
-import { useBranding } from '../../../utils/branding';
-import React from 'react';
-import {
-  UserPlus,
-  FileSpreadsheet,
-  Share2,
-  Search,
-  PhoneCall,
-  CreditCard,
-  Percent,
-  Sparkles,
-  ArrowRight,
-} from 'lucide-react';
+import { MessageSquareShare, Megaphone, UserCheck, BadgeIndianRupee } from 'lucide-react';
+import useInView from '../hooks/useInView';
 
-function HowItWorksSection({ onRegisterClick }) {
-  const { appName } = useBranding();
+function HowItWorksSection() {
+  const [sectionRef, isVisible] = useInView();
+
   const steps = [
     {
-      number: '01',
-      title: 'Register as a User',
-      desc: `A person registers on ${appName || 'Vyapar AdNET'} as a User with basic profile and verified Sponsor details.`,
-      icon: <UserPlus size={22} color="#0F4C81" />,
-      tag: 'Onboarding',
+      step: '01',
+      title: 'Your WhatsApp Group',
+      description: 'Start with the WhatsApp Groups and social communities you already have.',
+      icon: MessageSquareShare,
+      gradient: 'linear-gradient(135deg, #16A34A 0%, #15803d 100%)',
     },
     {
-      number: '02',
-      title: 'Contact Entity Panel',
-      desc: 'The user contacts the Entity Panel to request a service, business package, or project.',
-      icon: <FileSpreadsheet size={22} color="#0F4C81" />,
-      tag: 'Request',
+      step: '02',
+      title: 'Business Advertising Network',
+      description: 'Participate in promoting real businesses, products, and services.',
+      icon: Megaphone,
+      gradient: 'linear-gradient(135deg, #0F4C81 0%, #0a355c 100%)',
     },
     {
-      number: '03',
-      title: 'Entity Coordination',
-      desc: 'The Entity coordinates the required service or package through relevant service providers and freelancers.',
-      icon: <Share2 size={22} color="#FF7A00" />,
-      tag: 'Coordination',
+      step: '03',
+      title: 'Customer Generation',
+      description: 'Connect interested customers with businesses and generate genuine enquiries.',
+      icon: UserCheck,
+      gradient: 'linear-gradient(135deg, #0284c7 0%, #0F4C81 100%)',
     },
     {
-      number: '04',
-      title: 'Marketing & Promotion',
-      desc: `${appName || 'Vyapar AdNET'} focuses on digital marketing, business promotion, networking, and business growth.`,
-      icon: <Search size={22} color="#0F4C81" />,
-      tag: 'Promotion',
-    },
-    {
-      number: '05',
-      title: 'Expand Business Network',
-      desc: 'Connect with business owners and service providers to build strong connections and create new business opportunities.',
-      icon: <PhoneCall size={22} color="#059669" />,
-      tag: 'Networking',
-    },
-    {
-      number: '06',
-      title: 'Business Profit Generation',
-      desc: 'Effective marketing, networking, and package coordination help generate real customers and business profit.',
-      icon: <CreditCard size={22} color="#16A34A" />,
-      tag: 'Growth',
-    },
-    {
-      number: '07',
-      title: 'Admin Profit Processing',
-      desc: `When business generates profit, applicable profit is calculated and payment is processed by Admin per ${appName || 'Vyapar AdNET'} business terms.`,
-      icon: <Percent size={22} color="#FF7A00" />,
-      tag: 'Settlement',
+      step: '04',
+      title: 'Performance-Based Commission',
+      description: 'Earn eligible commissions based on verified business generated.',
+      icon: BadgeIndianRupee,
+      gradient: 'linear-gradient(135deg, #FF7A00 0%, #e06900 100%)',
     },
   ];
 
   return (
-    <section id="how-it-works" style={{ padding: '5.5rem 0', background: '#F8FAFC' }}>
-      <div className="cb-container">
-        {/* Section Header */}
-        <div className="cb-section-header">
-          <div className="cb-badge cb-badge-orange">
-            <Sparkles size={13} />
-            <span>Clear Platform Workflow</span>
+    <section id="how-it-works" ref={sectionRef} className="va-section va-section-alt">
+      <div className="va-container">
+        <div className={`va-section-header va-reveal ${isVisible ? 'is-visible' : ''}`}>
+          <span className="va-eyebrow va-eyebrow-green">How It Works</span>
+          <h2 className="va-section-title">From WhatsApp Group to Business Network</h2>
+          <p className="va-section-subtitle">Four simple steps to get started.</p>
+        </div>
+
+        <div className={`va-steps-wrap ${isVisible ? 'is-visible' : ''}`}>
+          {/* Progressive Animated Connecting Line */}
+          <div className="va-steps-connector" aria-hidden="true">
+            <div className="va-steps-connector-fill" />
           </div>
-          <h2 className="cb-section-title">
-            How {appName || 'Vyapar AdNET'} Works
-          </h2>
-          <p className="cb-section-subtitle">
-            From user registration and Entity Panel coordination to marketing promotion and Admin profit processing, discover our complete business workflow.
-          </p>
-        </div>
 
-        {/* 7-Step Grid / Timeline */}
-        <div className="cb-timeline-grid">
-          {steps.map((step, idx) => (
-            <div key={step.number} className="cb-step-card">
-              <span className="cb-step-number-badge">
-                Step {step.number}
-              </span>
-
-              <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '12px',
-                  background: '#e8f1f8',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '1rem',
-                  marginTop: '0.25rem',
-                }}
-              >
-                {step.icon}
-              </div>
-
-              <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FF7A00', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
-                {step.tag}
-              </div>
-
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--cb-text-dark)', margin: '0 0 0.4rem 0' }}>
-                {step.title}
-              </h4>
-
-              <p style={{ fontSize: '0.82rem', color: 'var(--cb-text-muted)', lineHeight: 1.5, margin: 0 }}>
-                {step.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Fast CTA */}
-        <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
-          <button
-            type="button"
-            onClick={onRegisterClick}
-            className="cb-btn-secondary"
-            style={{ padding: '0.85rem 2.25rem', fontSize: '1rem' }}
-          >
-            <span>Join Partner Program Today</span>
-            <ArrowRight size={17} />
-          </button>
+          <div className="va-steps-grid">
+            {steps.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.step}
+                  className={`va-step-card va-reveal ${isVisible ? 'is-visible' : ''}`}
+                  style={{ transitionDelay: `${idx * 100}ms` }}
+                >
+                  <div className="va-step-circle" style={{ background: item.gradient, color: '#ffffff' }}>
+                    <Icon size={28} />
+                    <span className="va-step-badge">{item.step}</span>
+                  </div>
+                  <h3 style={{ margin: '0 0 0.55rem 0', fontSize: '1.08rem', fontWeight: 700, color: '#1E293B' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '0.92rem', color: '#64748B', lineHeight: 1.6 }}>
+                    {item.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

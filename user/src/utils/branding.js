@@ -74,8 +74,8 @@ export function useBranding() {
         /ChhotaBusiness|Chhota Business|ChhotaBiz|userchhotabiz/gi,
         name
       );
-      if (!document.title.includes(name)) {
-        document.title = `${name} - Business Growth & Marketing Platform`;
+      if (!document.title.toLowerCase().includes(name.toLowerCase())) {
+        document.title = `${name} – Build Your Business Network From WhatsApp Groups`;
       }
     }
   }, []);
