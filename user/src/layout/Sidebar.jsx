@@ -12,6 +12,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
   const [openMenus, setOpenMenus] = useState(() => ({
     contents: Boolean(currentPath?.startsWith('/content') || activePage?.startsWith('content-')),
     connections: Boolean(currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network'),
+    socialNetworks: Boolean(currentPath?.startsWith('/social-networks') || currentPath === '/whatsapp-group' || currentPath === '/business-group' || currentPath === '/business-links' || activePage?.startsWith('social-networks') || activePage === 'whatsapp-group' || activePage === 'business-group' || activePage === 'business-links'),
     businessEntities: Boolean(currentPath?.startsWith('/business') || activePage?.startsWith('business-entities') || activePage === 'business-reports' || activePage?.startsWith('business-reports-')),
     businessReports: Boolean(currentPath?.startsWith('/reports') || activePage?.startsWith('reports-')),
     income: Boolean(currentPath?.includes('income') || activePage?.startsWith('income-') || activePage?.startsWith('user-income-') || activePage === 'my-income'),
@@ -29,6 +30,9 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
     }
     if (currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network') {
       setOpenMenus((prev) => ({ ...prev, connections: true }));
+    }
+    if (currentPath?.startsWith('/social-networks') || currentPath === '/whatsapp-group' || currentPath === '/business-group' || currentPath === '/business-links' || activePage?.startsWith('social-networks') || activePage === 'whatsapp-group' || activePage === 'business-group' || activePage === 'business-links') {
+      setOpenMenus((prev) => ({ ...prev, socialNetworks: true }));
     }
     if (currentPath?.startsWith('/business') || activePage?.startsWith('business-entities') || activePage === 'business-reports' || activePage?.startsWith('business-reports-')) {
       setOpenMenus((prev) => ({ ...prev, businessEntities: true }));
@@ -255,10 +259,50 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
           )}
         </div>
 
-        {/* BUSINESS GROUP */}
+        {/* 3b. Social Networks Tab */}
+        <div className="nav-item">
+          <button
+            className={`nav-link ${openMenus.socialNetworks || currentPath.startsWith('/social-networks') || currentPath === '/whatsapp-group' || currentPath === '/business-group' || currentPath === '/business-links' ? 'active-parent-pill' : ''}`}
+            onClick={() => toggleMenu('socialNetworks')}
+            title="Social Networks"
+            aria-label="Social Networks"
+          >
+            <span className="nav-icon van-3d-icon-sky">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </span>
+            {!collapsed && <span className="nav-text">Social Networks</span>}
+            {!collapsed && <span className="nav-arrow">{openMenus.socialNetworks ? <ChevronDown /> : <ChevronRight />}</span>}
+          </button>
+
+          {!collapsed && openMenus.socialNetworks && (
+            <div className="sub-nav-list">
+              <button
+                className={`sub-nav-link ${isPathActive('/social-networks/whatsapp-group', ['social-networks-whatsapp-group', 'whatsapp-group', 'social-networks/business-group', 'social-networks-business-group', 'business-group']) ? 'active' : ''}`}
+                onClick={() => handleNav('/social-networks/whatsapp-group')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">WhatsApp Group</span>
+              </button>
+              <button
+                className={`sub-nav-link ${isPathActive('/social-networks/business-links', ['social-networks-business-links', 'business-links']) ? 'active' : ''}`}
+                onClick={() => handleNav('/social-networks/business-links')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Business Links</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/*
         <div className="nav-group-title">{!collapsed && 'BUSINESS'}</div>
 
-        {/* 4. Business Entities Tab */}
         <div className="nav-item">
           <button
             className={`nav-link ${openMenus.businessEntities || currentPath.startsWith('/business') ? 'active-parent-pill' : ''}`}
@@ -302,6 +346,8 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
             </div>
           )}
         </div>
+        */}
+      
 
         {/* 5. Business Reports Tab */}
         <div className="nav-item">
