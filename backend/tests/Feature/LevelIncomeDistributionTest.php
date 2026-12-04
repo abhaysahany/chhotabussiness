@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use App\Models\Admin;
+use App\Models\CommissionSetting;
 use App\Models\LevelIncome;
 use App\Models\Order;
 use App\Models\SalePayment;
+use App\Models\TotalLevelIncome;
 use App\Models\User;
 use App\Models\WalletTransfer;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class LevelIncomeDistributionTest extends TestCase
@@ -27,6 +30,21 @@ class LevelIncomeDistributionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        CommissionSetting::updateOrCreate(
+            ['setting_key' => 'global'],
+            [
+                'direct_percent' => 40.00,
+                'level_1_percent' => 0.00,
+                'level_2_percent' => 40.00,
+                'level_3_percent' => 0.00,
+                'level_4_percent' => 0.00,
+                'level_5_percent' => 0.00,
+                'reward_percent' => 20.00,
+                'reward_level_1_percent' => 15.00,
+                'reward_level_2_percent' => 5.00,
+            ]
+        );
 
         // Admin
         $this->admin = Admin::where('status', 'active')->first() ?? Admin::create([
@@ -97,17 +115,17 @@ class LevelIncomeDistributionTest extends TestCase
     }
 
     /**
-     * Test 1: levelIncome() distributes 40%, 30%, 20%, 10% across levels 2-5, skips level 1.
+     * Test 1: levelIncome() distributes 100% of Level Pool exclusively to Level 2, skips Level 1 & removes Levels 3-5.
      */
     public function test_level_income_helper_distributes_correct_percentages(): void
     {
-        $levelPool = 4000.00; // e.g. 40% of 10,000 Admin Cut
+        $levelPool = 4000.00; // 40% of 10,000 Admin Cut
         $dumpAmount = 50.00;
 
         $created = levelIncome($this->buyer->user_code, $levelPool, $dumpAmount);
 
-        // Expect 4 records for Level 2, 3, 4, 5
-        $this->assertCount(4, $created);
+        // Expect ONLY 1 record (Level 2)
+        $this->assertCount(1, $created);
 
         // Level 1 must receive ZERO Level Income
         $l1Income = LevelIncome::where('user_code', $this->userL1->user_code)->count();
@@ -115,50 +133,37 @@ class LevelIncomeDistributionTest extends TestCase
         $this->userL1->refresh();
         $this->assertEquals(0.00, (float) $this->userL1->commission_balance);
 
-        // Level 2 receives 40% of 4000 = 1600
+        // Level 2 receives 100% of 4000 = 4000
         $this->userL2->refresh();
-        $this->assertEquals(1600.00, (float) $this->userL2->commission_balance);
+        $this->assertEquals(4000.00, (float) $this->userL2->commission_balance);
         $l2Record = LevelIncome::where('user_code', $this->userL2->user_code)->where('level', '2')->first();
         $this->assertNotNull($l2Record);
-        $this->assertEquals(1600.00, (float) $l2Record->total_amount);
-        $this->assertEquals(1600.00, (float) $l2Record->paid_amount);
+        $this->assertEquals(4000.00, (float) $l2Record->total_amount);
+        $this->assertEquals(4000.00, (float) $l2Record->paid_amount);
         $this->assertEquals(0.00, (float) $l2Record->balance_amount);
-        $this->assertEquals($dumpAmount, (float) $l2Record->dump_amount);
 
-        // Level 3 receives 30% of 4000 = 1200
+        // Levels 3, 4, 5 MUST receive ZERO Level Income and zero records
         $this->userL3->refresh();
-        $this->assertEquals(1200.00, (float) $this->userL3->commission_balance);
-        $l3Record = LevelIncome::where('user_code', $this->userL3->user_code)->where('level', '3')->first();
-        $this->assertNotNull($l3Record);
-        $this->assertEquals(1200.00, (float) $l3Record->total_amount);
-
-        // Level 4 receives 20% of 4000 = 800
         $this->userL4->refresh();
-        $this->assertEquals(800.00, (float) $this->userL4->commission_balance);
-        $l4Record = LevelIncome::where('user_code', $this->userL4->user_code)->where('level', '4')->first();
-        $this->assertNotNull($l4Record);
-        $this->assertEquals(800.00, (float) $l4Record->total_amount);
-
-        // Level 5 receives 10% of 4000 = 400
         $this->userL5->refresh();
-        $this->assertEquals(400.00, (float) $this->userL5->commission_balance);
-        $l5Record = LevelIncome::where('user_code', $this->userL5->user_code)->where('level', '5')->first();
-        $this->assertNotNull($l5Record);
-        $this->assertEquals(400.00, (float) $l5Record->total_amount);
+        $this->assertEquals(0.00, (float) $this->userL3->commission_balance);
+        $this->assertEquals(0.00, (float) $this->userL4->commission_balance);
+        $this->assertEquals(0.00, (float) $this->userL5->commission_balance);
+        $this->assertEquals(0, LevelIncome::whereIn('user_code', [
+            $this->userL3->user_code,
+            $this->userL4->user_code,
+            $this->userL5->user_code,
+        ])->count());
 
-        // Total distributed: 1600 + 1200 + 800 + 400 = 4000 (100% of level pool)
-        $totalDistributed = 1600.00 + 1200.00 + 800.00 + 400.00;
-        $this->assertEquals($levelPool, $totalDistributed);
-
-        // Verify Wallet Transfers for Level 2
+        // Verify Wallet Transfer for Level 2
         $transfer = WalletTransfer::where('memberid', $this->userL2->user_code)->first();
         $this->assertNotNull($transfer);
         $this->assertEquals('Level Income', $transfer->walletType);
-        $this->assertEquals(1600.00, (float) $transfer->credit);
+        $this->assertEquals(4000.00, (float) $transfer->credit);
     }
 
     /**
-     * Test 2: Traversal stops correctly when sponsor is Root or null.
+     * Test 2: Traversal stops correctly at Level 2 and when sponsor is Root.
      */
     public function test_traversal_stops_when_sponsor_is_root(): void
     {
@@ -167,17 +172,22 @@ class LevelIncomeDistributionTest extends TestCase
 
         $created = levelIncome($this->buyer->user_code, 4000.00);
 
-        // Only Level 2 gets processed (40% = 1600), Level 3, 4, 5 do not exist
+        // Only Level 2 gets processed (100% of Level Pool = 4000)
         $this->assertCount(1, $created);
         $this->userL2->refresh();
-        $this->assertEquals(1600.00, (float) $this->userL2->commission_balance);
+        $this->assertEquals(4000.00, (float) $this->userL2->commission_balance);
 
         $this->userL3->refresh();
         $this->assertEquals(0.00, (float) $this->userL3->commission_balance);
+
+        // If Direct Sponsor (Level 1) has Root as sponsor (no Level 2 exists), zero Level Income created
+        $this->userL1->update(['sponsor_id' => 'Root']);
+        $createdNone = levelIncome($this->buyer->user_code, 4000.00);
+        $this->assertCount(0, $createdNone);
     }
 
     /**
-     * Test 3: Payment income allocation distributes both Direct and Level Income.
+     * Test 3: Payment income allocation distributes Direct Income (Level 1) and Level Income (Level 2 only).
      */
     public function test_payment_allocation_triggers_both_direct_and_level_income(): void
     {
@@ -225,24 +235,142 @@ class LevelIncomeDistributionTest extends TestCase
         $payment->refresh();
         $this->assertEquals('completed', $payment->income_distribution_status);
 
-        // Level 1 receives Direct Income (40% of 10,000 = 4,000)
+        // Level 1 receives Direct Income ONLY (40% of 10,000 = 4,000)
         $this->userL1->refresh();
         $this->assertEquals(4000.00, (float) $this->userL1->commission_balance);
 
-        // Level 2 receives Level Income (40% of 4,000 Level Pool = 1,600)
+        // Level 2 receives Level Income ONLY (40% of 10,000 = 4,000)
         $this->userL2->refresh();
-        $this->assertEquals(1600.00, (float) $this->userL2->commission_balance);
+        $this->assertEquals(4000.00, (float) $this->userL2->commission_balance);
 
-        // Level 3 receives Level Income (30% of 4,000 Level Pool = 1,200)
+        // Levels 3, 4, and 5 receive ZERO Level Income
         $this->userL3->refresh();
-        $this->assertEquals(1200.00, (float) $this->userL3->commission_balance);
-
-        // Level 4 receives Level Income (20% of 4,000 Level Pool = 800)
         $this->userL4->refresh();
-        $this->assertEquals(800.00, (float) $this->userL4->commission_balance);
-
-        // Level 5 receives Level Income (10% of 4,000 Level Pool = 400)
         $this->userL5->refresh();
-        $this->assertEquals(400.00, (float) $this->userL5->commission_balance);
+        $this->assertEquals(0.00, (float) $this->userL3->commission_balance);
+        $this->assertEquals(0.00, (float) $this->userL4->commission_balance);
+        $this->assertEquals(0.00, (float) $this->userL5->commission_balance);
+
+        // Verify TotalLevelIncome created ONLY for Level 2
+        $tliLevels = TotalLevelIncome::where('order_id', $order->id)->pluck('level')->all();
+        $this->assertEquals(['2'], array_map('strval', $tliLevels));
+    }
+
+    /**
+     * Test 4: Admin Level Income reporting APIs exclude historical L3-L5 rows while keeping DB intact.
+     */
+    public function test_admin_level_income_reporting_excludes_historical_levels_3_to_5(): void
+    {
+        DB::table('level_incomes')->delete();
+        DB::table('total_level_incomes')->delete();
+        DB::table('wallet_transfers')->where('walletType', 'Level Income')->delete();
+
+        $order = Order::create([
+            'invoice_number' => 'INV-HIST-' . rand(1000, 9999),
+            'entity_name' => 'Hist Biz',
+            'entity_type' => 'business',
+            'customer_name' => $this->buyer->name,
+            'customer_user_code' => $this->buyer->user_code,
+            'customer' => "{$this->buyer->name} ({$this->buyer->user_code})",
+            'sponsor' => $this->userL1->user_code,
+            'item' => 'Legacy Pkg',
+            'item_type' => 'service',
+            'gross_amount' => 10000.00,
+            'admin_commission_cut' => 2000.00,
+            'advance_payment' => 10000.00,
+            'balance_due' => 0.00,
+            'status' => 'completed',
+        ]);
+
+        TotalLevelIncome::create([
+            'order_id' => $order->id,
+            'invoice_number' => $order->invoice_number,
+            'user_code' => $this->userL2->user_code,
+            'level_id' => $this->buyer->user_code,
+            'level' => '2',
+            'payment_type' => 'advance',
+            'total_amount' => 800.00,
+            'paid_amount' => 800.00,
+            'balance_amount' => 0.00,
+            'dump_amount' => 0.00,
+        ]);
+        TotalLevelIncome::create([
+            'order_id' => $order->id,
+            'invoice_number' => $order->invoice_number,
+            'user_code' => $this->userL3->user_code,
+            'level_id' => $this->buyer->user_code,
+            'level' => '3',
+            'payment_type' => 'advance',
+            'total_amount' => 600.00,
+            'paid_amount' => 600.00,
+            'balance_amount' => 0.00,
+            'dump_amount' => 0.00,
+        ]);
+
+        LevelIncome::create([
+            'order_id' => $order->id,
+            'invoice_number' => $order->invoice_number,
+            'user_code' => $this->userL2->user_code,
+            'level_id' => $this->buyer->user_code,
+            'level' => 2,
+            'payment_type' => 'advance',
+            'amount' => 800.00,
+        ]);
+        LevelIncome::create([
+            'order_id' => $order->id,
+            'invoice_number' => $order->invoice_number,
+            'user_code' => $this->userL3->user_code,
+            'level_id' => $this->buyer->user_code,
+            'level' => 3,
+            'payment_type' => 'advance',
+            'amount' => 600.00,
+        ]);
+
+        WalletTransfer::create([
+            'memberid' => $this->userL2->user_code,
+            'walletType' => 'Level Income',
+            'credit' => 800.00,
+            'debit' => 0.00,
+            'balance' => 800.00,
+            'particular' => "Level 2 Income credited from member {$this->buyer->user_code}. Record #1",
+        ]);
+        WalletTransfer::create([
+            'memberid' => $this->userL3->user_code,
+            'walletType' => 'Level Income',
+            'credit' => 600.00,
+            'debit' => 0.00,
+            'balance' => 600.00,
+            'particular' => "Level 3 Income credited from member {$this->buyer->user_code}. Record #2",
+        ]);
+
+        // Overview must count ONLY Level 2 and reconcile to ₹0 variance
+        $overviewRes = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
+            ->getJson('/api/admin/income/level-overview');
+        $overviewRes->assertStatus(200);
+        $ov = $overviewRes->json('data');
+        $this->assertEquals(800.0, (float) $ov['total_expected_level_income']);
+        $this->assertEquals(800.0, (float) $ov['total_distributed_level_income']);
+        $this->assertEquals(1, (int) $ov['total_distributions_count']);
+        $this->assertEquals(0.0, (float) $ov['reconciliation_difference']);
+        $this->assertTrue((bool) $ov['is_wallet_matched']);
+        $this->assertCount(1, $ov['level_breakdown']);
+        $this->assertEquals(2, (int) $ov['level_breakdown'][0]['level']);
+
+        // List & Order details must also expose ONLY Level 2 while preserving historical L3 in DB
+        $listRes = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
+            ->getJson('/api/admin/income/level-orders');
+        $listRes->assertStatus(200);
+        $this->assertCount(1, $listRes->json('records'));
+        $this->assertEquals(2, (int) $listRes->json('records.0.level'));
+
+        $detailRes = $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
+            ->getJson("/api/admin/income/level-orders/{$order->id}");
+        $detailRes->assertStatus(200);
+        $this->assertCount(1, $detailRes->json('data.levels'));
+        $this->assertCount(1, $detailRes->json('data.installments'));
+        $this->assertEquals(0.0, (float) $detailRes->json('data.financials.reconciliation_difference'));
+
+        // Historical DB record stays preserved
+        $this->assertDatabaseHas('level_incomes', ['order_id' => $order->id, 'level' => 3, 'amount' => 600.00]);
     }
 }

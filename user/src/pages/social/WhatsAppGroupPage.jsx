@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   Users,
   Sparkles,
@@ -7,11 +7,17 @@ import {
   Save,
   Loader2,
   Clock,
+  Eye,
+  Pencil,
+  X,
+  PlusCircle,
 } from 'lucide-react';
 import {
   getUserWhatsAppGroup,
+  getUserWhatsAppGroupById,
   saveUserWhatsAppGroup,
 } from '../../api/userSocialNetworkService';
+import DataTable from '../../components/common/DataTable';
 import { formatDateTime } from '../../utils/timezone';
 import './SocialNetworks.css';
 
@@ -22,51 +28,96 @@ const INITIAL_FORM = {
 
 function WhatsAppGroupPage({ user }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
-  const [savedGroup, setSavedGroup] = useState(null);
+  const [groups, setGroups] = useState([]);
+  const [editingGroupId, setEditingGroupId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [bannerError, setBannerError] = useState('');
   const [bannerSuccess, setBannerSuccess] = useState('');
 
+  // View Modal state
+  const [viewGroup, setViewGroup] = useState(null);
+  const [viewLoading, setViewLoading] = useState(false);
+  const [viewError, setViewError] = useState('');
+
+  const formCardRef = useRef(null);
+
+  const loadGroups = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await getUserWhatsAppGroup();
+      if (res?.status === 'success') {
+        const list = Array.isArray(res.business_groups)
+          ? res.business_groups
+          : res.business_group
+          ? [res.business_group]
+          : [];
+        setGroups(list);
+      } else {
+        setGroups([]);
+      }
+      setBannerError('');
+    } catch (err) {
+      console.error('Error loading WhatsApp groups:', err);
+      setBannerError(
+        err.response?.data?.message ||
+          'Failed to load your saved WhatsApp groups.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     let active = true;
 
-    const loadInitialData = async () => {
+    const initGroups = async () => {
       try {
         const res = await getUserWhatsAppGroup();
         if (!active) return;
-
-        const existing = res?.business_group || null;
-        setSavedGroup(existing);
-        if (existing) {
-          setFormData({
-            group_name: existing.group_name || '',
-            member_count:
-              existing.member_count !== null && existing.member_count !== undefined
-                ? String(existing.member_count)
-                : '',
-          });
+        if (res?.status === 'success') {
+          const list = Array.isArray(res.business_groups)
+            ? res.business_groups
+            : res.business_group
+            ? [res.business_group]
+            : [];
+          setGroups(list);
+        } else {
+          setGroups([]);
         }
         setBannerError('');
       } catch (err) {
         if (!active) return;
-        console.error('Error loading WhatsApp group:', err);
+        console.error('Error loading WhatsApp groups:', err);
         setBannerError(
           err.response?.data?.message ||
-            'Failed to load your saved WhatsApp group details.'
+            'Failed to load your saved WhatsApp groups.'
         );
       } finally {
         if (active) setLoading(false);
       }
     };
 
-    loadInitialData();
+    initGroups();
 
     return () => {
       active = false;
     };
   }, [user?.id]);
+
+  // Close View modal on Escape
+  useEffect(() => {
+    if (!viewGroup && !viewLoading && !viewError) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setViewGroup(null);
+        setViewError('');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [viewGroup, viewLoading, viewError]);
 
   const updateField = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -106,6 +157,60 @@ function WhatsAppGroupPage({ user }) {
     return errors;
   };
 
+  const handleStartEdit = useCallback((group) => {
+    if (!group) return;
+    setEditingGroupId(group.id);
+    setFormData({
+      group_name: group.group_name || '',
+      member_count:
+        group.member_count !== null && group.member_count !== undefined
+          ? String(group.member_count)
+          : '',
+    });
+    setFieldErrors({});
+    setBannerError('');
+    setBannerSuccess('');
+    setViewGroup(null);
+    setViewError('');
+
+    if (formCardRef.current?.scrollIntoView) {
+      formCardRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  const handleCancelEdit = () => {
+    setEditingGroupId(null);
+    setFormData(INITIAL_FORM);
+    setFieldErrors({});
+    setBannerError('');
+  };
+
+  const handleViewGroup = useCallback(async (group) => {
+    if (!group?.id) return;
+    setViewGroup(group);
+    setViewLoading(true);
+    setViewError('');
+    try {
+      const res = await getUserWhatsAppGroupById(group.id);
+      if (res?.status === 'success' && res.business_group) {
+        setViewGroup(res.business_group);
+      }
+    } catch (err) {
+      console.error('Error loading WhatsApp group details:', err);
+      setViewError(
+        err.response?.data?.message ||
+          'Unable to load complete details for this WhatsApp group.'
+      );
+    } finally {
+      setViewLoading(false);
+    }
+  }, []);
+
+  const handleCloseView = () => {
+    setViewGroup(null);
+    setViewError('');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setBannerError('');
@@ -126,20 +231,19 @@ function WhatsAppGroupPage({ user }) {
         member_count: parseInt(String(formData.member_count).trim(), 10),
       };
 
-      const res = await saveUserWhatsAppGroup(payload);
+      const isEditing = editingGroupId !== null && editingGroupId !== undefined;
+      const res = await saveUserWhatsAppGroup(payload, isEditing ? editingGroupId : null);
+
       if (res?.status === 'success' && res.business_group) {
-        const saved = res.business_group;
-        setSavedGroup(saved);
-        setFormData({
-          group_name: saved.group_name || payload.group_name,
-          member_count:
-            saved.member_count !== null && saved.member_count !== undefined
-              ? String(saved.member_count)
-              : String(payload.member_count),
-        });
         setBannerSuccess(
-          res.message || 'WhatsApp group details saved successfully!'
+          res.message ||
+            (isEditing
+              ? 'WhatsApp group details updated successfully!'
+              : 'WhatsApp group submitted successfully!')
         );
+        setEditingGroupId(null);
+        setFormData(INITIAL_FORM);
+        await loadGroups();
       } else {
         setBannerError(res?.message || 'Unable to save WhatsApp group.');
       }
@@ -162,6 +266,131 @@ function WhatsAppGroupPage({ user }) {
     }
   };
 
+  const totalMembersCount = useMemo(
+    () =>
+      groups.reduce(
+        (sum, g) => sum + (Number(g.member_count) || 0),
+        0
+      ),
+    [groups]
+  );
+
+  const columns = useMemo(
+    () => [
+      {
+        header: '#',
+        accessor: 'id',
+        width: '56px',
+        align: 'center',
+        sortable: false,
+        render: (_, __, rowIndex) => (
+          <span style={{ fontWeight: 700, color: '#64748b' }}>
+            {rowIndex + 1}
+          </span>
+        ),
+      },
+      {
+        header: 'Group Name',
+        accessor: 'group_name',
+        render: (val, row) => {
+          const isEditingThis = editingGroupId === row.id;
+          return (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 700, color: '#0b192c' }}>
+                {val}
+              </span>
+              {isEditingThis && (
+                <span
+                  className="van-sn-status-pill is-pending"
+                  style={{ fontSize: '0.68rem', padding: '0.15rem 0.5rem' }}
+                >
+                  Editing
+                </span>
+              )}
+            </div>
+          );
+        },
+      },
+      {
+        header: 'Group Member Count',
+        accessor: 'member_count',
+        align: 'right',
+        render: (val) => (
+          <span style={{ fontWeight: 700, color: '#1e40af' }}>
+            {Number(val || 0).toLocaleString('en-IN')}
+          </span>
+        ),
+      },
+      {
+        header: 'Status',
+        accessor: 'status',
+        align: 'center',
+        render: (val) => (
+          <span
+            className="van-sn-status-pill is-active"
+            style={{ textTransform: 'capitalize' }}
+          >
+            {val || 'active'}
+          </span>
+        ),
+      },
+      {
+        header: 'Submitted On',
+        accessor: 'created_at',
+        render: (val) => (
+          <span style={{ fontSize: '0.8rem', color: '#475569' }}>
+            {val ? formatDateTime(val) : '—'}
+          </span>
+        ),
+      },
+      {
+        header: 'Last Updated',
+        accessor: 'updated_at',
+        render: (val) => (
+          <span style={{ fontSize: '0.8rem', color: '#475569' }}>
+            {val ? formatDateTime(val) : '—'}
+          </span>
+        ),
+      },
+      {
+        header: 'Actions',
+        accessor: 'actions',
+        sortable: false,
+        align: 'center',
+        render: (_, row) => {
+          const isEditingThis = editingGroupId === row.id;
+          return (
+            <div className="van-sn-tbl-actions">
+              <button
+                type="button"
+                onClick={() => handleViewGroup(row)}
+                className="van-sn-row-btn van-sn-row-btn--view"
+                aria-label={`View group ${row.group_name}`}
+              >
+                <Eye size={13} aria-hidden="true" />
+                <span>View</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStartEdit(row)}
+                className={`van-sn-row-btn ${
+                  isEditingThis ? 'van-sn-row-btn--active' : 'van-sn-row-btn--edit'
+                }`}
+                aria-label={`Edit group ${row.group_name}`}
+              >
+                <Pencil size={13} aria-hidden="true" />
+                <span>Edit</span>
+              </button>
+            </div>
+          );
+        },
+      },
+    ],
+    [editingGroupId, handleStartEdit, handleViewGroup]
+  );
+
+  const isEditing = editingGroupId !== null && editingGroupId !== undefined;
+
   return (
     <div className="page-container van-sn-page">
       {/* Hero Banner */}
@@ -178,53 +407,62 @@ function WhatsAppGroupPage({ user }) {
             </div>
             <h1 className="van-catalog-hero-title">WhatsApp Group</h1>
             <p className="van-catalog-hero-desc">
-              Submit or update your WhatsApp group details linked to your member account ({user?.user_code || user?.email || 'Member'}).
+              Submit and manage your WhatsApp groups linked to your member account (
+              {user?.user_code || user?.email || 'Member'}).
             </p>
           </div>
         </div>
 
         <div className="van-catalog-hero-stats">
           <div className="van-catalog-stat-chip">
-            <div className="van-catalog-stat-chip-val">
-              {savedGroup ? 'Submitted' : 'Pending'}
-            </div>
-            <div className="van-catalog-stat-chip-lbl">Group Status</div>
+            <div className="van-catalog-stat-chip-val">{groups.length}</div>
+            <div className="van-catalog-stat-chip-lbl">Submitted Groups</div>
           </div>
           <div className="van-catalog-stat-chip">
             <div className="van-catalog-stat-chip-val">
-              {savedGroup?.member_count !== undefined && savedGroup?.member_count !== null
-                ? savedGroup.member_count
+              {groups.length > 0
+                ? totalMembersCount.toLocaleString('en-IN')
                 : '—'}
             </div>
-            <div className="van-catalog-stat-chip-lbl">Members</div>
+            <div className="van-catalog-stat-chip-lbl">Total Members</div>
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="van-sn-group-layout">
+      {/* Stacked Sections: Form followed immediately by User's Groups Table */}
+      <div className="van-sn-stack-gap">
         {/* Form Card */}
-        <section className="van-sn-card" aria-label="WhatsApp Group Form">
+        <section
+          ref={formCardRef}
+          className="van-sn-card"
+          aria-label="WhatsApp Group Form"
+        >
           <div className="van-sn-card-accent" aria-hidden="true" />
           <div className="van-sn-card-header">
             <div className="van-sn-card-title-wrap">
               <div>
                 <h2 className="van-sn-card-title">
-                  {savedGroup
-                    ? 'Update WhatsApp Group'
+                  {isEditing
+                    ? `Edit WhatsApp Group (#${editingGroupId})`
                     : 'Submit WhatsApp Group'}
                 </h2>
                 <p className="van-sn-card-subtitle">
-                  Enter your WhatsApp Group Name and Group Member Count.
+                  {isEditing
+                    ? 'Update Group Name or Group Member Count for this selected group.'
+                    : 'Enter your WhatsApp Group Name and Group Member Count. You can add multiple groups.'}
                 </p>
               </div>
             </div>
             <span
               className={`van-sn-status-pill ${
-                savedGroup ? 'is-active' : 'is-pending'
+                isEditing ? 'is-pending' : groups.length > 0 ? 'is-active' : 'is-pending'
               }`}
             >
-              {savedGroup ? '✓ Linked to Your Account' : 'Required Fields (*)'}
+              {isEditing
+                ? `Editing Record #${editingGroupId}`
+                : groups.length > 0
+                ? `${groups.length} Group${groups.length === 1 ? '' : 's'} Saved`
+                : 'Required Fields (*)'}
             </span>
           </div>
 
@@ -243,13 +481,8 @@ function WhatsAppGroupPage({ user }) {
               </div>
             )}
 
-            {loading ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '2rem 0', color: '#64748b', fontWeight: 600 }}>
-                <Loader2 size={18} className="van-sn-spin" />
-                <span>Loading your WhatsApp group information...</span>
-              </div>
-            ) : (
-              <form className="van-sn-form" onSubmit={handleSubmit} noValidate>
+            <form className="van-sn-form" onSubmit={handleSubmit} noValidate>
+              <div className="van-sn-form-row">
                 <div className="van-sn-field">
                   <label htmlFor="wg-group-name" className="van-sn-label">
                     <span>
@@ -295,12 +528,25 @@ function WhatsAppGroupPage({ user }) {
                     <span className="van-sn-field-error">{fieldErrors.member_count}</span>
                   )}
                 </div>
+              </div>
 
-                <div className="van-sn-form-actions">
-                  <span className="van-sn-owner-note">
-                    Submitted as: <strong>{user?.name || 'Member'}</strong>
-                    {user?.user_code ? ` (${user.user_code})` : ''}
-                  </span>
+              <div className="van-sn-form-actions">
+                <span className="van-sn-owner-note">
+                  Submitted as: <strong>{user?.name || 'Member'}</strong>
+                  {user?.user_code ? ` (${user.user_code})` : ''}
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                  {isEditing && (
+                    <button
+                      type="button"
+                      onClick={handleCancelEdit}
+                      className="van-sn-cancel-btn"
+                      disabled={saving}
+                    >
+                      <X size={15} />
+                      <span>Cancel Edit</span>
+                    </button>
+                  )}
                   <button
                     type="submit"
                     className="van-sn-submit-btn"
@@ -311,91 +557,176 @@ function WhatsAppGroupPage({ user }) {
                         <Loader2 size={16} className="van-sn-spin" />
                         <span>Saving...</span>
                       </>
-                    ) : (
+                    ) : isEditing ? (
                       <>
                         <Save size={16} />
-                        <span>
-                          {savedGroup
-                            ? 'Update WhatsApp Group'
-                            : 'Submit WhatsApp Group'}
-                        </span>
+                        <span>Update WhatsApp Group</span>
+                      </>
+                    ) : (
+                      <>
+                        <PlusCircle size={16} />
+                        <span>Submit WhatsApp Group</span>
                       </>
                     )}
                   </button>
                 </div>
-              </form>
-            )}
+              </div>
+            </form>
           </div>
         </section>
 
-        {/* Previously Submitted Record Summary */}
-        <aside className="van-sn-card" aria-label="Submitted WhatsApp Group Summary">
+        {/* Submitted Groups Table Immediately Below Form */}
+        <section className="van-sn-card" aria-label="Submitted WhatsApp Groups Table">
           <div className="van-sn-card-accent" aria-hidden="true" />
           <div className="van-sn-card-header">
             <div>
-              <h2 className="van-sn-card-title">Your Submitted WhatsApp Group</h2>
+              <h2 className="van-sn-card-title">Your Submitted WhatsApp Groups</h2>
               <p className="van-sn-card-subtitle">
-                Saved record associated with your logged-in account
+                All WhatsApp group records linked to your logged-in member account
               </p>
             </div>
             <span
               className={`van-sn-status-pill ${
-                savedGroup ? 'is-active' : 'is-pending'
+                groups.length > 0 ? 'is-active' : 'is-pending'
               }`}
             >
-              {savedGroup ? savedGroup.status || 'Active' : 'Not Submitted'}
+              {groups.length} Record{groups.length === 1 ? '' : 's'}
             </span>
           </div>
 
-          <div className="van-sn-card-body">
-            {loading ? (
-              <div style={{ color: '#64748b', fontSize: '0.86rem' }}>
-                Checking saved submission...
-              </div>
-            ) : !savedGroup ? (
-              <div style={{ textAlign: 'center', padding: '1.25rem 0.5rem' }}>
-                <div className="van-sn-state-icon" aria-hidden="true">
-                  <Users size={26} />
-                </div>
-                <h3 className="van-sn-state-title" style={{ fontSize: '1rem' }}>
-                  No WhatsApp Group Saved Yet
-                </h3>
-                <p className="van-sn-state-text">
-                  Enter your Group Name and Group Member Count to save your WhatsApp group details to your account.
+          <DataTable
+            columns={columns}
+            data={groups}
+            loading={loading}
+            defaultPageSize={10}
+            pageSizeOptions={[5, 10, 25, 50]}
+            searchPlaceholder="Search your groups by name, count, or status..."
+            emptyMessage="No WhatsApp groups submitted yet. Fill the form above to add your first group."
+          />
+        </section>
+      </div>
+
+      {/* View Group Details Modal */}
+      {viewGroup && (
+        <div
+          className="van-sn-modal-backdrop"
+          onClick={handleCloseView}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wg-view-modal-title"
+        >
+          <div
+            className="van-sn-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="van-sn-card-accent" aria-hidden="true" />
+            <div className="van-sn-card-header">
+              <div>
+                <h2 id="wg-view-modal-title" className="van-sn-card-title">
+                  WhatsApp Group Details
+                </h2>
+                <p className="van-sn-card-subtitle">
+                  Record #{viewGroup.id}
                 </p>
               </div>
-            ) : (
+              <button
+                type="button"
+                onClick={handleCloseView}
+                className="van-sn-modal-close"
+                aria-label="Close group details modal"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="van-sn-modal-body">
+              {viewLoading && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#64748b', fontSize: '0.84rem', marginBottom: '0.85rem' }}>
+                  <Loader2 size={15} className="van-sn-spin" />
+                  <span>Refreshing group record...</span>
+                </div>
+              )}
+
+              {viewError && (
+                <div className="van-sn-alert van-sn-alert--error" role="alert">
+                  <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+                  <span>{viewError}</span>
+                </div>
+              )}
+
               <div className="van-sn-summary-list">
                 <div className="van-sn-summary-item">
                   <span className="van-sn-summary-label">Group Name</span>
-                  <div className="van-sn-summary-value">{savedGroup.group_name}</div>
+                  <div className="van-sn-summary-value">{viewGroup.group_name}</div>
                 </div>
 
                 <div className="van-sn-summary-item">
                   <span className="van-sn-summary-label">Group Member Count</span>
-                  <div className="van-sn-summary-value">{savedGroup.member_count}</div>
+                  <div className="van-sn-summary-value">
+                    {Number(viewGroup.member_count || 0).toLocaleString('en-IN')} Members
+                  </div>
                 </div>
 
-                {savedGroup.updated_at && (
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.45rem',
-                      fontSize: '0.78rem',
-                      color: '#64748b',
-                      paddingTop: '0.15rem',
-                    }}
-                  >
-                    <Clock size={14} />
-                    <span>Last updated: {formatDateTime(savedGroup.updated_at)}</span>
+                <div className="van-sn-summary-item">
+                  <span className="van-sn-summary-label">Status &amp; Owner</span>
+                  <div className="van-sn-summary-value" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <span className="van-sn-status-pill is-active" style={{ textTransform: 'capitalize' }}>
+                      {viewGroup.status || 'active'}
+                    </span>
+                    <span style={{ fontSize: '0.82rem', color: '#475569' }}>
+                      {user?.name || 'Member'}
+                      {user?.user_code ? ` (${user.user_code})` : ''}
+                    </span>
                   </div>
-                )}
+                </div>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.35rem',
+                    fontSize: '0.8rem',
+                    color: '#64748b',
+                    paddingTop: '0.25rem',
+                  }}
+                >
+                  {viewGroup.created_at && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                      <Clock size={14} />
+                      <span>Submitted: {formatDateTime(viewGroup.created_at)}</span>
+                    </div>
+                  )}
+                  {viewGroup.updated_at && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                      <Clock size={14} />
+                      <span>Last updated: {formatDateTime(viewGroup.updated_at)}</span>
+                    </div>
+                  )}
+                </div>
               </div>
-            )}
+            </div>
+
+            <div className="van-sn-modal-footer">
+              <button
+                type="button"
+                onClick={handleCloseView}
+                className="van-sn-cancel-btn"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStartEdit(viewGroup)}
+                className="van-sn-submit-btn"
+                style={{ padding: '0.68rem 1.25rem' }}
+              >
+                <Pencil size={15} />
+                <span>Edit This Group</span>
+              </button>
+            </div>
           </div>
-        </aside>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

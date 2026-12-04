@@ -629,7 +629,7 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
             <div className="van-stat-card-bottom">
               <span className="van-card-badge-pill purple">
-                Levels 2–5 Team
+                Level 2 Team
               </span>
               <button
                 type="button"

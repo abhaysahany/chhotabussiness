@@ -133,7 +133,7 @@ export const getAdminLevelIncomeOrders = async (params = {}) => {
  * 6. Fetch Comprehensive Audit Details for a Single Order Level Income
  * Endpoint: GET /api/admin/income/level-orders/{orderId}
  *
- * Returns order details, multi-level breakdown (Levels 2-5), installment payment history, and reconciliation.
+ * Returns order details, Level 2 allocation breakdown, installment payment history, and reconciliation.
  *
  * @param {number|string} orderId Order ID or invoice number
  * @returns {Promise<Object>} Detailed order level income audit report

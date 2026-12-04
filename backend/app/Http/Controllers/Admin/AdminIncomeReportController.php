@@ -854,8 +854,9 @@ class AdminIncomeReportController extends Controller
             return $admin;
         }
 
-        // Single-pass SQL aggregation across total_level_incomes table
+        // Single-pass SQL aggregation across total_level_incomes table (Level 2 only)
         $summaryStats = DB::table('total_level_incomes')
+            ->where('level', 2)
             ->selectRaw("
                 COUNT(*) as total_records,
                 COUNT(DISTINCT order_id) as total_orders,
@@ -885,23 +886,28 @@ class AdminIncomeReportController extends Controller
             ? round(($totalDistributed / $totalExpected) * 100, 2)
             : 0.0;
 
-        // Authoritative ledger total from level_incomes table (individual installments)
+        // Authoritative ledger total from level_incomes table (Level 2 installments only)
         $levelIncomesLedgerTotal = (float) round(
-            DB::table('level_incomes')->sum('amount'),
+            DB::table('level_incomes')->where('level', 2)->sum('amount'),
             2
         );
-        $totalDistributionsCount = (int) DB::table('level_incomes')->count();
+        $totalDistributionsCount = (int) DB::table('level_incomes')->where('level', 2)->count();
 
-        // Wallet transfers with walletType = 'Level Income'
+        // Wallet transfers with walletType = 'Level Income' (excluding historical Level 3..5 particulars)
         $walletTransfersCreditTotal = (float) round(
             DB::table('wallet_transfers')
                 ->where('walletType', 'Level Income')
+                ->where(function ($q) {
+                    $q->where('particular', 'like', 'Level 2 %')
+                      ->orWhere('particular', 'not like', 'Level %');
+                })
                 ->sum('credit'),
             2
         );
 
-        // Per-level breakdown (e.g. Level 2, 3, 4, 5)
+        // Per-level breakdown (Level 2 only)
         $levelBreakdownRaw = DB::table('total_level_incomes')
+            ->where('level', 2)
             ->selectRaw("
                 level,
                 COUNT(*) as count,
@@ -996,7 +1002,7 @@ class AdminIncomeReportController extends Controller
      * API 5 – Paginated Order/Record-wise Level Income List
      *
      * GET /api/admin/income/level-orders
-     * Supports search, level filtering (1-5), status, entity, date range, and pagination.
+     * Supports search, Level 2 filtering, status, entity, date range, and pagination.
      */
     public function getOrderLevelIncomeList(Request $request): JsonResponse
     {
@@ -1009,6 +1015,7 @@ class AdminIncomeReportController extends Controller
             ->leftJoin('orders', 'total_level_incomes.order_id', '=', 'orders.id')
             ->leftJoin('users as beneficiary', 'total_level_incomes.user_code', '=', 'beneficiary.user_code')
             ->leftJoin('users as buyer', 'total_level_incomes.level_id', '=', 'buyer.user_code')
+            ->where('total_level_incomes.level', 2)
             ->select([
                 'total_level_incomes.*',
                 'orders.invoice_number as order_invoice_number',
@@ -1225,9 +1232,9 @@ class AdminIncomeReportController extends Controller
             ->orWhere('invoice_number', $orderId)
             ->first();
 
-        // If not found by order id or invoice, check total_level_incomes.id
+        // If not found by order id or invoice, check total_level_incomes.id (Level 2 only)
         if (!$order) {
-            $tli = DB::table('total_level_incomes')->where('id', $orderId)->first();
+            $tli = DB::table('total_level_incomes')->where('id', $orderId)->where('level', 2)->first();
             if ($tli) {
                 $order = Order::with(['payments', 'dumpRequests'])->where('id', $tli->order_id)->first();
             }
@@ -1245,10 +1252,13 @@ class AdminIncomeReportController extends Controller
         $sponsorCode = $customer ? $customer->sponsor_id : $order->sponsor;
         $sponsor = $sponsorCode ? User::where('user_code', $sponsorCode)->orWhere('id', $sponsorCode)->first() : null;
 
-        // 3. Resolve all TotalLevelIncome records for this order
+        // 3. Resolve Level 2 TotalLevelIncome records for this order
         $levelSummaries = DB::table('total_level_incomes')
-            ->where('order_id', $order->id)
-            ->orWhere('invoice_number', $order->invoice_number)
+            ->where(function ($q) use ($order) {
+                $q->where('order_id', $order->id)
+                  ->orWhere('invoice_number', $order->invoice_number);
+            })
+            ->where('level', 2)
             ->orderBy('level', 'asc')
             ->get();
 
@@ -1292,10 +1302,13 @@ class AdminIncomeReportController extends Controller
             ];
         }
 
-        // 4. Resolve all installment payouts from level_incomes table
+        // 4. Resolve Level 2 installment payouts from level_incomes table
         $installments = DB::table('level_incomes')
-            ->where('order_id', $order->id)
-            ->orWhere('invoice_number', $order->invoice_number)
+            ->where(function ($q) use ($order) {
+                $q->where('order_id', $order->id)
+                  ->orWhere('invoice_number', $order->invoice_number);
+            })
+            ->where('level', 2)
             ->orderBy('created_at', 'desc')
             ->get()
             ->map(function ($rec) {

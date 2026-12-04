@@ -109,9 +109,9 @@ class UserIncomeTest extends TestCase
         $this->assertEquals(0.0, $data['summary']['dump_amount']);
         $this->assertEquals(0, $data['summary']['levels_count']);
 
-        $this->assertCount(4, $data['levels']);
+        $this->assertCount(1, $data['levels']);
         $levels = collect($data['levels'])->pluck('level_number')->all();
-        $this->assertEquals([2, 3, 4, 5], $levels);
+        $this->assertEquals([2], $levels);
     }
 
     /**
@@ -142,11 +142,11 @@ class UserIncomeTest extends TestCase
     }
 
     /**
-     * Test 7: Authenticated user can read their Level Income accounts (Levels 2–5 separated).
+     * Test 7: Authenticated user reads Level 2 Income while historical Level 3-5 rows remain preserved in DB but excluded.
      */
     public function test_authenticated_user_reads_level_income_breakdown(): void
     {
-        // Populate Level 2 and Level 3 records for user1
+        // Populate Level 2 and historical Level 3 records for user1
         LevelIncome::create([
             'user_code' => $this->user1->user_code,
             'level_id' => 'ROOT',
@@ -173,26 +173,28 @@ class UserIncomeTest extends TestCase
         $response->assertStatus(200);
         $data = $response->json();
 
-        // Cumulative totals across recorded levels
-        $this->assertEquals(12000.0, $data['summary']['total_amount']); // 8000 + 4000
-        $this->assertEquals(3000.0, $data['summary']['paid_amount']);   // 2000 + 1000
-        $this->assertEquals(9000.0, $data['summary']['balance_amount']); // 12000 - 3000
-        $this->assertEquals(150.0, $data['summary']['dump_amount']);    // 100 + 50
-        $this->assertEquals(2, $data['summary']['levels_count']);
+        // Cumulative totals include ONLY Level 2 (historical Level 3 excluded from active totals)
+        $this->assertEquals(8000.0, $data['summary']['total_amount']);
+        $this->assertEquals(2000.0, $data['summary']['paid_amount']);
+        $this->assertEquals(6000.0, $data['summary']['balance_amount']);
+        $this->assertEquals(100.0, $data['summary']['dump_amount']);
+        $this->assertEquals(1, $data['summary']['levels_count']);
 
-        // Check level 2 item
+        // Check only level 2 item returned
+        $this->assertCount(1, $data['levels']);
         $lvl2 = collect($data['levels'])->firstWhere('level_number', 2);
         $this->assertNotNull($lvl2);
         $this->assertEquals(8000.0, $lvl2['total_amount']);
         $this->assertEquals(2000.0, $lvl2['paid_amount']);
         $this->assertEquals(6000.0, $lvl2['balance_amount']);
         $this->assertTrue($lvl2['has_record']);
+        $this->assertNull(collect($data['levels'])->firstWhere('level_number', 3));
 
-        // Check level 4 item (no record yet)
-        $lvl4 = collect($data['levels'])->firstWhere('level_number', 4);
-        $this->assertNotNull($lvl4);
-        $this->assertEquals(0.0, $lvl4['total_amount']);
-        $this->assertFalse($lvl4['has_record']);
+        // Verify historical Level 3 record stays preserved in DB
+        $this->assertDatabaseHas('level_incomes', [
+            'user_code' => $this->user1->user_code,
+            'level' => '3',
+        ]);
     }
 
     /**
@@ -301,11 +303,22 @@ class UserIncomeTest extends TestCase
 
         LevelIncome::create([
             'user_code' => $this->user1->user_code,
-            'level' => 3,
+            'level' => 2,
             'level_id' => 101,
             'total_amount' => 1200.00,
             'paid_amount' => 200.00,
             'balance_amount' => 1000.00,
+            'dump_amount' => 0.00,
+        ]);
+
+        // Historical Level 3 row should be excluded from Dashboard stats
+        LevelIncome::create([
+            'user_code' => $this->user1->user_code,
+            'level' => 3,
+            'level_id' => 102,
+            'total_amount' => 900.00,
+            'paid_amount' => 900.00,
+            'balance_amount' => 0.00,
             'dump_amount' => 0.00,
         ]);
 

@@ -59,12 +59,13 @@ class SocialNetworksTest extends TestCase
             'user_code' => 'CB881102',
         ]);
 
-        // Initial GET returns null
+        // Initial GET returns empty list
         $this->actingAs($user, 'sanctum')
             ->getJson('/api/user/whatsapp-group')
             ->assertStatus(200)
             ->assertJson([
                 'status' => 'success',
+                'business_groups' => [],
                 'business_group' => null,
             ]);
 
@@ -80,8 +81,8 @@ class SocialNetworksTest extends TestCase
                 'member_count',
             ]);
 
-        // Valid creation associates with $user (ignoring any spoofed user_id)
-        $this->actingAs($user, 'sanctum')
+        // Create Group 1 (ignoring any spoofed user_id)
+        $res1 = $this->actingAs($user, 'sanctum')
             ->postJson('/api/user/whatsapp-group', [
                 'user_id' => $otherUser->id,
                 'group_name' => 'Meerut Digital Promoters',
@@ -89,38 +90,80 @@ class SocialNetworksTest extends TestCase
             ])
             ->assertStatus(201)
             ->assertJsonPath('status', 'success')
+            ->assertJsonPath('is_updated', false)
             ->assertJsonPath('business_group.user_id', $user->id)
             ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters')
             ->assertJsonPath('business_group.member_count', 250);
 
-        // User fetches saved group
-        $this->actingAs($user, 'sanctum')
-            ->getJson('/api/user/whatsapp-group')
-            ->assertStatus(200)
-            ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters')
-            ->assertJsonPath('business_group.member_count', 250);
+        $group1Id = $res1->json('business_group.id');
 
-        // Another user sees null, not User A's submission
+        // Create Group 2 — must store separate record without overwriting Group 1
+        $res2 = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/user/whatsapp-group', [
+                'group_name' => 'Delhi Wholesale Traders',
+                'member_count' => 480,
+            ])
+            ->assertStatus(201)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('is_updated', false)
+            ->assertJsonPath('business_group.user_id', $user->id)
+            ->assertJsonPath('business_group.group_name', 'Delhi Wholesale Traders')
+            ->assertJsonPath('business_group.member_count', 480);
+
+        $group2Id = $res2->json('business_group.id');
+        $this->assertNotEquals($group1Id, $group2Id);
+        $this->assertEquals(2, BusinessGroup::where('user_id', $user->id)->count());
+
+        // User fetches both saved groups
+        $listRes = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/user/whatsapp-group')
+            ->assertStatus(200);
+        $this->assertCount(2, $listRes->json('business_groups'));
+
+        // Another user sees empty list, cannot view or edit $user's groups
         $this->actingAs($otherUser, 'sanctum')
             ->getJson('/api/user/whatsapp-group')
             ->assertStatus(200)
             ->assertJson([
                 'status' => 'success',
+                'business_groups' => [],
                 'business_group' => null,
             ]);
 
-        // Update existing user record instead of duplicating
+        $this->actingAs($otherUser, 'sanctum')
+            ->getJson("/api/user/whatsapp-group/{$group1Id}")
+            ->assertStatus(403);
+
+        $this->actingAs($otherUser, 'sanctum')
+            ->putJson("/api/user/whatsapp-group/{$group1Id}", [
+                'group_name' => 'Unauthorized Edit Attempt',
+                'member_count' => 999,
+            ])
+            ->assertStatus(403);
+
+        // Owner views Group 1 individually
         $this->actingAs($user, 'sanctum')
-            ->postJson('/api/user/whatsapp-group', [
+            ->getJson("/api/user/whatsapp-group/{$group1Id}")
+            ->assertStatus(200)
+            ->assertJsonPath('business_group.id', $group1Id)
+            ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters');
+
+        // Owner edits Group 1 specifically — Group 2 must remain unchanged
+        $this->actingAs($user, 'sanctum')
+            ->putJson("/api/user/whatsapp-group/{$group1Id}", [
                 'group_name' => 'Meerut Digital Promoters Hub',
                 'member_count' => 420,
             ])
             ->assertStatus(200)
             ->assertJsonPath('is_updated', true)
+            ->assertJsonPath('business_group.id', $group1Id)
             ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters Hub')
             ->assertJsonPath('business_group.member_count', 420);
 
-        $this->assertEquals(1, BusinessGroup::where('user_id', $user->id)->count());
+        $this->assertEquals(2, BusinessGroup::where('user_id', $user->id)->count());
+        $group2Fresh = BusinessGroup::find($group2Id);
+        $this->assertEquals('Delhi Wholesale Traders', $group2Fresh->group_name);
+        $this->assertEquals(480, (int) $group2Fresh->member_count);
     }
 
     public function test_business_links_returns_only_active_valid_links_or_empty_list(): void

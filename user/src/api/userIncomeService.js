@@ -15,7 +15,7 @@ export const getUserDirectIncome = async () => {
 };
 
 /**
- * Fetch authenticated user's Level Income summary & Level 2–5 breakdown.
+ * Fetch authenticated user's Level Income summary & Level 2 breakdown.
  * GET /api/user/income/levels
  */
 export const getUserLevelIncome = async () => {

@@ -24,16 +24,20 @@ class NetworkController extends Controller
     }
 
     /**
-     * Level Commission Percentages resolved dynamically from database CommissionSetting
+     * Level Commission Percentages resolved dynamically from database CommissionSetting.
+     * Only Level 2 generates Level Income; Levels 3+ return 0%.
      */
     private function getLevelCommissionPct($level)
     {
+        if ((int) $level !== 2) {
+            return '0%';
+        }
+
         $setting = CommissionSetting::getGlobalRecord();
         if (!$setting) {
             return '0%';
         }
-        $key = 'level_' . (int) $level . '_percent';
-        $pct = (float) ($setting->{$key} ?? 0);
+        $pct = (float) ($setting->level_2_percent ?? 0);
         return (round($pct, 2) == round($pct, 0) ? (int) $pct : round($pct, 2)) . '%';
     }
 

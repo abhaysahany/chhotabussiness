@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Validator;
 class SocialNetworkController extends Controller
 {
     /**
-     * Fetch the currently authenticated user's submitted business group.
+     * Fetch all WhatsApp / business groups submitted by the authenticated user.
      */
     public function getBusinessGroup(Request $request)
     {
@@ -24,7 +24,44 @@ class SocialNetworkController extends Controller
             ], 403);
         }
 
-        $businessGroup = BusinessGroup::where('user_id', $user->id)->first();
+        $businessGroups = BusinessGroup::where('user_id', $user->id)
+            ->orderByDesc('id')
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'business_groups' => $businessGroups,
+            'business_group' => $businessGroups->first(),
+        ]);
+    }
+
+    /**
+     * View a single WhatsApp / business group owned by the authenticated user.
+     */
+    public function showBusinessGroup(Request $request, $id)
+    {
+        $user = auth('sanctum')->user() ?: $request->user();
+        if (!$user instanceof User) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthorized user access.',
+            ], 403);
+        }
+
+        $businessGroup = BusinessGroup::find($id);
+        if (!$businessGroup) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'WhatsApp group not found.',
+            ], 404);
+        }
+
+        if ((int) $businessGroup->user_id !== (int) $user->id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'You do not have permission to view this WhatsApp group.',
+            ], 403);
+        }
 
         return response()->json([
             'status' => 'success',
@@ -33,9 +70,9 @@ class SocialNetworkController extends Controller
     }
 
     /**
-     * Create or update the authenticated user's WhatsApp group submission.
+     * Create a new WhatsApp group or update a specific existing group owned by the authenticated user.
      */
-    public function saveBusinessGroup(Request $request)
+    public function saveBusinessGroup(Request $request, $id = null)
     {
         $user = auth('sanctum')->user() ?: $request->user();
         if (!$user instanceof User) {
@@ -73,25 +110,50 @@ class SocialNetworkController extends Controller
             ], 422);
         }
 
-        $wasExisting = BusinessGroup::where('user_id', $user->id)->exists();
+        $targetId = $id ?? ($request->isMethod('put') ? $request->input('id') : null);
 
-        $businessGroup = BusinessGroup::updateOrCreate(
-            ['user_id' => $user->id],
-            [
+        if ($targetId !== null && $targetId !== '') {
+            $businessGroup = BusinessGroup::find($targetId);
+            if (!$businessGroup) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'WhatsApp group not found.',
+                ], 404);
+            }
+
+            if ((int) $businessGroup->user_id !== (int) $user->id) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'You do not have permission to edit this WhatsApp group.',
+                ], 403);
+            }
+
+            $businessGroup->update([
                 'group_name' => $input['group_name'],
                 'member_count' => (int) $input['member_count'],
-                'status' => 'active',
-            ]
-        );
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'WhatsApp group details updated successfully!',
+                'is_updated' => true,
+                'business_group' => $businessGroup->fresh(),
+            ], 200);
+        }
+
+        $businessGroup = BusinessGroup::create([
+            'user_id' => $user->id,
+            'group_name' => $input['group_name'],
+            'member_count' => (int) $input['member_count'],
+            'status' => 'active',
+        ]);
 
         return response()->json([
             'status' => 'success',
-            'message' => $wasExisting
-                ? 'WhatsApp group details updated successfully!'
-                : 'WhatsApp group submitted successfully!',
-            'is_updated' => $wasExisting,
+            'message' => 'WhatsApp group submitted successfully!',
+            'is_updated' => false,
             'business_group' => $businessGroup,
-        ], $wasExisting ? 200 : 201);
+        ], 201);
     }
 
     /**

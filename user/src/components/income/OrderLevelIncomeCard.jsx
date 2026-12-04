@@ -27,17 +27,11 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
   const paidAmount = Number(record.paid_amount ?? record.paidAmount ?? totalAmount);
   const balanceAmount = Number(record.balance_amount ?? record.balanceAmount ?? 0);
 
-  // Level Badge configuration (40/30/20/10 pool shares)
+  // Level Badge configuration (Level 2 only)
   const getLevelConfig = (lvl) => {
     switch (lvl) {
       case 2:
-        return { label: 'Level 2', share: '40% Pool Share', bg: '#e0e7ff', text: '#4338ca', border: '#c7d2fe' };
-      case 3:
-        return { label: 'Level 3', share: '30% Pool Share', bg: '#ecfdf5', text: '#065f46', border: '#a7f3d0' };
-      case 4:
-        return { label: 'Level 4', share: '20% Pool Share', bg: '#fef3c7', text: '#92400e', border: '#fde68a' };
-      case 5:
-        return { label: 'Level 5', share: '10% Pool Share', bg: '#f3e8ff', text: '#6b21a8', border: '#e9d5ff' };
+        return { label: 'Level 2', share: '40% Level Pool', bg: '#e0e7ff', text: '#4338ca', border: '#c7d2fe' };
       default:
         return { label: `Level ${lvl}`, share: 'Team Tier', bg: '#f1f5f9', text: '#334155', border: '#e2e8f0' };
     }

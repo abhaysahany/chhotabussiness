@@ -495,6 +495,7 @@
 .van-sn-link-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.65rem;
   margin-top: auto;
   padding-top: 0.25rem;
@@ -502,7 +503,7 @@
 
 .van-sn-copy-btn {
   height: 40px;
-  padding: 0 0.9rem;
+  padding: 0 0.85rem;
   border-radius: 12px;
   border: 1.5px solid #cbd5e1;
   background: #f8fafc;
@@ -514,7 +515,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
@@ -531,8 +533,8 @@
 }
 
 .van-sn-visit-anchor {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 124px;
+  min-width: 124px;
   height: 40px;
   padding: 0 1rem;
   border-radius: 12px;
@@ -611,6 +613,145 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
+}
+
+/* Action buttons, secondary cancel button, and Group Details Modal */
+.van-sn-stack-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.van-sn-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.van-sn-cancel-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #94a3b8;
+  color: #0b192c;
+}
+
+.van-sn-tbl-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+}
+
+.van-sn-row-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.van-sn-row-btn--view {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.van-sn-row-btn--view:hover {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.van-sn-row-btn--edit {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.van-sn-row-btn--edit:hover {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.van-sn-row-btn--active {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.van-sn-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(11, 25, 44, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.van-sn-modal {
+  position: relative;
+  width: min(100%, 540px);
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 24px 48px -12px rgba(11, 25, 44, 0.35);
+  overflow: hidden;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.van-sn-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.van-sn-modal-close:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.van-sn-modal-body {
+  padding: 1.35rem 1.5rem;
+  overflow-y: auto;
+}
+
+.van-sn-modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 1023.98px) {
