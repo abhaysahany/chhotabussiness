@@ -213,4 +213,133 @@ class SocialNetworksTest extends TestCase
         $this->assertSame('WhatsApp Channel / Group', $links[1]['title']);
         $this->assertSame('https://chat.whatsapp.com/AdminOfficialChannel', $links[1]['url']);
     }
+
+    public function test_admin_whatsapp_group_routes_reject_unauthenticated_and_non_admin_users()
+    {
+        $user = \App\Models\User::create([
+            'user_code' => 'USR' . rand(100000, 999999),
+            'name' => 'Group Owner Auth Check',
+            'email' => 'groupowner_auth_' . uniqid() . '@example.com',
+            'phone' => '98' . rand(10000000, 99999999),
+            'password' => bcrypt('password123'),
+            'status' => 'active',
+        ]);
+
+        $group = \App\Models\BusinessGroup::create([
+            'user_id' => $user->id,
+            'group_name' => 'Auth Check Group',
+            'member_count' => 25,
+            'status' => 'active',
+        ]);
+
+        // Unauthenticated requests are rejected with 401
+        $this->getJson('/api/admin/whatsapp-groups')->assertStatus(401);
+        $this->putJson("/api/admin/whatsapp-groups/{$group->id}", [
+            'group_name' => 'Hacked Name',
+            'member_count' => 10,
+        ])->assertStatus(401);
+
+        // Non-admin user is forbidden with 403
+        $userToken = $user->createToken('user_token')->plainTextToken;
+        $this->withHeader('Authorization', 'Bearer ' . $userToken)
+            ->getJson('/api/admin/whatsapp-groups')
+            ->assertStatus(403);
+        $this->withHeader('Authorization', 'Bearer ' . $userToken)
+            ->putJson("/api/admin/whatsapp-groups/{$group->id}", [
+                'group_name' => 'Blocked Edit',
+                'member_count' => 20,
+            ])
+            ->assertStatus(403);
+    }
+
+    public function test_admin_can_list_filter_and_edit_whatsapp_groups()
+    {
+        $user = \App\Models\User::create([
+            'user_code' => 'USR' . rand(100000, 999999),
+            'name' => 'Group Owner',
+            'email' => 'groupowner_' . uniqid() . '@example.com',
+            'phone' => '98' . rand(10000000, 99999999),
+            'password' => bcrypt('password123'),
+            'status' => 'active',
+        ]);
+
+        $group = \App\Models\BusinessGroup::create([
+            'user_id' => $user->id,
+            'group_name' => 'Pune Wholesalers',
+            'member_count' => 145,
+            'status' => 'active',
+        ]);
+
+        // Active Admin can list, filter, validate, and edit
+        $admin = \App\Models\Admin::where('status', 'active')->first()
+            ?? \App\Models\Admin::create([
+                'name' => 'QA Admin',
+                'username' => 'qaadmin_' . uniqid(),
+                'email' => 'qaadmin_' . uniqid() . '@example.com',
+                'password' => bcrypt('password123'),
+                'role' => 'superadmin',
+                'status' => 'active',
+            ]);
+        $adminToken = $admin->createToken('admin_whatsapp_test')->plainTextToken;
+
+        $listRes = $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->getJson('/api/admin/whatsapp-groups')
+            ->assertStatus(200)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonStructure([
+                'status',
+                'groups',
+                'stats' => ['total_groups', 'active_groups', 'inactive_groups', 'total_members'],
+            ]);
+
+        $groups = collect($listRes->json('groups'));
+        $found = $groups->firstWhere('id', $group->id);
+        $this->assertNotNull($found);
+        $this->assertSame('Pune Wholesalers', $found['group_name']);
+        $this->assertSame(145, $found['member_count']);
+        $this->assertSame('Group Owner', $found['user']['name']);
+
+        // Search filter matches our newly created group
+        $searchRes = $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->getJson('/api/admin/whatsapp-groups?search=' . urlencode('Pune Wholesalers'))
+            ->assertStatus(200);
+        $this->assertNotNull(collect($searchRes->json('groups'))->firstWhere('id', $group->id));
+
+        // Validation failure returns 422
+        $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->putJson("/api/admin/whatsapp-groups/{$group->id}", [
+                'group_name' => 'A',
+                'member_count' => 0,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['group_name', 'member_count']);
+
+        // Valid Admin update persists to DB
+        $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->putJson("/api/admin/whatsapp-groups/{$group->id}", [
+                'group_name' => 'Pune Wholesalers Updated',
+                'member_count' => 320,
+                'status' => 'inactive',
+            ])
+            ->assertStatus(200)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('group.group_name', 'Pune Wholesalers Updated')
+            ->assertJsonPath('group.member_count', 320)
+            ->assertJsonPath('group.status', 'inactive');
+
+        $this->assertDatabaseHas('business_groups', [
+            'id' => $group->id,
+            'group_name' => 'Pune Wholesalers Updated',
+            'member_count' => 320,
+            'status' => 'inactive',
+        ]);
+
+        // Missing ID returns 404
+        $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->putJson('/api/admin/whatsapp-groups/9999999', [
+                'group_name' => 'Nonexistent',
+                'member_count' => 10,
+            ])
+            ->assertStatus(404);
+    }
 }
