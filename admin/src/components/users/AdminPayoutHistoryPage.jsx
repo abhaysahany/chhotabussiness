@@ -75,7 +75,7 @@ function AdminPayoutHistoryPage() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: '#f0fdf4', color: '#15803d', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, marginBottom: '0.4rem', border: '1px solid #bbf7d0' }}>
             <span>📜</span> Historical Audit Ledger • User Settlements
           </div>
-          <h1 className="page-title" style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>
+          <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a' }}>
             User Payout History
           </h1>
           <p className="page-subtitle" style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b' }}>
@@ -106,7 +106,7 @@ function AdminPayoutHistoryPage() {
       <div className="pro-users-kpi-grid">
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #16a34a' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>TOTAL DISBURSED (NET)</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#16a34a', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#16a34a', marginTop: '0.35rem' }}>
             ₹{totalSettledNet.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -116,7 +116,7 @@ function AdminPayoutHistoryPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #2563eb' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>GROSS SETTLEMENT VALUE</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2563eb', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#2563eb', marginTop: '0.35rem' }}>
             ₹{totalSettledGross.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -126,7 +126,7 @@ function AdminPayoutHistoryPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #7c3aed' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>TDS WITHHELD (SEC 194H)</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#7c3aed', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#7c3aed', marginTop: '0.35rem' }}>
             ₹{totalTdsCollected.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -136,7 +136,7 @@ function AdminPayoutHistoryPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #0891b2' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>TOTAL LEDGER RECORDS</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0891b2', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#0891b2', marginTop: '0.35rem' }}>
             {payouts.length} Entries
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -247,7 +247,7 @@ function AdminPayoutHistoryPage() {
                       <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#dc2626' }}>
                         -₹{Number(p.tdsDeduction).toLocaleString()}
                       </td>
-                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: isCompleted ? '#16a34a' : isRejected ? '#94a3b8' : '#2563eb', fontSize: '0.95rem' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: isCompleted ? '#16a34a' : isRejected ? '#94a3b8' : '#2563eb', fontSize: 'var(--adm-fs-body)' }}>
                         ₹{Number(p.netPayableAmount).toLocaleString()}
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
@@ -337,7 +337,7 @@ function AdminPayoutHistoryPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                   📜 Member Payout Advice Voucher
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -348,7 +348,7 @@ function AdminPayoutHistoryPage() {
               <button
                 type="button"
                 onClick={() => setViewingVoucher(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>

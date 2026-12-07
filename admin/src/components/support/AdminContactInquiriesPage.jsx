@@ -39,19 +39,19 @@ function AdminContactInquiriesPage() {
       <div className="status-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem', marginBottom: '1.5rem' }}>
         <div className="card" style={{ padding: '1.25rem' }}>
           <h4 style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>📞 TOLL-FREE HELPLINE</h4>
-          <div className="metric-value" style={{ fontSize: '1.15rem', color: '#64748b' }}>Not Configured</div>
+          <div className="metric-value" style={{ fontSize: 'var(--adm-fs-stat)', color: '#64748b' }}>Not Configured</div>
           <p className="metric-desc">Configure helpline number in database settings</p>
         </div>
 
         <div className="card" style={{ padding: '1.25rem' }}>
           <h4 style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>✉️ OFFICIAL SUPPORT EMAIL</h4>
-          <div className="metric-value" style={{ fontSize: '1.15rem', color: '#64748b' }}>Not Configured</div>
+          <div className="metric-value" style={{ fontSize: 'var(--adm-fs-stat)', color: '#64748b' }}>Not Configured</div>
           <p className="metric-desc">Uses database support ticket routing</p>
         </div>
 
         <div className="card" style={{ padding: '1.25rem' }}>
           <h4 style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>💬 WHATSAPP DESK</h4>
-          <div className="metric-value" style={{ fontSize: '1.15rem', color: '#64748b' }}>Not Configured</div>
+          <div className="metric-value" style={{ fontSize: 'var(--adm-fs-stat)', color: '#64748b' }}>Not Configured</div>
           <p className="metric-desc">Configure desk number in database settings</p>
         </div>
       </div>

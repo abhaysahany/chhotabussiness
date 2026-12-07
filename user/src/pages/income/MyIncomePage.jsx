@@ -199,7 +199,7 @@ function MyIncomePage({ user, onNavigate }) {
             <Wallet size={26} strokeWidth={2.2} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#FFFFFF' }}>
+            <div style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, letterSpacing: '-0.02em', color: '#FFFFFF' }}>
               {memberName}
             </div>
             <div
@@ -660,7 +660,7 @@ function MyIncomePage({ user, onNavigate }) {
                 <Coins size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
                   Direct Income Ledger Records
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>
@@ -760,7 +760,7 @@ function MyIncomePage({ user, onNavigate }) {
                       >
                         <Coins size={26} />
                       </div>
-                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: '1.05rem' }}>
+                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: 'var(--van-fs-h3)' }}>
                         No Direct Income Records
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: '440px', margin: '0 auto' }}>
@@ -888,7 +888,7 @@ function MyIncomePage({ user, onNavigate }) {
                 <Layers size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
                   Level Income Ledger Records (Level 2)
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>
@@ -989,7 +989,7 @@ function MyIncomePage({ user, onNavigate }) {
                       >
                         <Layers size={26} />
                       </div>
-                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: '1.05rem' }}>
+                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: 'var(--van-fs-h3)' }}>
                         No Level Income Records
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: '440px', margin: '0 auto' }}>

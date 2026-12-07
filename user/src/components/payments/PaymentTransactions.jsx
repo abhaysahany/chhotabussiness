@@ -225,7 +225,7 @@ function PaymentTransactions({ user }) {
       accessor: 'amount',
       align: 'right',
       render: (val) => (
-        <span style={{ fontWeight: 900, color: '#0f172a', fontSize: '0.95rem' }}>
+        <span style={{ fontWeight: 900, color: '#0f172a', fontSize: 'var(--van-fs-tbl-td)' }}>
           {formatINR(val)}
         </span>
       ),
@@ -395,7 +395,7 @@ function PaymentTransactions({ user }) {
             </span>
             <div
               style={{
-                fontSize: '1.85rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#fbbf24',
                 marginTop: '0.15rem',
@@ -756,7 +756,7 @@ function PaymentTransactions({ user }) {
                   <Receipt size={14} />
                   <span>TAX INVOICE RECEIPT</span>
                 </div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                   {selectedInvoice.id}
                 </h3>
               </div>
@@ -769,7 +769,7 @@ function PaymentTransactions({ user }) {
                   borderRadius: '50%',
                   width: '38px',
                   height: '38px',
-                  fontSize: '1.25rem',
+                  fontSize: 'var(--van-fs-h2)',
                   fontWeight: 700,
                   color: '#475569',
                   cursor: 'pointer',
@@ -803,7 +803,7 @@ function PaymentTransactions({ user }) {
                 <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 800 }}>
                   Billing Entity / Issuer
                 </span>
-                <strong style={{ display: 'block', fontSize: '0.95rem', color: '#0f172a', marginTop: '0.2rem' }}>
+                <strong style={{ display: 'block', fontSize: 'var(--van-fs-body)', color: '#0f172a', marginTop: '0.2rem' }}>
                   {selectedInvoice.entityName || 'Vyapar AdNET Business Network'}
                 </strong>
                 <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', marginTop: '0.15rem' }}>
@@ -815,7 +815,7 @@ function PaymentTransactions({ user }) {
                 <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 800 }}>
                   Customer / Member
                 </span>
-                <strong style={{ display: 'block', fontSize: '0.95rem', color: '#0f172a', marginTop: '0.2rem' }}>
+                <strong style={{ display: 'block', fontSize: 'var(--van-fs-body)', color: '#0f172a', marginTop: '0.2rem' }}>
                   {user?.name || 'Verified Member'}
                 </strong>
                 <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block', marginTop: '0.15rem' }}>
@@ -862,7 +862,7 @@ function PaymentTransactions({ user }) {
                   <strong style={{ color: '#0f172a', display: 'block' }}>{selectedInvoice.service}</strong>
                   <span style={{ color: '#64748b', fontSize: '0.78rem' }}>Payment Mode: {selectedInvoice.payMode} • Date: {selectedInvoice.date}</span>
                 </div>
-                <strong style={{ color: '#0f172a', fontSize: '1.05rem' }}>{formatINR(selectedInvoice.amount)}</strong>
+                <strong style={{ color: '#0f172a', fontSize: 'var(--van-fs-stat)' }}>{formatINR(selectedInvoice.amount)}</strong>
               </div>
 
               {/* Total Summary */}

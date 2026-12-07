@@ -492,11 +492,11 @@ function AdminSettingsPage() {
             
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1.25rem' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)', flexShrink: 0 }}>
                 🎨
               </div>
               <div style={{ minWidth: 0, flex: '1 1 220px' }}>
-                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Global Company Branding Management</h2>
+                <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>Global Company Branding Management</h2>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>
                   Centrally control the official Company Logo, Favicon, and Name. Updates immediately synchronize across the User Panel, Admin Panel, Entity Panel, and Public Frontend.
                 </p>
@@ -539,8 +539,8 @@ function AdminSettingsPage() {
                   required
                   style={{
                     width: '100%',
-                    padding: '0.75rem 1rem',
-                    fontSize: '1rem',
+                    padding: '0.6rem 0.9rem',
+                    fontSize: 'var(--adm-fs-input)',
                     fontWeight: 600,
                     borderRadius: '10px',
                     border: '1.5px solid #cbd5e1',
@@ -778,7 +778,7 @@ function AdminSettingsPage() {
                     />
                   ) : (
                     <div>
-                      <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '1.15rem', fontWeight: 900, color: '#0F4C81' }}>
+                      <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'var(--adm-fs-h3)', fontWeight: 900, color: '#0F4C81' }}>
                         {appNameInput.trim() || 'Vyapar AdNET'}
                       </div>
                       <span style={{ fontSize: '0.68rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
@@ -858,9 +858,9 @@ function AdminSettingsPage() {
             {/* 1. YouTube */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#ef4444' }}>▶️</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#ef4444' }}>▶️</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>YouTube Channel & Video Embed</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>YouTube Channel & Video Embed</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Displayed on User Portal Social Platforms page</span>
                 </div>
               </div>
@@ -910,9 +910,9 @@ function AdminSettingsPage() {
             {/* 2. Instagram */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#e1306c' }}>📸</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#e1306c' }}>📸</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Instagram Profile</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Instagram Profile</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Daily reels and story broadcast link</span>
                 </div>
               </div>
@@ -953,9 +953,9 @@ function AdminSettingsPage() {
             {/* 3. WhatsApp Channel */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#22c55e' }}>💬</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#22c55e' }}>💬</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>WhatsApp Official Alerts Channel</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>WhatsApp Official Alerts Channel</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Instant broadcast alerts and payout notices</span>
                 </div>
               </div>
@@ -996,9 +996,9 @@ function AdminSettingsPage() {
             {/* 4. Telegram Channel */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#0284c7' }}>✈️</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#0284c7' }}>✈️</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Telegram Channel</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Telegram Channel</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>PDF resources, zoom links, and materials</span>
                 </div>
               </div>
@@ -1039,9 +1039,9 @@ function AdminSettingsPage() {
             {/* 5. LinkedIn */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#0a66c2' }}>💼</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#0a66c2' }}>💼</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>LinkedIn Page</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>LinkedIn Page</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>B2B announcements and partnerships</span>
                 </div>
               </div>
@@ -1082,9 +1082,9 @@ function AdminSettingsPage() {
             {/* 6. Facebook */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#1877f2' }}>👥</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#1877f2' }}>👥</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Facebook Community</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Facebook Community</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Community group and official page</span>
                 </div>
               </div>
@@ -1153,9 +1153,9 @@ function AdminSettingsPage() {
               {/* 1. Business Points (BP) Valuation */}
               <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '1.5rem' }}>💎</span>
+                  <span style={{ fontSize: 'var(--adm-fs-h2)' }}>💎</span>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                       1. Business Points (BP) Valuation & Depth
                     </h3>
                     <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -1194,9 +1194,9 @@ function AdminSettingsPage() {
               {/* 2. Platform Fee Percentage Allocations */}
               <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '1.5rem' }}>📊</span>
+                  <span style={{ fontSize: 'var(--adm-fs-h2)' }}>📊</span>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                       2. Default Platform Fee Allocations (Pool = 100%)
                     </h3>
                     <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -1262,7 +1262,7 @@ function AdminSettingsPage() {
 
             {/* Right Column: Live Simulation */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-              <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: '0 0 1rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                 🧮 Live Breakdown (₹1,000 Admin Fee)
               </h3>
 

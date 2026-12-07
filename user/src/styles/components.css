@@ -29,7 +29,7 @@
 }
 
 .van-card-title {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-h3);
   font-weight: 700;
   color: var(--van-text-primary);
   margin: 0;
@@ -195,7 +195,7 @@
 }
 
 .van-stat-value {
-  font-size: 1.55rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 800;
   color: var(--van-text-primary);
   font-variant-numeric: tabular-nums;
@@ -292,7 +292,7 @@
 }
 
 .van-modal-title {
-  font-size: 1.05rem;
+  font-size: var(--van-fs-h2);
   font-weight: 700;
   color: var(--van-text-primary);
 }
@@ -384,7 +384,7 @@
   background: none;
   border: none;
   color: #94a3b8;
-  font-size: 1.75rem;
+  font-size: var(--van-fs-h2);
   cursor: pointer;
   line-height: 1;
   width: 36px;
@@ -637,11 +637,11 @@
 .van-kyc-input-box {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.92rem 1.15rem;
+  padding: 0.72rem 1rem;
   border-radius: 12px;
   border: 1.5px solid #CBD5E1;
   background: #F8FAFC;
-  font-size: 1.05rem;
+  font-size: var(--van-fs-input);
   font-weight: 800;
   font-family: monospace;
   letter-spacing: 2px;
@@ -733,10 +733,10 @@
 }
 
 .van-stat-card-title {
-  font-size: 0.76rem;
+  font-size: var(--van-fs-xs);
   font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -744,7 +744,7 @@
 }
 
 .van-stat-card-value {
-  font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+  font-size: var(--van-fs-kpi);
   font-weight: 800;
   color: #0F172A;
   letter-spacing: -0.02em;
@@ -1271,7 +1271,7 @@
   border-radius: 8px;
   padding: 0.45rem 0.95rem;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: var(--van-fs-btn);
   color: var(--van-brand-navy);
   display: inline-flex;
   align-items: center;
@@ -1370,7 +1370,7 @@
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  font-size: 1.55rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 900;
   overflow: hidden;
   box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
@@ -1427,7 +1427,7 @@
 .van-btn-action-3d {
   height: 36px;
   padding: 0 0.95rem;
-  font-size: 0.79rem;
+  font-size: var(--van-fs-btn);
   font-weight: 700;
   border-radius: 9px;
   display: inline-flex;
@@ -1789,7 +1789,7 @@
 }
 
 .van-chart-heading {
-  font-size: 0.98rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: var(--van-brand-navy);
   margin: 0;
@@ -2260,7 +2260,7 @@
 }
 
 .van-catalog-hero-title {
-  font-size: 1.75rem;
+  font-size: var(--van-fs-hero);
   font-weight: 800;
   color: #FFFFFF;
   margin: 0 0 0.35rem 0;
@@ -2306,7 +2306,7 @@
 }
 
 .van-catalog-stat-chip-val {
-  font-size: 1.3rem;
+  font-size: var(--van-fs-stat);
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.2;
@@ -2629,7 +2629,7 @@
 }
 
 .van-product-title {
-  font-size: 1.05rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0F172A;
   line-height: 1.35;
@@ -2682,7 +2682,7 @@
 }
 
 .van-product-price-amount {
-  font-size: 1.35rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 900;
   color: #0F172A;
   letter-spacing: -0.02em;
@@ -2825,7 +2825,7 @@
   border: none;
   border-bottom: 2.5px solid #1E40AF;
   border-radius: 12px;
-  font-size: 0.84rem;
+  font-size: var(--van-fs-btn);
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -2926,7 +2926,7 @@
     line-height: 1.5;
   }
   .van-catalog-stat-chip-val {
-    font-size: 1.05rem;
+    font-size: var(--van-fs-stat);
   }
   .van-catalog-stat-chip-lbl {
     font-size: 0.65rem;
@@ -3207,7 +3207,7 @@
 
 .van-social-card-title {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: var(--van-fs-h2);
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.3;
@@ -3556,9 +3556,9 @@
 
 .van-dir-search-input {
   width: 100%;
-  height: 46px;
+  height: 44px;
   padding: 0 2.6rem 0 3.35rem;
-  font-size: 0.88rem;
+  font-size: var(--van-fs-input);
   font-weight: 600;
   color: #0F172A;
   background: #F8FAFC;
@@ -3789,7 +3789,7 @@
 
 @media (max-width: 540px) {
   .van-dir-search-input {
-    font-size: 0.82rem;
+    font-size: var(--van-fs-input);
     padding: 0 2.4rem 0 3.15rem;
   }
   .van-dir-filter-capsule {
@@ -4043,7 +4043,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.6rem;
+  font-size: var(--van-fs-emoji);
   font-weight: 900;
   color: #FFFFFF;
   background: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 45%, #0B192C 100%);
@@ -4105,7 +4105,7 @@
 }
 
 .van-profile-fullname {
-  font-size: 1.75rem;
+  font-size: var(--van-fs-hero);
   font-weight: 850;
   color: #0F172A;
   margin: 0;
@@ -4231,7 +4231,7 @@
 }
 
 .van-cred-card-val {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-body);
   font-weight: 850;
   color: #0F172A;
   letter-spacing: 0.01em;
@@ -4533,7 +4533,7 @@
 }
 
 .van-profile-kpi-val {
-  font-size: 1.75rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 850;
   color: #0F172A;
   letter-spacing: -0.02em;
@@ -4611,7 +4611,7 @@
 }
 
 .van-profile-card-h3 {
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0F172A;
   margin: 0;
@@ -5015,7 +5015,7 @@
 
 .van-callout-heading {
   margin: 0 !important;
-  font-size: 1.08rem !important;
+  font-size: var(--van-fs-h3) !important;
   font-weight: 800 !important;
   color: #FFFFFF !important;
   letter-spacing: -0.01em !important;
@@ -5159,7 +5159,7 @@
 
 .van-security-hero-h1 {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: var(--van-fs-hero);
   font-weight: 850;
   color: #FFFFFF;
   letter-spacing: -0.02em;
@@ -5204,7 +5204,7 @@
 }
 
 .van-security-stat-val {
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #FFFFFF;
   display: flex;
@@ -5273,7 +5273,7 @@
 }
 
 .van-security-card-h2 {
-  font-size: 1.05rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0F172A;
   margin: 0;
@@ -5322,8 +5322,8 @@
 
 .van-sec-input {
   width: 100%;
-  padding: 0.75rem 2.85rem 0.75rem 2.65rem;
-  font-size: 0.9rem;
+  padding: 0.68rem 2.75rem 0.68rem 2.55rem;
+  font-size: var(--van-fs-input);
   font-weight: 600;
   color: #0F172A;
   background: #F8FAFC;
@@ -5435,7 +5435,7 @@
   gap: 0.55rem;
   background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
   color: #FFFFFF;
-  font-size: 0.95rem;
+  font-size: var(--van-fs-btn);
   font-weight: 750;
   padding: 0.85rem 1.5rem;
   border-radius: 12px;
@@ -5926,7 +5926,7 @@
 
 .van-notify-hero-h1 {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: var(--van-fs-hero);
   font-weight: 850;
   color: #FFFFFF;
   letter-spacing: -0.02em;
@@ -6225,7 +6225,7 @@
 
 .van-notify-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0F172A;
   letter-spacing: -0.01em;
@@ -6319,7 +6319,7 @@
 
 .van-notify-empty-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--van-fs-h2);
   font-weight: 850;
   color: #0F172A;
   letter-spacing: -0.01em;
@@ -6435,7 +6435,7 @@
 
 .van-support-hero-h1 {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: var(--van-fs-hero);
   font-weight: 850;
   color: #FFFFFF;
   letter-spacing: -0.02em;
@@ -6517,12 +6517,12 @@
 }
 
 .van-support-select {
-  padding: 0.65rem 1rem;
+  padding: 0.58rem 0.9rem;
   border-radius: 12px;
   border: 1.5px solid #E2E8F0;
   background: #F8FAFC;
   color: #1E293B;
-  font-size: 0.84rem;
+  font-size: var(--van-fs-input);
   font-weight: 700;
   outline: none;
   cursor: pointer;
@@ -6798,7 +6798,7 @@
 
 .van-kb-hero-h1 {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: var(--van-fs-hero);
   font-weight: 850;
   color: #FFFFFF;
   letter-spacing: -0.02em;
@@ -6847,7 +6847,7 @@
 
 .van-kb-spotlight-title {
   margin: 0 0 0.4rem 0;
-  font-size: 1.65rem;
+  font-size: var(--van-fs-hero);
   font-weight: 850;
   color: #FFFFFF;
   letter-spacing: -0.015em;
@@ -6874,9 +6874,9 @@
 
 .van-kb-search-input {
   width: 100%;
-  padding: 0.85rem 2.85rem 0.85rem 2.85rem;
+  padding: 0.72rem 2.6rem 0.72rem 2.6rem;
   border-radius: 9999px;
-  font-size: 0.95rem;
+  font-size: var(--van-fs-input);
   font-weight: 600;
   color: #0F172A;
   background: #FFFFFF;
@@ -7235,7 +7235,7 @@
   }
 
   .van-catalog-hero-title {
-    font-size: clamp(1.3rem, 5vw, 1.75rem);
+    font-size: var(--van-fs-hero);
   }
 
   .van-profile-hero-body {
@@ -7243,7 +7243,7 @@
   }
 
   .van-profile-fullname {
-    font-size: 1.35rem;
+    font-size: var(--van-fs-hero);
   }
 
   .van-kb-answer-box {
@@ -7278,9 +7278,9 @@
   }
 
   .van-kyc-input-box {
-    font-size: 0.92rem;
+    font-size: var(--van-fs-input);
     letter-spacing: 1px;
-    padding: 0.78rem 0.85rem;
+    padding: 0.65rem 0.8rem;
   }
 
   .van-kyc-dropzone {

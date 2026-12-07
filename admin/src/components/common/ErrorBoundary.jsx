@@ -60,7 +60,7 @@ export default class ErrorBoundary extends React.Component {
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.75rem',
+                fontSize: 'var(--adm-fs-emoji)',
                 marginBottom: '1.25rem',
               }}
             >
@@ -69,7 +69,7 @@ export default class ErrorBoundary extends React.Component {
 
             <h1
               style={{
-                fontSize: '1.45rem',
+                fontSize: 'var(--adm-fs-hero)',
                 fontWeight: 800,
                 color: '#ffffff',
                 margin: '0 0 0.5rem 0',

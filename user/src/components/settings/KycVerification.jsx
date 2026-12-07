@@ -747,7 +747,7 @@ function KycVerification({ user, onNavigate }) {
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.25rem' }}>
-                <strong style={{ color: '#92400e', fontSize: '1.1rem', fontWeight: 800 }}>
+                <strong style={{ color: '#92400e', fontSize: 'var(--van-fs-h3)', fontWeight: 800 }}>
                   KYC Verification Under Review
                 </strong>
                 <span style={{ background: '#f59e0b', color: '#ffffff', fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.55rem', borderRadius: '12px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
@@ -821,7 +821,7 @@ function KycVerification({ user, onNavigate }) {
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.25rem' }}>
-                <strong style={{ color: '#15803d', fontSize: '1.1rem', fontWeight: 800 }}>
+                <strong style={{ color: '#15803d', fontSize: 'var(--van-fs-h3)', fontWeight: 800 }}>
                   KYC Verification Approved & Active
                 </strong>
                 <span style={{ background: '#16a34a', color: '#ffffff', fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.55rem', borderRadius: '12px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
@@ -896,7 +896,7 @@ function KycVerification({ user, onNavigate }) {
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.25rem' }}>
-                <strong style={{ color: '#9f1239', fontSize: '1.1rem', fontWeight: 800 }}>
+                <strong style={{ color: '#9f1239', fontSize: 'var(--van-fs-h3)', fontWeight: 800 }}>
                   KYC Verification Rejected
                 </strong>
                 <span style={{ background: '#e11d48', color: '#ffffff', fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.55rem', borderRadius: '12px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
@@ -964,7 +964,7 @@ function KycVerification({ user, onNavigate }) {
                   {isVerified ? <CheckCircle2 size={20} strokeWidth={2.4} /> : isPending ? <Clock size={20} strokeWidth={2.4} /> : <AlertTriangle size={20} strokeWidth={2.4} />}
                 </div>
               </div>
-              <div className="van-stat-card-value" style={{ color: isVerified ? '#059669' : isPending ? '#B45309' : '#BE123C', fontSize: '1.45rem' }}>
+              <div className="van-stat-card-value" style={{ color: isVerified ? '#059669' : isPending ? '#B45309' : '#BE123C', fontSize: 'var(--van-fs-kpi)' }}>
                 <span>{isVerified ? 'Approved' : isPending ? 'In Review' : 'Rejected'}</span>
               </div>
             </div>
@@ -997,7 +997,7 @@ function KycVerification({ user, onNavigate }) {
                   <FileText size={20} strokeWidth={2.4} />
                 </div>
               </div>
-              <div className="van-stat-card-value" style={{ color: '#1D4ED8', fontFamily: 'monospace', fontSize: '1.25rem' }}>
+              <div className="van-stat-card-value" style={{ color: '#1D4ED8', fontFamily: 'monospace', fontSize: 'var(--van-fs-stat)' }}>
                 <span>{currentUser?.pan_number || 'N/A'}</span>
               </div>
             </div>
@@ -1023,7 +1023,7 @@ function KycVerification({ user, onNavigate }) {
                   <CreditCard size={20} strokeWidth={2.4} />
                 </div>
               </div>
-              <div className="van-stat-card-value" style={{ color: '#0369A1', fontFamily: 'monospace', fontSize: '1.2rem' }}>
+              <div className="van-stat-card-value" style={{ color: '#0369A1', fontFamily: 'monospace', fontSize: 'var(--van-fs-stat)' }}>
                 <span>{formatAadhaarDisplay(currentUser?.aadhaar_number)}</span>
               </div>
             </div>
@@ -1049,7 +1049,7 @@ function KycVerification({ user, onNavigate }) {
                   {isVerified ? <Unlock size={20} strokeWidth={2.4} /> : <Lock size={20} strokeWidth={2.4} />}
                 </div>
               </div>
-              <div className="van-stat-card-value" style={{ color: isVerified ? '#059669' : '#6D28D9', fontSize: '1.35rem' }}>
+              <div className="van-stat-card-value" style={{ color: isVerified ? '#059669' : '#6D28D9', fontSize: 'var(--van-fs-kpi)' }}>
                 <span>{isVerified ? 'Unlocked' : 'Locked'}</span>
               </div>
             </div>
@@ -1094,7 +1094,7 @@ function KycVerification({ user, onNavigate }) {
                     <span className="van-profile-field-lbl">Registered Full Name</span>
                     <span className="van-card-badge-pill blue" style={{ fontSize: '0.64rem', padding: '0.1rem 0.45rem', whiteSpace: 'nowrap' }}>Primary Beneficiary</span>
                   </div>
-                  <strong style={{ color: '#0F172A', fontSize: '0.98rem', fontWeight: 800, wordBreak: 'break-word' }}>
+                  <strong style={{ color: '#0F172A', fontSize: 'var(--van-fs-body)', fontWeight: 800, wordBreak: 'break-word' }}>
                     {currentUser?.name || user?.name || 'Member'}
                   </strong>
                 </div>
@@ -1104,7 +1104,7 @@ function KycVerification({ user, onNavigate }) {
                     <span className="van-profile-field-lbl">PAN Card Number (Income Tax)</span>
                     <span className="van-card-badge-pill teal" style={{ fontSize: '0.64rem', padding: '0.1rem 0.45rem', whiteSpace: 'nowrap' }}>TDS 5% Active</span>
                   </div>
-                  <span style={{ color: '#1D4ED8', fontFamily: 'monospace', fontWeight: 850, fontSize: '1.05rem', letterSpacing: '0.04em' }}>
+                  <span style={{ color: '#1D4ED8', fontFamily: 'monospace', fontWeight: 850, fontSize: 'var(--van-fs-body)', letterSpacing: '0.04em' }}>
                     {currentUser?.pan_number || 'N/A'}
                   </span>
                 </div>
@@ -1114,7 +1114,7 @@ function KycVerification({ user, onNavigate }) {
                     <span className="van-profile-field-lbl">12-Digit Aadhaar Identification</span>
                     <span className="van-card-badge-pill purple" style={{ fontSize: '0.64rem', padding: '0.1rem 0.45rem', whiteSpace: 'nowrap' }}>UIDAI Masked</span>
                   </div>
-                  <span style={{ color: '#0369A1', fontFamily: 'monospace', fontWeight: 850, fontSize: '1.02rem', letterSpacing: '0.05em' }}>
+                  <span style={{ color: '#0369A1', fontFamily: 'monospace', fontWeight: 850, fontSize: 'var(--van-fs-body)', letterSpacing: '0.05em' }}>
                     {formatAadhaarDisplay(currentUser?.aadhaar_number)}
                   </span>
                 </div>
@@ -1314,7 +1314,7 @@ function KycVerification({ user, onNavigate }) {
                   <FileCheck size={24} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+                  <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em', lineHeight: 1.25 }}>
                     {isEditing ? 'Resubmit / Edit KYC Identification' : 'Submit KYC Identification'}
                   </h2>
                   <span style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.2rem', display: 'block', lineHeight: 1.4 }}>
@@ -1365,7 +1365,7 @@ function KycVerification({ user, onNavigate }) {
                   <div style={{ fontSize: '0.72rem', color: '#1e40af', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Registered Profile Name
                   </div>
-                  <strong style={{ color: '#0f172a', fontSize: '1.05rem', letterSpacing: '-0.01em', display: 'block', marginTop: '0.15rem', wordBreak: 'break-word', lineHeight: 1.3 }}>
+                  <strong style={{ color: '#0f172a', fontSize: 'var(--van-fs-body)', letterSpacing: '-0.01em', display: 'block', marginTop: '0.15rem', wordBreak: 'break-word', lineHeight: 1.3 }}>
                     {currentUser?.name || user?.name || 'Member'}
                   </strong>
                   <div style={{ fontSize: '0.74rem', color: '#b45309', marginTop: '0.25rem', fontWeight: 600, lineHeight: 1.4 }}>
@@ -1753,7 +1753,7 @@ function KycVerification({ user, onNavigate }) {
                   <Zap size={22} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <h3 style={{ fontSize: '1.18rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+                  <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
                     KYC Verification Lifecycle
                   </h3>
                   <span style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem', display: 'block' }}>
@@ -1832,7 +1832,7 @@ function KycVerification({ user, onNavigate }) {
                   <ShieldCheck size={20} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <h4 style={{ fontSize: '1.08rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
+                  <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
                     Verification Checklist
                   </h4>
                   <span style={{ fontSize: '0.76rem', color: '#64748b' }}>Ensure instant one-pass admin approval</span>
@@ -1900,13 +1900,13 @@ function KycVerification({ user, onNavigate }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ textAlign: 'left' }}>
-                <h4 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{modalImage.title}</h4>
+                <h4 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a' }}>{modalImage.title}</h4>
                 <span style={{ fontSize: '0.74rem', color: '#64748b' }}>High-Resolution Document Proof Scan</span>
               </div>
               <button
                 type="button"
                 onClick={() => setModalImage(null)}
-                style={{ background: '#f1f5f9', border: 'none', width: '32px', height: '32px', borderRadius: '50%', fontSize: '1.1rem', color: '#64748b', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ background: '#f1f5f9', border: 'none', width: '32px', height: '32px', borderRadius: '50%', fontSize: 'var(--van-fs-h3)', color: '#64748b', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 ✕
               </button>

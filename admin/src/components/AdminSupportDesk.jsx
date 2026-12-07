@@ -250,7 +250,7 @@ function AdminSupportDesk({ currentAdmin }) {
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3569a7' }}>
                     {selectedTicket.ticket_code || selectedTicket.id} • {selectedTicket.category || 'General'}
                   </div>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
+                  <h3 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                     {selectedTicket.subject}
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>

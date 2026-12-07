@@ -279,7 +279,7 @@ function AvailableRewards({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.9rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#fbbf24',
                 marginTop: '0.2rem',
@@ -455,7 +455,7 @@ function AvailableRewards({ user, onNavigate }) {
             <div
               className="van-stat-card-value"
               style={{
-                fontSize: '1.2rem',
+                fontSize: 'var(--van-fs-stat)',
                 lineHeight: '1.3',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -618,7 +618,7 @@ function AvailableRewards({ user, onNavigate }) {
           >
             <RotateCcw size={28} color="#2563EB" className="spin-anim" />
           </div>
-          <h3 style={{ margin: '0 0 0.4rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.25rem' }}>
+          <h3 style={{ margin: '0 0 0.4rem 0', color: '#0f172a', fontWeight: 800, fontSize: 'var(--van-fs-h2)' }}>
             Loading Milestone Rewards...
           </h3>
           <p style={{ margin: 0, fontSize: '0.875rem' }}>Fetching live catalog specifications and diamond calculations from database.</p>
@@ -649,7 +649,7 @@ function AvailableRewards({ user, onNavigate }) {
           >
             <Package size={32} color="#64748B" />
           </div>
-          <h3 style={{ margin: '0 0 0.4rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.25rem' }}>
+          <h3 style={{ margin: '0 0 0.4rem 0', color: '#0f172a', fontWeight: 800, fontSize: 'var(--van-fs-h2)' }}>
             No Matching Rewards Found
           </h3>
           <p style={{ margin: '0 auto 1.5rem auto', fontSize: '0.875rem', maxWidth: '440px', lineHeight: 1.5 }}>
@@ -804,7 +804,7 @@ function AvailableRewards({ user, onNavigate }) {
                       {/* Reward Title */}
                       <h3
                         style={{
-                          fontSize: '1.08rem',
+                          fontSize: 'var(--van-fs-h3)',
                           fontWeight: 800,
                           color: '#0f172a',
                           margin: '0 0 0.5rem 0',

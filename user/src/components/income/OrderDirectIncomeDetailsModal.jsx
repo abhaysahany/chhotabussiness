@@ -228,7 +228,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                 <span>{statusBadge.label}</span>
               </span>
             </div>
-            <h2 style={{ margin: '0.4rem 0 0 0', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+            <h2 style={{ margin: '0.4rem 0 0 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
               {itemName}
             </h2>
             <div
@@ -305,7 +305,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
               }}
             >
               <AlertCircle size={28} style={{ margin: '0 auto 0.5rem auto' }} />
-              <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Failed to Load Order Details</div>
+              <div style={{ fontWeight: 700, fontSize: 'var(--van-fs-body)' }}>Failed to Load Order Details</div>
               <p style={{ margin: '0.35rem 0 0.85rem 0', fontSize: '0.85rem' }}>{error}</p>
               <button
                 type="button"
@@ -368,19 +368,19 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                   <div className="van-modal-split-grid" style={{ gap: '0.75rem' }}>
                     <div>
                       <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Total Project Value</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                         {formatINR(orderGross)}
                       </div>
                     </div>
                     <div>
                       <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Admin Cut Rate</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                         {adminCommissionRate}%
                       </div>
                     </div>
                     <div>
                       <div style={{ fontSize: '0.72rem', color: '#166534' }}>Cash Received</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#15803d' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#15803d' }}>
                         {formatINR(advanceReceived)}
                       </div>
                     </div>
@@ -388,7 +388,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                       <div style={{ fontSize: '0.72rem', color: balanceDue > 0 ? '#b45309' : '#64748b' }}>
                         Remaining Balance
                       </div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: balanceDue > 0 ? '#a16207' : '#64748b' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: balanceDue > 0 ? '#a16207' : '#64748b' }}>
                         {formatINR(balanceDue)}
                       </div>
                     </div>
@@ -429,13 +429,13 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                   <div className="van-modal-split-grid" style={{ gap: '0.75rem' }}>
                     <div>
                       <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Expected Direct Income</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                         {formatINR(expectedDirect)}
                       </div>
                     </div>
                     <div>
                       <div style={{ fontSize: '0.72rem', color: '#166534', fontWeight: 700 }}>Total Received</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#15803d' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#15803d' }}>
                         {formatINR(receivedDirect)}
                       </div>
                     </div>
@@ -443,7 +443,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                       <div style={{ fontSize: '0.72rem', color: pendingDirect > 0 ? '#b45309' : '#64748b' }}>
                         Pending Direct
                       </div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: pendingDirect > 0 ? '#a16207' : '#64748b' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: pendingDirect > 0 ? '#a16207' : '#64748b' }}>
                         {formatINR(pendingDirect)}
                       </div>
                     </div>
@@ -451,7 +451,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                       <div style={{ fontSize: '0.72rem', color: dumpDirect > 0 ? '#7c3aed' : '#64748b' }}>
                         Approved Dump
                       </div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: dumpDirect > 0 ? '#7c3aed' : '#64748b' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: dumpDirect > 0 ? '#7c3aed' : '#64748b' }}>
                         {formatINR(dumpDirect)}
                       </div>
                     </div>
@@ -523,7 +523,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                       {distributions.length === 0 ? (
                         <tr>
                           <td colSpan="9" style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
-                            <div style={{ fontSize: '1.5rem', marginBottom: '0.35rem' }}>⏳</div>
+                            <div style={{ fontSize: 'var(--van-fs-emoji)', marginBottom: '0.35rem' }}>⏳</div>
                             <div style={{ fontWeight: 700, color: '#0f172a' }}>No Installment Distributions Yet</div>
                             <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>
                               When an installment is recorded and allocated by Admin, individual distribution entries will appear here.

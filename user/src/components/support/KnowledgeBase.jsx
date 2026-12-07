@@ -225,7 +225,7 @@ function KnowledgeBase({ onNavigate }) {
               <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                 <LifeBuoy size={28} strokeWidth={2.2} />
               </div>
-              <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>No Matching Articles</h3>
+              <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A' }}>No Matching Articles</h3>
               <p style={{ margin: '0 0 1rem 0', fontSize: '0.85rem', color: '#64748B' }}>
                 We couldn't find any article matching "{searchQuery}". You can raise a direct inquiry to our 24/7 support desk.
               </p>
@@ -288,7 +288,7 @@ function KnowledgeBase({ onNavigate }) {
             <Headphones size={24} strokeWidth={2.3} />
           </div>
           <div>
-            <h4 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800, color: '#FFFFFF' }}>
+            <h4 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#FFFFFF' }}>
               Still have questions or need personalized account assistance?
             </h4>
             <p style={{ margin: '0.3rem 0 0 0', fontSize: '0.86rem', color: '#93C5FD', lineHeight: 1.45 }}>

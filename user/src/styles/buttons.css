@@ -89,20 +89,20 @@
 /* Button Sizes */
 .van-btn-sm {
   height: 32px;
-  padding: 0 0.75rem;
-  font-size: 0.775rem;
+  padding: 0 0.7rem;
+  font-size: var(--van-fs-xs);
 }
 
 .van-btn-md {
-  height: 40px;
-  padding: 0 1.05rem;
-  font-size: 0.85rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  font-size: var(--van-fs-btn);
 }
 
 .van-btn-lg {
-  height: 46px;
-  padding: 0 1.35rem;
-  font-size: 0.925rem;
+  height: 42px;
+  padding: 0 1.2rem;
+  font-size: var(--van-fs-btn-lg);
 }
 
 .van-btn-block {

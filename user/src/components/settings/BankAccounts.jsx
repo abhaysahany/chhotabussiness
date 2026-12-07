@@ -608,7 +608,7 @@ function BankAccounts({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.9rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#38bdf8',
                 marginTop: '0.15rem',
@@ -620,7 +620,7 @@ function BankAccounts({ user, onNavigate }) {
               }}
             >
               <span>{bankAccounts.length + upiAccounts.length}</span>
-              <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#93c5fd' }}>Active</span>
+              <span style={{ fontSize: 'var(--van-fs-body)', fontWeight: 700, color: '#93c5fd' }}>Active</span>
             </div>
             <span style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '0.15rem', display: 'block' }}>
               {bankAccounts.length} Banks • {upiAccounts.length} UPI VPAs
@@ -752,7 +752,7 @@ function BankAccounts({ user, onNavigate }) {
             {/* Heading */}
             <h2
               style={{
-                fontSize: '1.75rem',
+                fontSize: 'var(--van-fs-hero)',
                 fontWeight: 900,
                 color: '#0f172a',
                 letterSpacing: '-0.02em',
@@ -766,7 +766,7 @@ function BankAccounts({ user, onNavigate }) {
             <p
               style={{
                 color: '#64748b',
-                fontSize: '0.98rem',
+                fontSize: 'var(--van-fs-body)',
                 lineHeight: 1.65,
                 maxWidth: '680px',
                 margin: '0 auto 2rem auto',
@@ -915,7 +915,7 @@ function BankAccounts({ user, onNavigate }) {
                 padding: '0.9rem 2.25rem',
                 borderRadius: '14px',
                 fontWeight: 800,
-                fontSize: '0.98rem',
+                fontSize: 'var(--van-fs-btn)',
                 cursor: 'pointer',
                 boxShadow: isPendingKyc
                   ? '0 10px 25px -4px rgba(245, 158, 11, 0.45)'
@@ -1043,7 +1043,7 @@ function BankAccounts({ user, onNavigate }) {
                     <ShieldCheck size={20} strokeWidth={2.4} />
                   </div>
                 </div>
-                <div className="van-stat-card-value" style={{ color: '#6D28D9', fontSize: '1.35rem' }}>
+                <div className="van-stat-card-value" style={{ color: '#6D28D9', fontSize: 'var(--van-fs-stat)' }}>
                   <span>Email OTP</span>
                 </div>
               </div>
@@ -1069,7 +1069,7 @@ function BankAccounts({ user, onNavigate }) {
                     <CheckCircle2 size={20} strokeWidth={2.4} />
                   </div>
                 </div>
-                <div className="van-stat-card-value" style={{ color: '#047857', fontSize: '1.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={registeredHolderName}>
+                <div className="van-stat-card-value" style={{ color: '#047857', fontSize: 'var(--van-fs-stat)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={registeredHolderName}>
                   <span>{registeredHolderName}</span>
                 </div>
               </div>
@@ -1089,7 +1089,7 @@ function BankAccounts({ user, onNavigate }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                  <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                  <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                     Registered Bank Accounts
                   </h2>
                   <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.15rem 0.6rem', borderRadius: '9999px', fontSize: '0.74rem', fontWeight: 800 }}>
@@ -1151,7 +1151,7 @@ function BankAccounts({ user, onNavigate }) {
                 >
                   <Building2 size={28} />
                 </div>
-                <h4 style={{ margin: '0 0 0.4rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                <h4 style={{ margin: '0 0 0.4rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                   No Bank Accounts Registered
                 </h4>
                 <p style={{ margin: '0 0 1.25rem 0', color: '#64748b', fontSize: '0.875rem', maxWidth: '440px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -1220,7 +1220,7 @@ function BankAccounts({ user, onNavigate }) {
                             <Building2 size={22} strokeWidth={2.2} />
                           </div>
                           <div>
-                            <strong style={{ fontSize: '1.05rem', color: '#0f172a', display: 'block', fontWeight: 800 }}>
+                            <strong style={{ fontSize: 'var(--van-fs-h3)', color: '#0f172a', display: 'block', fontWeight: 800 }}>
                               {b.bank_name}
                             </strong>
                             <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>
@@ -1362,7 +1362,7 @@ function BankAccounts({ user, onNavigate }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                  <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                  <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                     Registered UPI IDs & QR Codes
                   </h2>
                   <span style={{ background: '#f0f9ff', color: '#0369a1', border: '1px solid #bae6fd', padding: '0.15rem 0.6rem', borderRadius: '9999px', fontSize: '0.74rem', fontWeight: 800 }}>
@@ -1424,7 +1424,7 @@ function BankAccounts({ user, onNavigate }) {
                 >
                   <QrCode size={28} />
                 </div>
-                <h4 style={{ margin: '0 0 0.4rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                <h4 style={{ margin: '0 0 0.4rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                   No UPI IDs Registered
                 </h4>
                 <p style={{ margin: '0 0 1.25rem 0', color: '#64748b', fontSize: '0.875rem', maxWidth: '440px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -1492,7 +1492,7 @@ function BankAccounts({ user, onNavigate }) {
                             <QrCode size={22} strokeWidth={2.2} />
                           </div>
                           <div>
-                            <strong style={{ fontSize: '0.98rem', color: '#0284c7', display: 'block', fontFamily: 'monospace', fontWeight: 800 }}>
+                            <strong style={{ fontSize: 'var(--van-fs-body)', color: '#0284c7', display: 'block', fontFamily: 'monospace', fontWeight: 800 }}>
                               {u.upi_id}
                             </strong>
                             <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>
@@ -1674,9 +1674,9 @@ function BankAccounts({ user, onNavigate }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.25rem' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Payout Channel</span>
-                <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Add Bank Account</h3>
+                <h3 style={{ margin: '0.2rem 0 0 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a' }}>Add Bank Account</h3>
               </div>
-              <button type="button" onClick={() => setShowAddBankModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#64748b', cursor: 'pointer' }}>×</button>
+              <button type="button" onClick={() => setShowAddBankModal(false)} style={{ background: 'none', border: 'none', fontSize: 'var(--van-fs-h2)', color: '#64748b', cursor: 'pointer' }}>×</button>
             </div>
 
             <form onSubmit={handleInitiateAddBank} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -1839,12 +1839,12 @@ function BankAccounts({ user, onNavigate }) {
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: '#e0f2fe', color: '#0369a1', padding: '0.15rem 0.55rem', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                   <span>📲 Instant Payout Channel</span>
                 </div>
-                <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>Add UPI ID & QR Code</h3>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a' }}>Add UPI ID & QR Code</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddUpiModal(false)}
-                style={{ background: '#f1f5f9', border: 'none', width: '32px', height: '32px', borderRadius: '50%', fontSize: '1.2rem', color: '#64748b', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ background: '#f1f5f9', border: 'none', width: '32px', height: '32px', borderRadius: '50%', fontSize: 'var(--van-fs-h2)', color: '#64748b', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 ✕
               </button>
@@ -1881,7 +1881,7 @@ function BankAccounts({ user, onNavigate }) {
                     padding: '0.7rem 0.85rem',
                     borderRadius: '8px',
                     border: '1.5px solid #cbd5e1',
-                    fontSize: '0.95rem',
+                    fontSize: 'var(--van-fs-input)',
                     fontFamily: 'monospace',
                     color: '#0f172a',
                     fontWeight: 600,
@@ -1926,7 +1926,7 @@ function BankAccounts({ user, onNavigate }) {
                       onChange={handleQrUpload}
                       style={{ display: 'none' }}
                     />
-                    <span style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>📷</span>
+                    <span style={{ fontSize: 'var(--van-fs-emoji)', marginBottom: '0.35rem' }}>📷</span>
                     <strong style={{ fontSize: '0.85rem', color: '#0284c7' }}>Click to Upload UPI QR Image</strong>
                     <span style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>Supports JPG, PNG, WEBP • Auto-compressed</span>
                   </label>
@@ -2045,8 +2045,8 @@ function BankAccounts({ user, onNavigate }) {
           }}
         >
           <div style={{ background: '#ffffff', borderRadius: '16px', width: '100%', maxWidth: '440px', padding: '2rem', textAlign: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🔐</div>
-            <h3 style={{ margin: '0 0 0.4rem 0', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>
+            <div style={{ fontSize: 'var(--van-fs-emoji)', marginBottom: '0.5rem' }}>🔐</div>
+            <h3 style={{ margin: '0 0 0.4rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
               Email Security Verification
             </h3>
             <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0 0 1.25rem 0' }}>
@@ -2071,7 +2071,7 @@ function BankAccounts({ user, onNavigate }) {
                 style={{
                   width: '200px',
                   padding: '0.75rem',
-                  fontSize: '1.5rem',
+                  fontSize: 'var(--van-fs-stat)',
                   fontWeight: 800,
                   textAlign: 'center',
                   letterSpacing: '6px',
@@ -2146,7 +2146,7 @@ function BankAccounts({ user, onNavigate }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ textAlign: 'left' }}>
-                <h4 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>UPI Payout QR Code</h4>
+                <h4 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a' }}>UPI Payout QR Code</h4>
                 <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Scan with GPay, PhonePe, Paytm or BHIM</span>
               </div>
               <button

@@ -16,7 +16,7 @@ function AdminCreateSalePage() {
           gap: '1rem',
         }}
       >
-        <div style={{ fontSize: '1.8rem' }}>ℹ️</div>
+        <div style={{ fontSize: 'var(--adm-fs-emoji)' }}>ℹ️</div>
         <div>
           <h4 style={{ margin: '0 0 0.25rem 0', color: '#1e40af', fontSize: '1rem', fontWeight: 800 }}>
             Sales Creation Decentralized to Entity Partners

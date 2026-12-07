@@ -57,7 +57,7 @@ function MyAchievements({ user }) {
               <span className="status-badge-success" style={{ background: 'rgba(52, 211, 153, 0.2)', color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.4)' }}>
                 {user?.rank ? 'Database Rank' : 'Member Rank'}
               </span>
-              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginTop: '0.35rem', color: '#ffffff' }}>
+              <h2 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: 800, marginTop: '0.35rem', color: '#ffffff' }}>
                 {user?.rank || 'Member'}
               </h2>
               <p style={{ color: '#c7d2fe', fontSize: '0.875rem' }}>

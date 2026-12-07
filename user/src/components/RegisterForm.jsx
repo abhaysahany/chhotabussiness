@@ -864,7 +864,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <input
                       type="text"
                       className={`cb-input-field ${fieldErrors.otp ? 'has-error' : ''}`}
-                      style={{ textAlign: 'center', letterSpacing: '0.4em', fontSize: '1.25rem', fontWeight: 800 }}
+                      style={{ textAlign: 'center', letterSpacing: '0.4em', fontSize: 'var(--van-fs-stat)', fontWeight: 800 }}
                       value={otpCode}
                       onChange={(e) => {
                         setOtpCode(e.target.value.trim());
@@ -1081,7 +1081,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                   <FileText size={20} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, fontFamily: 'Poppins, sans-serif' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, fontFamily: 'Poppins, sans-serif' }}>
                     {legalModalTab === 'terms' ? 'Terms and Conditions' : 'Privacy Policy'}
                   </h3>
                   <p style={{ margin: 0, fontSize: '0.75rem', color: '#cbd5e1' }}>

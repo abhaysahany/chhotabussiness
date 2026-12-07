@@ -307,7 +307,7 @@ function AdminKnowledgeBasePage() {
           }}
         >
           <div style={{ background: '#ffffff', borderRadius: '16px', maxWidth: '440px', width: '100%', padding: '1.75rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', fontWeight: 800, color: '#dc2626' }}>
+            <h3 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#dc2626' }}>
               🗑️ Delete Article?
             </h3>
             <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5 }}>

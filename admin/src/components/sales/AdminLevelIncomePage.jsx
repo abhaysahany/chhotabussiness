@@ -301,7 +301,7 @@ function AdminLevelIncomePage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Level Income – Level 2 Overview
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -462,7 +462,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#059669' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#059669' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_distributed_level_income ?? overview?.totalDistributedLevelIncome ?? 0)}
             </div>
           </div>
@@ -507,7 +507,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#7c3aed' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#7c3aed' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_expected_level_income ?? overview?.totalExpectedLevelIncome ?? 0)}
             </div>
           </div>
@@ -552,7 +552,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_pending_level_income ?? overview?.totalPendingLevelIncome ?? 0)}
             </div>
           </div>
@@ -597,7 +597,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#475569' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#475569' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_dump_level_income ?? overview?.totalDumpLevelIncome ?? 0)}
             </div>
           </div>
@@ -645,7 +645,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0f172a' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0f172a' }}>
               {loadingOverview ? '—' : Number(overview?.total_eligible_orders ?? overview?.totalEligibleOrders ?? 0)}
             </div>
           </div>
@@ -690,7 +690,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#7c3aed' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#7c3aed' }}>
               {loadingOverview ? '—' : Number(overview?.total_distributions_count ?? overview?.totalDistributionsCount ?? 0)}
             </div>
           </div>
@@ -735,7 +735,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0891b2' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0891b2' }}>
               {loadingOverview ? '—' : Number(overview?.total_beneficiaries_count ?? overview?.totalBeneficiariesCount ?? 0)}
             </div>
           </div>
@@ -780,7 +780,7 @@ function AdminLevelIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#10b981' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#10b981' }}>
               {loadingOverview ? '—' : `${Number(overview?.completion_percentage ?? overview?.completionPercentage ?? 0)}%`}
             </div>
           </div>
@@ -873,7 +873,7 @@ function AdminLevelIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               1. total_level_incomes (Paid)
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(overview?.ledger_totals?.total_level_incomes_paid ?? overview?.total_distributed_level_income ?? 0)}
             </div>
           </div>
@@ -883,7 +883,7 @@ function AdminLevelIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               2. level_incomes (Installments)
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(overview?.ledger_totals?.level_incomes_installments ?? overview?.total_distributed_level_income ?? 0)}
             </div>
           </div>
@@ -893,7 +893,7 @@ function AdminLevelIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               3. Wallet Transfer Credits
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(overview?.ledger_totals?.wallet_transfers_level ?? overview?.total_distributed_level_income ?? 0)}
             </div>
           </div>
@@ -903,7 +903,7 @@ function AdminLevelIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               Platform Variance
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: isPlatformReconciled ? '#059669' : '#dc2626', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: isPlatformReconciled ? '#059669' : '#dc2626', marginTop: '0.25rem' }}>
               {formatCurrency(overview?.reconciliation_difference ?? overview?.reconciliationDifference ?? 0)}
             </div>
           </div>
@@ -1255,7 +1255,7 @@ function AdminLevelIncomePage() {
                 {orders.length === 0 ? (
                   <tr>
                     <td colSpan={14} style={{ padding: '4.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
-                      <div style={{ fontSize: '2.4rem', marginBottom: '0.5rem' }}>📦</div>
+                      <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>📦</div>
                       <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>No Level Income Records Found</div>
                       <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.35rem' }}>
                         Try clearing search queries or adjusting level and date filter parameters.

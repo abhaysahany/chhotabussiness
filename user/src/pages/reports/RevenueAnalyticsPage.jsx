@@ -453,7 +453,7 @@ function RevenueAnalyticsPage({ user }) {
           >
             <PieChart size={30} color="#2563EB" />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 850, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
             No Category Revenue Records Found
           </h3>
           <p style={{ fontSize: '0.88rem', color: '#64748B', maxWidth: '420px', margin: '0 auto' }}>
@@ -507,7 +507,7 @@ function RevenueAnalyticsPage({ user }) {
                         {meta.icon}
                       </div>
                       <div>
-                        <h4 style={{ fontSize: '1.15rem', fontWeight: 850, color: '#0F172A', margin: 0, lineHeight: 1.25 }}>
+                        <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 850, color: '#0F172A', margin: 0, lineHeight: 1.25 }}>
                           {cat.category}
                         </h4>
                         <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 650, marginTop: '0.2rem' }}>
@@ -538,7 +538,7 @@ function RevenueAnalyticsPage({ user }) {
                     <span style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Gross Volume Generated
                     </span>
-                    <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.02em', marginTop: '0.15rem' }}>
+                    <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.02em', marginTop: '0.15rem' }}>
                       {formatINR(cat.grossRevenue)}
                     </div>
                   </div>
@@ -559,7 +559,7 @@ function RevenueAnalyticsPage({ user }) {
                       <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         RECEIVED (SELF BV)
                       </div>
-                      <div style={{ fontSize: '1.05rem', fontWeight: 850, color: '#047857', marginTop: '0.2rem' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 850, color: '#047857', marginTop: '0.2rem' }}>
                         {formatINR(cat.receivedPayment)}
                       </div>
                       <span style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 750 }}>
@@ -571,7 +571,7 @@ function RevenueAnalyticsPage({ user }) {
                       <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         BALANCE DUE
                       </div>
-                      <div style={{ fontSize: '1.05rem', fontWeight: 850, color: cat.balancePayment > 0 ? '#B45309' : '#64748B', marginTop: '0.2rem' }}>
+                      <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 850, color: cat.balancePayment > 0 ? '#B45309' : '#64748B', marginTop: '0.2rem' }}>
                         {cat.balancePayment > 0 ? formatINR(cat.balancePayment) : '₹0'}
                       </div>
                       <span style={{ fontSize: '0.7rem', color: '#B45309', fontWeight: 750 }}>

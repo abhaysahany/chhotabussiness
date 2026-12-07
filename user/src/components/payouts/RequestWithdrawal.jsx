@@ -354,7 +354,7 @@ function RequestWithdrawal({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.9rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#34d399',
                 marginTop: '0.15rem',
@@ -449,7 +449,7 @@ function RequestWithdrawal({ user, onNavigate }) {
               <BadgeAlert size={24} />
             </div>
             <div>
-              <strong style={{ color: '#9f1239', fontSize: '1.05rem', fontWeight: 900, display: 'block' }}>
+              <strong style={{ color: '#9f1239', fontSize: 'var(--van-fs-h3)', fontWeight: 900, display: 'block' }}>
                 PAN & Aadhaar KYC Verification Required Before Withdrawals
               </strong>
               <p style={{ color: '#be123c', fontSize: '0.86rem', margin: '0.25rem 0 0 0', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -504,7 +504,7 @@ function RequestWithdrawal({ user, onNavigate }) {
               <Building2 size={24} />
             </div>
             <div>
-              <strong style={{ color: '#92400e', fontSize: '1.05rem', fontWeight: 900, display: 'block' }}>
+              <strong style={{ color: '#92400e', fontSize: 'var(--van-fs-h3)', fontWeight: 900, display: 'block' }}>
                 Add Bank Account or UPI ID to Receive Payouts
               </strong>
               <p style={{ color: '#b45309', fontSize: '0.86rem', margin: '0.25rem 0 0 0', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -561,7 +561,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                 <span style={{ background: '#16a34a', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '0.2rem 0.65rem', borderRadius: '8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   ✓ Withdrawal Requested in Database
                 </span>
-                <h3 style={{ margin: '0.45rem 0 0.25rem 0', fontSize: '1.28rem', fontWeight: 900, color: '#15803d' }}>
+                <h3 style={{ margin: '0.45rem 0 0.25rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#15803d' }}>
                   Withdrawal Voucher {successPayout.payout_code} Created Successfully!
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.88rem', color: '#166534', lineHeight: 1.5 }}>
@@ -590,7 +590,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                 <Wallet size={24} />
               </div>
               <div>
-                <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                   Withdrawal Request Form
                 </h2>
                 <span style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.2rem', display: 'block' }}>
@@ -684,7 +684,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                     left: '1.15rem',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    fontSize: '1.4rem',
+                    fontSize: 'var(--van-fs-h2)',
                     fontWeight: 900,
                     color: '#64748b',
                   }}
@@ -708,8 +708,8 @@ function RequestWithdrawal({ user, onNavigate }) {
                   placeholder="0"
                   className={`van-kyc-input-box ${numAmount > 0 && !isAmountValid ? 'error' : ''}`}
                   style={{
-                    paddingLeft: '2.5rem',
-                    fontSize: '1.45rem',
+                    paddingLeft: '2.2rem',
+                    fontSize: 'var(--van-fs-stat)',
                     fontWeight: 900,
                     fontFamily: 'monospace',
                   }}
@@ -966,7 +966,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                 <Receipt size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
                   Real-Time Settlement Breakdown
                 </h3>
                 <span style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem', display: 'block' }}>
@@ -997,7 +997,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                 <span style={{ color: '#16a34a', fontWeight: 800 }}>₹0.00 (Zero Fee)</span>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '2px solid #e2e8f0', fontSize: '1.25rem', color: '#15803d' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '2px solid #e2e8f0', fontSize: 'var(--van-fs-stat)', color: '#15803d' }}>
                 <strong style={{ color: '#0f172a' }}>Net Receivable:</strong>
                 <strong style={{ fontFamily: 'monospace' }}>{formatINR(netAmount)}</strong>
               </div>
@@ -1011,7 +1011,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                 <ShieldCheck size={20} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.08rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
+                <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
                   Security & Compliance Standards
                 </h4>
                 <span style={{ fontSize: '0.76rem', color: '#64748b' }}>Official regulatory guidelines for payouts</span>

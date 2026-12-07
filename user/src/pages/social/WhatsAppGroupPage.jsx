@@ -11,6 +11,10 @@ import {
   Pencil,
   X,
   PlusCircle,
+  Copy,
+  Check,
+  Phone,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   getUserWhatsAppGroup,
@@ -21,10 +25,36 @@ import DataTable from '../../components/common/DataTable';
 import { formatDateTime } from '../../utils/timezone';
 import './SocialNetworks.css';
 
+const OFFICIAL_WHATSAPP_NUMBER = '+91 9897282660';
+
 const INITIAL_FORM = {
   group_name: '',
   member_count: '',
+  number_confirmed: false,
 };
+
+function getGroupStatusMeta(rawStatus) {
+  const normalized = String(rawStatus || 'pending').toLowerCase().trim();
+  if (normalized === 'verified' || normalized === 'active') {
+    return {
+      key: 'verified',
+      label: 'Verified',
+      pillClass: 'is-verified',
+    };
+  }
+  if (normalized === 'rejected' || normalized === 'inactive') {
+    return {
+      key: 'rejected',
+      label: 'Rejected',
+      pillClass: 'is-rejected',
+    };
+  }
+  return {
+    key: 'pending',
+    label: 'Pending',
+    pillClass: 'is-pending',
+  };
+}
 
 function WhatsAppGroupPage({ user }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
@@ -35,6 +65,7 @@ function WhatsAppGroupPage({ user }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [bannerError, setBannerError] = useState('');
   const [bannerSuccess, setBannerSuccess] = useState('');
+  const [copiedNumber, setCopiedNumber] = useState(false);
 
   // View Modal state
   const [viewGroup, setViewGroup] = useState(null);
@@ -43,9 +74,11 @@ function WhatsAppGroupPage({ user }) {
 
   const formCardRef = useRef(null);
 
-  const loadGroups = useCallback(async () => {
+  const loadGroups = useCallback(async ({ silent = false } = {}) => {
     try {
-      setLoading(true);
+      if (!silent) {
+        setLoading(true);
+      }
       const res = await getUserWhatsAppGroup();
       if (res?.status === 'success') {
         const list = Array.isArray(res.business_groups)
@@ -54,18 +87,24 @@ function WhatsAppGroupPage({ user }) {
           ? [res.business_group]
           : [];
         setGroups(list);
-      } else {
+      } else if (!silent) {
         setGroups([]);
       }
-      setBannerError('');
+      if (!silent) {
+        setBannerError('');
+      }
     } catch (err) {
       console.error('Error loading WhatsApp groups:', err);
-      setBannerError(
-        err.response?.data?.message ||
-          'Failed to load your saved WhatsApp groups.'
-      );
+      if (!silent) {
+        setBannerError(
+          err.response?.data?.message ||
+            'Failed to load your saved WhatsApp groups.'
+        );
+      }
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
@@ -101,10 +140,28 @@ function WhatsAppGroupPage({ user }) {
 
     initGroups();
 
+    const handleVisibleRefresh = () => {
+      if (document.visibilityState === 'visible') {
+        loadGroups({ silent: true });
+      }
+    };
+
+    const pollTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadGroups({ silent: true });
+      }
+    }, 10000);
+
+    window.addEventListener('focus', handleVisibleRefresh);
+    document.addEventListener('visibilitychange', handleVisibleRefresh);
+
     return () => {
       active = false;
+      window.clearInterval(pollTimer);
+      window.removeEventListener('focus', handleVisibleRefresh);
+      document.removeEventListener('visibilitychange', handleVisibleRefresh);
     };
-  }, [user?.id]);
+  }, [user?.id, loadGroups]);
 
   // Close View modal on Escape
   useEffect(() => {
@@ -154,7 +211,33 @@ function WhatsAppGroupPage({ user }) {
       }
     }
 
+    if (!formData.number_confirmed) {
+      errors.number_confirmed = `Please confirm that you have added ${OFFICIAL_WHATSAPP_NUMBER} to your WhatsApp Group before submitting.`;
+    }
+
     return errors;
+  };
+
+  const handleCopyOfficialNumber = async () => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(OFFICIAL_WHATSAPP_NUMBER);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = OFFICIAL_WHATSAPP_NUMBER;
+        textArea.setAttribute('readonly', '');
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+      setCopiedNumber(true);
+      window.setTimeout(() => setCopiedNumber(false), 2500);
+    } catch (err) {
+      console.error('Copy failed:', err);
+    }
   };
 
   const handleStartEdit = useCallback((group) => {
@@ -166,6 +249,7 @@ function WhatsAppGroupPage({ user }) {
         group.member_count !== null && group.member_count !== undefined
           ? String(group.member_count)
           : '',
+      number_confirmed: Boolean(group.number_confirmed),
     });
     setFieldErrors({});
     setBannerError('');
@@ -229,6 +313,7 @@ function WhatsAppGroupPage({ user }) {
       const payload = {
         group_name: formData.group_name.trim(),
         member_count: parseInt(String(formData.member_count).trim(), 10),
+        number_confirmed: Boolean(formData.number_confirmed),
       };
 
       const isEditing = editingGroupId !== null && editingGroupId !== undefined;
@@ -239,7 +324,7 @@ function WhatsAppGroupPage({ user }) {
           res.message ||
             (isEditing
               ? 'WhatsApp group details updated successfully!'
-              : 'WhatsApp group submitted successfully!')
+              : 'WhatsApp group submitted for verification (Status: Pending).')
         );
         setEditingGroupId(null);
         setFormData(INITIAL_FORM);
@@ -325,14 +410,14 @@ function WhatsAppGroupPage({ user }) {
         header: 'Status',
         accessor: 'status',
         align: 'center',
-        render: (val) => (
-          <span
-            className="van-sn-status-pill is-active"
-            style={{ textTransform: 'capitalize' }}
-          >
-            {val || 'active'}
-          </span>
-        ),
+        render: (val) => {
+          const statusMeta = getGroupStatusMeta(val);
+          return (
+            <span className={`van-sn-status-pill ${statusMeta.pillClass}`}>
+              {statusMeta.label}
+            </span>
+          );
+        },
       },
       {
         header: 'Submitted On',
@@ -467,6 +552,41 @@ function WhatsAppGroupPage({ user }) {
           </div>
 
           <div className="van-sn-card-body">
+            {/* Prominent Official WhatsApp Number & Instructions */}
+            <div
+              className="van-sn-verify-notice"
+              role="region"
+              aria-label="Official WhatsApp Number Verification Instructions"
+            >
+              <div className="van-sn-verify-number-row">
+                <div className="van-sn-official-number-badge">
+                  <Phone size={16} aria-hidden="true" />
+                  <span>Official WhatsApp Number: {OFFICIAL_WHATSAPP_NUMBER}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyOfficialNumber}
+                  className={`van-sn-copy-btn ${copiedNumber ? 'is-copied' : ''}`}
+                  aria-label="Copy official WhatsApp number"
+                >
+                  {copiedNumber ? (
+                    <>
+                      <Check size={14} aria-hidden="true" />
+                      <span>Copied Number</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} aria-hidden="true" />
+                      <span>Copy Number</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="van-sn-verify-instruction">
+                Please add our official WhatsApp number ({OFFICIAL_WHATSAPP_NUMBER}) to your WhatsApp Group first. After adding the number, confirm the checkbox below and submit your WhatsApp Group for verification.
+              </p>
+            </div>
+
             {bannerSuccess && (
               <div className="van-sn-alert van-sn-alert--success" role="status">
                 <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: '1px' }} />
@@ -528,6 +648,33 @@ function WhatsAppGroupPage({ user }) {
                     <span className="van-sn-field-error">{fieldErrors.member_count}</span>
                   )}
                 </div>
+              </div>
+
+              {/* Mandatory Official Number Confirmation Checkbox */}
+              <div
+                className={`van-sn-checkbox-card ${
+                  formData.number_confirmed ? 'is-checked' : ''
+                } ${fieldErrors.number_confirmed ? 'is-error' : ''}`}
+              >
+                <label htmlFor="wg-number-confirmed" className="van-sn-checkbox-label">
+                  <input
+                    id="wg-number-confirmed"
+                    name="number_confirmed"
+                    type="checkbox"
+                    checked={Boolean(formData.number_confirmed)}
+                    onChange={(e) => updateField('number_confirmed', e.target.checked)}
+                    className="van-sn-checkbox-input"
+                  />
+                  <span>
+                    I have added {OFFICIAL_WHATSAPP_NUMBER} to my WhatsApp Group.{' '}
+                    <span className="van-sn-required">*</span>
+                  </span>
+                </label>
+                {fieldErrors.number_confirmed && (
+                  <span className="van-sn-field-error" role="alert">
+                    {fieldErrors.number_confirmed}
+                  </span>
+                )}
               </div>
 
               <div className="van-sn-form-actions">
@@ -668,15 +815,36 @@ function WhatsAppGroupPage({ user }) {
                 </div>
 
                 <div className="van-sn-summary-item">
-                  <span className="van-sn-summary-label">Status &amp; Owner</span>
+                  <span className="van-sn-summary-label">Verification Status &amp; Owner</span>
                   <div className="van-sn-summary-value" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    <span className="van-sn-status-pill is-active" style={{ textTransform: 'capitalize' }}>
-                      {viewGroup.status || 'active'}
-                    </span>
+                    {(() => {
+                      const statusMeta = getGroupStatusMeta(viewGroup.status);
+                      return (
+                        <span className={`van-sn-status-pill ${statusMeta.pillClass}`}>
+                          {statusMeta.label}
+                        </span>
+                      );
+                    })()}
                     <span style={{ fontSize: '0.82rem', color: '#475569' }}>
                       {user?.name || 'Member'}
                       {user?.user_code ? ` (${user.user_code})` : ''}
                     </span>
+                  </div>
+                </div>
+
+                <div className="van-sn-summary-item">
+                  <span className="van-sn-summary-label">Official Number Confirmation</span>
+                  <div className="van-sn-summary-value" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    {viewGroup.number_confirmed ? (
+                      <span className="van-sn-status-pill is-verified">
+                        <ShieldCheck size={14} aria-hidden="true" />
+                        <span>
+                          Added {viewGroup.confirmed_official_number || OFFICIAL_WHATSAPP_NUMBER} Confirmed
+                        </span>
+                      </span>
+                    ) : (
+                      <span className="van-sn-status-pill is-pending">Not Confirmed Yet</span>
+                    )}
                   </div>
                 </div>
 

@@ -306,7 +306,7 @@ function RewardDetails({ user, onNavigate }) {
               <Gem size={22} strokeWidth={2.4} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
+              <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
                 My Diamond Rewards
               </h2>
               <p style={{ fontSize: '0.82rem', color: '#64748b', margin: '0.2rem 0 0 0' }}>
@@ -803,7 +803,7 @@ function RewardDetails({ user, onNavigate }) {
                   Official Rewards Tier
                 </span>
               </div>
-              <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+              <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                 Milestone Rewards Catalog
               </h2>
               <p style={{ fontSize: '0.86rem', color: '#64748b', margin: '0.35rem 0 0 0', maxWidth: '640px', lineHeight: 1.5 }}>
@@ -985,7 +985,7 @@ function RewardDetails({ user, onNavigate }) {
               className="van-stat-card-value"
               style={{
                 color: '#B45309',
-                fontSize: '1.3rem',
+                fontSize: 'var(--van-fs-stat)',
                 margin: '0.85rem 0',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -1019,7 +1019,7 @@ function RewardDetails({ user, onNavigate }) {
             }}
           >
             <div>
-              <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.01em' }}>
+              <h4 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.01em' }}>
                 Featured Milestone Rewards Showcase
               </h4>
               <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>

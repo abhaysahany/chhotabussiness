@@ -245,7 +245,7 @@ function AdminPaymentHistoryPage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Payment Receipts &amp; History
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -381,7 +381,7 @@ function AdminPaymentHistoryPage() {
             </div>
           </div>
           <div style={{ margin: '0.75rem 0 0.4rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.65rem', color: '#1e40af' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#1e40af' }}>
               {formatCurrency(totalDistributedPayments)}
             </div>
           </div>
@@ -426,7 +426,7 @@ function AdminPaymentHistoryPage() {
             </div>
           </div>
           <div style={{ margin: '0.75rem 0 0.4rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.65rem', color: '#059669' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#059669' }}>
               {formatCurrency(totalDistributedAdminCut)}
             </div>
           </div>
@@ -471,7 +471,7 @@ function AdminPaymentHistoryPage() {
             </div>
           </div>
           <div style={{ margin: '0.75rem 0 0.4rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.65rem', color: '#7c3aed' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#7c3aed' }}>
               {formatCurrency(totalDirectIncome)}
             </div>
           </div>
@@ -516,7 +516,7 @@ function AdminPaymentHistoryPage() {
             </div>
           </div>
           <div style={{ margin: '0.75rem 0 0.4rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.65rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {formatCurrency(totalLevelIncome)}
             </div>
           </div>
@@ -567,7 +567,7 @@ function AdminPaymentHistoryPage() {
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               1. Direct Sponsor Income (40%)
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#7c3aed', marginTop: '0.1rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#7c3aed', marginTop: '0.1rem' }}>
               {formatCurrency(totalDirectIncome)}
             </div>
             <div style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 600 }}>
@@ -598,7 +598,7 @@ function AdminPaymentHistoryPage() {
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               2. Team Level Income (40%)
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#d97706', marginTop: '0.1rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#d97706', marginTop: '0.1rem' }}>
               {formatCurrency(totalLevelIncome)}
             </div>
             <div style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 600 }}>
@@ -629,7 +629,7 @@ function AdminPaymentHistoryPage() {
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               3. Company Reward Income (20%)
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0891b2', marginTop: '0.1rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0891b2', marginTop: '0.1rem' }}>
               {formatCurrency(totalRewardIncome)}
             </div>
             <div style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 600 }}>
@@ -792,7 +792,7 @@ function AdminPaymentHistoryPage() {
               ) : paginatedPayments.length === 0 ? (
                 <tr>
                   <td colSpan="19" style={{ padding: '4.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
-                    <div style={{ fontSize: '2.4rem', marginBottom: '0.5rem' }}>📭</div>
+                    <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>📭</div>
                     <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>No Distributed Payment Records Found</div>
                     <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.35rem', maxWidth: '480px', margin: '0.35rem auto 0 auto' }}>
                       Payment receipts only appear here after their Admin Commission has been distributed via <strong>Order Management</strong>.
@@ -1199,7 +1199,7 @@ function AdminPaymentHistoryPage() {
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                    <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                       Payment Distribution Audit
                     </h3>
                     <span
@@ -1229,7 +1229,7 @@ function AdminPaymentHistoryPage() {
                 style={{
                   background: '#f1f5f9',
                   border: 'none',
-                  fontSize: '1.25rem',
+                  fontSize: '1.15rem',
                   color: '#64748b',
                   cursor: 'pointer',
                   width: '32px',
@@ -1290,7 +1290,7 @@ function AdminPaymentHistoryPage() {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ color: '#64748b', fontWeight: 600 }}>Payment Amount Received:</span>
-                <strong style={{ color: '#0f172a', fontSize: '1.05rem', fontWeight: 800 }}>
+                <strong style={{ color: '#0f172a', fontSize: 'var(--adm-fs-stat)', fontWeight: 800 }}>
                   {formatCurrency(viewingPayment.amount)}
                 </strong>
               </div>
@@ -1339,7 +1339,7 @@ function AdminPaymentHistoryPage() {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #e2e8f0', paddingTop: '0.65rem' }}>
                 <span style={{ color: '#0f172a', fontWeight: 800 }}>Total Distributed Admin Cut:</span>
-                <strong style={{ color: '#059669', fontSize: '1.05rem', fontWeight: 800 }}>
+                <strong style={{ color: '#059669', fontSize: 'var(--adm-fs-stat)', fontWeight: 800 }}>
                   {formatCurrency(viewingPayment.distributed_admin_cut_amount ?? viewingPayment.distributedAdminCutAmount ?? viewingPayment.admin_commission_cut ?? 0)}
                 </strong>
               </div>

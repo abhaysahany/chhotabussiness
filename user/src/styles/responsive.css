@@ -51,7 +51,7 @@
   }
 
   .header-search-input {
-    font-size: 0.78rem;
+    font-size: var(--van-fs-input);
   }
 
   .profile-dropdown-menu {
@@ -94,11 +94,11 @@
   }
 
   .van-h1 {
-    font-size: 1.2rem;
+    font-size: var(--van-fs-hero);
   }
 
   .van-h2 {
-    font-size: 1rem;
+    font-size: var(--van-fs-h2);
   }
 }
 

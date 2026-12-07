@@ -273,7 +273,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.85rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#fbbf24',
                 marginTop: '0.15rem',
@@ -346,7 +346,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
           >
             <RotateCcw size={28} color="#2563EB" className="spin-anim" />
           </div>
-          <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.4rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a', margin: '0 0 0.4rem 0' }}>
             Loading Reward Details...
           </h3>
           <p style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}>
@@ -378,7 +378,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
           >
             <AlertCircle size={34} color="#DC2626" />
           </div>
-          <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#991b1b', margin: '0 0 0.4rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#991b1b', margin: '0 0 0.4rem 0' }}>
             Reward Unavailable
           </h3>
           <p style={{ color: '#64748b', fontSize: '0.9rem', maxWidth: '520px', margin: '0 auto 1.5rem auto' }}>
@@ -455,10 +455,10 @@ function RewardItemDetailPage({ user, onNavigate }) {
             Claim Confirmed in Database
           </span>
 
-          <h2 style={{ fontSize: '1.9rem', fontWeight: 900, color: '#0f172a', margin: '0.85rem 0 0.4rem 0' }}>
+          <h2 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: 900, color: '#0f172a', margin: '0.85rem 0 0.4rem 0' }}>
             Congratulations! Reward Claimed
           </h2>
-          <p style={{ color: '#64748b', fontSize: '0.95rem', maxWidth: '580px', margin: '0 auto 1.75rem auto', lineHeight: 1.5 }}>
+          <p style={{ color: '#64748b', fontSize: 'var(--van-fs-body)', maxWidth: '580px', margin: '0 auto 1.75rem auto', lineHeight: 1.5 }}>
             Your claim for <strong style={{ color: '#0f172a' }}>{claimSuccess.rewardTitle}</strong> has been saved directly to the database. The fulfillment department will process and dispatch your item to the verified delivery address.
           </p>
 
@@ -679,7 +679,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
 
               <h1
                 style={{
-                  fontSize: '1.65rem',
+                  fontSize: 'var(--van-fs-hero)',
                   fontWeight: 900,
                   color: '#0f172a',
                   margin: '0 0 1rem 0',
@@ -712,7 +712,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
                     <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, display: 'block', textTransform: 'uppercase' }}>
                       Market Value
                     </span>
-                    <strong style={{ fontSize: '1.1rem', color: '#0f172a', fontWeight: 900 }}>
+                    <strong style={{ fontSize: 'var(--van-fs-h3)', color: '#0f172a', fontWeight: 900 }}>
                       ₹{Number(reward.reward_value_inr).toLocaleString('en-IN')}
                     </strong>
                   </div>
@@ -730,7 +730,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
                   <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, display: 'block', textTransform: 'uppercase' }}>
                     Required BP
                   </span>
-                  <strong style={{ fontSize: '1.1rem', color: '#7c3aed', fontWeight: 900 }}>
+                  <strong style={{ fontSize: 'var(--van-fs-h3)', color: '#7c3aed', fontWeight: 900 }}>
                     💎 {requiredDiamonds}
                   </strong>
                 </div>
@@ -838,7 +838,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
               >
                 <h3
                   style={{
-                    fontSize: '1.2rem',
+                    fontSize: 'var(--van-fs-h2)',
                     fontWeight: 900,
                     color: '#0f172a',
                     margin: 0,
@@ -891,7 +891,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
                 </span>
                 <div
                   style={{
-                    fontSize: '2.3rem',
+                    fontSize: 'var(--van-fs-kpi)',
                     fontWeight: 900,
                     color: '#fbbf24',
                     marginTop: '0.2rem',
@@ -1036,7 +1036,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
             >
               <h3
                 style={{
-                  fontSize: '1.2rem',
+                  fontSize: 'var(--van-fs-h2)',
                   fontWeight: 900,
                   color: '#0f172a',
                   margin: '0 0 0.35rem 0',
@@ -1265,7 +1265,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
                         textAlign: 'center',
                       }}
                     >
-                      <h4 style={{ margin: '0 0 0.5rem 0', color: '#166534', fontSize: '1.1rem', fontWeight: 900 }}>
+                      <h4 style={{ margin: '0 0 0.5rem 0', color: '#166534', fontSize: 'var(--van-fs-h3)', fontWeight: 900 }}>
                         Confirm Redemption of {reward.required_bp} Diamonds?
                       </h4>
                       <div

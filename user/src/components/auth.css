@@ -147,7 +147,7 @@
 
 .cb-showcase-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.95rem;
+  font-size: var(--van-fs-hero);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -160,7 +160,7 @@
 }
 
 .cb-showcase-desc {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-body);
   line-height: 1.6;
   color: #cbd5e1;
   margin: 0 0 2rem 0;
@@ -309,7 +309,7 @@
 
 .cb-auth-logo-text-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.25rem;
+  font-size: var(--van-fs-stat);
   font-weight: 900;
   color: var(--cb-primary, #0F4C81);
   letter-spacing: -0.03em;
@@ -373,7 +373,7 @@
 
 .cb-form-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.65rem;
+  font-size: var(--van-fs-hero);
   font-weight: 800;
   color: var(--cb-text-dark, #1E293B);
   letter-spacing: -0.02em;
@@ -427,8 +427,8 @@
 
 .cb-input-field {
   width: 100%;
-  padding: 0.82rem 1rem 0.82rem 2.65rem;
-  font-size: 0.95rem;
+  padding: 0.72rem 1rem 0.72rem 2.55rem;
+  font-size: var(--van-fs-input);
   color: #0F172A;
   background: #FFFFFF;
   border: 1.5px solid var(--cb-border, #E2E8F0);
@@ -633,9 +633,9 @@
   color: #ffffff;
   border: none;
   width: 100%;
-  padding: 0.9rem 1.5rem;
+  padding: 0.78rem 1.35rem;
   border-radius: 12px;
-  font-size: 1rem;
+  font-size: var(--van-fs-btn-lg);
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -669,9 +669,9 @@
   background: #ffffff;
   color: #475569;
   border: 1.5px solid var(--cb-border, #E2E8F0);
-  padding: 0.85rem 1.25rem;
+  padding: 0.72rem 1.15rem;
   border-radius: 12px;
-  font-size: 0.95rem;
+  font-size: var(--van-fs-btn);
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -823,11 +823,11 @@
   }
 
   .cb-form-title {
-    font-size: 1.45rem;
+    font-size: var(--van-fs-hero);
   }
 
   .cb-input-field {
-    font-size: 16px; /* Prevents auto-zoom on iOS Safari */
+    font-size: var(--van-fs-input);
   }
 
   .cb-auth-bottom-footer {
@@ -862,7 +862,7 @@
   }
 
   .cb-form-title {
-    font-size: 1.35rem;
+    font-size: var(--van-fs-hero);
   }
 
   .cb-form-subtitle {
@@ -999,7 +999,7 @@
 
 .cb-topbar-brand-name {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.18rem;
+  font-size: var(--van-fs-h3);
   font-weight: 900;
   color: var(--cb-primary, #0F4C81);
   letter-spacing: -0.03em;
@@ -1057,7 +1057,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
+  font-size: var(--van-fs-btn);
   font-weight: 800;
   flex-shrink: 0;
 }
@@ -1157,7 +1157,7 @@
 
 @media (max-width: 480px) {
   .cb-topbar-brand-name {
-    font-size: 1rem;
+    font-size: var(--van-fs-h3);
   }
 
   .cb-google-account-card {

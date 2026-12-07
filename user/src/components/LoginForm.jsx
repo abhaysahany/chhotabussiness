@@ -747,7 +747,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 <KeyRound size={22} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
                   Link Google Account
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748B' }}>
@@ -878,7 +878,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 <KeyRound size={22} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
                   Reset Password
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748B' }}>
@@ -988,7 +988,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                       value={forgotOtp}
                       onChange={(e) => setForgotOtp(e.target.value.replace(/[^0-9]/g, ''))}
                       placeholder="123456"
-                      style={{ letterSpacing: '0.3em', fontWeight: 700, fontSize: '1.1rem' }}
+                      style={{ letterSpacing: '0.3em', fontWeight: 700, fontSize: 'var(--van-fs-stat)' }}
                       autoFocus
                     />
                   </div>
@@ -1143,7 +1143,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 >
                   <CheckCircle2 size={32} />
                 </div>
-                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0F172A', fontSize: '1.15rem', fontWeight: 700 }}>
+                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0F172A', fontSize: 'var(--van-fs-h3)', fontWeight: 700 }}>
                   Password Reset Successfully!
                 </h4>
                 <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>

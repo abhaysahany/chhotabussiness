@@ -1170,7 +1170,7 @@ function MlmEarningsPage({ user }) {
               <div style={{ fontSize: '0.74rem', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 750 }}>
                 Total Claims Done
               </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#4ADE80', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 900, color: '#4ADE80', marginTop: '0.2rem' }}>
                 {claimsList.length} Claims
               </div>
             </div>
@@ -1229,12 +1229,12 @@ function MlmEarningsPage({ user }) {
                         >
                           Milestone Tier
                         </span>
-                        <strong style={{ fontSize: '1.05rem', color: '#7C3AED', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                        <strong style={{ fontSize: 'var(--van-fs-h3)', color: '#7C3AED', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                           <Gem size={15} /> {reqDiamonds} Diamonds
                         </strong>
                       </div>
 
-                      <h4 style={{ fontSize: '1.15rem', fontWeight: 850, color: '#0F172A', margin: '0 0 0.4rem 0', lineHeight: 1.3 }}>
+                      <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 850, color: '#0F172A', margin: '0 0 0.4rem 0', lineHeight: 1.3 }}>
                         {reward.title}
                       </h4>
                       <p style={{ fontSize: '0.84rem', color: '#64748B', margin: '0 0 0.85rem 0', lineHeight: 1.45 }}>

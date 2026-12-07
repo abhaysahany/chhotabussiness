@@ -22,7 +22,7 @@ function AdminProfilePage({ currentAdmin }) {
       {/* Page Subheader */}
       <div className="page-subheader" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a' }}>Administrator Profile</h2>
+          <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a' }}>Administrator Profile</h2>
           <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.875rem' }}>
             Root account credentials, platform authority permissions, and master system controls.
           </p>
@@ -85,7 +85,7 @@ function AdminProfilePage({ currentAdmin }) {
                 color: '#ffffff',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.8rem',
+                fontSize: 'var(--adm-fs-emoji)',
                 fontWeight: 800,
               }}
             >
@@ -95,7 +95,7 @@ function AdminProfilePage({ currentAdmin }) {
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#ffffff' }}>{adminName}</h1>
+              <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#ffffff' }}>{adminName}</h1>
               <span style={{ background: '#22c55e', color: '#ffffff', padding: '0.2rem 0.65rem', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800 }}>
                 ● ACTIVE
               </span>
@@ -154,11 +154,11 @@ function AdminProfilePage({ currentAdmin }) {
         {/* Card 1: Official Account Credentials */}
         <div style={{ background: '#ffffff', borderRadius: '16px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 15px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)' }}>
               👤
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>Account Credentials</h3>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Account Credentials</h3>
               <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Master Administrator Identity</span>
             </div>
           </div>
@@ -194,11 +194,11 @@ function AdminProfilePage({ currentAdmin }) {
         {/* Card 2: Permissions & Authority */}
         <div style={{ background: '#ffffff', borderRadius: '16px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 15px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#f0fdf4', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#f0fdf4', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)' }}>
               🛡️
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>System Authority</h3>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>System Authority</h3>
               <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Platform Level Access Rights</span>
             </div>
           </div>
@@ -229,7 +229,7 @@ function AdminProfilePage({ currentAdmin }) {
       </div>
 
       {/* Quick Navigation Shortcuts Grid */}
-      <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
+      <h3 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
         ⚡ Direct Management Hub
       </h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
@@ -246,7 +246,7 @@ function AdminProfilePage({ currentAdmin }) {
             transition: 'all 0.2s',
           }}
         >
-          <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>⚙️</div>
+          <div style={{ fontSize: 'var(--adm-fs-h2)', marginBottom: '0.5rem' }}>⚙️</div>
           <strong style={{ display: 'block', fontSize: '0.9rem', color: '#0f172a', marginBottom: '0.2rem' }}>Platform Settings</strong>
           <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Branding, Social Links, 40/20/20</span>
         </button>
@@ -264,7 +264,7 @@ function AdminProfilePage({ currentAdmin }) {
             transition: 'all 0.2s',
           }}
         >
-          <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>📢</div>
+          <div style={{ fontSize: 'var(--adm-fs-h2)', marginBottom: '0.5rem' }}>📢</div>
           <strong style={{ display: 'block', fontSize: '0.9rem', color: '#0f172a', marginBottom: '0.2rem' }}>Notifications Desk</strong>
           <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Broadcast system announcements</span>
         </button>
@@ -282,7 +282,7 @@ function AdminProfilePage({ currentAdmin }) {
             transition: 'all 0.2s',
           }}
         >
-          <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>🎧</div>
+          <div style={{ fontSize: 'var(--adm-fs-h2)', marginBottom: '0.5rem' }}>🎧</div>
           <strong style={{ display: 'block', fontSize: '0.9rem', color: '#0f172a', marginBottom: '0.2rem' }}>Support Center</strong>
           <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Review customer inquiries</span>
         </button>
@@ -300,7 +300,7 @@ function AdminProfilePage({ currentAdmin }) {
             transition: 'all 0.2s',
           }}
         >
-          <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>💳</div>
+          <div style={{ fontSize: 'var(--adm-fs-h2)', marginBottom: '0.5rem' }}>💳</div>
           <strong style={{ display: 'block', fontSize: '0.9rem', color: '#0f172a', marginBottom: '0.2rem' }}>Financial Ledger</strong>
           <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Platform revenue & payments</span>
         </button>

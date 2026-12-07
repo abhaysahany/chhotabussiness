@@ -358,7 +358,7 @@ function AdminFreelancerPage({ onNavigate }) {
                   </span>
                 </div>
 
-                <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+                <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
                   {editingFreelancer ? `Edit Freelancer: ${editingFreelancer.name}` : 'Register Freelancer Entity'}
                 </h1>
                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -407,7 +407,7 @@ function AdminFreelancerPage({ onNavigate }) {
           <div className="adm-chart-card" style={{ maxWidth: '900px', margin: '0 auto', width: '100%', padding: '2rem 2.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: '1.15rem', marginBottom: '1.5rem' }}>
               <div>
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                   {editingFreelancer ? 'Modify Freelancer Credentials' : 'Professional Freelancer Enrollment'}
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -889,7 +889,7 @@ function AdminFreelancerPage({ onNavigate }) {
                   </span>
                 </div>
 
-                <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+                <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
                   Registered Freelancers &amp; Experts
                 </h1>
                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -943,7 +943,7 @@ function AdminFreelancerPage({ onNavigate }) {
                 </div>
               </div>
               <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-                <div className="adm-kpi-val" style={{ fontSize: '1.6rem' }}>
+                <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)' }}>
                   {freelancers.length}
                 </div>
               </div>
@@ -988,7 +988,7 @@ function AdminFreelancerPage({ onNavigate }) {
                 </div>
               </div>
               <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-                <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0d9488' }}>
+                <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0d9488' }}>
                   {verifiedCount}
                 </div>
               </div>
@@ -1033,7 +1033,7 @@ function AdminFreelancerPage({ onNavigate }) {
                 </div>
               </div>
               <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-                <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+                <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
                   {pendingCount}
                 </div>
               </div>
@@ -1078,7 +1078,7 @@ function AdminFreelancerPage({ onNavigate }) {
                 </div>
               </div>
               <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-                <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#9333ea' }}>
+                <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
                   {featuredCount}
                 </div>
               </div>
@@ -1522,7 +1522,7 @@ function AdminFreelancerPage({ onNavigate }) {
                               {initial}
                             </div>
                             <div>
-                              <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.3 }}>
+                              <h4 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.3 }}>
                                 {free.name}
                               </h4>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '3px' }}>
@@ -1697,7 +1697,7 @@ function AdminFreelancerPage({ onNavigate }) {
                   <FileText size={20} strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                     Credentials &amp; ID Proofs
                   </h3>
                   <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>

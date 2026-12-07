@@ -472,7 +472,7 @@ function UserMediaContentPage({ user }) {
           >
             <FolderGit2 size={28} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
             No media assets found
           </h3>
           <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '460px', margin: '0 auto 1.5rem auto' }}>
@@ -825,7 +825,7 @@ function UserMediaContentPage({ user }) {
               }}
             >
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
                   {previewingAsset.title}
                 </h3>
                 <span style={{ fontSize: '0.78rem', color: '#BAE6FD', fontWeight: 600 }}>
