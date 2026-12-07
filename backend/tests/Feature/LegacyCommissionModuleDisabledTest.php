@@ -36,7 +36,7 @@ class LegacyCommissionModuleDisabledTest extends TestCase
             'name' => 'Legacy Test Buyer',
             'email' => 'leguser_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
     }
 

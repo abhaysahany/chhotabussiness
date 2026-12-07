@@ -38,15 +38,17 @@ function TeamConnectionsPage({ user, onNavigate }) {
       setError(null);
       const res = await getTeamConnections({ user_code: user?.user_code });
       if (res && res.status === 'success') {
-        setTeamMembers(res.teamMembers || []);
-        setLevelStats(res.levelStats || []);
+        const twoLevelMembers = (res.teamMembers || []).filter((m) => Number(m.level) >= 1 && Number(m.level) <= 2);
+        const twoLevelStats = (res.levelStats || []).filter((s) => Number(s.level) >= 1 && Number(s.level) <= 2);
+        setTeamMembers(twoLevelMembers);
+        setLevelStats(twoLevelStats);
       } else {
         setTeamMembers([]);
         setLevelStats([]);
       }
     } catch (err) {
       console.error('Error fetching team connections from database:', err);
-      setError('Unable to load 10-level team connections from database.');
+      setError('Unable to load 2-level team connections from database.');
     } finally {
       setLoading(false);
     }
@@ -61,21 +63,26 @@ function TeamConnectionsPage({ user, onNavigate }) {
     setTimeout(() => setToastMessage(''), 3000);
   };
 
-  // 10-Level Rates & Member Count Breakdown Summary
+  // Level 1 & Level 2 Breakdown Summary (Max Level 2)
   const levelBreakdown = useMemo(() => {
-    const counts = {};
-    for (let i = 1; i <= 10; i++) counts[i] = 0;
+    const counts = { 1: 0, 2: 0 };
     teamMembers.forEach((m) => {
       const lvl = Number(m.level);
-      if (lvl >= 1 && lvl <= 10) counts[lvl] = (counts[lvl] || 0) + 1;
+      if (lvl === 1 || lvl === 2) counts[lvl] = (counts[lvl] || 0) + 1;
     });
 
-    return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((lvl) => ({
-      level: lvl,
-      rate: '2%',
-      count: counts[lvl] || 0,
-    }));
-  }, [teamMembers]);
+    return [1, 2].map((lvl) => {
+      const stat = levelStats.find((s) => Number(s.level) === lvl);
+      const rateLabel = lvl === 1
+        ? 'Direct'
+        : (stat?.commissionRate && stat.commissionRate !== '0%' ? stat.commissionRate : 'Level 2');
+      return {
+        level: lvl,
+        rate: rateLabel,
+        count: counts[lvl] || 0,
+      };
+    });
+  }, [teamMembers, levelStats]);
 
   // Overall Statistics
   const totalTeamSize = teamMembers.length;
@@ -107,17 +114,21 @@ function TeamConnectionsPage({ user, onNavigate }) {
   // DataTable Column Definitions
   const columns = [
     {
-      header: 'Gen Level',
+      header: 'Level',
       accessor: 'level',
-      render: (val) => (
+      render: (val, row) => (
         <div className="gen-level-cell">
           <span className={`gen-level-badge level-${val}`}>
-            Gen L{val}
+            Level {val}
           </span>
-          <span className="rate-subtext">2% Override</span>
+          <span className="rate-subtext">
+            {Number(val) === 1
+              ? 'Direct Income'
+              : `Level Income${row.levelCommissionPct && row.levelCommissionPct !== '0%' ? ` (${row.levelCommissionPct})` : ''}`}
+          </span>
         </div>
       ),
-      width: '100px',
+      width: '125px',
     },
     {
       header: 'Member Info',
@@ -275,13 +286,13 @@ function TeamConnectionsPage({ user, onNavigate }) {
             <div className="van-catalog-hero-badge">
               <span className="van-live-pulse-dot" style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }} />
               <Sparkles size={13} />
-              <span>10 Generation Levels • 20% Equal Override Matrix</span>
+              <span>2 Levels Structure • L1 Direct &amp; L2 Level Income</span>
             </div>
             <h1 className="van-catalog-hero-title">
-              Team Connections & Downlines
+              Team Connections &amp; Downlines
             </h1>
             <p className="van-catalog-hero-desc">
-              Complete multi-generational network database across all 10 unilevel tiers. Filter by generation level, track personal/group volume, and inspect member dossiers.
+              Complete network directory across Level 1 (Direct) and Level 2 (Level Income). Filter by level, track personal/group volume, and inspect member dossiers.
             </p>
           </div>
         </div>
@@ -301,7 +312,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val">{totalTeamSize}</div>
-              <div className="van-catalog-stat-chip-lbl">10-Lvl Team</div>
+              <div className="van-catalog-stat-chip-lbl">2-Lvl Team</div>
             </div>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
@@ -310,8 +321,8 @@ function TeamConnectionsPage({ user, onNavigate }) {
               <div className="van-catalog-stat-chip-lbl">Active Ratio</div>
             </div>
             <div className="van-catalog-stat-chip">
-              <div className="van-catalog-stat-chip-val" style={{ color: '#FBBF24' }}>2.0%</div>
-              <div className="van-catalog-stat-chip-lbl">Equal / Level</div>
+              <div className="van-catalog-stat-chip-val" style={{ color: '#FBBF24' }}>Level 1–2</div>
+              <div className="van-catalog-stat-chip-lbl">Active Tiers</div>
             </div>
           </div>
 
@@ -346,7 +357,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* 10-Level Summary Pills Strip */}
+      {/* Level 1 & Level 2 Summary Pills Strip */}
       <div
         style={{
           display: 'flex',
@@ -400,7 +411,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
 
       {/* KPI Cards Grid (Strict 4 in 1 row on Desktop, 2x2 on Tablet, 1 col on Mobile) */}
       <div className="van-directs-kpi-grid">
-        {/* Card 1: Total 10-Level Team */}
+        {/* Card 1: Total 2-Level Team */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #6366F1, #8B5CF6)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -413,12 +424,12 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total 10-Level Team
+              Total 2-Level Team
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-purple"
               style={{ animationDelay: '0s' }}
-              title="Full 10-Generation Downline"
+              title="Full 2-Level Downline"
             >
               <Users size={22} strokeWidth={2.4} />
             </div>
@@ -427,9 +438,9 @@ function TeamConnectionsPage({ user, onNavigate }) {
             {totalTeamSize}
           </div>
           <div className="van-stat-card-bottom">
-            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>All 10 Generations</span>
+            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>Level 1 &amp; Level 2</span>
             <span className="van-card-badge-pill" style={{ background: '#EEF2FF', color: '#4F46E5', border: '1px solid #C7D2FE' }}>
-              10 Levels
+              2 Levels
             </span>
           </div>
         </div>
@@ -470,7 +481,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* Card 3: Equal Rate Distribution */}
+        {/* Card 3: Active Level Plan */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #F59E0B, #D97706)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -483,28 +494,28 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Equal Rate Distribution
+              Income Tier Structure
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-amber"
               style={{ animationDelay: '1.0s' }}
-              title="2.0% Equal Override Matrix"
+              title="Level 1 Direct Income & Level 2 Level Income"
             >
               <Award size={22} strokeWidth={2.4} />
             </div>
           </div>
           <div className="van-stat-card-value">
-            2.0% / Level
+            L1 &amp; L2
           </div>
           <div className="van-stat-card-bottom">
-            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>20% Network Pool</span>
+            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>L1 Direct • L2 Level Income</span>
             <span className="van-card-badge-pill" style={{ background: '#FFFBEB', color: '#B45309', border: '1px solid #FDE68A' }}>
-              Fixed 2%
+              Max Level 2
             </span>
           </div>
         </div>
 
-        {/* Card 4: Total 10-Gen Turnover (BV) */}
+        {/* Card 4: Total 2-Level Turnover (BV) */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #2563EB, #0284C7)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -517,12 +528,12 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              10-Gen Turnover (BV)
+              2-Level Turnover (BV)
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-blue"
               style={{ animationDelay: '1.5s' }}
-              title="Accumulated 10-Gen Turnover"
+              title="Accumulated 2-Level Turnover"
             >
               <TrendingUp size={22} strokeWidth={2.4} />
             </div>
@@ -533,7 +544,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>Accumulated Network Volume</span>
             <span className="van-card-badge-pill" style={{ background: '#EFF6FF', color: '#1D4ED8', border: '1px solid #BFDBFE' }}>
-              10-Gen BV
+              2-Level BV
             </span>
           </div>
         </div>
@@ -564,13 +575,11 @@ function TeamConnectionsPage({ user, onNavigate }) {
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value)}
               style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 600, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
+              aria-label="Filter by level"
             >
-              <option value="all">All 10 Generations</option>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((l) => (
-                <option key={l} value={String(l)}>
-                  Generation Level {l} (2.0%)
-                </option>
-              ))}
+              <option value="all">All Levels (1 &amp; 2)</option>
+              <option value="1">Level 1 (Direct Income)</option>
+              <option value="2">Level 2 (Level Income)</option>
             </select>
           </div>
 
@@ -661,7 +670,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
             }}
           />
           <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>
-            Loading 10-Level Team Data...
+            Loading 2-Level Team Data...
           </h4>
           <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748B' }}>
             Fetching multi-generational genealogy downlines from database.
@@ -697,8 +706,8 @@ function TeamConnectionsPage({ user, onNavigate }) {
           </h3>
           <p style={{ margin: '0 auto 1.85rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#64748B', lineHeight: 1.6 }}>
             {totalTeamSize === 0
-              ? "Your 10-level downline team has not expanded yet. Sponsor direct partners to build deep generation levels and earn 2% overrides across your network!"
-              : "No team members matched your selected generation level or status filter. Try clearing your filters to view all team partners."}
+              ? "Your 2-level downline team has not expanded yet. Sponsor direct partners to build your Level 1 and Level 2 network!"
+              : "No team members matched your selected level or status filter. Try clearing your filters to view all team partners."}
           </p>
           {totalTeamSize === 0 ? (
             <button
@@ -761,8 +770,8 @@ function TeamConnectionsPage({ user, onNavigate }) {
           <div className="net-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div className="modal-title-box">
-                <h3>Generation L{selectedMember.level} Team Member</h3>
-                <span>Network Genealogy & Override Details</span>
+                <h3>Level {selectedMember.level} Team Member</h3>
+                <span>Network Level &amp; Income Details</span>
               </div>
               <button className="close-modal-btn" onClick={() => setSelectedMember(null)}>×</button>
             </div>
@@ -800,7 +809,9 @@ function TeamConnectionsPage({ user, onNavigate }) {
                   <span className="code-tag">{selectedMember.id}</span>
                   <div className="modal-pills-row">
                     <span className={`gen-level-badge level-${selectedMember.level}`}>
-                      Generation L{selectedMember.level} (2% Override)
+                      {Number(selectedMember.level) === 1
+                        ? 'Level 1 (Direct Income)'
+                        : `Level ${selectedMember.level} (${selectedMember.levelCommissionPct && selectedMember.levelCommissionPct !== '0%' ? `${selectedMember.levelCommissionPct} Level Income` : 'Level Income'})`}
                     </span>
                     <span className={`rank-pill ${selectedMember.rankBadgeClass || 'rank-bronze'}`}>
                       {selectedMember.rank}
@@ -838,8 +849,10 @@ function TeamConnectionsPage({ user, onNavigate }) {
                   <span className="spec-val text-emerald">{selectedMember.groupBvFormatted || formatINR(selectedMember.groupPv || selectedMember.groupBv || 0)}</span>
                 </div>
                 <div className="spec-item">
-                  <span className="spec-label">Generation Level</span>
-                  <span className="spec-val text-blue">Level {selectedMember.level} (2% Equal Rate)</span>
+                  <span className="spec-label">Network Level</span>
+                  <span className="spec-val text-blue">
+                    Level {selectedMember.level} ({Number(selectedMember.level) === 1 ? 'Direct Income' : 'Level Income'})
+                  </span>
                 </div>
                 <div className="spec-item">
                   <span className="spec-label">Total Downlines</span>

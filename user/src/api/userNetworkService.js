@@ -9,7 +9,7 @@ export const getDirectConnections = async (params = {}) => {
 };
 
 /**
- * Fetch 7-Level Team Connections from MySQL Database
+ * Fetch 2-Level Team Connections (Level 1 & Level 2) from MySQL Database
  */
 export const getTeamConnections = async (params = {}) => {
   const response = await api.get('/user/network/team', { params });
@@ -17,7 +17,7 @@ export const getTeamConnections = async (params = {}) => {
 };
 
 /**
- * Fetch 7-Level Genealogy Tree Structure from MySQL Database
+ * Fetch 2-Level Genealogy Tree Structure (Max Level 2) from MySQL Database
  */
 export const getGenealogyTree = async (params = {}) => {
   const response = await api.get('/user/network/genealogy', { params });

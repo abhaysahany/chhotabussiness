@@ -41,7 +41,7 @@ class DirectIncomeDistributionTest extends TestCase
             'email' => 'sponsor_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
             'user_code' => 'SPONSOR_' . rand(10000, 99999),
-            'sponsor_id' => 'CB100001',
+            'sponsor_id' => 'VAN100001',
             'commission_balance' => 5000.00,
         ]);
 

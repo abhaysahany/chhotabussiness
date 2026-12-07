@@ -36,11 +36,11 @@ class DumpAccountingBugFixTest extends TestCase
 
         $this->adminToken = $this->admin->createToken('test_admin_token', ['admin'])->plainTextToken;
 
-        $this->sponsor = User::where('user_code', 'CB100001')->first() ?? User::create([
+        $this->sponsor = User::where('user_code', 'VAN100001')->first() ?? User::create([
             'name' => 'Sponsor User',
             'email' => 'sponsor_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 0.00,
         ]);
@@ -49,7 +49,7 @@ class DumpAccountingBugFixTest extends TestCase
             'name' => 'Buyer Member ' . uniqid(),
             'email' => 'buyer_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'sponsor_id' => $this->sponsor->user_code,
             'commission_balance' => 0.00,
         ]);
@@ -133,7 +133,7 @@ class DumpAccountingBugFixTest extends TestCase
             'name' => 'Level 2 User ' . uniqid(),
             'email' => 'upline2_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 0.00,
         ]);

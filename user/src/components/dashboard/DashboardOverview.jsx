@@ -300,19 +300,19 @@ function DashboardOverview({ user, onNavigate }) {
       if (Array.isArray(item)) {
         return {
           name: item[0] || 'Member',
-          code: item[1] || 'CB100000',
+          code: item[1] || 'VAN100000',
           rank: item[2] || 'Partner',
           volumeBv: Number(item[3]) || 0,
-          avatar: item[4] || 'CB',
+          avatar: item[4] || 'VAN',
           color: item[5] || '#1E40AF',
         };
       }
       return {
         name: item.name || 'Member',
-        code: item.code || 'CB100000',
+        code: item.code || 'VAN100000',
         rank: item.rank || 'Partner',
         volumeBv: Number(item.volumeBv ?? item.volume_bv) || 0,
-        avatar: item.avatar || (item.name ? item.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'CB'),
+        avatar: item.avatar || (item.name ? item.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'VAN'),
         color: item.color || '#1E40AF',
       };
     });

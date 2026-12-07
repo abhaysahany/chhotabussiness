@@ -34,12 +34,12 @@ class RandomMemberIdGenerationTest extends TestCase
 
         User::where('email', 'like', '%@randidtest.com')->delete();
 
-        // Seed a legacy-format member ID (e.g. CB1000012) to verify preservation & compatibility
+        // Seed a legacy-format member ID (e.g. VAN1000012) to verify preservation & compatibility
         $this->legacySponsor = User::create([
             'name' => 'Legacy Sequential Member',
             'email' => 'legacy_sponsor@randidtest.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB1000012',
+            'user_code' => 'VAN1000012',
             'sponsor_onboarding_status' => 'completed',
             'email_verified_at' => now(),
         ]);
@@ -52,21 +52,21 @@ class RandomMemberIdGenerationTest extends TestCase
     }
 
     /**
-     * 1, 2 & 3: Generator service produces CB + 7 digits and does not rely on sequential DB ID.
+     * 1, 2 & 3: Generator service produces VAN + 6 digits and does not rely on sequential DB ID.
      */
-    public function test_generator_produces_valid_cb_seven_digit_format_not_based_on_auto_increment(): void
+    public function test_generator_produces_valid_van_six_digit_format_not_based_on_auto_increment(): void
     {
         $service = app(MemberIdGeneratorService::class);
 
         for ($i = 0; $i < 25; $i++) {
             $candidate = $service->generateCandidate();
-            $this->assertStringStartsWith('CB', $candidate);
+            $this->assertStringStartsWith('VAN', $candidate);
             $this->assertSame(9, strlen($candidate));
-            $this->assertMatchesRegularExpression('/^CB\d{7}$/', $candidate);
+            $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $candidate);
 
-            $digits = (int) substr($candidate, 2);
-            $this->assertGreaterThanOrEqual(1000000, $digits);
-            $this->assertLessThanOrEqual(9999999, $digits);
+            $digits = (int) substr($candidate, 3);
+            $this->assertGreaterThanOrEqual(100000, $digits);
+            $this->assertLessThanOrEqual(999999, $digits);
             $this->assertTrue($service->isValidFormat($candidate));
         }
 
@@ -79,13 +79,13 @@ class RandomMemberIdGenerationTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $member->user_code);
-        $this->assertNotEquals('CB' . ($member->id + 100001), $member->user_code);
-        $this->assertNotEquals('CB' . ($member->id + 100000), $member->user_code);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $member->user_code);
+        $this->assertNotEquals('VAN' . ($member->id + 100001), $member->user_code);
+        $this->assertNotEquals('VAN' . ($member->id + 100000), $member->user_code);
     }
 
     /**
-     * 5: Normal registration generates a random 7-digit CB Member ID.
+     * 5: Normal registration generates a random 6-digit VAN Member ID.
      */
     public function test_normal_registration_generates_random_member_id(): void
     {
@@ -106,16 +106,16 @@ class RandomMemberIdGenerationTest extends TestCase
 
         $userCode = $response->json('user.user_code');
         $this->assertNotEmpty($userCode);
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $userCode);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $userCode);
 
         $created = User::where('email', $email)->first();
         $this->assertNotNull($created);
         $this->assertSame($userCode, $created->user_code);
-        $this->assertNotEquals('CB' . ($created->id + 100001), $created->user_code);
+        $this->assertNotEquals('VAN' . ($created->id + 100001), $created->user_code);
     }
 
     /**
-     * 4: Google registration generates a random 7-digit CB Member ID.
+     * 4: Google registration generates a random 6-digit VAN Member ID.
      */
     public function test_google_registration_generates_random_member_id(): void
     {
@@ -142,16 +142,16 @@ class RandomMemberIdGenerationTest extends TestCase
             ->assertJsonPath('status', 'success');
 
         $userCode = $response->json('user.user_code');
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $userCode);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $userCode);
 
         $created = User::where('email', 'google_reg@randidtest.com')->first();
         $this->assertNotNull($created);
         $this->assertSame($userCode, $created->user_code);
-        $this->assertNotEquals('CB' . ($created->id + 100001), $created->user_code);
+        $this->assertNotEquals('VAN' . ($created->id + 100001), $created->user_code);
     }
 
     /**
-     * 6: Direct / Admin-style User::create or service creation generates random CB Member ID.
+     * 6: Direct / Admin-style User::create or service creation generates random VAN Member ID.
      */
     public function test_direct_and_service_member_creation_generates_random_member_id(): void
     {
@@ -164,8 +164,8 @@ class RandomMemberIdGenerationTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $adminCreated->user_code);
-        $this->assertNotEquals('CB' . ($adminCreated->id + 100001), $adminCreated->user_code);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $adminCreated->user_code);
+        $this->assertNotEquals('VAN' . ($adminCreated->id + 100001), $adminCreated->user_code);
     }
 
     /**
@@ -177,24 +177,24 @@ class RandomMemberIdGenerationTest extends TestCase
             'name' => 'Existing Collision Holder',
             'email' => 'collision_holder@randidtest.com',
             'password' => Hash::make('secret123'),
-            'user_code' => 'CB8888881',
+            'user_code' => 'VAN888881',
             'email_verified_at' => now(),
         ]);
 
         $service = app(MemberIdGeneratorService::class);
 
-        $sequence = ['CB8888881', 'CB8888881', 'CB8888882'];
+        $sequence = ['VAN888881', 'VAN888881', 'VAN888882'];
         $idx = 0;
         $uniqueCode = $service->generateUniqueCode(5, function () use (&$sequence, &$idx) {
-            return $sequence[$idx++] ?? 'CB8888883';
+            return $sequence[$idx++] ?? 'VAN888883';
         });
 
-        $this->assertSame('CB8888882', $uniqueCode);
+        $this->assertSame('VAN888882', $uniqueCode);
         $this->assertNotEquals($existingUser->user_code, $uniqueCode);
 
         // Exhausted retries throw controlled RuntimeException
         $this->expectException(RuntimeException::class);
-        $service->generateUniqueCode(3, fn () => 'CB8888881');
+        $service->generateUniqueCode(3, fn () => 'VAN888881');
     }
 
     /**
@@ -206,7 +206,7 @@ class RandomMemberIdGenerationTest extends TestCase
             'name' => 'First Holder',
             'email' => 'dup_first@randidtest.com',
             'password' => Hash::make('secret123'),
-            'user_code' => 'CB7777771',
+            'user_code' => 'VAN777771',
             'email_verified_at' => now(),
         ]);
 
@@ -216,7 +216,7 @@ class RandomMemberIdGenerationTest extends TestCase
             'name' => 'Duplicate Holder',
             'email' => 'dup_second@randidtest.com',
             'password' => Hash::make('secret123'),
-            'user_code' => 'CB7777771',
+            'user_code' => 'VAN777771',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -233,16 +233,16 @@ class RandomMemberIdGenerationTest extends TestCase
             'name' => 'Race Winner',
             'email' => 'race_winner@randidtest.com',
             'password' => Hash::make('secret123'),
-            'user_code' => 'CB6543210',
+            'user_code' => 'VAN654321',
             'email_verified_at' => now(),
         ]);
 
         $partialMock = Mockery::mock(MemberIdGeneratorService::class)->makePartial();
-        // First generateUniqueCode returns the colliding code 'CB6543210' (simulating concurrent race after exists() check),
-        // second attempt returns an unused valid code 'CB6543219'.
+        // First generateUniqueCode returns the colliding code 'VAN654321' (simulating concurrent race after exists() check),
+        // second attempt returns an unused valid code 'VAN654329'.
         $partialMock->shouldReceive('generateUniqueCode')
             ->twice()
-            ->andReturn($existing->user_code, 'CB6543219');
+            ->andReturn($existing->user_code, 'VAN654329');
 
         $winner = $partialMock->createMemberWithUniqueId([
             'name' => 'Race Retried Member',
@@ -251,7 +251,7 @@ class RandomMemberIdGenerationTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $this->assertSame('CB6543219', $winner->user_code);
+        $this->assertSame('VAN654329', $winner->user_code);
 
         // Now verify controller returns controlled 503 when ID generation cannot complete
         $failingService = Mockery::mock(MemberIdGeneratorService::class);
@@ -293,7 +293,7 @@ class RandomMemberIdGenerationTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $randomSponsor->user_code);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $randomSponsor->user_code);
 
         // Confirm legacy member ID was NOT mutated
         $this->legacySponsor->refresh();
@@ -303,7 +303,7 @@ class RandomMemberIdGenerationTest extends TestCase
         $this->postJson('/api/verify-sponsor', ['sponsor_id' => $this->legacySponsor->user_code])
             ->assertStatus(200)
             ->assertJsonPath('verified', true)
-            ->assertJsonPath('sponsor.user_code', 'CB1000012');
+            ->assertJsonPath('sponsor.user_code', 'VAN1000012');
 
         $this->postJson('/api/verify-sponsor', ['sponsor_id' => $randomSponsor->user_code])
             ->assertStatus(200)
@@ -330,7 +330,7 @@ class RandomMemberIdGenerationTest extends TestCase
 
         $childResp->assertStatus(201);
         $childCode = $childResp->json('user.user_code');
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $childCode);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $childCode);
         $this->assertSame($randomSponsor->user_code, $childResp->json('user.sponsor_id'));
 
         // Verify Google Sponsor Onboarding works with random sponsor ID
@@ -344,7 +344,7 @@ class RandomMemberIdGenerationTest extends TestCase
             'provider_id' => 'sub_pending_random_test',
             'email_verified_at' => now(),
         ]);
-        $this->assertMatchesRegularExpression('/^CB\d{7}$/', $pendingGoogleUser->user_code);
+        $this->assertMatchesRegularExpression('/^VAN\d{6}$/', $pendingGoogleUser->user_code);
 
         $onboardingResp = $this->actingAs($pendingGoogleUser, 'sanctum')
             ->postJson('/api/user/complete-sponsor-onboarding', [
@@ -397,8 +397,8 @@ class RandomMemberIdGenerationTest extends TestCase
         $searchNew->assertStatus(200);
         $this->assertTrue(collect($searchNew->json('users'))->contains('id', $randomSponsor->user_code));
 
-        $searchOld = $this->getJson('/api/admin/users?search=CB1000012');
+        $searchOld = $this->getJson('/api/admin/users?search=VAN1000012');
         $searchOld->assertStatus(200);
-        $this->assertTrue(collect($searchOld->json('users'))->contains('id', 'CB1000012'));
+        $this->assertTrue(collect($searchOld->json('users'))->contains('id', 'VAN1000012'));
     }
 }

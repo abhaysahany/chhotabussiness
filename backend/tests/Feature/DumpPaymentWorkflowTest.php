@@ -42,7 +42,7 @@ class DumpPaymentWorkflowTest extends TestCase
             'name' => 'Dump Test Sponsor',
             'email' => 'sponsor_dump_' . uniqid() . '@example.com',
             'password' => bcrypt('secret123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'personal_pv' => 0,
             'group_pv' => 0,
         ]);
@@ -51,7 +51,7 @@ class DumpPaymentWorkflowTest extends TestCase
             'name' => 'Dump Test Buyer',
             'email' => 'buyer_dump_' . uniqid() . '@example.com',
             'password' => bcrypt('secret123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'sponsor_id' => $this->sponsor->user_code,
             'personal_pv' => 0,
             'group_pv' => 0,

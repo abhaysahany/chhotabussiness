@@ -26,7 +26,7 @@ class UserKycValidationTest extends TestCase
         $this->sampleAadhaarBack = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
         $this->user = User::factory()->create([
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'name' => 'KYC Test User',
             'email' => 'kyc_test_' . uniqid() . '@example.com',
             'password' => Hash::make('password123'),

@@ -928,7 +928,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                       className="cb-input-field"
                       value={forgotLogin}
                       onChange={(e) => setForgotLogin(e.target.value)}
-                      placeholder="e.g. partner@vyaparadnet.com or CB100001"
+                      placeholder="e.g. partner@vyaparadnet.com or VAN100001"
                       required
                       autoFocus
                     />

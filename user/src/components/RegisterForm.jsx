@@ -634,7 +634,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                         setSponsorId(e.target.value);
                         clearFieldError('sponsor_id');
                       }}
-                      placeholder="e.g. CB100201 (Mandatory)"
+                      placeholder="e.g. VAN100201 (Mandatory)"
                       required
                     />
                   </div>

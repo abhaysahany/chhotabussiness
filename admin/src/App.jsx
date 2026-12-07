@@ -60,8 +60,10 @@ import AdminWhatsAppGroupsPage from './components/content/AdminWhatsAppGroupsPag
 import AdminSettingsPage from './components/settings/AdminSettingsPage';
 import AdminProfilePage from './components/profile/AdminProfilePage';
 import AdminDashboardOverview from './components/dashboard/AdminDashboardOverview';
+import { useBranding } from './utils/branding';
 
 function App() {
+  useBranding();
   const navigate = useNavigate();
   const [currentAdmin, setCurrentAdmin] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);

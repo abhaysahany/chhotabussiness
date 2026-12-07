@@ -1,7 +1,6 @@
 import { Phone, Mail, Globe, MapPin, ShieldCheck } from 'lucide-react';
 import { useBranding } from '../../../utils/branding';
 import BrandLogo from '../../../components/common/BrandLogo';
-import vyaparLogo from '../../../assets/vyapar-logo.webp';
 import { YouTubeIcon, InstagramIcon, FacebookIcon } from './SocialBrandIcons';
 
 function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrollToSection }) {
@@ -30,7 +29,6 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
               }}
             >
               <BrandLogo
-                logoUrl={vyaparLogo}
                 size={48}
                 mobileSize={38}
                 maxWidth={220}

@@ -113,7 +113,7 @@ class NetworkController extends Controller
         $directMembers = $directs->map(function ($m) {
             $level2Count = User::where('sponsor_id', $m->user_code)->count();
             return [
-                'id' => $m->user_code ?? ('CB' . (100000 + $m->id)),
+                'id' => $m->user_code ?? ('VAN' . (100000 + $m->id)),
                 'db_id' => $m->id,
                 'name' => $m->name,
                 'avatar' => $m->avatar ?: null,
@@ -165,7 +165,7 @@ class NetworkController extends Controller
 
     /**
      * GET /api/user/network/team
-     * Fetch 10-Level Team Connections from MySQL Database
+     * Fetch 2-Level Team Connections (Level 1 Direct & Level 2 Team) from MySQL Database
      */
     public function getTeamConnections(Request $request)
     {
@@ -180,7 +180,7 @@ class NetworkController extends Controller
 
         $allTeamMembers = [];
         $levelStats = [];
-        $currentParentCodes = [$user->user_code];
+        $currentParentCodes = $user->user_code ? [$user->user_code] : [];
         $parentMap = [
             $user->user_code => [
                 'name' => $user->name . ' (You)',
@@ -188,8 +188,8 @@ class NetworkController extends Controller
             ],
         ];
 
-        // 10-Level traversal from MySQL users table
-        for ($level = 1; $level <= 10; $level++) {
+        // 2-Level traversal from MySQL users table (Max Level 2)
+        for ($level = 1; $level <= 2; $level++) {
             if (empty($currentParentCodes)) {
                 $levelStats[$level] = [
                     'level' => $level,
@@ -222,7 +222,7 @@ class NetworkController extends Controller
                 $levelGroupPv += (int) ($m->group_pv ?? 0);
 
                 $allTeamMembers[] = [
-                    'id' => $m->user_code ?? ('CB' . (100000 + $m->id)),
+                    'id' => $m->user_code ?? ('VAN' . (100000 + $m->id)),
                     'db_id' => $m->id,
                     'name' => $m->name,
                     'avatar' => $m->avatar ?: null,
@@ -290,7 +290,7 @@ class NetworkController extends Controller
     private function buildTreeNode($user, $level, $maxDepth, $parentName = 'System Root')
     {
         $node = [
-            'id' => $user->user_code ?? ('CB' . (100000 + $user->id)),
+            'id' => $user->user_code ?? ('VAN' . (100000 + $user->id)),
             'db_id' => $user->id,
             'name' => $user->name,
             'rank' => $user->rank ?: 'Member',
@@ -330,7 +330,7 @@ class NetworkController extends Controller
 
     /**
      * GET /api/user/network/genealogy
-     * Fetch Nested 10-Level Genealogy Tree from MySQL Database
+     * Fetch Nested 2-Level Genealogy Tree from MySQL Database
      */
     public function getGenealogyTree(Request $request)
     {
@@ -343,8 +343,8 @@ class NetworkController extends Controller
             ], 404);
         }
 
-        $depth = (int)$request->input('depth', 10);
-        if ($depth < 1 || $depth > 10) $depth = 10;
+        $depth = (int)$request->input('depth', 2);
+        if ($depth < 1 || $depth > 2) $depth = 2;
 
         $treeData = $this->buildTreeNode($user, 0, $depth, $user->sponsor_id ?: 'Platform Root');
 

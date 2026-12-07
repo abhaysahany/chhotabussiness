@@ -320,7 +320,7 @@ function AdminSendNotificationPage() {
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. CB100001 or rahul@example.com"
+                  placeholder="e.g. VAN100001 or rahul@example.com"
                   value={formData.target_user_code}
                   onChange={(e) => {
                     setFormData({ ...formData, target_user_code: e.target.value });

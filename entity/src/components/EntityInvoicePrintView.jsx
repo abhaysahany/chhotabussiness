@@ -1,6 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { useBranding } from '../utils/branding';
+import { useBranding, DEFAULT_LOGO_URL } from '../utils/branding';
 import { formatDate, formatDateTime } from '../utils/timezone';
 import { computeInvoiceFinancials, formatINRCurrency } from '../utils/invoiceCalculations';
 
@@ -67,10 +67,14 @@ function EntityInvoicePrintView({ order, selectedPaymentId = null, entityProfile
       <header className="eip-header">
         <div className="eip-brand-block">
           <img
-            src={logoUrl || '/logo.png'}
+            src={logoUrl || DEFAULT_LOGO_URL}
             alt={appName}
             className="eip-brand-logo"
-            onError={(e) => { e.currentTarget.src = '/logo.png'; }}
+            onError={(e) => {
+              if (!e.currentTarget.src.endsWith(DEFAULT_LOGO_URL)) {
+                e.currentTarget.src = DEFAULT_LOGO_URL;
+              }
+            }}
           />
           <div>
             <div className="eip-company-name">{appName}</div>

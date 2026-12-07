@@ -651,7 +651,7 @@ function KycVerification({ user, onNavigate }) {
               {currentUser?.name || user?.name || 'Member'}
             </div>
             <span style={{ fontSize: '0.72rem', color: '#93c5fd', marginTop: '0.15rem', display: 'block' }}>
-              Code: {userCode || 'CB9741655'}
+              Code: {userCode || 'VAN974165'}
             </span>
           </div>
 

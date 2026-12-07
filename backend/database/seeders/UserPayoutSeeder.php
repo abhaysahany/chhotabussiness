@@ -14,7 +14,7 @@ class UserPayoutSeeder extends Seeder
         // 1. Ensure KYC-verified users with bank accounts exist
         $usersData = [
             [
-                'user_code' => 'CB100001',
+                'user_code' => 'VAN100001',
                 'name' => 'Rahul Verma',
                 'email' => 'rahul.verma@example.com',
                 'phone' => '+91 98765 43210',
@@ -29,7 +29,7 @@ class UserPayoutSeeder extends Seeder
                 'upi_id' => 'rahulverma@okhdfcbank',
             ],
             [
-                'user_code' => 'CB100002',
+                'user_code' => 'VAN100002',
                 'name' => 'Anita Sharma',
                 'email' => 'anita.s@example.com',
                 'phone' => '+91 98111 22334',
@@ -44,11 +44,11 @@ class UserPayoutSeeder extends Seeder
                 'upi_id' => 'anitasharma@okaxis',
             ],
             [
-                'user_code' => 'CB100003',
+                'user_code' => 'VAN100003',
                 'name' => 'Amit Patel',
                 'email' => 'amit.patel@example.com',
                 'phone' => '+91 97234 56789',
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'commission_balance' => 6800.00,
                 'kyc_status' => 'verified',
                 'pan_number' => 'CKZPA4321Q',
@@ -59,11 +59,11 @@ class UserPayoutSeeder extends Seeder
                 'upi_id' => 'amitpatel@icici',
             ],
             [
-                'user_code' => 'CB100004',
+                'user_code' => 'VAN100004',
                 'name' => 'Pooja Hegde',
                 'email' => 'pooja.h@example.com',
                 'phone' => '+91 99001 88776',
-                'sponsor_id' => 'CB100002',
+                'sponsor_id' => 'VAN100002',
                 'commission_balance' => 25000.00,
                 'kyc_status' => 'verified',
                 'pan_number' => 'DFGPH5566K',
@@ -74,11 +74,11 @@ class UserPayoutSeeder extends Seeder
                 'upi_id' => 'poojahegde@axisbank',
             ],
             [
-                'user_code' => 'CB100005',
+                'user_code' => 'VAN100005',
                 'name' => 'Deepak Joshi',
                 'email' => 'deepak.j@example.com',
                 'phone' => '+91 94567 11223',
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'commission_balance' => 950.00,
                 'kyc_status' => 'verified',
                 'pan_number' => 'ERTDJ3344L',
@@ -89,11 +89,11 @@ class UserPayoutSeeder extends Seeder
                 'upi_id' => 'deepakjoshi@kotak',
             ],
             [
-                'user_code' => 'CB100006',
+                'user_code' => 'VAN100006',
                 'name' => 'Kavita Reddy (Low Balance Test)',
                 'email' => 'kavita.r@example.com',
                 'phone' => '+91 98450 12345',
-                'sponsor_id' => 'CB100002',
+                'sponsor_id' => 'VAN100002',
                 'commission_balance' => 350.00, // Less than ₹500 - should NOT be auto-generated in weekly batch
                 'kyc_status' => 'verified',
                 'pan_number' => 'ABCDE9999K',
@@ -122,7 +122,7 @@ class UserPayoutSeeder extends Seeder
         $samplePayouts = [
             [
                 'payout_code' => 'PAY-2026-101',
-                'user_code' => 'CB100001',
+                'user_code' => 'VAN100001',
                 'member_name' => 'Rahul Verma',
                 'member_email' => 'rahul.verma@example.com',
                 'member_phone' => '+91 98765 43210',
@@ -150,7 +150,7 @@ class UserPayoutSeeder extends Seeder
             ],
             [
                 'payout_code' => 'PAY-2026-102',
-                'user_code' => 'CB100002',
+                'user_code' => 'VAN100002',
                 'member_name' => 'Anita Sharma',
                 'member_email' => 'anita.s@example.com',
                 'member_phone' => '+91 98111 22334',
@@ -178,11 +178,11 @@ class UserPayoutSeeder extends Seeder
             ],
             [
                 'payout_code' => 'PAY-2026-103',
-                'user_code' => 'CB100003',
+                'user_code' => 'VAN100003',
                 'member_name' => 'Amit Patel',
                 'member_email' => 'amit.patel@example.com',
                 'member_phone' => '+91 97234 56789',
-                'sponsor' => 'Rahul Verma (CB100001)',
+                'sponsor' => 'Rahul Verma (VAN100001)',
                 'wallet_balance_before' => 9800.00,
                 'requested_amount' => 5000.00,
                 'tds_rate' => 5.00,
@@ -206,11 +206,11 @@ class UserPayoutSeeder extends Seeder
             ],
             [
                 'payout_code' => 'PAY-2026-104',
-                'user_code' => 'CB100004',
+                'user_code' => 'VAN100004',
                 'member_name' => 'Pooja Hegde',
                 'member_email' => 'pooja.h@example.com',
                 'member_phone' => '+91 99001 88776',
-                'sponsor' => 'Anita Sharma (CB100002)',
+                'sponsor' => 'Anita Sharma (VAN100002)',
                 'wallet_balance_before' => 34000.00,
                 'requested_amount' => 25000.00,
                 'tds_rate' => 5.00,
@@ -234,11 +234,11 @@ class UserPayoutSeeder extends Seeder
             ],
             [
                 'payout_code' => 'PAY-2026-105',
-                'user_code' => 'CB100005',
+                'user_code' => 'VAN100005',
                 'member_name' => 'Deepak Joshi',
                 'member_email' => 'deepak.j@example.com',
                 'member_phone' => '+91 94567 11223',
-                'sponsor' => 'Rahul Verma (CB100001)',
+                'sponsor' => 'Rahul Verma (VAN100001)',
                 'wallet_balance_before' => 14500.00,
                 'requested_amount' => 10000.00,
                 'tds_rate' => 5.00,

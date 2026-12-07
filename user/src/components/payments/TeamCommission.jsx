@@ -22,8 +22,10 @@ function TeamCommission({ user }) {
       setLoading(true);
       const res = await getTeamConnections({ user_code: userCode });
       if (res && res.status === 'success') {
-        setTeamMembers(res.teamMembers || []);
-        setLevelStats(res.levelStats || []);
+        const twoLevelMembers = (res.teamMembers || []).filter((m) => Number(m.level) >= 1 && Number(m.level) <= 2);
+        const twoLevelStats = (res.levelStats || []).filter((s) => Number(s.level) >= 1 && Number(s.level) <= 2);
+        setTeamMembers(twoLevelMembers);
+        setLevelStats(twoLevelStats);
       }
     } catch (err) {
       console.error('Error fetching database team commissions:', err);
@@ -36,9 +38,9 @@ function TeamCommission({ user }) {
     fetchTeam();
   }, [user]);
 
-  // Aggregate real 10-Level breakdown from database records & configured rates
+  // Aggregate Level 1 & Level 2 breakdown from database records & configured rates (Max Level 2)
   const levelLogs = useMemo(() => {
-    return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((lvl) => {
+    return [1, 2].map((lvl) => {
       const stat = levelStats.find((s) => Number(s.level) === lvl);
       const rateStr = stat?.commissionRate || '0%';
       const rate = parseFloat(String(rateStr).replace('%', '')) || 0;
@@ -51,15 +53,20 @@ function TeamCommission({ user }) {
       return {
         id: `LVL-${lvl}`,
         level: lvl,
-        tierName: `Generation Level ${lvl}`,
+        tierName: lvl === 1 ? 'Level 1 (Direct Team)' : 'Level 2 (Level Income Team)',
         membersCount: membersInLevel.length,
-        rate: `${rate.toFixed(1)}%`,
+        rate: lvl === 1 ? 'Direct Income' : `${rate}%`,
         volume: volume,
         earned: earned,
         status: membersInLevel.length > 0 ? 'Credited' : 'Active',
       };
     });
   }, [teamMembers, levelStats]);
+
+  const level2CommissionRate = useMemo(() => {
+    const stat2 = levelStats.find((s) => Number(s.level) === 2);
+    return stat2?.commissionRate || null;
+  }, [levelStats]);
 
   const totalTeamEarned = useMemo(() => {
     return levelLogs.reduce((acc, curr) => acc + curr.earned, 0);
@@ -138,10 +145,10 @@ function TeamCommission({ user }) {
       {/* Page Header */}
       <div style={{ marginBottom: '1.5rem' }}>
         <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.3rem 0' }}>
-          Team Commission (10 Levels Equal Distribution)
+          Team Commission (Level 1 &amp; Level 2)
         </h1>
         <p style={{ color: '#64748b', fontSize: '0.9rem', margin: 0 }}>
-          Recurring team commissions calculated live from MySQL database across 10 generational downline levels at 2.0% per level.
+          Team commission overview calculated live from MySQL database across Level 1 (Direct) and Level 2 (Level Income).
         </p>
       </div>
 
@@ -150,19 +157,19 @@ function TeamCommission({ user }) {
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #3569a7' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>TOTAL TEAM COMMISSION</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#3569a7', margin: '0.3rem 0' }}>{formatINR(totalTeamEarned)}</div>
-          <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>10 Levels Active in Database</div>
+          <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>Max Level 2 Active in Database</div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #10b981' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>TOTAL NETWORK MEMBERS</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>{totalTeamMembers} Partners</div>
-          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Across 10 Downline Generations</div>
+          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Across Level 1 &amp; Level 2</div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #8b5cf6' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>EQUAL DISTRIBUTION RATE</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#7c3aed', margin: '0.3rem 0' }}>2.0% / Level</div>
-          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>20% Total Pool (Equally Distributed)</div>
+          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>LEVEL 2 COMMISSION RATE</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#7c3aed', margin: '0.3rem 0' }}>{level2CommissionRate || '—'}</div>
+          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>L1 Direct Income • L2 Level Income</div>
         </div>
       </div>
 
@@ -178,11 +185,16 @@ function TeamCommission({ user }) {
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
             style={{ padding: '0.45rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', cursor: 'pointer', background: '#fff' }}
+            aria-label="Filter by level"
           >
-            <option value="all">All 10 Generation Levels</option>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((l) => (
+            <option value="all">All Levels (1 &amp; 2)</option>
+            {[1, 2].map((l) => (
               <option key={l} value={String(l)}>
-                Generation Level {l} (2.0%)
+                {l === 1
+                  ? 'Level 1 (Direct Team)'
+                  : level2CommissionRate
+                  ? `Level 2 (${level2CommissionRate} Level Income)`
+                  : 'Level 2 (Level Income)'}
               </option>
             ))}
           </select>

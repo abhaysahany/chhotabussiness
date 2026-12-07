@@ -1,5 +1,5 @@
 /* =========================================================
-   VYAPAR ADNET PRO 10-LEVEL NETWORK DESIGN SYSTEM & STYLES
+   VYAPAR ADNET PRO 2-LEVEL NETWORK DESIGN SYSTEM & STYLES
    Complete stylesheet for all Network section pages:
    - DirectConnectionsPage
    - TeamConnectionsPage
@@ -343,7 +343,7 @@
 }
 
 /* =========================================================
-   3. 10-LEVEL BREAKDOWN HORIZONTAL PILL CARDS
+   3. 2-LEVEL BREAKDOWN HORIZONTAL PILL CARDS
    ========================================================= */
 
 .net-level-cards-row {
@@ -434,7 +434,7 @@
   color: #0f172a;
 }
 
-/* Generation Level Badges (1 to 10) */
+/* Generation Level Badges (Level 1 & Level 2) */
 .gen-level-cell {
   display: flex;
   flex-direction: column;
@@ -456,14 +456,6 @@
 
 .gen-level-badge.level-1 { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
 .gen-level-badge.level-2 { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
-.gen-level-badge.level-3 { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.gen-level-badge.level-4 { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
-.gen-level-badge.level-5 { background: #fef9c3; color: #a16207; border: 1px solid #fef08a; }
-.gen-level-badge.level-6 { background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; }
-.gen-level-badge.level-7 { background: #fce7f3; color: #be185d; border: 1px solid #fbcfe8; }
-.gen-level-badge.level-8 { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
-.gen-level-badge.level-9 { background: #fae8ff; color: #86198f; border: 1px solid #f5d0fe; }
-.gen-level-badge.level-10 { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
 .rate-subtext {
   font-size: 0.72rem;
@@ -631,7 +623,7 @@
   }
 }
 
-/* Binary Volume / 10-Level Summary Bar */
+/* Binary Volume / 2-Level Summary Bar */
 .binary-volume-card,
 .unilevel-summary-bar {
   background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
@@ -2018,7 +2010,7 @@
     box-sizing: border-box;
   }
 
-  /* Close button clearly visible on the left of View 10-Level Team Directory */
+  /* Close button clearly visible on the left of View 2-Level Team Directory */
   .modal-footer .net-btn.btn-secondary {
     flex-shrink: 0;
     padding: 0.55rem 0.85rem;

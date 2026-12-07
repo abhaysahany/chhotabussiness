@@ -272,7 +272,7 @@ function ProtectedRoute({ user, loading, appName }) {
 }
 
 // Public Route Guard with Global Floating Background Watermark for All Public Pages
-function PublicRoute({ user, loading, appName, redirectIfAuthenticated = true }) {
+function PublicRoute({ user, loading, appName, logoUrl, redirectIfAuthenticated = true }) {
   if (loading) {
     return <LoadingScreen appName={appName} />;
   }
@@ -289,9 +289,14 @@ function PublicRoute({ user, loading, appName, redirectIfAuthenticated = true })
       {/* Global Floating Centered Background Watermark for All Public Pages */}
       <div className="van-public-watermark-wrap" aria-hidden="true">
         <img
-          src={publicWatermarkLogo}
+          src={logoUrl || publicWatermarkLogo}
           alt=""
           className="van-public-watermark-logo"
+          onError={(e) => {
+            if (e.currentTarget.src !== publicWatermarkLogo) {
+              e.currentTarget.src = publicWatermarkLogo;
+            }
+          }}
         />
       </div>
       <div className="van-public-content">
@@ -319,7 +324,7 @@ function UserPanelLayout({ user, onLogout, onNavigate }) {
 
 // Main App Inner Router Component
 function AppContent() {
-  const { appName } = useBranding();
+  const { appName, logoUrl } = useBranding();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -499,7 +504,7 @@ function AppContent() {
       {/* ============================================================== */}
       {/* PUBLIC ROUTES (Landing, Login, Register)                      */}
       {/* ============================================================== */}
-      <Route element={<PublicRoute user={user} loading={loading} appName={appName} redirectIfAuthenticated={false} />}>
+      <Route element={<PublicRoute user={user} loading={loading} appName={appName} logoUrl={logoUrl} redirectIfAuthenticated={false} />}>
         {/* Root Route: Shows Landing Page if guest, redirects to /dashboard if logged in */}
         <Route
           path="/"
@@ -643,7 +648,7 @@ function AppContent() {
       </Route>
 
       {/* Auth Entry Routes (Redirect to /dashboard if already logged in) */}
-      <Route element={<PublicRoute user={user} loading={loading} appName={appName} redirectIfAuthenticated={true} />}>
+      <Route element={<PublicRoute user={user} loading={loading} appName={appName} logoUrl={logoUrl} redirectIfAuthenticated={true} />}>
         <Route
           path="/login"
           element={

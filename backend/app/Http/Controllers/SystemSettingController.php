@@ -11,13 +11,88 @@ use Illuminate\Support\Facades\Validator;
 class SystemSettingController extends Controller
 {
     /**
+     * Resolve public branding asset URL with filemtime cache-busting when available.
+     */
+    private function resolveBrandingUrl(?string $storedPath, string $defaultFilename, ?int $fallbackVersion = null): string
+    {
+        $path = !empty($storedPath) ? $storedPath : $defaultFilename;
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        $diskPath = public_path($path);
+        $version = File::exists($diskPath) ? filemtime($diskPath) : $fallbackVersion;
+
+        return url($path) . ($version ? '?v=' . $version : '');
+    }
+
+    /**
+     * Delete a previously uploaded custom asset under uploads/branding/.
+     */
+    private function deleteUploadedBrandingAsset(?string $storedPath): void
+    {
+        if (!$storedPath || !str_starts_with($storedPath, 'uploads/branding/')) {
+            return;
+        }
+
+        $oldPath = public_path($storedPath);
+        if (File::exists($oldPath)) {
+            @File::delete($oldPath);
+        }
+
+        $rootOldPath = base_path('../' . $storedPath);
+        if (File::exists($rootOldPath)) {
+            @File::delete($rootOldPath);
+        }
+    }
+
+    /**
+     * Synchronize a branding image file to static fallback targets for panels & builds.
+     *
+     * @param list<string> $targetNames
+     */
+    private function syncBrandingFallbacks(string $sourcePath, array $targetNames, bool $includeEmailLogo = false): void
+    {
+        if (!File::exists($sourcePath)) {
+            return;
+        }
+
+        foreach ($targetNames as $targetName) {
+            @File::copy($sourcePath, public_path($targetName));
+            @File::copy($sourcePath, base_path('../' . $targetName));
+
+            foreach (['admin', 'entity'] as $panelDir) {
+                $panelPath = public_path($panelDir);
+                if (File::isDirectory($panelPath)) {
+                    @File::copy($sourcePath, $panelPath . '/' . $targetName);
+                }
+            }
+
+            foreach (['../user/dist', '../admin/dist', '../entity/dist'] as $distRel) {
+                $distPath = base_path($distRel);
+                if (File::isDirectory($distPath)) {
+                    @File::copy($sourcePath, $distPath . '/' . $targetName);
+                }
+            }
+        }
+
+        if ($includeEmailLogo) {
+            @File::copy($sourcePath, public_path('images/logo-email.png'));
+            @File::copy($sourcePath, base_path('../images/logo-email.png'));
+        }
+    }
+
+    /**
      * Public endpoint to get application branding configuration
      */
     public function getBranding()
     {
         $appName = config('app.name', 'Vyapar AdNET') ?: 'Vyapar AdNET';
         $companyLogo = null;
-        $companyLogoUrl = url('logo.png') . (File::exists(public_path('logo.png')) ? '?v=' . filemtime(public_path('logo.png')) : '');
+        $companyLogoUrl = $this->resolveBrandingUrl(null, 'logo.png');
+        $companyFavicon = null;
+        $faviconUrl = $this->resolveBrandingUrl(null, 'favicon.ico');
 
         try {
             $dbAppName = SystemSetting::get('app_name');
@@ -28,11 +103,13 @@ class SystemSettingController extends Controller
             $dbLogo = SystemSetting::get('company_logo');
             if (!empty($dbLogo)) {
                 $companyLogo = $dbLogo;
-                if (str_starts_with($companyLogo, 'http://') || str_starts_with($companyLogo, 'https://')) {
-                    $companyLogoUrl = $companyLogo;
-                } else {
-                    $companyLogoUrl = url($companyLogo) . (File::exists(public_path($companyLogo)) ? '?v=' . filemtime(public_path($companyLogo)) : '');
-                }
+                $companyLogoUrl = $this->resolveBrandingUrl($companyLogo, 'logo.png');
+            }
+
+            $dbFavicon = SystemSetting::get('company_favicon');
+            if (!empty($dbFavicon)) {
+                $companyFavicon = $dbFavicon;
+                $faviconUrl = $this->resolveBrandingUrl($companyFavicon, 'favicon.ico');
             }
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('SystemSetting::getBranding database fallback used: ' . $e->getMessage());
@@ -45,14 +122,16 @@ class SystemSettingController extends Controller
             'company_logo' => $companyLogo,
             'company_logo_url' => $companyLogoUrl,
             'logo_url' => $companyLogoUrl,
-            'favicon_url' => url('favicon.ico'),
+            'company_favicon' => $companyFavicon,
+            'favicon_url' => $faviconUrl,
             'branding' => [
                 'app_name' => $appName,
                 'company_name' => $appName,
                 'company_logo' => $companyLogo,
                 'company_logo_url' => $companyLogoUrl,
                 'logo_url' => $companyLogoUrl,
-                'favicon_url' => url('favicon.ico'),
+                'company_favicon' => $companyFavicon,
+                'favicon_url' => $faviconUrl,
             ],
         ], 200);
     }
@@ -79,10 +158,10 @@ class SystemSettingController extends Controller
             ], 403);
         }
 
-        // 2. Validate Application Name and Logo
+        // 2. Validate Application Name, Logo, and Favicon
         $hasName = $request->has('app_name') || $request->has('company_name');
-        $hasLogo = $request->hasFile('company_logo') || $request->hasFile('logo');
         $hasReset = $request->has('reset_logo') && filter_var($request->input('reset_logo'), FILTER_VALIDATE_BOOLEAN);
+        $hasResetFavicon = $request->has('reset_favicon') && filter_var($request->input('reset_favicon'), FILTER_VALIDATE_BOOLEAN);
 
         // If app_name is explicitly passed, validate strictly
         if ($request->has('app_name')) {
@@ -147,40 +226,38 @@ class SystemSettingController extends Controller
             }
         }
 
+        // Validate favicon file if uploaded ('file' rule used so .ico and .svg are accepted cleanly)
+        $faviconKey = $request->hasFile('company_favicon') ? 'company_favicon' : ($request->hasFile('favicon') ? 'favicon' : null);
+        if ($faviconKey) {
+            $faviconValidator = Validator::make($request->all(), [
+                $faviconKey => 'required|file|mimes:ico,png,svg,jpg,jpeg,webp|max:2048',
+            ], [
+                "{$faviconKey}.file" => 'The favicon must be a valid uploaded file.',
+                "{$faviconKey}.mimes" => 'Supported favicon formats: ICO, PNG, SVG, JPG, JPEG, WEBP.',
+                "{$faviconKey}.max" => 'The favicon size must not exceed 2MB.',
+            ]);
+
+            if ($faviconValidator->fails()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => $faviconValidator->errors()->first(),
+                    'errors' => $faviconValidator->errors(),
+                ], 422);
+            }
+        }
+
+        $uploadDir = public_path('uploads/branding');
+        $rootUploadDir = base_path('../uploads/branding');
+
         // 3. Handle Logo Storage / Reset
         if ($hasReset) {
-            $oldLogo = SystemSetting::get('company_logo');
-            if ($oldLogo && str_starts_with($oldLogo, 'uploads/branding/')) {
-                $oldPath = public_path($oldLogo);
-                if (File::exists($oldPath)) {
-                    @File::delete($oldPath);
-                }
-                $rootOldPath = base_path('../' . $oldLogo);
-                if (File::exists($rootOldPath)) {
-                    @File::delete($rootOldPath);
-                }
-            }
+            $this->deleteUploadedBrandingAsset(SystemSetting::get('company_logo'));
             SystemSetting::where('key', 'company_logo')->delete();
 
             // Restore master default logo across standard static fallback locations
-            $defaultLogoPath = public_path('logo/logo.png');
-            if (File::exists($defaultLogoPath)) {
-                @File::copy($defaultLogoPath, public_path('logo.png'));
-                @File::copy($defaultLogoPath, base_path('../logo.png'));
-                @File::copy($defaultLogoPath, public_path('images/logo-email.png'));
-                @File::copy($defaultLogoPath, base_path('../images/logo-email.png'));
-
-                foreach (['../user/dist', '../admin/dist', '../entity/dist'] as $distRel) {
-                    $distPath = base_path($distRel);
-                    if (File::isDirectory($distPath)) {
-                        @File::copy($defaultLogoPath, $distPath . '/logo.png');
-                    }
-                }
-            }
+            $this->syncBrandingFallbacks(public_path('logo/logo.png'), ['logo.png'], true);
         } elseif ($logoKey) {
             $file = $request->file($logoKey);
-            $uploadDir = public_path('uploads/branding');
-            $rootUploadDir = base_path('../uploads/branding');
 
             if (!File::isDirectory($uploadDir)) {
                 File::makeDirectory($uploadDir, 0755, true, true);
@@ -189,63 +266,69 @@ class SystemSettingController extends Controller
                 @File::makeDirectory($rootUploadDir, 0755, true, true);
             }
 
-            // Remove previous custom logo file
-            $oldLogo = SystemSetting::get('company_logo');
-            if ($oldLogo && str_starts_with($oldLogo, 'uploads/branding/')) {
-                $oldPath = public_path($oldLogo);
-                if (File::exists($oldPath)) {
-                    @File::delete($oldPath);
-                }
-                $rootOldPath = base_path('../' . $oldLogo);
-                if (File::exists($rootOldPath)) {
-                    @File::delete($rootOldPath);
-                }
-            }
+            $this->deleteUploadedBrandingAsset(SystemSetting::get('company_logo'));
 
             $ext = strtolower($file->getClientOriginalExtension()) ?: 'png';
             $fileName = 'company_logo_' . time() . '_' . substr(uniqid(), 0, 6) . '.' . $ext;
             $file->move($uploadDir, $fileName);
             $newUploadedPath = $uploadDir . '/' . $fileName;
 
-            // Mirror uploaded file to root uploads/branding/
             if (File::exists($newUploadedPath)) {
                 @File::copy($newUploadedPath, $rootUploadDir . '/' . $fileName);
-
-                // Synchronize to standard fallback paths for immediate cross-panel & email visibility
-                @File::copy($newUploadedPath, public_path('logo.png'));
-                @File::copy($newUploadedPath, base_path('../logo.png'));
-                @File::copy($newUploadedPath, public_path('images/logo-email.png'));
-                @File::copy($newUploadedPath, base_path('../images/logo-email.png'));
-
-                foreach (['../user/dist', '../admin/dist', '../entity/dist'] as $distRel) {
-                    $distPath = base_path($distRel);
-                    if (File::isDirectory($distPath)) {
-                        @File::copy($newUploadedPath, $distPath . '/logo.png');
-                    }
-                }
+                $this->syncBrandingFallbacks($newUploadedPath, ['logo.png'], true);
             }
 
             SystemSetting::set('company_logo', 'uploads/branding/' . $fileName, 'branding');
         }
 
-        // 4. Handle Application Name
+        // 4. Handle Favicon Storage / Reset
+        if ($hasResetFavicon) {
+            $this->deleteUploadedBrandingAsset(SystemSetting::get('company_favicon'));
+            SystemSetting::where('key', 'company_favicon')->delete();
+
+            // Restore master default favicons across static fallback locations
+            $this->syncBrandingFallbacks(public_path('logo/favicon.ico'), ['favicon.ico']);
+            $this->syncBrandingFallbacks(public_path('logo/favicon.png'), ['favicon.png']);
+        } elseif ($faviconKey) {
+            $favFile = $request->file($faviconKey);
+
+            if (!File::isDirectory($uploadDir)) {
+                File::makeDirectory($uploadDir, 0755, true, true);
+            }
+            if (!File::isDirectory($rootUploadDir)) {
+                @File::makeDirectory($rootUploadDir, 0755, true, true);
+            }
+
+            $this->deleteUploadedBrandingAsset(SystemSetting::get('company_favicon'));
+
+            $favExt = strtolower($favFile->getClientOriginalExtension()) ?: 'ico';
+            $favFileName = 'company_favicon_' . time() . '_' . substr(uniqid(), 0, 6) . '.' . $favExt;
+            $favFile->move($uploadDir, $favFileName);
+            $newFavPath = $uploadDir . '/' . $favFileName;
+
+            if (File::exists($newFavPath)) {
+                @File::copy($newFavPath, $rootUploadDir . '/' . $favFileName);
+                if (in_array($favExt, ['ico', 'png'], true)) {
+                    $this->syncBrandingFallbacks($newFavPath, ['favicon.' . $favExt]);
+                }
+            }
+
+            SystemSetting::set('company_favicon', 'uploads/branding/' . $favFileName, 'branding');
+        }
+
+        // 5. Handle Application Name
         if ($hasName) {
             $appName = trim($request->input('app_name', $request->input('company_name')));
             SystemSetting::set('app_name', $appName, 'branding');
         }
 
-        // Fetch current values
+        // Fetch current values with fresh cache-busting timestamps
+        $now = time();
         $currentName = SystemSetting::get('app_name', config('app.name', 'AddNet')) ?: 'AddNet';
         $currentLogo = SystemSetting::get('company_logo');
-        $currentLogoUrl = null;
-
-        if (!empty($currentLogo)) {
-            $currentLogoUrl = (str_starts_with($currentLogo, 'http://') || str_starts_with($currentLogo, 'https://'))
-                ? $currentLogo
-                : url($currentLogo) . '?t=' . time();
-        } else {
-            $currentLogoUrl = url('logo.png') . '?t=' . time();
-        }
+        $currentLogoUrl = $this->resolveBrandingUrl($currentLogo, 'logo.png', $now);
+        $currentFavicon = SystemSetting::get('company_favicon');
+        $currentFaviconUrl = $this->resolveBrandingUrl($currentFavicon, 'favicon.ico', $now);
 
         return response()->json([
             'status' => 'success',
@@ -255,12 +338,16 @@ class SystemSettingController extends Controller
             'company_logo' => $currentLogo,
             'company_logo_url' => $currentLogoUrl,
             'logo_url' => $currentLogoUrl,
+            'company_favicon' => $currentFavicon,
+            'favicon_url' => $currentFaviconUrl,
             'branding' => [
                 'app_name' => $currentName,
                 'company_name' => $currentName,
                 'company_logo' => $currentLogo,
                 'company_logo_url' => $currentLogoUrl,
                 'logo_url' => $currentLogoUrl,
+                'company_favicon' => $currentFavicon,
+                'favicon_url' => $currentFaviconUrl,
             ],
         ], 200);
     }

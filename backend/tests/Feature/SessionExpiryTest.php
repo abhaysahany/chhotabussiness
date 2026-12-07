@@ -43,7 +43,7 @@ class SessionExpiryTest extends TestCase
             'name' => 'Session User',
             'email' => 'session_test_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
 
         $tokenResult = $user->createToken('test_session_token');
@@ -127,7 +127,7 @@ class SessionExpiryTest extends TestCase
             'name' => 'User Test',
             'email' => 'user_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
 
         // 1. Session valid before 120 minutes (e.g. at 45 minutes)
@@ -240,7 +240,7 @@ class SessionExpiryTest extends TestCase
             'name' => 'Idle User',
             'email' => 'idle_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
 
         $tokenResult = $user->createToken('user_auth_token');
