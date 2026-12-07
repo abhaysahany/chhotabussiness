@@ -1061,7 +1061,7 @@ class AdminIncomeReportController extends Controller
         // Filter: Search keyword
         if ($request->filled('search')) {
             $s = trim((string) $request->input('search'));
-            $cleanCode = preg_replace('/^CB/i', '', $s);
+            $cleanCode = preg_replace('/^VAN/i', '', $s);
             $query->where(function ($q) use ($s, $cleanCode) {
                 $q->where('total_level_incomes.invoice_number', 'like', "%{$s}%")
                   ->orWhere('total_level_incomes.order_id', 'like', "%{$s}%")

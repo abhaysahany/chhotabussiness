@@ -79,7 +79,7 @@ function EntityCreateOrder() {
   const [discountPercent, setDiscountPercent] = useState(0);
 
   // Customer / Member Form State
-  const [customerUserCode, setCustomerUserCode] = useState(''); // e.g. CB100001 (Member ID)
+  const [customerUserCode, setCustomerUserCode] = useState(''); // e.g. VAN100001 (Member ID)
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
@@ -201,7 +201,7 @@ function EntityCreateOrder() {
     const newErrors = {};
 
     if (!customerUserCode.trim()) {
-      newErrors.customerUserCode = 'Member ID is required (e.g. CB100001).';
+      newErrors.customerUserCode = 'Member ID is required (e.g. VAN100001).';
     } else if (!memberVerified) {
       newErrors.customerUserCode = memberLookupError || 'Please enter a valid, database-verified Member ID.';
     }
@@ -594,7 +594,7 @@ function EntityCreateOrder() {
                     type="text"
                     value={customerUserCode}
                     onChange={(e) => setCustomerUserCode(e.target.value.toUpperCase())}
-                    placeholder="e.g. CB100001, CB100002"
+                    placeholder="e.g. VAN100001, VAN100002"
                     required
                     className="ent-form-input"
                     style={{

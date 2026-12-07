@@ -473,7 +473,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
               <div className="van-cred-card-content">
                 <span className="van-cred-card-lbl">My Member Code</span>
                 <div className="van-cred-card-val-row">
-                  <strong className="van-cred-card-val">{savedData.user_code || 'CB9741655'}</strong>
+                  <strong className="van-cred-card-val">{savedData.user_code || 'VAN974165'}</strong>
                   <button
                     type="button"
                     className="van-clean-copy-btn"
@@ -823,7 +823,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                   <div className="van-profile-field-pod">
                     <span className="van-profile-field-lbl">Member Code</span>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginTop: '0.15rem' }}>
-                      <span className="van-profile-field-val" style={{ color: '#1d4ed8', fontWeight: 800 }}>{savedData.user_code || 'CB9741655'}</span>
+                      <span className="van-profile-field-val" style={{ color: '#1d4ed8', fontWeight: 800 }}>{savedData.user_code || 'VAN974165'}</span>
                       <button
                         type="button"
                         className={`van-clean-copy-btn ${copiedCode ? 'copied' : ''}`}
@@ -1288,7 +1288,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                     type="text"
                     disabled
                     className="form-input disabled-input"
-                    value={formData.user_code || 'CB9741655'}
+                    value={formData.user_code || 'VAN974165'}
                     style={{ background: '#f8fafc', color: '#64748b', cursor: 'not-allowed' }}
                   />
                 </div>

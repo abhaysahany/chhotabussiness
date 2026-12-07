@@ -10,14 +10,14 @@ use RuntimeException;
 /**
  * Centralized cryptographically secure random Member ID generator.
  *
- * Generates unique MLM Member IDs in the format `CB` + 7 random digits
- * (e.g. CB9848484) with bounded collision retries and DB uniqueness protection.
+ * Generates unique MLM Member IDs in the format `VAN` + 6 random digits
+ * (e.g. VAN984848) with bounded collision retries and DB uniqueness protection.
  */
 class MemberIdGeneratorService
 {
-    public const PREFIX = 'CB';
-    public const MIN_NUMBER = 1000000;
-    public const MAX_NUMBER = 9999999;
+    public const PREFIX = 'VAN';
+    public const MIN_NUMBER = 100000;
+    public const MAX_NUMBER = 999999;
     public const MAX_GENERATION_ATTEMPTS = 25;
     public const MAX_CONCURRENT_RETRIES = 10;
 
@@ -30,11 +30,11 @@ class MemberIdGeneratorService
     }
 
     /**
-     * Check whether a string matches the new random Member ID format (CB + 7 digits).
+     * Check whether a string matches the new random Member ID format (VAN + 6 digits).
      */
     public function isValidFormat(string $code): bool
     {
-        return (bool) preg_match('/^CB\d{7}$/', $code);
+        return (bool) preg_match('/^VAN\d{6}$/', $code);
     }
 
     /**

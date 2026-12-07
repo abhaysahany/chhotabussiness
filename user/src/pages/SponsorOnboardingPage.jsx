@@ -306,7 +306,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                       setSponsorId(e.target.value.toUpperCase());
                       setErrorMessage('');
                     }}
-                    placeholder="e.g. CB100001"
+                    placeholder="e.g. VAN100001"
                     autoFocus
                     autoComplete="off"
                     disabled={submittingNext || submittingSkip}

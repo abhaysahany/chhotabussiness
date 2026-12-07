@@ -97,7 +97,7 @@ class RewardSeeder extends Seeder
             [
                 'claim_code' => 'CLM-2026-101',
                 'user_id' => $firstUser ? $firstUser->id : 1,
-                'user_code' => 'CB100001',
+                'user_code' => 'VAN100001',
                 'member_name' => 'Rahul Verma',
                 'member_email' => 'rahul.verma@example.com',
                 'member_phone' => '+91 98765 43210',
@@ -121,7 +121,7 @@ class RewardSeeder extends Seeder
             [
                 'claim_code' => 'CLM-2026-102',
                 'user_id' => $firstUser ? $firstUser->id : 1,
-                'user_code' => 'CB100002',
+                'user_code' => 'VAN100002',
                 'member_name' => 'Anita Sharma',
                 'member_email' => 'anita.s@example.com',
                 'member_phone' => '+91 98111 22334',

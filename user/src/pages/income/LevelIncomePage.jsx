@@ -85,7 +85,10 @@ function LevelIncomePage({ user, onNavigate }) {
   const dumpAmount = Number(summary.dump_amount ?? summary.dumpAmount ?? 0);
   const totalPaid = Number(summary.paid_amount ?? summary.paidAmount ?? 0);
 
-  const allRecords = data?.records || [];
+  const allRecords = useMemo(
+    () => (data?.records || []).filter((rec) => Number(rec.level || rec.level_number || 2) <= 2),
+    [data]
+  );
 
   // Filter & Search Records
   const filteredRecords = useMemo(() => {

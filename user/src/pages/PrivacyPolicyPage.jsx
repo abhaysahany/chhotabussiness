@@ -20,7 +20,7 @@ function PrivacyPolicyPage({ onNavigate }) {
       title: '2. How We Use Your Information',
       content: `Vyapar AdNET utilizes collected information for legitimate business purposes:
       
-• Account Creation & Authentication: Provisioning your unique Member Code (e.g. CB100001), managing passwords, and verifying email OTPs.
+• Account Creation & Authentication: Provisioning your unique Member Code (e.g. VAN100001), managing passwords, and verifying email OTPs.
 • Network & Profit Calculations: Computing business profit allocations and partner program rewards according to applicable business terms.
 
 • Entity Panel Coordination: Sharing service, package, or project request details with the Entity Panel and relevant independent service providers and freelancers.

@@ -31,7 +31,7 @@ class EntityOrderApprovalWorkflowTest extends TestCase
             'name' => 'Entity Test Sponsor',
             'email' => 'ent_sponsor_' . uniqid() . '@example.com',
             'password' => bcrypt('secret123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'personal_pv' => 0,
             'group_pv' => 0,
         ]);
@@ -41,7 +41,7 @@ class EntityOrderApprovalWorkflowTest extends TestCase
             'name' => 'Entity Test Buyer',
             'email' => 'ent_buyer_' . uniqid() . '@example.com',
             'password' => bcrypt('secret123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'sponsor_id' => $this->sponsor->user_code,
             'personal_pv' => 0,
             'group_pv' => 0,

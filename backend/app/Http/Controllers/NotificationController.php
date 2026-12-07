@@ -107,7 +107,7 @@ class NotificationController extends Controller
             }
 
             $targetUserId = $user->id;
-            $targetUserCode = $user->user_code ?: ('CB' . (100000 + $user->id));
+            $targetUserCode = $user->user_code ?: ('VAN' . (100000 + $user->id));
             $targetUserName = $user->name;
             $recipientsCount = 1;
         } elseif ($audience === 'active_users') {

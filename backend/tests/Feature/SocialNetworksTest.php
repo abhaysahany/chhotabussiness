@@ -49,14 +49,14 @@ class SocialNetworksTest extends TestCase
             'name' => 'Network Member',
             'email' => 'network_member@test.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB881101',
+            'user_code' => 'VAN881101',
         ]);
 
         $otherUser = User::create([
             'name' => 'Other Member',
             'email' => 'other_member@test.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB881102',
+            'user_code' => 'VAN881102',
         ]);
 
         // Initial GET returns empty list

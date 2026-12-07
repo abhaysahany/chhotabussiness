@@ -286,7 +286,7 @@ class EntityDirectAuthTest extends TestCase
             'name' => 'Legacy Linked Firm',
             'email' => $legacyEmail,
             'password' => Hash::make('LegacyPass!'),
-            'user_code' => 'CB999999',
+            'user_code' => 'VAN999999',
         ]);
 
         $legacyToken = $legacyUser->createToken('entity_token')->plainTextToken;
@@ -354,7 +354,7 @@ class EntityDirectAuthTest extends TestCase
         $customerUser = User::create([
             'name' => 'Rahul Sharma',
             'email' => 'rahul_' . uniqid() . '@example.com',
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'password' => Hash::make('Pass123!'),
         ]);
 
@@ -417,7 +417,7 @@ class EntityDirectAuthTest extends TestCase
             'name' => 'Affiliate Member',
             'email' => $sharedEmail,
             'password' => Hash::make('MemberPass123!'),
-            'user_code' => 'CB111222',
+            'user_code' => 'VAN111222',
         ]);
 
         // Normal MLM member logs in -> user_auth_token

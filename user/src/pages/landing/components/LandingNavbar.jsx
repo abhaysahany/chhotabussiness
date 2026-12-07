@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Menu, X, ArrowRight, LogIn } from 'lucide-react';
 import { useBranding } from '../../../utils/branding';
 import BrandLogo from '../../../components/common/BrandLogo';
-import vyaparLogo from '../../../assets/vyapar-logo.webp';
 
 function LandingNavbar({ onLoginClick, onRegisterClick, onNavigateSection }) {
   const { appName } = useBranding();
@@ -47,7 +46,7 @@ function LandingNavbar({ onLoginClick, onRegisterClick, onNavigateSection }) {
           onKeyDown={(e) => e.key === 'Enter' && handleScrollTo('hero')}
           aria-label={`${appName || 'VYAPAR ADNET'} Home`}
         >
-          <BrandLogo logoUrl={vyaparLogo} size={46} mobileSize={36} maxWidth={200} alt={appName || 'VYAPAR ADNET'} />
+          <BrandLogo size={46} mobileSize={36} maxWidth={200} alt={appName || 'VYAPAR ADNET'} />
         </div>
 
         <nav aria-label="Main Navigation">

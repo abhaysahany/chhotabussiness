@@ -25,7 +25,7 @@ class UserIncomeTest extends TestCase
             'name' => 'Alice Partner',
             'email' => 'alice_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
         $this->token1 = $this->user1->createToken('test_user_token_1', ['user'])->plainTextToken;
 
@@ -33,7 +33,7 @@ class UserIncomeTest extends TestCase
             'name' => 'Bob Partner',
             'email' => 'bob_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
         $this->token2 = $this->user2->createToken('test_user_token_2', ['user'])->plainTextToken;
     }
@@ -335,5 +335,78 @@ class UserIncomeTest extends TestCase
         $this->assertEquals(3700.00, (float) $data['incomeStats']['totalIncome']);
         $this->assertEquals(2500.00, (float) $data['incomeStats']['directIncome']);
         $this->assertEquals(1200.00, (float) $data['incomeStats']['levelIncome']);
+    }
+
+    /**
+     * Test: Network team and genealogy tree APIs cap traversal and depth strictly at Level 2.
+     */
+    public function test_network_team_and_genealogy_endpoints_cap_at_level_2(): void
+    {
+        $lvl1 = User::create([
+            'name' => 'Level 1 Member',
+            'email' => 'lvl1_' . uniqid() . '@example.com',
+            'password' => bcrypt('password123'),
+            'user_code' => 'VAN' . rand(100000, 999999),
+            'sponsor_id' => $this->user1->user_code,
+            'status' => 'active',
+        ]);
+
+        $lvl2 = User::create([
+            'name' => 'Level 2 Member',
+            'email' => 'lvl2_' . uniqid() . '@example.com',
+            'password' => bcrypt('password123'),
+            'user_code' => 'VAN' . rand(100000, 999999),
+            'sponsor_id' => $lvl1->user_code,
+            'status' => 'active',
+        ]);
+
+        $lvl3 = User::create([
+            'name' => 'Level 3 Hidden Member',
+            'email' => 'lvl3_' . uniqid() . '@example.com',
+            'password' => bcrypt('password123'),
+            'user_code' => 'VAN' . rand(100000, 999999),
+            'sponsor_id' => $lvl2->user_code,
+            'status' => 'active',
+        ]);
+
+        $teamRes = $this->withHeader('Authorization', 'Bearer ' . $this->token1)
+            ->getJson('/api/user/network/team');
+
+        $teamRes->assertStatus(200)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonCount(2, 'levelStats')
+            ->assertJsonPath('summary.totalTeamCount', 2);
+
+        $teamIds = collect($teamRes->json('teamMembers'))->pluck('id')->all();
+        $this->assertContains($lvl1->user_code, $teamIds);
+        $this->assertContains($lvl2->user_code, $teamIds);
+        $this->assertNotContains($lvl3->user_code, $teamIds);
+
+        // Even if caller passes depth=10, genealogy endpoint clamps strictly to max depth 2
+        $treeRes = $this->withHeader('Authorization', 'Bearer ' . $this->token1)
+            ->getJson('/api/user/network/genealogy?depth=10');
+
+        $treeRes->assertStatus(200)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('stats.maxDepth', 2)
+            ->assertJsonPath('stats.totalTeamCount', 2);
+
+        $l1Children = $treeRes->json('tree.children');
+        $this->assertCount(1, $l1Children);
+        $this->assertSame($lvl1->user_code, $l1Children[0]['id']);
+
+        $l2Children = $l1Children[0]['children'];
+        $this->assertCount(1, $l2Children);
+        $this->assertSame($lvl2->user_code, $l2Children[0]['id']);
+        $this->assertSame([], $l2Children[0]['children']);
+
+        // Depth=1 returns direct Level 1 children only
+        $depth1Res = $this->withHeader('Authorization', 'Bearer ' . $this->token1)
+            ->getJson('/api/user/network/genealogy?depth=1');
+
+        $depth1Res->assertStatus(200)
+            ->assertJsonPath('stats.maxDepth', 1)
+            ->assertJsonPath('stats.totalTeamCount', 1);
+        $this->assertSame([], $depth1Res->json('tree.children.0.children'));
     }
 }

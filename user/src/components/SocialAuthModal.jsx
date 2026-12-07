@@ -356,7 +356,7 @@ function SocialAuthModal({ provider, initialMode = 'login', onClose, onSocialSuc
                   className="form-input"
                   value={sponsorId}
                   onChange={(e) => setSponsorId(e.target.value)}
-                  placeholder="e.g. CB100001 (Auto-Verified)"
+                  placeholder="e.g. VAN100001 (Auto-Verified)"
                   required
                 />
                 {verifyingSponsor && (

@@ -43,7 +43,12 @@ function ReferralLinkPage({ user }) {
 
         const directCount = directRes?.stats?.totalDirectCount || directRes?.directPartners?.length || 0;
         const activeDirectCount = directRes?.stats?.activeCount || 0;
-        const totalTeamCount = teamRes?.summary?.totalTeamCount || 0;
+        const twoLevelMembers = Array.isArray(teamRes?.teamMembers)
+          ? teamRes.teamMembers.filter((m) => Number(m.level) >= 1 && Number(m.level) <= 2)
+          : null;
+        const totalTeamCount = twoLevelMembers !== null
+          ? twoLevelMembers.length
+          : (teamRes?.summary?.totalTeamCount || 0);
 
         setStats({
           directCount,
@@ -141,7 +146,7 @@ function ReferralLinkPage({ user }) {
               Referral Link & Onboarding Portal
             </h1>
             <p className="van-catalog-hero-desc">
-              Share your direct sponsor registration link and high-resolution QR code to onboard new direct partners into your 10-level unilevel tree.
+              Share your direct sponsor registration link and high-resolution QR code to onboard new direct partners into your 2-level network (Level 1 Direct &amp; Level 2 Team).
             </p>
           </div>
         </div>
@@ -173,7 +178,7 @@ function ReferralLinkPage({ user }) {
               <div className="van-catalog-stat-chip-val" style={{ color: '#38BDF8' }}>
                 {formatNumberIN(stats.totalTeamCount)}
               </div>
-              <div className="van-catalog-stat-chip-lbl">10-Lvl Network</div>
+              <div className="van-catalog-stat-chip-lbl">2-Lvl Network</div>
             </div>
           </div>
 
@@ -287,7 +292,7 @@ function ReferralLinkPage({ user }) {
           </div>
         </div>
 
-        {/* Card 3: Total 10-Level Downline */}
+        {/* Card 3: Total 2-Level Downline */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #3B82F6, #06B6D4)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -300,12 +305,12 @@ function ReferralLinkPage({ user }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total 10-Level Downline
+              Total 2-Level Downline
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-blue"
               style={{ animationDelay: '0.8s' }}
-              title="Full 10-Level Network Depth"
+              title="Full 2-Level Network Depth"
             >
               <Sparkles size={22} strokeWidth={2.4} />
             </div>
@@ -317,9 +322,9 @@ function ReferralLinkPage({ user }) {
             </span>
           </div>
           <div className="van-stat-card-bottom">
-            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>10 Generation Depth</span>
+            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>Level 1 &amp; Level 2</span>
             <span className="van-card-badge-pill blue">
-              Unilevel Tree
+              Max Level 2
             </span>
           </div>
         </div>
@@ -492,7 +497,7 @@ function ReferralLinkPage({ user }) {
               <Sparkles size={16} />
             </div>
             <p style={{ margin: 0, fontSize: '0.82rem', color: '#1E3A8A', lineHeight: 1.45, fontWeight: 600 }}>
-              <strong>Promoter Advantage:</strong> Direct referrals earn you an instant 10% direct commission bonus plus their group turnover flows up across your 10-generation network override pool.
+              <strong>Promoter Advantage:</strong> Direct referrals join your Level 1 Direct network for Direct Income, while their referred partners form your Level 2 team for Level Income.
             </p>
           </div>
         </div>

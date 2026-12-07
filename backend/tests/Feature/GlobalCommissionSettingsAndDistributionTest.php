@@ -49,7 +49,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             'name' => 'Level 5 Member',
             'email' => 'u5_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 0.00,
         ]);
@@ -58,7 +58,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             'name' => 'Level 4 Member',
             'email' => 'u4_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->u5->user_code,
             'commission_balance' => 0.00,
         ]);
@@ -67,7 +67,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             'name' => 'Level 3 Member',
             'email' => 'u3_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->u4->user_code,
             'commission_balance' => 0.00,
         ]);
@@ -76,7 +76,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             'name' => 'Level 2 Member',
             'email' => 'u2_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->u3->user_code,
             'commission_balance' => 0.00,
         ]);
@@ -85,7 +85,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             'name' => 'Level 1 Direct Sponsor',
             'email' => 'u1_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->u2->user_code,
             'commission_balance' => 0.00,
         ]);
@@ -94,7 +94,7 @@ class GlobalCommissionSettingsAndDistributionTest extends TestCase
             'name' => 'Buyer Member',
             'email' => 'buyer_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->u1->user_code,
             'commission_balance' => 0.00,
         ]);

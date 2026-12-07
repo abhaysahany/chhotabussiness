@@ -87,7 +87,10 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
   const remainingBalance = Number(summary.balance_amount ?? summary.balanceAmount ?? 0);
   const totalPaid = Number(summary.paid_amount ?? summary.paidAmount ?? 0);
 
-  const allRecords = data?.records || [];
+  const allRecords = useMemo(
+    () => (data?.records || []).filter((rec) => Number(rec.level || rec.level_number || 2) <= 2),
+    [data]
+  );
 
   // Filter & Search Records
   const filteredRecords = useMemo(() => {
@@ -660,8 +663,8 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
               <option value="oldest">Sort: Oldest First</option>
               <option value="highest_amount">Sort: Highest Amount</option>
               <option value="lowest_amount">Sort: Lowest Amount</option>
-              <option value="level_asc">Sort: Level (2 → 5)</option>
-              <option value="level_desc">Sort: Level (5 → 2)</option>
+              <option value="level_asc">Sort: Level Ascending</option>
+              <option value="level_desc">Sort: Level Descending</option>
             </select>
           </div>
 

@@ -428,7 +428,7 @@ class RewardController extends Controller
             $claim = RewardClaim::create([
                 'claim_code' => $claimCode,
                 'user_id' => $user->id,
-                'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+                'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
                 'member_name' => $user->name,
                 'member_email' => $user->email,
                 'member_phone' => $request->input('shipping_phone') ?: ($user->phone ?? ''),

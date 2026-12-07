@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { getTodayIndianDateString, formatDate, formatDateTime } from '../utils/timezone';
 import { useNavigate } from 'react-router-dom';
 import { getEntityOrders, reportOrderDump } from '../api/entityService';
-import { useBranding } from '../utils/branding';
+import { useBranding, DEFAULT_LOGO_URL } from '../utils/branding';
 import { computeInvoiceFinancials } from '../utils/invoiceCalculations';
 import EntityInvoicePrintView from '../components/EntityInvoicePrintView';
 import {
@@ -1394,7 +1394,7 @@ function EntityOrders() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem' }}>
                     <img
-                      src={logoUrl || '/logo.png'}
+                      src={logoUrl || DEFAULT_LOGO_URL}
                       alt={appName}
                       style={{
                         width: '46px',

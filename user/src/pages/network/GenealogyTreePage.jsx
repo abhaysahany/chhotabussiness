@@ -29,7 +29,7 @@ function GenealogyTreePage({ user, onNavigate }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(100);
-  const [treeDepth, setTreeDepth] = useState(10);
+  const [treeDepth, setTreeDepth] = useState(2);
   const [searchNodeQuery, setSearchNodeQuery] = useState('');
   const [activeNodeModal, setActiveNodeModal] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
@@ -38,7 +38,8 @@ function GenealogyTreePage({ user, onNavigate }) {
     try {
       setLoading(true);
       setError(null);
-      const res = await getGenealogyTree({ user_code: user?.user_code, depth: treeDepth });
+      const effectiveDepth = Math.min(2, Math.max(1, Number(treeDepth) || 2));
+      const res = await getGenealogyTree({ user_code: user?.user_code, depth: effectiveDepth });
       if (res && res.status === 'success') {
         const rootNode = res.tree || res.treeData;
         setTreeData(rootNode || null);
@@ -63,9 +64,9 @@ function GenealogyTreePage({ user, onNavigate }) {
     setTimeout(() => setToastMessage(''), 3000);
   };
 
-  // Render a Single Unilevel Node Recursively (Up to 10 Levels)
+  // Render a Single Unilevel Node Recursively (Up to Level 2)
   const renderUnilevelNode = (node, depth = 0) => {
-    if (!node) return null;
+    if (!node || depth > 2) return null;
 
     const isMatchSearch =
       searchNodeQuery &&
@@ -73,7 +74,8 @@ function GenealogyTreePage({ user, onNavigate }) {
         node.id?.toLowerCase().includes(searchNodeQuery.toLowerCase()));
 
     const isChildrenArray = Array.isArray(node.children);
-    const hasChildren = isChildrenArray && node.children.length > 0 && depth < treeDepth;
+    const maxVisibleDepth = Math.min(2, Number(treeDepth) || 2);
+    const hasChildren = isChildrenArray && node.children.length > 0 && depth < maxVisibleDepth;
 
     return (
       <div key={node.id} className={`tree-node-wrapper unilevel-node-lvl-${depth}`}>
@@ -84,9 +86,11 @@ function GenealogyTreePage({ user, onNavigate }) {
           {/* Top accent tier bar */}
           <div className="node-top-shimmer" />
 
-          {node.level > 0 && (
+          {node.level > 0 && node.level <= 2 && (
             <span className={`gen-level-badge level-${node.level}`}>
-              Gen L{node.level} ({node.overridePct || '2%'})
+              {Number(node.level) === 1
+                ? 'L1 • Direct'
+                : `L${node.level}${node.overridePct && node.overridePct !== '0%' ? ` (${node.overridePct})` : ' • Level Income'}`}
             </span>
           )}
 
@@ -218,13 +222,13 @@ function GenealogyTreePage({ user, onNavigate }) {
             <div className="van-catalog-hero-badge">
               <span className="van-live-pulse-dot" style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }} />
               <Sparkles size={13} />
-              <span>10-Level Hierarchy Diagram • Visual Unilevel Matrix</span>
+              <span>2-Level Hierarchy Diagram • Visual Unilevel Matrix</span>
             </div>
             <h1 className="van-catalog-hero-title">
-              10-Level Genealogy Tree
+              2-Level Genealogy Tree
             </h1>
             <p className="van-catalog-hero-desc">
-              Visual organizational map displaying your 10-level generation downline hierarchy and real-time Business Volume (BV) network performance.
+              Visual organizational map displaying your 2-level downline hierarchy (Level 1 Direct &amp; Level 2 Team) and real-time Business Volume (BV) network performance.
             </p>
           </div>
         </div>
@@ -244,7 +248,7 @@ function GenealogyTreePage({ user, onNavigate }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val">{formatNumberIN(totalMembersCount)}</div>
-              <div className="van-catalog-stat-chip-lbl">10-Lvl Members</div>
+              <div className="van-catalog-stat-chip-lbl">2-Lvl Members</div>
             </div>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
@@ -253,8 +257,8 @@ function GenealogyTreePage({ user, onNavigate }) {
               <div className="van-catalog-stat-chip-lbl">Direct Legs</div>
             </div>
             <div className="van-catalog-stat-chip">
-              <div className="van-catalog-stat-chip-val" style={{ color: '#FBBF24' }}>2.0%</div>
-              <div className="van-catalog-stat-chip-lbl">Equal / Level</div>
+              <div className="van-catalog-stat-chip-val" style={{ color: '#FBBF24' }}>Level 1–2</div>
+              <div className="van-catalog-stat-chip-lbl">Active Tiers</div>
             </div>
           </div>
 
@@ -289,9 +293,9 @@ function GenealogyTreePage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* 10-Level Network Generation Summary (Spacious 3-Card Grid) */}
+      {/* 2-Level Network Generation Summary (Spacious 3-Card Grid) */}
       <div className="van-genealogy-summary-grid">
-        {/* Card 1: Total 10-Level Network */}
+        {/* Card 1: Total 2-Level Network */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #F59E0B, #EA580C)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -304,12 +308,12 @@ function GenealogyTreePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total 10-Level Network
+              Total 2-Level Network
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-amber"
               style={{ animationDelay: '0s' }}
-              title="10-Level Network Hierarchy"
+              title="2-Level Network Hierarchy"
             >
               <Crown size={22} strokeWidth={2.4} />
             </div>
@@ -325,12 +329,12 @@ function GenealogyTreePage({ user, onNavigate }) {
               {formatNumberIN(directCount)} Direct Sponsored Legs
             </span>
             <span className="van-card-badge-pill amber" style={{ background: '#FEF3C7', color: '#92400E', border: '1px solid #FDE68A' }}>
-              10 Levels
+              2 Levels
             </span>
           </div>
         </div>
 
-        {/* Card 2: Combined 10-Level Business Volume */}
+        {/* Card 2: Combined 2-Level Business Volume */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #06B6D4, #10B981)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -343,7 +347,7 @@ function GenealogyTreePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Combined 10-Level Volume
+              Combined 2-Level Volume
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-emerald"
@@ -382,15 +386,15 @@ function GenealogyTreePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Level Override: <strong style={{ color: '#059669' }}>2% / Level</strong>
+              Structure: <strong style={{ color: '#059669' }}>Level 1 Direct + Level 2</strong>
             </span>
             <span className="van-card-badge-pill emerald">
-              20% Pool
+              Max Level 2
             </span>
           </div>
         </div>
 
-        {/* Card 3: Equal Level Override */}
+        {/* Card 3: Active Level Income Structure */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #3B82F6, #6366F1)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -403,28 +407,28 @@ function GenealogyTreePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Equal Level Override
+              Income Level Structure
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-blue"
               style={{ animationDelay: '0.8s' }}
-              title="2% Equal Distribution Across 10 Levels"
+              title="Level 1 Direct Income & Level 2 Level Income"
             >
               <TrendingUp size={22} strokeWidth={2.4} />
             </div>
           </div>
           <div className="van-stat-card-value" style={{ color: '#1E40AF' }}>
-            2.0%
+            Level 1 &amp; 2
             <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#3B82F6', marginLeft: '0.4rem' }}>
-              (All 10 Levels)
+              (Max 2 Levels)
             </span>
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.78rem', color: '#2563EB', fontWeight: 700 }}>
-              Level 1 to 10 Unlocked
+              L1 Direct • L2 Level Income
             </span>
             <span className="van-card-badge-pill blue">
-              Equal Split
+              2-Level Plan
             </span>
           </div>
         </div>
@@ -454,18 +458,12 @@ function GenealogyTreePage({ user, onNavigate }) {
             <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#475569' }}>View Depth:</span>
             <select
               value={treeDepth}
-              onChange={(e) => setTreeDepth(parseInt(e.target.value, 10))}
+              onChange={(e) => setTreeDepth(Math.min(2, Math.max(1, parseInt(e.target.value, 10) || 2)))}
               style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 700, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
+              aria-label="Tree Depth"
             >
-              <option value={2}>2 Levels</option>
-              <option value={3}>3 Levels</option>
-              <option value={4}>4 Levels</option>
-              <option value={5}>5 Levels</option>
-              <option value={6}>6 Levels</option>
-              <option value={7}>7 Levels</option>
-              <option value={8}>8 Levels</option>
-              <option value={9}>9 Levels</option>
-              <option value={10}>Full 10 Levels</option>
+              <option value={1}>1 Level (Direct Only)</option>
+              <option value={2}>2 Levels (Full Tree)</option>
             </select>
           </div>
 
@@ -486,7 +484,7 @@ function GenealogyTreePage({ user, onNavigate }) {
             <Search size={15} color="#94A3B8" style={{ marginRight: '0.5rem', flexShrink: 0 }} />
             <input
               type="text"
-              placeholder="Search Member in 10-Level Tree..."
+              placeholder="Search Member in 2-Level Tree..."
               value={searchNodeQuery}
               onChange={(e) => setSearchNodeQuery(e.target.value)}
               style={{
@@ -632,7 +630,7 @@ function GenealogyTreePage({ user, onNavigate }) {
             }}
           />
           <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>
-            Generating 10-Level Visual Genealogy Tree...
+            Generating 2-Level Visual Genealogy Tree...
           </h4>
           <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748B' }}>
             Mapping organizational downline nodes and personal BV turnover directly from database.
@@ -775,9 +773,11 @@ function GenealogyTreePage({ user, onNavigate }) {
                   <h2>{activeNodeModal.name}</h2>
                   <span className="code-tag">{activeNodeModal.id}</span>
                   <div className="modal-pills-row">
-                    {activeNodeModal.level > 0 && (
+                    {activeNodeModal.level > 0 && activeNodeModal.level <= 2 && (
                       <span className={`gen-level-badge level-${activeNodeModal.level}`}>
-                        Gen Level {activeNodeModal.level} ({activeNodeModal.overridePct || '2%'})
+                        {Number(activeNodeModal.level) === 1
+                          ? 'Level 1 (Direct Income)'
+                          : `Level ${activeNodeModal.level}${activeNodeModal.overridePct && activeNodeModal.overridePct !== '0%' ? ` (${activeNodeModal.overridePct})` : ' (Level Income)'}`}
                       </span>
                     )}
                     <span className={`rank-pill ${activeNodeModal.rankClass || 'rank-bronze'}`}>
@@ -812,8 +812,14 @@ function GenealogyTreePage({ user, onNavigate }) {
                   <span className="spec-val">{activeNodeModal.joiningDate || 'N/A'}</span>
                 </div>
                 <div className="spec-item">
-                  <span className="spec-label">Commission Override</span>
-                  <span className="spec-val text-purple">{activeNodeModal.overridePct || '2.0% Equal Override'}</span>
+                  <span className="spec-label">Income Tier</span>
+                  <span className="spec-val text-purple">
+                    {activeNodeModal.level === 0
+                      ? 'Root Account'
+                      : Number(activeNodeModal.level) === 1
+                      ? 'Level 1 • Direct Income'
+                      : `Level ${activeNodeModal.level} • Level Income${activeNodeModal.overridePct && activeNodeModal.overridePct !== '0%' ? ` (${activeNodeModal.overridePct})` : ''}`}
+                  </span>
                 </div>
               </div>
             </div>
@@ -834,7 +840,7 @@ function GenealogyTreePage({ user, onNavigate }) {
                   if (onNavigate) onNavigate('network-team');
                 }}
               >
-                View 10-Level Team Directory
+                View 2-Level Team Directory
               </button>
             </div>
           </div>

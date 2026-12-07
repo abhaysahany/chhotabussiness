@@ -43,7 +43,7 @@ class OrderApprovalWorkflowEndToEndIntegrationTest extends TestCase
             'name' => 'E2E Test Sponsor',
             'email' => 'e2e_sponsor_' . uniqid() . '@example.com',
             'password' => bcrypt('secret123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'personal_pv' => 0,
             'group_pv' => 0,
         ]);
@@ -53,7 +53,7 @@ class OrderApprovalWorkflowEndToEndIntegrationTest extends TestCase
             'name' => 'E2E Test Buyer',
             'email' => 'e2e_buyer_' . uniqid() . '@example.com',
             'password' => bcrypt('secret123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'sponsor_id' => $this->sponsor->user_code,
             'personal_pv' => 0,
             'group_pv' => 0,
