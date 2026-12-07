@@ -583,7 +583,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                 </div>
                 <div className="van-profile-kpi-val">
                   <span>48</span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#64748B' }}>Active</span>
+                  <span style={{ fontSize: 'var(--van-fs-body)', fontWeight: 700, color: '#64748B' }}>Active</span>
                 </div>
               </div>
               <div className="van-profile-kpi-bottom">
@@ -1038,7 +1038,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                 </svg>
               </div>
               <div>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 850, color: '#0F172A', margin: 0 }}>Edit Profile & Picture</h2>
+                <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A', margin: 0 }}>Edit Profile & Picture</h2>
                 <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '0.15rem 0 0 0' }}>
                   Update your official avatar, personal credentials, and residential communication details.
                 </p>
@@ -1084,7 +1084,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                     className="van-profile-avatar-fallback"
                     style={{
                       display: (photoPreview || formData.avatarUrl) ? 'none' : 'flex',
-                      fontSize: '2.2rem',
+                      fontSize: 'var(--van-fs-emoji)',
                     }}
                   >
                     {formData.name ? formData.name.charAt(0).toUpperCase() : 'U'}
@@ -1097,7 +1097,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
 
               {/* Action Buttons & Guidance */}
               <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
-                <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
+                <h4 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                   Official Profile Picture
                 </h4>
                 <p style={{ margin: '0 0 0.85rem 0', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.5 }}>
@@ -1178,7 +1178,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
             {/* 2. Personal Information Fields */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <span style={{ fontSize: '1.05rem' }}>👤</span>
+                <span style={{ fontSize: 'var(--van-fs-h3)' }}>👤</span>
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
                   Personal Identification & Credentials
                 </h3>
@@ -1310,7 +1310,7 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
             {/* 3. Address Information Fields */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <span style={{ fontSize: '1.05rem' }}>📍</span>
+                <span style={{ fontSize: 'var(--van-fs-h3)' }}>📍</span>
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
                   Residential & Dispatch Address
                 </h3>

@@ -119,7 +119,7 @@
 
 .van-sn-card-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: var(--van-brand-navy, #0b192c);
 }
@@ -159,7 +159,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.82rem;
+  font-size: var(--van-fs-label);
   font-weight: 700;
   color: #334155;
 }
@@ -169,7 +169,7 @@
 }
 
 .van-sn-char-count {
-  font-size: 0.74rem;
+  font-size: var(--van-fs-xs);
   font-weight: 600;
   color: #64748b;
 }
@@ -178,8 +178,8 @@
 .van-sn-select,
 .van-sn-textarea {
   width: 100%;
-  padding: 0.72rem 0.95rem;
-  font-size: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  font-size: var(--van-fs-input);
   font-family: inherit;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
@@ -300,16 +300,137 @@
   font-weight: 700;
 }
 
-.van-sn-status-pill.is-active {
+.van-sn-status-pill.is-active,
+.van-sn-status-pill.is-verified {
   background: #ecfdf5;
   border: 1px solid #a7f3d0;
   color: #047857;
 }
 
 .van-sn-status-pill.is-pending {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+}
+
+.van-sn-status-pill.is-rejected {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* Official WhatsApp Number Notice & Confirmation Checkbox */
+.van-sn-verify-notice {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1.5px solid #bfdbfe;
+  border-left: 4px solid #1e40af;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.van-sn-verify-number-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.van-sn-official-number-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid #10b981;
+  color: #065f46;
+  font-size: var(--van-fs-input);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.12);
+}
+
+.van-sn-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.88rem;
+  border-radius: 10px;
+  border: 1.5px solid #1e40af;
+  background: #ffffff;
+  color: #1e40af;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.van-sn-copy-btn:hover {
+  background: #1e40af;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.van-sn-copy-btn.is-copied {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.van-sn-verify-instruction {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.55;
+}
+
+.van-sn-checkbox-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.van-sn-checkbox-card.is-checked {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.van-sn-checkbox-card.is-error {
+  border-color: #dc2626;
+  background: #fffafa;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.van-sn-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.45;
+  user-select: none;
+}
+
+.van-sn-checkbox-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #1e40af;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .van-sn-summary-list {
@@ -432,7 +553,7 @@
 
 .van-sn-link-title {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0b192c;
   line-height: 1.3;
@@ -584,7 +705,7 @@
 
 .van-sn-state-title {
   margin: 0 0 0.45rem;
-  font-size: 1.12rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0b192c;
 }

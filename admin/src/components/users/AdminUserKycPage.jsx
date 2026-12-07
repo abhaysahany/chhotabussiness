@@ -209,7 +209,7 @@ function AdminUserKycPage() {
       <div className="pro-users-kpi-grid">
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #f59e0b' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Under Process / Review</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: pendingCount > 0 ? '#d97706' : '#64748b', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: pendingCount > 0 ? '#d97706' : '#64748b', marginTop: '0.35rem' }}>
             {pendingCount} Pending
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Awaiting Admin Decision</div>
@@ -217,7 +217,7 @@ function AdminUserKycPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #16a34a' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Verified & Approved</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#15803d', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#15803d', marginTop: '0.35rem' }}>
             {verifiedCount} Verified
           </div>
           <div style={{ fontSize: '0.72rem', color: '#16a34a' }}>Payouts Unlocked</div>
@@ -225,7 +225,7 @@ function AdminUserKycPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #dc2626' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Rejected Submissions</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#dc2626', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#dc2626', marginTop: '0.35rem' }}>
             {rejectedCount} Rejected
           </div>
           <div style={{ fontSize: '0.72rem', color: '#dc2626' }}>Requires Resubmission</div>
@@ -388,10 +388,10 @@ function AdminUserKycPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.25rem' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>KYC Compliance Audit</span>
-                <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>{selectedKyc.name}</h3>
+                <h3 style={{ margin: '0.2rem 0 0 0', fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>{selectedKyc.name}</h3>
                 <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{selectedKyc.user_code} • {selectedKyc.email}</span>
               </div>
-              <button type="button" onClick={handleCloseAuditModal} style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#64748b', cursor: 'pointer' }}>×</button>
+              <button type="button" onClick={handleCloseAuditModal} style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}>×</button>
             </div>
 
             {formBannerError && (
@@ -577,7 +577,7 @@ function AdminUserKycPage() {
           }}
         >
           <div style={{ background: '#ffffff', padding: '1.5rem', borderRadius: '16px', maxWidth: '640px', width: '100%', textAlign: 'center' }}>
-            <h4 style={{ margin: '0 0 1rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>{viewingDoc.title}</h4>
+            <h4 style={{ margin: '0 0 1rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>{viewingDoc.title}</h4>
             <img src={viewingDoc.src} alt="Document Zoom" style={{ width: '100%', maxHeight: '450px', objectFit: 'contain', border: '1px solid #e2e8f0', borderRadius: '8px' }} />
             <button
               type="button"

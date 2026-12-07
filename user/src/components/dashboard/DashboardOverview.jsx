@@ -248,7 +248,7 @@ function DashboardOverview({ user, onNavigate }) {
             },
             value: {
               show: true,
-              fontSize: '18px',
+              fontSize: '16px',
               fontWeight: 800,
               color: '#0F172A',
               offsetY: 4,
@@ -350,7 +350,7 @@ function DashboardOverview({ user, onNavigate }) {
               <span>Vyapar AdNET Portal</span>
             </span>
           </div>
-          <h1 className="van-h1" style={{ fontSize: '1.85rem', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
+          <h1 className="van-h1" style={{ fontSize: 'var(--van-fs-hero)', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
             Business Executive Dashboard
           </h1>
           <p className="van-body" style={{ marginTop: '0.35rem', color: '#64748B', fontSize: '0.88rem' }}>
@@ -394,7 +394,7 @@ function DashboardOverview({ user, onNavigate }) {
 
             <div style={{ minWidth: 0 }}>
               {/* Primary Greeting */}
-              <h2 style={{ fontSize: '1.65rem', fontWeight: 800, margin: '0 0 0.35rem 0', color: 'var(--van-brand-navy)', letterSpacing: '-0.025em' }}>
+              <h2 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: 800, margin: '0 0 0.35rem 0', color: 'var(--van-brand-navy)', letterSpacing: '-0.025em' }}>
                 Welcome back, {userName}
               </h2>
 
@@ -513,7 +513,7 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--van-brand-navy)', margin: 0, letterSpacing: '-0.02em' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: 'var(--van-brand-navy)', margin: 0, letterSpacing: '-0.02em' }}>
                   Member Income Summary
                 </h3>
                 <span className="van-badge-portal-3d" style={{ padding: '0.18rem 0.55rem', fontSize: '0.7rem' }}>
@@ -877,7 +877,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <Wallet size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     Withdraw
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -904,7 +904,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <UserCheck size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     Direct Team
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -931,7 +931,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <FileText size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     Sales Reports
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -958,7 +958,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <ShieldCheck size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     KYC Security
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -1084,7 +1084,7 @@ function DashboardOverview({ user, onNavigate }) {
                 <div className="van-3d-empty-icon-badge van-3d-icon-blue" style={{ width: '56px', height: '56px', borderRadius: '16px', marginBottom: '1rem' }}>
                   <Wallet size={26} strokeWidth={2.2} />
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
                   No Recent Transactions
                 </div>
                 <p style={{ fontSize: '0.8rem', color: '#64748B', maxWidth: '340px', margin: '0 0 1.25rem 0', lineHeight: 1.5 }}>
@@ -1180,7 +1180,7 @@ function DashboardOverview({ user, onNavigate }) {
                 <div className="van-3d-empty-icon-badge van-3d-icon-amber" style={{ width: '56px', height: '56px', borderRadius: '16px', marginBottom: '1rem' }}>
                   <Bell size={26} strokeWidth={2.2} />
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
                   All Caught Up!
                 </div>
                 <p style={{ fontSize: '0.8rem', color: '#64748B', maxWidth: '280px', margin: '0 0 1.25rem 0', lineHeight: 1.5 }}>
@@ -1231,7 +1231,7 @@ function DashboardOverview({ user, onNavigate }) {
               <button
                 type="button"
                 onClick={() => setSelectedTxn(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: 'var(--van-text-muted)', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--van-fs-h2)', color: 'var(--van-text-muted)', cursor: 'pointer' }}
               >
                 ×
               </button>

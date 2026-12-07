@@ -159,7 +159,7 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
             <h3
               style={{
                 margin: '0.35rem 0 0 0',
-                fontSize: '1.05rem',
+                fontSize: 'var(--van-fs-h3)',
                 fontWeight: 800,
                 color: '#0f172a',
               }}
@@ -273,7 +273,7 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
           <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
             Total Level Income
           </div>
-          <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
             {formatINR(totalAmount)}
           </div>
           <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.15rem' }}>
@@ -294,7 +294,7 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
           <div style={{ fontSize: '0.7rem', color: '#166534', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
             Credited to Wallet
           </div>
-          <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#15803d', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#15803d', marginTop: '0.25rem' }}>
             {formatINR(paidAmount)}
           </div>
           <div style={{ fontSize: '0.68rem', color: '#16a34a', marginTop: '0.15rem', fontWeight: 600 }}>
@@ -315,7 +315,7 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
           <div style={{ fontSize: '0.7rem', color: balanceAmount > 0 ? '#854d0e' : '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
             Remaining Balance
           </div>
-          <div style={{ fontSize: '1.25rem', fontWeight: 800, color: balanceAmount > 0 ? '#a16207' : '#64748b', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: balanceAmount > 0 ? '#a16207' : '#64748b', marginTop: '0.25rem' }}>
             {formatINR(balanceAmount)}
           </div>
           <div style={{ fontSize: '0.68rem', color: balanceAmount > 0 ? '#b45309' : '#94a3b8', marginTop: '0.15rem' }}>

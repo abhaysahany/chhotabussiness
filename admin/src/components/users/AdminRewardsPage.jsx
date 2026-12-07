@@ -386,7 +386,7 @@ function AdminRewardsPage() {
                     }}
                   />
                 ) : (
-                  <span style={{ fontSize: '2.5rem' }}>💎</span>
+                  <span style={{ fontSize: 'var(--adm-fs-emoji)' }}>💎</span>
                 )}
                 <div style={{ position: 'absolute', top: '10px', right: '10px', background: reward.status === 'active' ? '#dcfce7' : '#fee2e2', color: reward.status === 'active' ? '#15803d' : '#b91c1c', padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700 }}>
                   {reward.status === 'active' ? '● Active' : '○ Inactive'}
@@ -401,7 +401,7 @@ function AdminRewardsPage() {
                   <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
                     {reward.category}
                   </span>
-                  <h3 style={{ margin: '0.25rem 0 0.5rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
+                  <h3 style={{ margin: '0.25rem 0 0.5rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
                     {reward.title}
                   </h3>
                   <p style={{ margin: '0 0 1rem 0', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.45 }}>
@@ -468,14 +468,14 @@ function AdminRewardsPage() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
-              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                 {editingReward ? 'Edit Reward Item' : 'Create New Reward Item'}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
                 disabled={isSubmitting}
-                style={{ background: 'none', border: 'none', fontSize: '1.3rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -580,7 +580,7 @@ function AdminRewardsPage() {
                       </button>
                     </div>
                   ) : (
-                    <div style={{ width: '80px', height: '60px', borderRadius: '8px', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', color: '#94a3b8', flexShrink: 0 }}>
+                    <div style={{ width: '80px', height: '60px', borderRadius: '8px', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)', color: '#94a3b8', flexShrink: 0 }}>
                       🖼️
                     </div>
                   )}
@@ -734,7 +734,7 @@ function AdminRewardsPage() {
           }}
         >
           <div style={{ background: '#ffffff', borderRadius: '16px', maxWidth: '440px', width: '100%', padding: '1.75rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', fontWeight: 800, color: '#dc2626' }}>
+            <h3 style={{ margin: '0 0 0.5rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#dc2626' }}>
               🗑️ Delete Reward Item?
             </h3>
             <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5 }}>

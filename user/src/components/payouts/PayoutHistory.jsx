@@ -230,7 +230,7 @@ function PayoutHistory({ user, onNavigate }) {
       accessor: 'net_payable_amount',
       align: 'right',
       render: (val) => (
-        <span style={{ fontWeight: 900, color: '#16a34a', fontSize: '0.95rem', fontFamily: 'monospace' }}>
+        <span style={{ fontWeight: 900, color: '#16a34a', fontSize: 'var(--van-fs-tbl-td)', fontFamily: 'monospace' }}>
           {formatINR(val)}
         </span>
       ),
@@ -504,7 +504,7 @@ function PayoutHistory({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.9rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#34d399',
                 marginTop: '0.15rem',
@@ -881,7 +881,7 @@ function PayoutHistory({ user, onNavigate }) {
                   <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Official Disbursement Receipt
                   </span>
-                  <h3 style={{ margin: '0.15rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', fontFamily: 'monospace' }}>
+                  <h3 style={{ margin: '0.15rem 0 0 0', fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', fontFamily: 'monospace' }}>
                     {selectedReceipt.payout_code}
                   </h3>
                 </div>
@@ -924,13 +924,13 @@ function PayoutHistory({ user, onNavigate }) {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px dashed #e2e8f0' }}>
                 <span style={{ color: '#64748b' }}>Gross Requested:</span>
-                <strong style={{ color: '#0f172a', fontFamily: 'monospace', fontSize: '0.95rem' }}>{formatINR(selectedReceipt.requested_amount)}</strong>
+                <strong style={{ color: '#0f172a', fontFamily: 'monospace', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedReceipt.requested_amount)}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px dashed #e2e8f0', color: '#dc2626' }}>
                 <span>Statutory 5% TDS (Section 194H):</span>
-                <strong style={{ fontFamily: 'monospace', fontSize: '0.95rem' }}>- {formatINR(selectedReceipt.tds_deduction)}</strong>
+                <strong style={{ fontFamily: 'monospace', fontSize: 'var(--van-fs-body)' }}>- {formatINR(selectedReceipt.tds_deduction)}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '2px solid #e2e8f0', fontSize: '1.08rem', color: '#16a34a' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '2px solid #e2e8f0', fontSize: 'var(--van-fs-stat)', color: '#16a34a' }}>
                 <strong style={{ color: '#0f172a' }}>Net Disbursed Amount:</strong>
                 <strong style={{ fontFamily: 'monospace' }}>{formatINR(selectedReceipt.net_payable_amount)}</strong>
               </div>

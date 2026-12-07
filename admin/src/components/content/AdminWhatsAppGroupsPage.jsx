@@ -14,6 +14,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  Clock,
+  ShieldCheck,
+  Check,
+  Ban,
 } from 'lucide-react';
 import {
   getAdminWhatsAppGroups,
@@ -28,17 +32,60 @@ import {
 } from '../../utils/validation';
 import { formatDateTime } from '../../utils/timezone';
 
+const OFFICIAL_WHATSAPP_NUMBER = '+91 9897282660';
+
+function normalizeStatusKey(rawStatus) {
+  const s = String(rawStatus || 'pending').toLowerCase().trim();
+  if (s === 'verified' || s === 'active') return 'verified';
+  if (s === 'rejected' || s === 'inactive') return 'rejected';
+  return 'pending';
+}
+
+function getStatusBadgeMeta(rawStatus) {
+  const key = normalizeStatusKey(rawStatus);
+  if (key === 'verified') {
+    return {
+      key: 'verified',
+      label: 'Verified',
+      bg: '#dcfce7',
+      color: '#15803d',
+      border: '#bbf7d0',
+      dot: '#16a34a',
+    };
+  }
+  if (key === 'rejected') {
+    return {
+      key: 'rejected',
+      label: 'Rejected',
+      bg: '#fef2f2',
+      color: '#b91c1c',
+      border: '#fecaca',
+      dot: '#dc2626',
+    };
+  }
+  return {
+    key: 'pending',
+    label: 'Pending',
+    bg: '#fffbeb',
+    color: '#b45309',
+    border: '#fde68a',
+    dot: '#d97706',
+  };
+}
+
 export default function AdminWhatsAppGroupsPage() {
   const [groups, setGroups] = useState([]);
   const [stats, setStats] = useState({
     total_groups: 0,
-    active_groups: 0,
-    inactive_groups: 0,
+    pending_groups: 0,
+    verified_groups: 0,
+    rejected_groups: 0,
     total_members: 0,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [toast, setToast] = useState(null);
+  const [processingAction, setProcessingAction] = useState({ id: null, status: null });
 
   // Filters & Pagination
   const [search, setSearch] = useState('');
@@ -51,7 +98,7 @@ export default function AdminWhatsAppGroupsPage() {
   const [formData, setFormData] = useState({
     group_name: '',
     member_count: '',
-    status: 'active',
+    status: 'pending',
   });
   const [formErrors, setFormErrors] = useState({});
   const [modalError, setModalError] = useState('');
@@ -70,8 +117,13 @@ export default function AdminWhatsAppGroupsPage() {
       if (res.stats) {
         setStats({
           total_groups: Number(res.stats.total_groups || 0),
-          active_groups: Number(res.stats.active_groups || 0),
-          inactive_groups: Number(res.stats.inactive_groups || 0),
+          pending_groups: Number(res.stats.pending_groups || 0),
+          verified_groups: Number(
+            res.stats.verified_groups ?? res.stats.active_groups ?? 0
+          ),
+          rejected_groups: Number(
+            res.stats.rejected_groups ?? res.stats.inactive_groups ?? 0
+          ),
           total_members: Number(res.stats.total_members || 0),
         });
       }
@@ -122,7 +174,8 @@ export default function AdminWhatsAppGroupsPage() {
   const filteredGroups = useMemo(() => {
     const query = search.trim().toLowerCase();
     return groups.filter((group) => {
-      if (statusFilter !== 'all' && group.status !== statusFilter) {
+      const normalizedStatus = normalizeStatusKey(group.status);
+      if (statusFilter !== 'all' && normalizedStatus !== statusFilter) {
         return false;
       }
       if (!query) return true;
@@ -131,6 +184,8 @@ export default function AdminWhatsAppGroupsPage() {
         String(group.id || ''),
         group.group_name || '',
         String(group.member_count ?? ''),
+        normalizedStatus,
+        group.confirmed_official_number || OFFICIAL_WHATSAPP_NUMBER,
         user.name || '',
         user.user_code || '',
         user.email || '',
@@ -158,10 +213,33 @@ export default function AdminWhatsAppGroupsPage() {
         group.member_count !== undefined && group.member_count !== null
           ? String(group.member_count)
           : '',
-      status: group.status === 'inactive' ? 'inactive' : 'active',
+      status: normalizeStatusKey(group.status),
     });
     setFormErrors({});
     setModalError('');
+  };
+
+  const handleStatusDecision = async (group, nextStatus) => {
+    if (!group?.id || processingAction.id === group.id) return;
+    setProcessingAction({ id: group.id, status: nextStatus });
+    try {
+      const res = await updateAdminWhatsAppGroup(group.id, { status: nextStatus });
+      if (res && res.status === 'success') {
+        await fetchGroups();
+        const label = nextStatus === 'verified' ? 'Verified' : 'Rejected';
+        showToast(
+          'success',
+          `WhatsApp Group "${group.group_name}" marked as ${label}.`
+        );
+      } else {
+        showToast('error', res?.message || 'Unable to update WhatsApp Group status.');
+      }
+    } catch (err) {
+      const extracted = extractBackendErrors(err);
+      showToast('error', extracted.message || 'Failed to update status.');
+    } finally {
+      setProcessingAction({ id: null, status: null });
+    }
   };
 
   const handleCloseEdit = () => {
@@ -196,8 +274,8 @@ export default function AdminWhatsAppGroupsPage() {
         'Member count must be a whole number between 1 and 1,000,000.';
     }
 
-    if (!['active', 'inactive'].includes(formData.status)) {
-      nextErrors.status = 'Status must be active or inactive.';
+    if (!['pending', 'verified', 'rejected'].includes(formData.status)) {
+      nextErrors.status = 'Status must be Pending, Verified, or Rejected.';
     }
 
     setFormErrors(nextErrors);
@@ -324,11 +402,11 @@ export default function AdminWhatsAppGroupsPage() {
                 </span>
               </div>
 
-              <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+              <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
                 Social WhatsApp Group
               </h1>
-              <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
-                View all WhatsApp Business Groups submitted by members and edit group names, member counts, or active status directly from the Admin Panel.
+              <p style={{ margin: '0.25rem 0 0 0', fontSize: 'var(--adm-fs-hero-sub)', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
+                Review member-submitted WhatsApp Groups, verify official number confirmation ({OFFICIAL_WHATSAPP_NUMBER}), and approve (Verify) or Reject submissions directly from the Admin Panel.
               </p>
             </div>
           </div>
@@ -378,52 +456,13 @@ export default function AdminWhatsAppGroupsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0f172a' }}>
+            <div className="adm-kpi-val" style={{ color: '#0f172a' }}>
               {loading ? '—' : formatNumber(stats.total_groups)}
             </div>
           </div>
           <div className="adm-kpi-footer">
             <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
-              Member-submitted groups
-            </span>
-          </div>
-        </div>
-
-        <div className="adm-kpi-card adm-kpi-card-emerald">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <span
-                style={{
-                  fontSize: '0.66rem',
-                  fontWeight: 800,
-                  color: '#059669',
-                  background: 'rgba(16, 185, 129, 0.1)',
-                  padding: '2.5px 8px',
-                  borderRadius: '5px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                  display: 'inline-block',
-                  marginBottom: '0.35rem',
-                }}
-              >
-                ● ACTIVE STATUS
-              </span>
-              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
-                ACTIVE GROUPS
-              </div>
-            </div>
-            <div className="adm-3d-pod adm-pod-emerald" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
-              <CheckCircle2 size={19} strokeWidth={2.4} />
-            </div>
-          </div>
-          <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#059669' }}>
-              {loading ? '—' : formatNumber(stats.active_groups)}
-            </div>
-          </div>
-          <div className="adm-kpi-footer">
-            <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
-              Enabled in platform
+              {loading ? '—' : formatNumber(stats.total_members)} total group members
             </span>
           </div>
         </div>
@@ -445,24 +484,63 @@ export default function AdminWhatsAppGroupsPage() {
                   marginBottom: '0.35rem',
                 }}
               >
-                ● INACTIVE STATUS
+                ● AWAITING REVIEW
               </span>
               <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
-                INACTIVE GROUPS
+                PENDING APPROVAL
               </div>
             </div>
             <div className="adm-3d-pod adm-pod-amber" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
-              <XCircle size={19} strokeWidth={2.4} />
+              <Clock size={19} strokeWidth={2.4} />
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
-              {loading ? '—' : formatNumber(stats.inactive_groups)}
+            <div className="adm-kpi-val" style={{ color: '#d97706' }}>
+              {loading ? '—' : formatNumber(stats.pending_groups)}
             </div>
           </div>
           <div className="adm-kpi-footer">
             <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
-              Paused / hidden records
+              Waiting for Admin review
+            </span>
+          </div>
+        </div>
+
+        <div className="adm-kpi-card adm-kpi-card-emerald">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: 800,
+                  color: '#059669',
+                  background: 'rgba(16, 185, 129, 0.1)',
+                  padding: '2.5px 8px',
+                  borderRadius: '5px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  display: 'inline-block',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                ● APPROVED STATUS
+              </span>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
+                VERIFIED GROUPS
+              </div>
+            </div>
+            <div className="adm-3d-pod adm-pod-emerald" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
+              <CheckCircle2 size={19} strokeWidth={2.4} />
+            </div>
+          </div>
+          <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
+            <div className="adm-kpi-val" style={{ color: '#059669' }}>
+              {loading ? '—' : formatNumber(stats.verified_groups)}
+            </div>
+          </div>
+          <div className="adm-kpi-footer">
+            <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
+              Approved by Admin
             </span>
           </div>
         </div>
@@ -474,8 +552,8 @@ export default function AdminWhatsAppGroupsPage() {
                 style={{
                   fontSize: '0.66rem',
                   fontWeight: 800,
-                  color: '#7c3aed',
-                  background: 'rgba(124, 58, 237, 0.1)',
+                  color: '#dc2626',
+                  background: 'rgba(220, 38, 38, 0.1)',
                   padding: '2.5px 8px',
                   borderRadius: '5px',
                   textTransform: 'uppercase',
@@ -484,24 +562,24 @@ export default function AdminWhatsAppGroupsPage() {
                   marginBottom: '0.35rem',
                 }}
               >
-                ● COMBINED REACH
+                ● DECLINED STATUS
               </span>
               <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#475569' }}>
-                TOTAL GROUP MEMBERS
+                REJECTED GROUPS
               </div>
             </div>
-            <div className="adm-3d-pod adm-pod-purple" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0 }}>
-              <Users size={19} strokeWidth={2.4} />
+            <div className="adm-3d-pod adm-pod-purple" style={{ width: '42px', height: '42px', borderRadius: '12px', flexShrink: 0, background: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)', color: '#ffffff' }}>
+              <XCircle size={19} strokeWidth={2.4} />
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#7c3aed' }}>
-              {loading ? '—' : formatNumber(stats.total_members)}
+            <div className="adm-kpi-val" style={{ color: '#dc2626' }}>
+              {loading ? '—' : formatNumber(stats.rejected_groups)}
             </div>
           </div>
           <div className="adm-kpi-footer">
             <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#64748b' }}>
-              Sum of reported member counts
+              Rejected submissions
             </span>
           </div>
         </div>
@@ -544,8 +622,9 @@ export default function AdminWhatsAppGroupsPage() {
             aria-label="Filter by group status"
           >
             <option value="all">All Status</option>
-            <option value="active">Active Only</option>
-            <option value="inactive">Inactive Only</option>
+            <option value="pending">Pending Only</option>
+            <option value="verified">Verified Only</option>
+            <option value="rejected">Rejected Only</option>
           </select>
 
           <select
@@ -655,7 +734,7 @@ export default function AdminWhatsAppGroupsPage() {
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '880px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '1020px' }}>
               <thead>
                 <tr
                   style={{
@@ -664,43 +743,45 @@ export default function AdminWhatsAppGroupsPage() {
                     textAlign: 'left',
                   }}
                 >
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Group ID
                   </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Submitted By (Member)
                   </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     WhatsApp Group Name
                   </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Member Count
                   </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Number Confirmed
+                  </th>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Status
                   </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Submitted
                   </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Updated
-                  </th>
-                  <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'right' }}>
-                    Action
+                  <th style={{ padding: '0.95rem 1.05rem', fontSize: '0.73rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'right' }}>
+                    Actions
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {paginatedGroups.map((group) => {
                   const user = group.user || {};
-                  const isActive = group.status === 'active';
+                  const statusMeta = getStatusBadgeMeta(group.status);
+                  const isConfirmed = Boolean(group.number_confirmed);
+                  const isProcessingThis = processingAction.id === group.id;
                   return (
                     <tr key={group.id} className="adm-table-row" style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle' }}>
                         <span className="adm-code-chip">#{group.id}</span>
                       </td>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle' }}>
                         <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.86rem' }}>
                           {user.name || `User #${group.user_id}`}
                         </div>
@@ -715,7 +796,7 @@ export default function AdminWhatsAppGroupsPage() {
                         </div>
                       </td>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <span
                             style={{
@@ -738,7 +819,7 @@ export default function AdminWhatsAppGroupsPage() {
                         </div>
                       </td>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle' }}>
                         <span
                           style={{
                             display: 'inline-flex',
@@ -758,7 +839,54 @@ export default function AdminWhatsAppGroupsPage() {
                         </span>
                       </td>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle' }}>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle' }}>
+                        {isConfirmed ? (
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.18rem' }}>
+                            <span
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.3rem',
+                                padding: '0.26rem 0.65rem',
+                                borderRadius: '9999px',
+                                backgroundColor: '#ecfdf5',
+                                color: '#047857',
+                                border: '1px solid #a7f3d0',
+                                fontWeight: 800,
+                                fontSize: '0.73rem',
+                                width: 'fit-content',
+                              }}
+                            >
+                              <ShieldCheck size={13} />
+                              <span>Confirmed ({group.confirmed_official_number || OFFICIAL_WHATSAPP_NUMBER})</span>
+                            </span>
+                            {group.number_confirmed_at && (
+                              <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                                {formatDateTime(group.number_confirmed_at)}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.28rem',
+                              padding: '0.26rem 0.65rem',
+                              borderRadius: '9999px',
+                              backgroundColor: '#fef3c7',
+                              color: '#b45309',
+                              border: '1px solid #fde68a',
+                              fontWeight: 700,
+                              fontSize: '0.73rem',
+                            }}
+                          >
+                            Not Confirmed
+                          </span>
+                        )}
+                      </td>
+
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle' }}>
                         <span
                           style={{
                             display: 'inline-flex',
@@ -768,10 +896,9 @@ export default function AdminWhatsAppGroupsPage() {
                             borderRadius: '9999px',
                             fontSize: '0.75rem',
                             fontWeight: 800,
-                            textTransform: 'capitalize',
-                            backgroundColor: isActive ? '#dcfce7' : '#f1f5f9',
-                            color: isActive ? '#15803d' : '#475569',
-                            border: `1px solid ${isActive ? '#bbf7d0' : '#cbd5e1'}`,
+                            backgroundColor: statusMeta.bg,
+                            color: statusMeta.color,
+                            border: `1px solid ${statusMeta.border}`,
                           }}
                         >
                           <span
@@ -779,42 +906,112 @@ export default function AdminWhatsAppGroupsPage() {
                               width: '6px',
                               height: '6px',
                               borderRadius: '50%',
-                              backgroundColor: isActive ? '#16a34a' : '#64748b',
+                              backgroundColor: statusMeta.dot,
                             }}
                           />
-                          {group.status || 'active'}
+                          {statusMeta.label}
                         </span>
                       </td>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle', fontSize: '0.78rem', color: '#475569', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle', fontSize: '0.78rem', color: '#475569', whiteSpace: 'nowrap' }}>
                         {formatDateTime(group.created_at)}
                       </td>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle', fontSize: '0.78rem', color: '#475569', whiteSpace: 'nowrap' }}>
-                        {formatDateTime(group.updated_at)}
-                      </td>
+                      <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle', textAlign: 'right' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
+                          <button
+                            type="button"
+                            onClick={() => handleStatusDecision(group, 'verified')}
+                            disabled={isProcessingThis || statusMeta.key === 'verified'}
+                            aria-label={`Approve group ${group.group_name}`}
+                            title={statusMeta.key === 'verified' ? 'Already Verified' : 'Approve & Verify'}
+                            style={{
+                              padding: '0.42rem 0.78rem',
+                              borderRadius: '8px',
+                              border: '1.5px solid #86efac',
+                              background:
+                                statusMeta.key === 'verified'
+                                  ? '#f0fdf4'
+                                  : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                              color: statusMeta.key === 'verified' ? '#15803d' : '#ffffff',
+                              fontSize: '0.76rem',
+                              fontWeight: 800,
+                              cursor:
+                                isProcessingThis || statusMeta.key === 'verified'
+                                  ? 'not-allowed'
+                                  : 'pointer',
+                              opacity: statusMeta.key === 'verified' ? 0.6 : 1,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.3rem',
+                            }}
+                          >
+                            <Check size={13} />
+                            <span>
+                              {isProcessingThis && processingAction.status === 'verified'
+                                ? 'Approving...'
+                                : 'Approve'}
+                            </span>
+                          </button>
 
-                      <td style={{ padding: '0.95rem 1.15rem', verticalAlign: 'middle', textAlign: 'right' }}>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenEdit(group)}
-                          style={{
-                            padding: '0.45rem 0.9rem',
-                            borderRadius: '9px',
-                            border: '1.5px solid #c7d2fe',
-                            background: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
-                            color: '#3730a3',
-                            fontSize: '0.78rem',
-                            fontWeight: 800,
-                            cursor: 'pointer',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.35rem',
-                          }}
-                        >
-                          <Edit3 size={14} />
-                          <span>Edit</span>
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStatusDecision(group, 'rejected')}
+                            disabled={isProcessingThis || statusMeta.key === 'rejected'}
+                            aria-label={`Reject group ${group.group_name}`}
+                            title={statusMeta.key === 'rejected' ? 'Already Rejected' : 'Reject Group'}
+                            style={{
+                              padding: '0.42rem 0.78rem',
+                              borderRadius: '8px',
+                              border: '1.5px solid #fecaca',
+                              background:
+                                statusMeta.key === 'rejected'
+                                  ? '#fef2f2'
+                                  : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                              color: statusMeta.key === 'rejected' ? '#b91c1c' : '#ffffff',
+                              fontSize: '0.76rem',
+                              fontWeight: 800,
+                              cursor:
+                                isProcessingThis || statusMeta.key === 'rejected'
+                                  ? 'not-allowed'
+                                  : 'pointer',
+                              opacity: statusMeta.key === 'rejected' ? 0.6 : 1,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.3rem',
+                            }}
+                          >
+                            <Ban size={13} />
+                            <span>
+                              {isProcessingThis && processingAction.status === 'rejected'
+                                ? 'Rejecting...'
+                                : 'Reject'}
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEdit(group)}
+                            disabled={isProcessingThis}
+                            aria-label={`Edit group ${group.group_name}`}
+                            style={{
+                              padding: '0.42rem 0.78rem',
+                              borderRadius: '8px',
+                              border: '1.5px solid #c7d2fe',
+                              background: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
+                              color: '#3730a3',
+                              fontSize: '0.76rem',
+                              fontWeight: 800,
+                              cursor: isProcessingThis ? 'not-allowed' : 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.3rem',
+                            }}
+                          >
+                            <Edit3 size={13} />
+                            <span>Edit</span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -974,7 +1171,7 @@ export default function AdminWhatsAppGroupsPage() {
 
             {/* Modal Form Body */}
             <form onSubmit={handleSaveEdit} className="adm-modal-body" style={{ padding: '1.4rem' }}>
-              {/* Member Info Summary */}
+              {/* Member Info & Number Confirmation Summary */}
               <div
                 style={{
                   background: '#f8fafc',
@@ -989,9 +1186,50 @@ export default function AdminWhatsAppGroupsPage() {
                 <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.15rem' }}>
                   Member: {editingGroup.user?.name || `User #${editingGroup.user_id}`}
                 </div>
-                <div style={{ color: '#64748b', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <div style={{ color: '#64748b', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
                   {editingGroup.user?.user_code && <span>Code: {editingGroup.user.user_code}</span>}
                   {editingGroup.user?.email && <span>Email: {editingGroup.user.email}</span>}
+                  {editingGroup.user?.phone && <span>Phone: {editingGroup.user.phone}</span>}
+                </div>
+                <div>
+                  {editingGroup.number_confirmed ? (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        padding: '0.24rem 0.6rem',
+                        borderRadius: '9999px',
+                        backgroundColor: '#ecfdf5',
+                        color: '#047857',
+                        border: '1px solid #a7f3d0',
+                        fontWeight: 800,
+                        fontSize: '0.73rem',
+                      }}
+                    >
+                      <ShieldCheck size={13} />
+                      <span>
+                        Official Number Confirmed ({editingGroup.confirmed_official_number || OFFICIAL_WHATSAPP_NUMBER})
+                      </span>
+                    </span>
+                  ) : (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        padding: '0.24rem 0.6rem',
+                        borderRadius: '9999px',
+                        backgroundColor: '#fef3c7',
+                        color: '#b45309',
+                        border: '1px solid #fde68a',
+                        fontWeight: 700,
+                        fontSize: '0.73rem',
+                      }}
+                    >
+                      Number Not Confirmed Yet
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -1135,8 +1373,9 @@ export default function AdminWhatsAppGroupsPage() {
                       ...getInputErrorStyle(!!formErrors.status),
                     }}
                   >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
+                    <option value="pending">Pending</option>
+                    <option value="verified">Verified</option>
+                    <option value="rejected">Rejected</option>
                   </select>
                   <FieldError error={formErrors.status} />
                 </div>

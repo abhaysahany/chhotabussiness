@@ -128,7 +128,7 @@ function ContactSupport({ user }) {
           <div className="metric-icon emerald">⚡</div>
           <div>
             <span className="metric-title">Support Hours</span>
-            <h3 className="metric-value" style={{ fontSize: '0.95rem', color: '#10b981' }}>Mon - Sat: 9 AM - 8 PM</h3>
+            <h3 className="metric-value" style={{ fontSize: 'var(--van-fs-body)', color: '#10b981' }}>Mon - Sat: 9 AM - 8 PM</h3>
             <span className="chip-label" style={{ fontSize: '0.725rem' }}>24/7 Digital Assistant</span>
           </div>
         </div>

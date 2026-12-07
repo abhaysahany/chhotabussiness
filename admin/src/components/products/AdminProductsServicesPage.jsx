@@ -382,7 +382,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
       {/* Catalog Table */}
       <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
         <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0' }}>
-          <h3 style={{ fontSize: '1.1rem', fontWeight: '800', margin: 0, color: '#0f172a' }}>
+          <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', margin: 0, color: '#0f172a' }}>
             Catalog Inventory Directory ({filteredItems.length} Listings)
           </h3>
         </div>
@@ -404,7 +404,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
               {filteredItems.length === 0 ? (
                 <tr>
                   <td colSpan="7" style={{ padding: '3rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
-                    <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🛍️</div>
+                    <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>🛍️</div>
                     <p style={{ margin: 0, fontWeight: '600' }}>No listings found matching filters</p>
                   </td>
                 </tr>
@@ -524,8 +524,8 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '800', color: '#0f172a' }}>Add Product / Service Listing</h3>
-              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#94a3b8' }}>×</button>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: '800', color: '#0f172a' }}>Add Product / Service Listing</h3>
+              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#94a3b8' }}>×</button>
             </div>
 
             <form onSubmit={handleCreateSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

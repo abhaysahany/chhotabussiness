@@ -221,7 +221,7 @@ function AdminLevelIncomeDetailsPage() {
               marginBottom: '0.85rem',
             }}
           />
-          <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+          <h3 style={{ margin: '0 0 0.25rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
             Loading Multi-Level Order Audit...
           </h3>
           <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
@@ -243,7 +243,7 @@ function AdminLevelIncomeDetailsPage() {
           }}
         >
           <AlertTriangle size={36} color="#dc2626" style={{ margin: '0 auto 0.75rem auto' }} />
-          <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#991b1b' }}>
+          <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#991b1b' }}>
             Unable to Load Level Audit
           </h3>
           <p style={{ margin: '0 auto 1.25rem auto', fontSize: '0.85rem', color: '#b91c1c', maxWidth: '460px' }}>
@@ -301,7 +301,7 @@ function AdminLevelIncomeDetailsPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.85rem', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>
+                <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a' }}>
                   Order #{orderIdResolved}
                 </h1>
                 <span
@@ -413,35 +413,35 @@ function AdminLevelIncomeDetailsPage() {
           >
             <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '1rem 1.15rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Order Gross Value</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#0f172a', marginTop: '0.35rem' }}>
                 {formatCurrency(financials.gross_amount)}
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '1rem 1.15rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Admin Platform Cut</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#2563eb', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#2563eb', marginTop: '0.35rem' }}>
                 {formatCurrency(financials.admin_commission_cut)}
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '1rem 1.15rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Expected Level Total</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#7c3aed', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#7c3aed', marginTop: '0.35rem' }}>
                 {formatCurrency(financials.total_expected_amount)}
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '1rem 1.15rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Distributed to Levels</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#059669', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#059669', marginTop: '0.35rem' }}>
                 {formatCurrency(financials.total_distributed_amount)}
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '14px', padding: '1rem 1.15rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Pending Balance Due</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: Number(financials.total_pending_amount) > 0 ? '#d97706' : '#64748b', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: Number(financials.total_pending_amount) > 0 ? '#d97706' : '#64748b', marginTop: '0.35rem' }}>
                 {formatCurrency(financials.total_pending_amount)}
               </div>
             </div>
@@ -462,7 +462,7 @@ function AdminLevelIncomeDetailsPage() {
               }}
             >
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                   Level 2 Earnings Allocation (total_level_incomes)
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>
@@ -598,7 +598,7 @@ function AdminLevelIncomeDetailsPage() {
               }}
             >
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                   Installment Payout Ledger (level_incomes)
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>

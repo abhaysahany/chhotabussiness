@@ -341,7 +341,7 @@ function AdminCommissionSettingsPage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Commission &amp; Revenue Settings
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -396,7 +396,7 @@ function AdminCommissionSettingsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#1e40af' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#1e40af' }}>
               {liveSummary.directPercent.toFixed(1).replace(/\.0$/, '')}%
             </div>
           </div>
@@ -441,7 +441,7 @@ function AdminCommissionSettingsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {liveSummary.levelTotalPercent.toFixed(1).replace(/\.0$/, '')}%
             </div>
           </div>
@@ -486,7 +486,7 @@ function AdminCommissionSettingsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#9333ea' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
               {liveSummary.rewardTotalPercent.toFixed(1).replace(/\.0$/, '')}%
             </div>
           </div>
@@ -534,7 +534,7 @@ function AdminCommissionSettingsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: liveSummary.isExact100 ? '#0d9488' : '#dc2626' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: liveSummary.isExact100 ? '#0d9488' : '#dc2626' }}>
               {liveSummary.totalPercent.toFixed(1).replace(/\.0$/, '')}%
             </div>
           </div>
@@ -620,7 +620,7 @@ function AdminCommissionSettingsPage() {
                   <div className="adm-3d-pod adm-pod-steel" style={{ width: '32px', height: '32px', borderRadius: '8px' }}>
                     <Percent size={16} strokeWidth={2.4} />
                   </div>
-                  <h2 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
+                  <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
                     Section A — Commission Percentage Configuration
                   </h2>
                 </div>
@@ -711,9 +711,9 @@ function AdminCommissionSettingsPage() {
                       className="adm-toolbar-input"
                       style={{
                         width: '100%',
-                        height: '46px',
+                        height: '42px',
                         paddingRight: '35px',
-                        fontSize: '1.15rem',
+                        fontSize: 'var(--adm-fs-input)',
                         fontWeight: 800,
                         color: '#0f172a',
                         ...getInputErrorStyle(fieldErrors.direct_percent),
@@ -796,7 +796,7 @@ function AdminCommissionSettingsPage() {
                             width: '100%',
                             height: '42px',
                             paddingRight: '30px',
-                            fontSize: '1rem',
+                            fontSize: 'var(--adm-fs-input)',
                             fontWeight: 800,
                             color: '#0f172a',
                             ...getInputErrorStyle(fieldErrors.reward_level_1_percent),
@@ -835,7 +835,7 @@ function AdminCommissionSettingsPage() {
                             width: '100%',
                             height: '42px',
                             paddingRight: '30px',
-                            fontSize: '1rem',
+                            fontSize: 'var(--adm-fs-input)',
                             fontWeight: 800,
                             color: '#0f172a',
                             ...getInputErrorStyle(fieldErrors.reward_level_2_percent),
@@ -940,7 +940,7 @@ function AdminCommissionSettingsPage() {
                               width: '100%',
                               height: '40px',
                               paddingRight: '28px',
-                              fontSize: '1rem',
+                              fontSize: 'var(--adm-fs-input)',
                               fontWeight: 800,
                               color: '#0f172a',
                               ...getInputErrorStyle(fieldErrors[lvl.key]),
@@ -984,7 +984,7 @@ function AdminCommissionSettingsPage() {
                     )}
                     <span
                       style={{
-                        fontSize: '1.12rem',
+                        fontSize: 'var(--adm-fs-stat)',
                         fontWeight: 800,
                         color: liveSummary.isExact100 ? '#166534' : '#991b1b',
                       }}
@@ -1073,7 +1073,7 @@ function AdminCommissionSettingsPage() {
                   <div className="adm-3d-pod adm-pod-emerald" style={{ width: '30px', height: '30px', borderRadius: '8px' }}>
                     <ShieldCheck size={16} strokeWidth={2.4} />
                   </div>
-                  <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
+                  <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
                     Section B — Current Active Production Split Matrix
                   </h2>
                 </div>
@@ -1124,7 +1124,7 @@ function AdminCommissionSettingsPage() {
                   </thead>
                   <tbody>
                     <tr className="adm-table-row">
-                      <td style={{ padding: '1.1rem', fontWeight: 800, color: '#1d4ed8', fontSize: '1.05rem' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#1d4ed8', fontSize: 'var(--adm-fs-tbl-td)' }}>
                         {formatPct(savedConfig.direct_percent)}
                       </td>
                       {(savedConfig.levels || []).map((lvl) => (
@@ -1132,13 +1132,13 @@ function AdminCommissionSettingsPage() {
                           {formatPct(lvl.percent)}
                         </td>
                       ))}
-                      <td style={{ padding: '1.1rem', fontWeight: 800, color: '#0d9488', fontSize: '1.05rem' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#0d9488', fontSize: 'var(--adm-fs-tbl-td)' }}>
                         {formatPct(savedConfig.reward_level_1_percent)}
                       </td>
-                      <td style={{ padding: '1.1rem', fontWeight: 800, color: '#0d9488', fontSize: '1.05rem' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#0d9488', fontSize: 'var(--adm-fs-tbl-td)' }}>
                         {formatPct(savedConfig.reward_level_2_percent)}
                       </td>
-                      <td style={{ padding: '1.1rem', fontWeight: 800, color: '#059669', fontSize: '1.1rem', textAlign: 'center' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#059669', fontSize: 'var(--adm-fs-tbl-td)', textAlign: 'center' }}>
                         <span
                           style={{
                             background: '#ecfdf5',

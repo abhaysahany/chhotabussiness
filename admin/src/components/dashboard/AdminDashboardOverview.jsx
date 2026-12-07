@@ -314,7 +314,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
           },
           value: {
             offsetY: -16,
-            fontSize: '26px',
+            fontSize: '19px',
             fontWeight: 800,
             color: '#0f172a',
             formatter: (val) => `${val}%`,
@@ -346,7 +346,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
             radialBar: {
               dataLabels: {
                 name: { fontSize: '10px', offsetY: 8 },
-                value: { fontSize: '22px', offsetY: -14 },
+                value: { fontSize: '17px', offsetY: -14 },
               },
             },
           },
@@ -533,8 +533,8 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
 
             <h1
               style={{
-                margin: '0.45rem 0 0 0',
-                fontSize: 'clamp(1.25rem, 4.2vw, 1.68rem)',
+                margin: '0.4rem 0 0 0',
+                fontSize: 'var(--adm-fs-hero)',
                 fontWeight: 900,
                 color: '#0f172a',
                 letterSpacing: '-0.03em',
@@ -543,7 +543,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
             >
               Enterprise Platform Administration
             </h1>
-            <p style={{ margin: '0.35rem 0 0 0', fontSize: 'clamp(0.8rem, 2.5vw, 0.88rem)', color: '#64748b', lineHeight: 1.55 }}>
+            <p style={{ margin: '0.3rem 0 0 0', fontSize: 'var(--adm-fs-hero-sub)', color: '#64748b', lineHeight: 1.5 }}>
               Real-time platform governance, automated batch settlement telemetry, and multi-tier network revenue telemetry.
             </p>
           </div>
@@ -629,7 +629,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               >
                 ● PLATFORM GMV
               </span>
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--adm-fs-label)', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
                 PLATFORM GROSS VOLUME (GMV)
               </div>
             </div>
@@ -675,7 +675,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               >
                 ● NET RETAINED POOL
               </span>
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--adm-fs-label)', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
                 RETAINED ADMIN FEE POOL
               </div>
             </div>
@@ -724,7 +724,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               >
                 ● COMMISSIONS &amp; TAX
               </span>
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--adm-fs-label)', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
                 DISBURSED COMMISSIONS &amp; TDS
               </div>
             </div>
@@ -767,7 +767,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               >
                 ● AFFILIATE NETWORK
               </span>
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--adm-fs-label)', fontWeight: 800, color: '#475569', letterSpacing: '0.04em' }}>
                 REGISTERED NETWORK BASE
               </div>
             </div>
@@ -778,7 +778,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
           <div style={{ margin: '0.85rem 0 0.45rem 0' }}>
             <div className="adm-kpi-val" style={{ color: '#0f172a' }}>
               {kpis.totalUsers.toLocaleString('en-IN')}{' '}
-              <span style={{ fontSize: '0.88rem', color: '#64748b', fontWeight: 700 }}>({kpis.activeUsers} Active)</span>
+              <span style={{ fontSize: 'var(--adm-fs-body)', color: '#64748b', fontWeight: 700 }}>({kpis.activeUsers} Active)</span>
             </div>
           </div>
           <div className="adm-kpi-footer">
@@ -877,7 +877,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                       ● REAL-TIME TELEMETRY
                     </span>
                   </div>
-                  <h3 style={{ margin: 0, fontSize: 'clamp(0.95rem, 3vw, 1.08rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
                     Enterprise Cashflow &amp; Fee Settlement Curve
                   </h3>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b', lineHeight: 1.4, overflowWrap: 'anywhere' }}>
@@ -966,7 +966,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               <div style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                 PLATFORM TURNOVER (GMV)
               </div>
-              <div style={{ fontSize: 'clamp(1.02rem, 3.8vw, 1.2rem)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
+              <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
                 ₹{kpis.totalGmv.toLocaleString('en-IN')}
               </div>
               <div style={{ fontSize: '0.68rem', color: '#3569a7', fontWeight: 700, marginTop: '0.1rem' }}>
@@ -978,7 +978,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               <div style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                 NET RETAINED ADMIN POOL
               </div>
-              <div style={{ fontSize: 'clamp(1.02rem, 3.8vw, 1.2rem)', fontWeight: 800, color: '#0d9488', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
+              <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0d9488', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
                 ₹{kpis.totalPlatformRevenue.toLocaleString('en-IN')}
               </div>
               <div style={{ fontSize: '0.68rem', color: '#0d9488', fontWeight: 700, marginTop: '0.1rem' }}>
@@ -1002,7 +1002,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                       ● MULTI-VERTICAL ALLOCATION
                     </span>
                   </div>
-                  <h3 style={{ margin: 0, fontSize: 'clamp(0.95rem, 3vw, 1.08rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
                     Revenue Share by Offering
                   </h3>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b', lineHeight: 1.4, overflowWrap: 'anywhere' }}>
@@ -1114,7 +1114,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                       ● REVENUE TRAJECTORY
                     </span>
                   </div>
-                  <h3 style={{ margin: 0, fontSize: 'clamp(0.94rem, 3vw, 1.02rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
                     Monthly Platform GMV Target
                   </h3>
                   <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.4, overflowWrap: 'anywhere' }}>
@@ -1157,7 +1157,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               <div style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                 ACHIEVED VOLUME
               </div>
-              <div style={{ fontSize: 'clamp(1rem, 4vw, 1.15rem)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
+              <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
                 ₹{kpis.totalGmv.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
               </div>
               <div style={{ fontSize: '0.68rem', color: '#3569a7', fontWeight: 700, marginTop: '0.1rem' }}>
@@ -1169,7 +1169,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               <div style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                 REMAINING DEFICIT
               </div>
-              <div style={{ fontSize: 'clamp(1rem, 4vw, 1.15rem)', fontWeight: 800, color: '#0d9488', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
+              <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0d9488', marginTop: '0.15rem', overflowWrap: 'anywhere' }}>
                 ₹{Math.max(0, 6500000 - kpis.totalGmv).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
               </div>
               <div style={{ fontSize: '0.68rem', color: '#0d9488', fontWeight: 700, marginTop: '0.1rem' }}>
@@ -1193,7 +1193,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                       ● NETWORK EXPANSION
                     </span>
                   </div>
-                  <h3 style={{ margin: 0, fontSize: 'clamp(0.94rem, 3vw, 1.02rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
                     Affiliate Growth &amp; KYC Velocity
                   </h3>
                   <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.4, overflowWrap: 'anywhere' }}>
@@ -1308,7 +1308,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                     ● AUDITED FINANCIAL LEDGER (LATEST 5)
                   </span>
                 </div>
-                <h3 style={{ margin: 0, fontSize: 'clamp(0.95rem, 3vw, 1.05rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3 }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3 }}>
                   Recent Merchant Invoices &amp; Automatic Settlements
                 </h3>
                 <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.4 }}>
@@ -1354,9 +1354,9 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
           </div>
 
           <div className="table-responsive" style={{ overflowX: 'auto', flex: 1 }}>
-            <table style={{ width: '100%', minWidth: '680px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
+            <table style={{ width: '100%', minWidth: '680px', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--adm-fs-tbl-td)' }}>
               <thead>
-                <tr style={{ background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)', color: '#cbd5e1', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                <tr style={{ background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)', color: '#cbd5e1', fontWeight: 800, fontSize: 'var(--adm-fs-tbl-th)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   <th style={{ padding: '0.9rem 1.15rem' }}>Invoice / Client</th>
                   <th style={{ padding: '0.9rem 1.15rem' }}>Merchant Entity</th>
                   <th style={{ padding: '0.9rem 1.15rem', textAlign: 'right' }}>Gross GMV</th>
@@ -1389,7 +1389,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                               {getInitials(custName)}
                             </div>
                             <div>
-                              <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.86rem' }}>
+                              <div style={{ fontWeight: 800, color: '#0f172a', fontSize: 'var(--adm-fs-tbl-td)' }}>
                                 {custName}
                               </div>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '2px' }}>
@@ -1412,15 +1412,15 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                         <td style={{ padding: '0.85rem 1.15rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                             <Building2 size={14} color="#64748b" />
-                            <span style={{ fontWeight: 800, color: '#1e293b', fontSize: '0.84rem' }}>
+                            <span style={{ fontWeight: 800, color: '#1e293b', fontSize: 'var(--adm-fs-tbl-td)' }}>
                               {typeof txn.entity === 'object' && txn.entity !== null ? (txn.entity.name || 'Merchant Entity') : String(txn.entity || 'Merchant Entity')}
                             </span>
                           </div>
                         </td>
-                        <td style={{ padding: '0.85rem 1.15rem', textAlign: 'right', color: '#0f172a', fontWeight: 800, fontSize: '0.88rem' }}>
+                        <td style={{ padding: '0.85rem 1.15rem', textAlign: 'right', color: '#0f172a', fontWeight: 800, fontSize: 'var(--adm-fs-tbl-td)' }}>
                           ₹{txn.gross.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </td>
-                        <td style={{ padding: '0.85rem 1.15rem', textAlign: 'right', color: '#0d9488', fontWeight: 800, fontSize: '0.88rem' }}>
+                        <td style={{ padding: '0.85rem 1.15rem', textAlign: 'right', color: '#0d9488', fontWeight: 800, fontSize: 'var(--adm-fs-tbl-td)' }}>
                           ₹{txn.adminFee.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </td>
                         <td style={{ padding: '0.85rem 1.15rem', textAlign: 'center' }}>
@@ -1496,7 +1496,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                       ● VOLUME LEADERS
                     </span>
                   </div>
-                  <h3 style={{ margin: 0, fontSize: 'clamp(0.95rem, 3vw, 1.05rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3 }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.015em', lineHeight: 1.3 }}>
                     Top Merchant Entities
                   </h3>
                   <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.4 }}>
@@ -1637,7 +1637,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                 <div style={{ fontSize: '0.68rem', color: '#ccfbf1', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   ✓ ADNET VERIFIED TAX INVOICE
                 </div>
-                <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.2rem', fontWeight: 900 }}>
+                <h3 style={{ margin: '0.2rem 0 0 0', fontSize: 'var(--adm-fs-h2)', fontWeight: 900 }}>
                   {typeof selectedInvoice.id === 'object' ? 'INVOICE' : String(selectedInvoice.id)}
                 </h3>
               </div>
@@ -1682,7 +1682,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                   <span style={{ fontSize: '0.7rem', color: '#3569a7', fontWeight: 800, textTransform: 'uppercase' }}>
                     CORPORATE CLIENT
                   </span>
-                  <div style={{ fontWeight: 800, fontSize: '1.08rem', color: '#0f172a', marginTop: '2px' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--adm-fs-stat)', color: '#0f172a', marginTop: '2px' }}>
                     {typeof selectedInvoice.customer === 'object' && selectedInvoice.customer !== null ? (selectedInvoice.customer.name || 'Customer') : String(selectedInvoice.customer || 'Customer')}
                   </div>
                 </div>
@@ -1690,7 +1690,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
               </div>
 
               <div style={{ overflowX: 'auto', marginBottom: '1.35rem' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--adm-fs-tbl-td)' }}>
                 <tbody>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '0.55rem 0', color: '#64748b' }}>Merchant Entity</td>
@@ -1719,8 +1719,8 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                     <td style={{ padding: '0.55rem 0', textAlign: 'right', fontWeight: 800 }}>+₹{selectedInvoice.adminFee.toFixed(2)}</td>
                   </tr>
                   <tr style={{ background: '#f8fafc' }}>
-                    <td style={{ padding: '0.75rem 0.65rem', fontWeight: 800, color: '#3569a7', fontSize: '0.9rem' }}>Net Disbursed to Merchant</td>
-                    <td style={{ padding: '0.75rem 0.65rem', textAlign: 'right', fontWeight: 900, color: '#3569a7', fontSize: '1.08rem' }}>₹{selectedInvoice.netEntity.toFixed(2)}</td>
+                    <td style={{ padding: '0.75rem 0.65rem', fontWeight: 800, color: '#3569a7', fontSize: 'var(--adm-fs-body)' }}>Net Disbursed to Merchant</td>
+                    <td style={{ padding: '0.75rem 0.65rem', textAlign: 'right', fontWeight: 900, color: '#3569a7', fontSize: 'var(--adm-fs-stat)' }}>₹{selectedInvoice.netEntity.toFixed(2)}</td>
                   </tr>
                 </tbody>
               </table>

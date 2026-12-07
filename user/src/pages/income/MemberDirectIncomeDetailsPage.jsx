@@ -259,7 +259,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
           >
             <ShieldAlert size={26} />
           </div>
-          <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 700, color: '#991b1b' }}>
+          <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 700, color: '#991b1b' }}>
             Unable to View Order Details
           </h3>
           <p style={{ margin: '0 auto 1.25rem auto', fontSize: '0.82rem', color: '#b91c1c', maxWidth: '440px' }}>
@@ -321,7 +321,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+                <h1 style={{ margin: 0, fontSize: 'var(--van-fs-hero)', fontWeight: 800, color: '#0f172a' }}>
                   Order #{order.order_id || orderId}
                 </h1>
                 <span
@@ -424,7 +424,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 }}
               >
                 <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Total Order Value</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
                   {formatINR(orderGross)}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.15rem' }}>
@@ -443,7 +443,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 }}
               >
                 <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Payment Received</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#059669', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#059669', marginTop: '0.2rem' }}>
                   {formatINR(paymentReceived)}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 500, marginTop: '0.15rem' }}>
@@ -464,7 +464,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Remaining Balance</div>
                 <div
                   style={{
-                    fontSize: '1.25rem',
+                    fontSize: 'var(--van-fs-kpi)',
                     fontWeight: 800,
                     color: remainingBalance > 0 ? '#d97706' : '#64748b',
                     marginTop: '0.2rem',
@@ -488,7 +488,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 }}
               >
                 <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Admin Commission Rate</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#2563eb', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#2563eb', marginTop: '0.2rem' }}>
                   {adminCommissionRate}%
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.15rem' }}>
@@ -521,7 +521,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 }}
               >
                 <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Expected Direct Income</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
                   {formatINR(expectedDirect)}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.15rem' }}>
@@ -540,7 +540,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 }}
               >
                 <div style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>Received Direct Income</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#059669', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#059669', marginTop: '0.2rem' }}>
                   {formatINR(receivedDirect)}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 600, marginTop: '0.15rem' }}>
@@ -561,7 +561,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 <div style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 600 }}>Pending Direct Income</div>
                 <div
                   style={{
-                    fontSize: '1.25rem',
+                    fontSize: 'var(--van-fs-kpi)',
                     fontWeight: 800,
                     color: pendingDirect > 0 ? '#d97706' : '#64748b',
                     marginTop: '0.2rem',
@@ -587,7 +587,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Approved Adjustments</div>
                 <div
                   style={{
-                    fontSize: '1.25rem',
+                    fontSize: 'var(--van-fs-kpi)',
                     fontWeight: 800,
                     color: approvedAdjustments > 0 ? '#475569' : '#94a3b8',
                     marginTop: '0.2rem',

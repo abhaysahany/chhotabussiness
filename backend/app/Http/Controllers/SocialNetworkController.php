@@ -91,11 +91,13 @@ class SocialNetworkController extends Controller
         $input = [
             'group_name' => trim((string) $request->input('group_name', '')),
             'member_count' => $normalizedMemberCount === '' ? null : $normalizedMemberCount,
+            'number_confirmed' => $request->input('number_confirmed'),
         ];
 
         $validator = Validator::make($input, [
             'group_name' => 'required|string|min:2|max:180',
             'member_count' => 'required|integer|min:1|max:1000000',
+            'number_confirmed' => 'required|accepted',
         ], [
             'group_name.required' => 'Group name is required.',
             'group_name.min' => 'Group name must be at least 2 characters.',
@@ -103,6 +105,8 @@ class SocialNetworkController extends Controller
             'member_count.integer' => 'Group member count must be a whole number.',
             'member_count.min' => 'Group member count must be at least 1.',
             'member_count.max' => 'Group member count cannot exceed 1,000,000.',
+            'number_confirmed.required' => 'Please confirm that you have added ' . BusinessGroup::OFFICIAL_WHATSAPP_NUMBER . ' to your WhatsApp Group.',
+            'number_confirmed.accepted' => 'Please confirm that you have added ' . BusinessGroup::OFFICIAL_WHATSAPP_NUMBER . ' to your WhatsApp Group.',
         ]);
 
         if ($validator->fails()) {
@@ -131,9 +135,13 @@ class SocialNetworkController extends Controller
                 ], 403);
             }
 
+            // Preserve existing approval status unchanged; users cannot alter or verify status on edit.
             $businessGroup->update([
                 'group_name' => $input['group_name'],
                 'member_count' => (int) $input['member_count'],
+                'number_confirmed' => true,
+                'confirmed_official_number' => $businessGroup->confirmed_official_number ?: BusinessGroup::OFFICIAL_WHATSAPP_NUMBER,
+                'number_confirmed_at' => $businessGroup->number_confirmed_at ?: now(),
             ]);
 
             return response()->json([
@@ -148,12 +156,15 @@ class SocialNetworkController extends Controller
             'user_id' => $user->id,
             'group_name' => $input['group_name'],
             'member_count' => (int) $input['member_count'],
-            'status' => 'active',
+            'number_confirmed' => true,
+            'confirmed_official_number' => BusinessGroup::OFFICIAL_WHATSAPP_NUMBER,
+            'number_confirmed_at' => now(),
+            'status' => BusinessGroup::STATUS_PENDING,
         ]);
 
         return response()->json([
             'status' => 'success',
-            'message' => 'WhatsApp group submitted successfully!',
+            'message' => 'WhatsApp group submitted for Admin verification (Status: Pending).',
             'is_updated' => false,
             'business_group' => $businessGroup,
         ], 201);
@@ -366,9 +377,21 @@ class SocialNetworkController extends Controller
         $query = BusinessGroup::with('user:id,name,email,user_code,phone')
             ->orderByDesc('id');
 
-        $statusFilter = trim((string) $request->query('status', ''));
-        if (in_array($statusFilter, ['active', 'inactive'], true)) {
-            $query->where('status', $statusFilter);
+        $statusFilter = strtolower(trim((string) $request->query('status', '')));
+        if (in_array($statusFilter, [
+            BusinessGroup::STATUS_PENDING,
+            BusinessGroup::STATUS_VERIFIED,
+            BusinessGroup::STATUS_REJECTED,
+            'active',
+            'inactive',
+        ], true)) {
+            if ($statusFilter === BusinessGroup::STATUS_VERIFIED) {
+                $query->whereIn('status', [BusinessGroup::STATUS_VERIFIED, 'active']);
+            } elseif ($statusFilter === BusinessGroup::STATUS_REJECTED) {
+                $query->whereIn('status', [BusinessGroup::STATUS_REJECTED, 'inactive']);
+            } else {
+                $query->where('status', $statusFilter);
+            }
         }
 
         $search = trim((string) $request->query('search', ''));
@@ -390,20 +413,27 @@ class SocialNetworkController extends Controller
 
         $groups = $query->get();
 
+        $pendingCount = BusinessGroup::where('status', BusinessGroup::STATUS_PENDING)->count();
+        $verifiedCount = BusinessGroup::whereIn('status', [BusinessGroup::STATUS_VERIFIED, 'active'])->count();
+        $rejectedCount = BusinessGroup::whereIn('status', [BusinessGroup::STATUS_REJECTED, 'inactive'])->count();
+
         return response()->json([
             'status' => 'success',
             'groups' => $groups,
             'stats' => [
                 'total_groups' => BusinessGroup::count(),
-                'active_groups' => BusinessGroup::where('status', 'active')->count(),
-                'inactive_groups' => BusinessGroup::where('status', 'inactive')->count(),
+                'pending_groups' => $pendingCount,
+                'verified_groups' => $verifiedCount,
+                'rejected_groups' => $rejectedCount,
+                'active_groups' => $verifiedCount,
+                'inactive_groups' => $rejectedCount,
                 'total_members' => (int) BusinessGroup::sum('member_count'),
             ],
         ]);
     }
 
     /**
-     * Allow Admin to edit a user's WhatsApp Business Group record.
+     * Allow Admin to edit or approve/reject a specific WhatsApp Business Group record.
      */
     public function updateAdminBusinessGroup(Request $request, $id): JsonResponse
     {
@@ -420,10 +450,30 @@ class SocialNetworkController extends Controller
             ], 404);
         }
 
-        $validator = Validator::make($request->all(), [
-            'group_name' => 'required|string|min:2|max:180',
-            'member_count' => 'required|integer|min:1|max:1000000',
-            'status' => 'nullable|in:active,inactive',
+        if (!$request->hasAny(['group_name', 'member_count', 'status'])) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Validation failed. Please provide group details or status to update.',
+                'errors' => ['status' => ['At least one field to update is required.']],
+            ], 422);
+        }
+
+        $payload = $request->all();
+        if (array_key_exists('group_name', $payload)) {
+            $payload['group_name'] = trim((string) $payload['group_name']);
+        }
+        if (array_key_exists('member_count', $payload) && is_string($payload['member_count'])) {
+            $trimmedCount = trim($payload['member_count']);
+            $payload['member_count'] = $trimmedCount === '' ? null : $trimmedCount;
+        }
+        if (array_key_exists('status', $payload) && is_string($payload['status'])) {
+            $payload['status'] = strtolower(trim($payload['status']));
+        }
+
+        $validator = Validator::make($payload, [
+            'group_name' => 'sometimes|required|string|min:2|max:180',
+            'member_count' => 'sometimes|required|integer|min:1|max:1000000',
+            'status' => 'sometimes|required|in:pending,verified,rejected,active,inactive',
         ]);
 
         if ($validator->fails()) {
@@ -434,17 +484,27 @@ class SocialNetworkController extends Controller
             ], 422);
         }
 
-        $group->group_name = trim((string) $request->input('group_name'));
-        $group->member_count = (int) $request->input('member_count');
-        if ($request->filled('status')) {
-            $group->status = $request->input('status');
+        if (array_key_exists('group_name', $payload)) {
+            $group->group_name = $payload['group_name'];
+        }
+        if (array_key_exists('member_count', $payload)) {
+            $group->member_count = (int) $payload['member_count'];
+        }
+        if (array_key_exists('status', $payload) && $payload['status'] !== null && $payload['status'] !== '') {
+            $group->status = $payload['status'];
         }
         $group->save();
         $group->load('user:id,name,email,user_code,phone');
 
+        $statusLabel = match ($group->status) {
+            BusinessGroup::STATUS_VERIFIED, 'active' => 'Verified',
+            BusinessGroup::STATUS_REJECTED, 'inactive' => 'Rejected',
+            default => 'Pending',
+        };
+
         return response()->json([
             'status' => 'success',
-            'message' => 'WhatsApp Group updated successfully.',
+            'message' => "WhatsApp Group updated successfully (Status: {$statusLabel}).",
             'group' => $group,
         ]);
     }

@@ -403,7 +403,7 @@ function AdminServicesPage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Services Catalog Management
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -457,7 +457,7 @@ function AdminServicesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)' }}>
               {totalServices}
             </div>
           </div>
@@ -502,7 +502,7 @@ function AdminServicesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0d9488' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0d9488' }}>
               {activeServices}
             </div>
           </div>
@@ -547,7 +547,7 @@ function AdminServicesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {businessServices}
             </div>
           </div>
@@ -592,7 +592,7 @@ function AdminServicesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#9333ea' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
               {freelanceServices}
             </div>
           </div>
@@ -1161,7 +1161,7 @@ function AdminServicesPage() {
                       <div style={{ fontSize: '0.62rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                         Customer Base Price
                       </div>
-                      <div style={{ fontSize: '1.22rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
+                      <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                         ₹{priceNum.toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#94a3b8', marginTop: '1px' }}>
@@ -1173,7 +1173,7 @@ function AdminServicesPage() {
                       <div style={{ fontSize: '0.62rem', fontWeight: 800, textTransform: 'uppercase', color: '#059669', letterSpacing: '0.04em' }}>
                         Platform Cut ({commPercent}%)
                       </div>
-                      <div style={{ fontSize: '1.22rem', fontWeight: 800, color: '#059669', marginTop: '2px' }}>
+                      <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#059669', marginTop: '2px' }}>
                         ₹{adminCutAmount.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                       </div>
                       <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#10b981', marginTop: '1px' }}>
@@ -1277,7 +1277,7 @@ function AdminServicesPage() {
                   <Briefcase size={20} strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                     {editingService ? 'Edit Catalog Service' : 'Create New Service'}
                   </h3>
                   <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>

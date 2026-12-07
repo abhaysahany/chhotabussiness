@@ -97,13 +97,13 @@ function LiveHelpdesk({ user }) {
         <div className="pro-card-header flex-between" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', color: '#fff' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <div style={{ position: 'relative' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', fontWeight: 800 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--van-fs-h2)', fontWeight: 800 }}>
                 🤖
               </div>
               <span className="status-dot-active" style={{ position: 'absolute', bottom: '0', right: '0', border: '2px solid #0f172a' }}></span>
             </div>
             <div>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>Vyapar AdNET Help Assistant</h3>
+              <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#ffffff' }}>Vyapar AdNET Help Assistant</h3>
               <span style={{ fontSize: '0.75rem', color: '#34d399', fontWeight: 600 }}>● Automated Help Assistant Active</span>
             </div>
           </div>

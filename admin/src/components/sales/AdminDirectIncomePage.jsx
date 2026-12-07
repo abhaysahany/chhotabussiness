@@ -233,7 +233,7 @@ function AdminDirectIncomePage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Direct Income – Order-wise Overview
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -372,7 +372,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#059669' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#059669' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_distributed_direct_income ?? overview?.total_distributed_income ?? 0)}
             </div>
           </div>
@@ -417,7 +417,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#1e40af' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#1e40af' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_expected_direct_income ?? overview?.total_expected_income ?? 0)}
             </div>
           </div>
@@ -462,7 +462,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_pending_direct_income ?? overview?.total_pending_income ?? 0)}
             </div>
           </div>
@@ -507,7 +507,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#475569' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#475569' }}>
               {loadingOverview ? '—' : formatCurrency(overview?.total_dump_direct_income ?? overview?.total_dump_income ?? 0)}
             </div>
           </div>
@@ -555,7 +555,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0f172a' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0f172a' }}>
               {loadingOverview ? '—' : Number(overview?.total_eligible_orders ?? overview?.totalEligibleOrders ?? 0)}
             </div>
           </div>
@@ -600,7 +600,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#7c3aed' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#7c3aed' }}>
               {loadingOverview ? '—' : Number(overview?.total_distributions_count ?? overview?.total_distribution_count ?? 0)}
             </div>
           </div>
@@ -645,7 +645,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0891b2' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0891b2' }}>
               {loadingOverview ? '—' : Number(overview?.total_beneficiaries_count ?? overview?.total_beneficiaries ?? 0)}
             </div>
           </div>
@@ -690,7 +690,7 @@ function AdminDirectIncomePage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#10b981' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#10b981' }}>
               {loadingOverview ? '—' : `${Number(overview?.completion_percentage ?? overview?.overall_completion_percentage ?? 0)}%`}
             </div>
           </div>
@@ -781,7 +781,7 @@ function AdminDirectIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               1. Summary Distributed Total
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(reconciliationData.summary_distributed_total ?? overview?.total_distributed_direct_income ?? 0)}
             </div>
           </div>
@@ -791,7 +791,7 @@ function AdminDirectIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               2. Sale Payments Distributed
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(reconciliationData.sale_payments_distributed_total ?? 0)}
             </div>
           </div>
@@ -801,7 +801,7 @@ function AdminDirectIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               3. Direct Income Ledger
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(reconciliationData.direct_incomes_ledger_total ?? 0)}
             </div>
           </div>
@@ -811,7 +811,7 @@ function AdminDirectIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               4. Wallet Transfer Credits
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
               {formatCurrency(reconciliationData.wallet_transfers_credit_total ?? 0)}
             </div>
           </div>
@@ -821,7 +821,7 @@ function AdminDirectIncomePage() {
             <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
               Platform Variance
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: isPlatformReconciled ? '#059669' : '#dc2626', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: isPlatformReconciled ? '#059669' : '#dc2626', marginTop: '0.25rem' }}>
               {formatCurrency(reconciliationData.reconciliation_difference ?? reconciliationData.overall_difference ?? 0)}
             </div>
           </div>
@@ -1151,7 +1151,7 @@ function AdminDirectIncomePage() {
                 {orders.length === 0 ? (
                   <tr>
                     <td colSpan={17} style={{ padding: '4.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
-                      <div style={{ fontSize: '2.4rem', marginBottom: '0.5rem' }}>📦</div>
+                      <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>📦</div>
                       <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>No Eligible Direct Income Orders Found</div>
                       <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.35rem' }}>
                         Try clearing search queries or adjusting filter parameters.

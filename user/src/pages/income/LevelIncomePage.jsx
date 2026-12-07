@@ -315,7 +315,7 @@ function LevelIncomePage({ user, onNavigate }) {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
+              <span style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
                 {summary.user_name || user?.name || 'Partner Member'}
               </span>
               <span
@@ -840,7 +840,7 @@ function LevelIncomePage({ user, onNavigate }) {
             >
               <Package size={30} />
             </div>
-            <h3 style={{ margin: '0 0 0.45rem 0', fontSize: '1.25rem', fontWeight: 850, color: '#0F172A' }}>
+            <h3 style={{ margin: '0 0 0.45rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A' }}>
               No Level Income Records Found
             </h3>
             <p style={{ margin: '0 auto 1.35rem auto', fontSize: '0.88rem', color: '#64748B', maxWidth: '480px' }}>

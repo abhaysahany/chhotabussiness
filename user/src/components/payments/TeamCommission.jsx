@@ -144,7 +144,7 @@ function TeamCommission({ user }) {
     <div className="page-container">
       {/* Page Header */}
       <div style={{ marginBottom: '1.5rem' }}>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.3rem 0' }}>
+        <h1 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: '800', color: '#0f172a', margin: '0 0 0.3rem 0' }}>
           Team Commission (Level 1 &amp; Level 2)
         </h1>
         <p style={{ color: '#64748b', fontSize: '0.9rem', margin: 0 }}>
@@ -156,19 +156,19 @@ function TeamCommission({ user }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #3569a7' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>TOTAL TEAM COMMISSION</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#3569a7', margin: '0.3rem 0' }}>{formatINR(totalTeamEarned)}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#3569a7', margin: '0.3rem 0' }}>{formatINR(totalTeamEarned)}</div>
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>Max Level 2 Active in Database</div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #10b981' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>TOTAL NETWORK MEMBERS</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>{totalTeamMembers} Partners</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>{totalTeamMembers} Partners</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Across Level 1 &amp; Level 2</div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #8b5cf6' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>LEVEL 2 COMMISSION RATE</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#7c3aed', margin: '0.3rem 0' }}>{level2CommissionRate || '—'}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#7c3aed', margin: '0.3rem 0' }}>{level2CommissionRate || '—'}</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>L1 Direct Income • L2 Level Income</div>
         </div>
       </div>

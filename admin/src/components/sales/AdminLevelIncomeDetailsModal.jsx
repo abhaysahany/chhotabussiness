@@ -128,7 +128,7 @@ function AdminLevelIncomeDetailsModal({ orderId, onClose }) {
               </svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 700, color: '#0f172a' }}>
                 Level Income Multi-Tier Audit
               </h3>
               <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>
@@ -317,31 +317,31 @@ function AdminLevelIncomeDetailsModal({ orderId, onClose }) {
               <div className="pro-income-financials-5col">
                 <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>Order Gross</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
                     ₹{Number(financials.gross_amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
                 <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>Admin Cut</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#3b82f6', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#3b82f6', marginTop: '0.25rem' }}>
                     ₹{Number(financials.admin_commission_cut || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
                 <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>Expected Level Total</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#7c3aed', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#7c3aed', marginTop: '0.25rem' }}>
                     ₹{Number(financials.total_expected_amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
                 <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>Paid / Distributed</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>
                     ₹{Number(financials.total_distributed_amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
                 <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>Pending Balance</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f59e0b', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#f59e0b', marginTop: '0.25rem' }}>
                     ₹{Number(financials.total_pending_amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>

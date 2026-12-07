@@ -11,15 +11,25 @@ class BusinessGroup extends Model
 
     protected $table = 'business_groups';
 
+    public const OFFICIAL_WHATSAPP_NUMBER = '+91 9897282660';
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_VERIFIED = 'verified';
+    public const STATUS_REJECTED = 'rejected';
+
     protected $fillable = [
         'user_id',
         'group_name',
         'member_count',
+        'number_confirmed',
+        'confirmed_official_number',
+        'number_confirmed_at',
         'status',
     ];
 
     protected $casts = [
         'member_count' => 'integer',
+        'number_confirmed' => 'boolean',
+        'number_confirmed_at' => 'datetime',
     ];
 
     /**

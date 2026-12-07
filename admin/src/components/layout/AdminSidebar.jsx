@@ -109,7 +109,7 @@ function AdminSidebar({
                 V
               </div>
               {!isCollapsed && (
-                <span className="sidebar-brand-name" style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                <span className="sidebar-brand-name" style={{ fontWeight: 800, color: '#0f172a' }}>
                   {appName || 'VyaparAdNET'}
                 </span>
               )}
@@ -721,7 +721,7 @@ function AdminSidebar({
             background: 'rgba(239, 68, 68, 0.05)',
             color: '#dc2626',
             fontWeight: 700,
-            fontSize: '0.84rem',
+            fontSize: '0.79rem',
             cursor: 'pointer',
             transition: 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
           }}

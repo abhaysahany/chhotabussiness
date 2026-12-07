@@ -68,7 +68,7 @@ function TaxLedgerPage({ user }) {
             <span style={{ background: 'rgba(255,255,255,0.12)', padding: '0.25rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', color: '#a7f3d0', display: 'inline-block', marginBottom: '0.75rem' }}>
               📜 Statutory Tax Ledger (Form 26AS & 16A)
             </span>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: '800', margin: '0 0 0.4rem 0', color: '#fff' }}>Tax & Compliance Audit Ledger</h1>
+            <h1 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: '800', margin: '0 0 0.4rem 0', color: '#fff' }}>Tax & Compliance Audit Ledger</h1>
             <p style={{ color: '#94a3b8', fontSize: '0.925rem', margin: 0 }}>Quarterly TDS deductions u/s 194H, tax vouchers, gross payouts, and downloadable Form 16A certificates.</p>
           </div>
           <div style={{ background: 'rgba(255,255,255,0.12)', padding: '0.65rem 1.15rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.2)', fontWeight: '700', fontSize: '0.85rem' }}>
@@ -81,17 +81,17 @@ function TaxLedgerPage({ user }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
         <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #059669' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Gross Earnings</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>₹{totalGrossSum.toLocaleString()}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>₹{totalGrossSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700' }}>Pre-tax Income</div>
         </div>
         <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #dc2626' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Total TDS Deducted</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#dc2626', margin: '0.3rem 0' }}>-₹{totalTdsSum.toLocaleString()}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#dc2626', margin: '0.3rem 0' }}>-₹{totalTdsSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#dc2626', fontWeight: '700' }}>5% u/s 194H</div>
         </div>
         <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #0284c7' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Net Credit Received</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>₹{totalNetSum.toLocaleString()}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>₹{totalNetSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#0284c7', fontWeight: '700' }}>Credited to Bank Account</div>
         </div>
       </div>

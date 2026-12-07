@@ -741,7 +741,7 @@ function SalesReportPage({ user }) {
                   <FileText size={20} color="#FFFFFF" strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
                     Invoice #{selectedOrder.id}
                   </h3>
                   <div style={{ fontSize: '0.78rem', color: '#BAE6FD', marginTop: '0.15rem', fontWeight: 650 }}>
@@ -869,13 +869,13 @@ function SalesReportPage({ user }) {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.88rem' }}>
                   <span style={{ color: '#64748B', fontWeight: 650 }}>Total Project Gross Value:</span>
-                  <strong style={{ color: '#0F172A', fontSize: '0.98rem' }}>{formatINR(selectedOrder.amount)}</strong>
+                  <strong style={{ color: '#0F172A', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedOrder.amount)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.88rem' }}>
                   <span style={{ color: '#047857', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <CheckCircle2 size={14} /> Received Advance (Self BV):
                   </span>
-                  <strong style={{ color: '#047857', fontSize: '0.98rem' }}>{formatINR(selectedOrder.advancePayment)}</strong>
+                  <strong style={{ color: '#047857', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedOrder.advancePayment)}</strong>
                 </div>
                 <div
                   style={{
@@ -890,7 +890,7 @@ function SalesReportPage({ user }) {
                   <span style={{ color: '#B45309', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Clock size={14} /> Remaining Balance Due:
                   </span>
-                  <strong style={{ color: '#B45309', fontSize: '0.98rem' }}>{formatINR(selectedOrder.balanceDue)}</strong>
+                  <strong style={{ color: '#B45309', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedOrder.balanceDue)}</strong>
                 </div>
               </div>
             </div>

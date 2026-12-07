@@ -399,7 +399,7 @@ function AdminHeader({
                   }}
                 />
               ) : null}
-              <div style={{ display: currentAdmin?.avatar ? 'none' : 'flex', width: '100%', height: '100%', background: '#1e293b', color: '#fff', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem', fontWeight: 800 }}>
+              <div style={{ display: currentAdmin?.avatar ? 'none' : 'flex', width: '100%', height: '100%', background: '#1e293b', color: '#fff', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-kpi)', fontWeight: 800 }}>
                 {currentAdmin?.name ? currentAdmin.name.charAt(0).toUpperCase() : 'A'}
               </div>
             </div>
@@ -408,10 +408,10 @@ function AdminHeader({
               <span>🔒</span> Session Screen Locked
             </div>
 
-            <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>
+            <h3 style={{ margin: '0 0 0.3rem 0', fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
               {currentAdmin?.name || 'Super Administrator'}
             </h3>
-            <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.825rem', color: '#64748b' }}>
+            <p style={{ margin: '0 0 1.25rem 0', fontSize: 'var(--adm-fs-body)', color: '#64748b' }}>
               Your session is locked. Enter password or click Unlock below to resume.
             </p>
 

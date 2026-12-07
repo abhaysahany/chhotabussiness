@@ -453,7 +453,7 @@ function AdminPackagesPage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Pricing Packages Suite
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -546,7 +546,7 @@ function AdminPackagesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)' }}>
               {totalPackages}
             </div>
           </div>
@@ -591,7 +591,7 @@ function AdminPackagesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0d9488' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0d9488' }}>
               {activePackages}
             </div>
           </div>
@@ -636,7 +636,7 @@ function AdminPackagesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#9333ea' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
               {totalSubscribers}
             </div>
           </div>
@@ -681,7 +681,7 @@ function AdminPackagesPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {businessPackages}
             </div>
           </div>
@@ -1283,7 +1283,7 @@ function AdminPackagesPage() {
                       <div style={{ fontSize: '0.62rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                         Package Price
                       </div>
-                      <div style={{ fontSize: '1.22rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
+                      <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                         ₹{priceNum.toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#94a3b8', marginTop: '1px' }}>
@@ -1295,7 +1295,7 @@ function AdminPackagesPage() {
                       <div style={{ fontSize: '0.62rem', fontWeight: 800, textTransform: 'uppercase', color: '#059669', letterSpacing: '0.04em' }}>
                         Platform Cut ({commPercent}%)
                       </div>
-                      <div style={{ fontSize: '1.22rem', fontWeight: 800, color: '#059669', marginTop: '2px' }}>
+                      <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#059669', marginTop: '2px' }}>
                         ₹{adminCutAmount.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                       </div>
                       <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#10b981', marginTop: '1px' }}>
@@ -1434,7 +1434,7 @@ function AdminPackagesPage() {
                   <Package size={18} strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                     Package Details (ID: #{selectedPackageDetails.id})
                   </h3>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600, marginTop: '2px' }}>
@@ -1465,7 +1465,7 @@ function AdminPackagesPage() {
             {/* Modal Body */}
             <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.86rem', color: '#334155' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
-                <strong style={{ fontSize: '1.15rem', color: '#0f172a', fontWeight: 800 }}>
+                <strong style={{ fontSize: 'var(--adm-fs-stat)', color: '#0f172a', fontWeight: 800 }}>
                   {selectedPackageDetails.name}
                 </strong>
                 <span
@@ -1486,7 +1486,7 @@ function AdminPackagesPage() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', background: '#f8fafc', padding: '1rem', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
                 <div>
                   <span style={{ fontSize: '0.7rem', color: '#64748b', display: 'block', fontWeight: 800, textTransform: 'uppercase' }}>Package Price</span>
-                  <strong style={{ fontSize: '1.15rem', color: '#0f172a' }}>
+                  <strong style={{ fontSize: 'var(--adm-fs-stat)', color: '#0f172a' }}>
                     ₹{(Number(selectedPackageDetails.price) || 0).toLocaleString('en-IN')}
                   </strong>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -1496,7 +1496,7 @@ function AdminPackagesPage() {
 
                 <div>
                   <span style={{ fontSize: '0.7rem', color: '#059669', display: 'block', fontWeight: 800, textTransform: 'uppercase' }}>Platform Cut</span>
-                  <strong style={{ fontSize: '1.15rem', color: '#059669' }}>
+                  <strong style={{ fontSize: 'var(--adm-fs-stat)', color: '#059669' }}>
                     {selectedPackageDetails.adminCommissionPercent}%
                   </strong>
                   <div style={{ fontSize: '0.72rem', color: '#10b981', marginTop: '2px' }}>
@@ -1619,7 +1619,7 @@ function AdminPackagesPage() {
                   <Package size={20} strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                     {editingPackage ? `Edit Pricing Package (#${editingPackage.id})` : 'Create Pricing Package'}
                   </h3>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600, marginTop: '2px' }}>

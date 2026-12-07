@@ -183,25 +183,25 @@ function AdminSendNotificationPage() {
       <div className="pro-support-kpi-grid">
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0' }}>
           <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Broadcasts Sent</span>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0 0 0' }}>
+          <h2 style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0 0 0' }}>
             {stats.total_broadcasts || notifications.length}
           </h2>
         </div>
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0' }}>
           <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Recipient Reach</span>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#2563eb', margin: '0.3rem 0 0 0' }}>
+          <h2 style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#2563eb', margin: '0.3rem 0 0 0' }}>
             {stats.total_impressions || 0}
           </h2>
         </div>
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0' }}>
           <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#16a34a', textTransform: 'uppercase' }}>Active Network Partners</span>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#15803d', margin: '0.3rem 0 0 0' }}>
+          <h2 style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#15803d', margin: '0.3rem 0 0 0' }}>
             {stats.active_members || 0}
           </h2>
         </div>
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0' }}>
           <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#7c3aed', textTransform: 'uppercase' }}>Total Registered Base</span>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#6d28d9', margin: '0.3rem 0 0 0' }}>
+          <h2 style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#6d28d9', margin: '0.3rem 0 0 0' }}>
             {stats.total_members || 0}
           </h2>
         </div>
@@ -212,7 +212,7 @@ function AdminSendNotificationPage() {
         {/* Left Column: Notification Composer */}
         <div className="pro-support-composer-card">
           <div style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
-            <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
               ✍️ Compose Notification
             </h3>
             <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -461,7 +461,7 @@ function AdminSendNotificationPage() {
         <div className="pro-support-table-card">
           <div className="pro-support-table-header">
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                 📋 Broadcast History & Delivery Logs
               </h3>
               <span style={{ fontSize: '0.8rem', color: '#64748b' }}>

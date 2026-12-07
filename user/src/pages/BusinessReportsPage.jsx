@@ -323,7 +323,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
             <div style={{ width: '30px', height: '30px', borderRadius: '10px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <FolderKanban size={17} strokeWidth={2.4} />
             </div>
-            <strong style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
+            <strong style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
               Industry Domains & Specialized Sectors
             </strong>
           </div>
@@ -738,7 +738,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
           >
             <Search size={30} strokeWidth={2.2} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: '800', color: '#0F172A', margin: '0 0 0.5rem 0' }}>
             No Entity Reports Found
           </h3>
           <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '420px', margin: '0 auto 1.5rem auto' }}>
@@ -810,7 +810,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
                           : 'linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%)',
                         color: '#FFFFFF',
                         fontWeight: 800,
-                        fontSize: '1.15rem',
+                        fontSize: 'var(--van-fs-h3)',
                       }}
                     >
                       {item.display_title ? item.display_title.charAt(0).toUpperCase() : 'E'}
@@ -820,7 +820,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                         <h4
                           style={{
-                            fontSize: '1.05rem',
+                            fontSize: 'var(--van-fs-h3)',
                             fontWeight: 800,
                             color: '#0F172A',
                             margin: 0,
@@ -1184,7 +1184,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: '1.5rem',
+                      fontSize: 'var(--van-fs-h2)',
                       flexShrink: 0,
                     }}
                   >
@@ -1196,7 +1196,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
                     <h3
                       id="business-details-title"
                       style={{
-                        fontSize: '1.35rem',
+                        fontSize: 'var(--van-fs-h2)',
                         fontWeight: 800,
                         margin: 0,
                         wordBreak: 'break-word',
@@ -1277,7 +1277,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
               <div className="business-details-compliance-grid" style={{ marginBottom: '1.5rem' }}>
                 <div style={{ background: '#FFFFFF', padding: '0.95rem', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
                   <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 750 }}>REGISTRATION / GST NO.</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0F172A', marginTop: '0.25rem', wordBreak: 'break-all', fontFamily: 'monospace' }}>{selectedReportEntity.reg_identifier}</div>
+                  <div style={{ fontSize: 'var(--van-fs-body)', fontWeight: 800, color: '#0F172A', marginTop: '0.25rem', wordBreak: 'break-all', fontFamily: 'monospace' }}>{selectedReportEntity.reg_identifier}</div>
                 </div>
 
                 <div style={{ background: '#FFFFFF', padding: '0.95rem', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>

@@ -198,7 +198,7 @@ function AdminUserDetailsPage() {
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <div style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', padding: '0.75rem 1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.15)', textAlign: 'right' }}>
               <div style={{ fontSize: '0.75rem', color: '#c7d2fe', fontWeight: '600' }}>Platform Total BP In Circulation</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: '800', color: '#ffffff' }}>💎 {totalBpCollected.toLocaleString()} BP</div>
+              <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#ffffff' }}>💎 {totalBpCollected.toLocaleString()} BP</div>
               <div style={{ fontSize: '0.7rem', color: '#a5b4fc' }}>≈ ₹{(totalBpCollected * bpRate).toLocaleString()} (@ ₹{bpRate}/BP)</div>
             </div>
           </div>
@@ -261,8 +261,8 @@ function AdminUserDetailsPage() {
             {filteredUsers.length === 0 ? (
               <tr>
                 <td colSpan="7" style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>👥</div>
-                  <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#0f172a', marginBottom: '0.35rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.75rem' }}>👥</div>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--adm-fs-h3)', color: '#0f172a', marginBottom: '0.35rem' }}>
                     {loading ? 'Loading Users...' : 'No User Accounts Found'}
                   </div>
                   <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
@@ -294,7 +294,7 @@ function AdminUserDetailsPage() {
                     <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{u.phone}</div>
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
-                    <div style={{ fontWeight: '800', color: '#7e22ce', fontSize: '0.95rem' }}>
+                    <div style={{ fontWeight: '800', color: '#7e22ce', fontSize: 'var(--adm-fs-body)' }}>
                       💎 {u.bpBalance || 0} BP
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
@@ -302,7 +302,7 @@ function AdminUserDetailsPage() {
                     </div>
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
-                    <div style={{ fontWeight: '800', color: '#15803d', fontSize: '0.95rem' }}>
+                    <div style={{ fontWeight: '800', color: '#15803d', fontSize: 'var(--adm-fs-body)' }}>
                       ₹{(u.commissionWallet || 0).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Commission Balance</div>
@@ -348,24 +348,24 @@ function AdminUserDetailsPage() {
           <div style={{ background: '#fff', borderRadius: '16px', width: '100%', maxWidth: '580px', maxHeight: '90vh', overflowY: 'auto', padding: '1.5rem', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                   💎 Business Points (BP) Wallet & 20-Level Collection
                 </h3>
                 <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
                   User: <strong>{selectedUserBpWallet.name}</strong> ({selectedUserBpWallet.id})
                 </span>
               </div>
-              <button onClick={() => setSelectedUserBpWallet(null)} style={{ background: 'none', border: 'none', fontSize: '1.3rem', color: '#64748b', cursor: 'pointer' }}>×</button>
+              <button onClick={() => setSelectedUserBpWallet(null)} style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}>×</button>
             </div>
 
             <div style={{ background: 'linear-gradient(135deg, #581c87 0%, #7e22ce 100%)', color: '#ffffff', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <div style={{ fontSize: '0.75rem', color: '#e9d5ff', fontWeight: 700, textTransform: 'uppercase' }}>Total BP Balance</div>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800 }}>{selectedUserBpWallet.bpBalance} BP</div>
+                <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800 }}>{selectedUserBpWallet.bpBalance} BP</div>
               </div>
               <div style={{ textAlign: 'right' }}>
                 <div style={{ fontSize: '0.75rem', color: '#e9d5ff', fontWeight: 700, textTransform: 'uppercase' }}>Cash Equivalent (@ ₹{bpRate}/BP)</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>₹{((selectedUserBpWallet.bpBalance || 0) * bpRate).toLocaleString()}</div>
+                <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800 }}>₹{((selectedUserBpWallet.bpBalance || 0) * bpRate).toLocaleString()}</div>
               </div>
             </div>
 
@@ -394,10 +394,10 @@ function AdminUserDetailsPage() {
           <div style={{ background: '#fff', borderRadius: '14px', width: '100%', maxWidth: '540px', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', boxSizing: 'border-box' }}>
             <div style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)', padding: '1.25rem 1.5rem', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', margin: 0 }}>Edit User & Wallets: {editingUser.name}</h3>
+                <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', margin: 0 }}>Edit User & Wallets: {editingUser.name}</h3>
                 <span style={{ fontSize: '0.78rem', color: '#c7d2fe' }}>ID: {editingUser.id}</span>
               </div>
-              <button onClick={() => setEditingUser(null)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.4rem', cursor: 'pointer' }}>×</button>
+              <button onClick={() => setEditingUser(null)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 'var(--adm-fs-h2)', cursor: 'pointer' }}>×</button>
             </div>
 
             <form onSubmit={handleSaveUser} style={{ padding: '1.25rem' }}>

@@ -384,7 +384,7 @@ function AdminReceivePaymentPage() {
                           setReceivedAmount(e.target.value);
                           setPayErrors((prev) => ({ ...prev, receivedAmount: undefined }));
                         }}
-                        style={{ fontSize: '1.1rem', fontWeight: '800', color: '#059669', borderColor: '#10b981', ...getInputErrorStyle(payErrors.receivedAmount) }}
+                        style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#059669', borderColor: '#10b981', ...getInputErrorStyle(payErrors.receivedAmount) }}
                         required
                       />
                       <FieldError error={payErrors.receivedAmount} />
@@ -436,7 +436,7 @@ function AdminReceivePaymentPage() {
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
                       <div style={{ background: '#e0e7ff', padding: '0.65rem 0.85rem', borderRadius: '10px' }}>
                         <div style={{ fontSize: '0.74rem', color: '#3730a3', fontWeight: '700' }}>Direct Sponsor Payout</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#312e81', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#312e81', marginTop: '0.15rem' }}>
                           +₹{Math.round(directSponsorComm).toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#4338ca' }}>({activeSale?.directIncomePercent}% on Balance)</div>
@@ -444,7 +444,7 @@ function AdminReceivePaymentPage() {
 
                       <div style={{ background: '#f3e8ff', padding: '0.65rem 0.85rem', borderRadius: '10px' }}>
                         <div style={{ fontSize: '0.74rem', color: '#6b21a8', fontWeight: '700' }}>7-Level Income Payout</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#581c87', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#581c87', marginTop: '0.15rem' }}>
                           +₹{Math.round(perLevelComm).toLocaleString()} <span style={{ fontSize: '0.75rem' }}>/ level</span>
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#7e22ce' }}>Pool: ₹{Math.round(levelCommPool).toLocaleString()} ({activeSale?.levelIncomePercent}%)</div>
@@ -452,7 +452,7 @@ function AdminReceivePaymentPage() {
 
                       <div style={{ background: '#dcfce7', padding: '0.65rem 0.85rem', borderRadius: '10px' }}>
                         <div style={{ fontSize: '0.74rem', color: '#166534', fontWeight: '700' }}>Team Biz Count Volume</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#14532d', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#14532d', marginTop: '0.15rem' }}>
                           +₹{Math.round(teamBizVol).toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#15803d' }}>Credited to 7 Uplines ({activeSale?.teamBizCountPercent}%)</div>
@@ -514,7 +514,7 @@ function AdminReceivePaymentPage() {
                     <button
                       type="button"
                       className="pro-btn-create"
-                      style={{ width: '100%', justifyContent: 'center', padding: '0.9rem', fontSize: '0.95rem', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+                      style={{ width: '100%', justifyContent: 'center', padding: '0.8rem', fontSize: 'var(--adm-fs-btn)', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
                       onClick={handleReceiveBalancePayment}
                     >
                       💳 Receive Balance & Credit Income

@@ -434,7 +434,7 @@ function RewardsClaimed({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.85rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#fbbf24',
                 marginTop: '0.15rem',
@@ -804,7 +804,7 @@ function RewardsClaimed({ user, onNavigate }) {
                   <PackageCheck size={14} />
                   <span>CLAIM RECORD</span> • <span>{selectedClaim.claim_code}</span>
                 </div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                   Fulfillment & Courier Tracking
                 </h3>
               </div>
@@ -817,7 +817,7 @@ function RewardsClaimed({ user, onNavigate }) {
                   borderRadius: '50%',
                   width: '38px',
                   height: '38px',
-                  fontSize: '1.25rem',
+                  fontSize: 'var(--van-fs-h2)',
                   fontWeight: 700,
                   color: '#475569',
                   cursor: 'pointer',
@@ -968,7 +968,7 @@ function RewardsClaimed({ user, onNavigate }) {
                 <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
                   {selectedClaim.reward?.category || 'Milestone Award'}
                 </span>
-                <h4 style={{ margin: '0.2rem 0 0.35rem 0', fontSize: '1.2rem', fontWeight: 900, color: '#0f172a', lineHeight: 1.3 }}>
+                <h4 style={{ margin: '0.2rem 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 900, color: '#0f172a', lineHeight: 1.3 }}>
                   {selectedClaim.reward_title || selectedClaim.reward?.title}
                 </h4>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b', lineHeight: 1.45 }}>
@@ -988,21 +988,21 @@ function RewardsClaimed({ user, onNavigate }) {
             >
               <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '12px', border: '1.5px solid #e2e8f0' }}>
                 <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>Market Worth</span>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 900, color: '#0f172a', marginTop: '0.2rem' }}>
                   {selectedClaim.reward?.reward_value_inr ? `₹${Number(selectedClaim.reward.reward_value_inr).toLocaleString('en-IN')}` : '—'}
                 </div>
               </div>
 
               <div style={{ background: '#f5f3ff', padding: '1rem', borderRadius: '12px', border: '1.5px solid #ddd6fe' }}>
                 <span style={{ fontSize: '0.72rem', color: '#7c3aed', textTransform: 'uppercase', fontWeight: 700 }}>Diamonds Spent</span>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#6d28d9', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 900, color: '#6d28d9', marginTop: '0.2rem' }}>
                   💎 {selectedClaim.points_deducted}
                 </div>
               </div>
 
               <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '12px', border: '1.5px solid #e2e8f0' }}>
                 <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>Claim Date</span>
-                <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: 'var(--van-fs-body)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
                   {formatDate(selectedClaim.claim_date)}
                 </div>
               </div>
@@ -1058,7 +1058,7 @@ function RewardsClaimed({ user, onNavigate }) {
                 <div>
                   <span style={{ color: '#64748b', display: 'block', marginBottom: '0.25rem' }}>Air Waybill (AWB) / Tracking #:</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <strong style={{ color: selectedClaim.tracking_number ? '#0284c7' : '#64748b', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+                    <strong style={{ color: selectedClaim.tracking_number ? '#0284c7' : '#64748b', fontFamily: 'monospace', fontSize: 'var(--van-fs-body)' }}>
                       {selectedClaim.tracking_number || 'Pending shipment dispatch'}
                     </strong>
                     {selectedClaim.tracking_number && (

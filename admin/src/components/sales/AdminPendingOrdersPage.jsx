@@ -323,7 +323,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Pending Orders Clearance
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -378,7 +378,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {totalPendingCount}
             </div>
           </div>
@@ -423,7 +423,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#1e40af' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#1e40af' }}>
               {formatCurrency(totalPendingGross)}
             </div>
           </div>
@@ -468,7 +468,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#0d9488' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0d9488' }}>
               {formatCurrency(totalAdvanceReceived)}
             </div>
           </div>
@@ -513,7 +513,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.5rem', color: '#9333ea' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
               {formatCurrency(totalRemainingBalance)}
             </div>
           </div>
@@ -674,7 +674,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
                     <div className="adm-3d-pod adm-pod-emerald" style={{ width: '56px', height: '56px', margin: '0 auto 1rem auto' }}>
                       <CheckCircle2 size={28} />
                     </div>
-                    <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0f172a' }}>
+                    <div style={{ fontWeight: 800, fontSize: 'var(--adm-fs-h3)', color: '#0f172a' }}>
                       {searchQuery ? 'No Matching Pending Orders Found' : 'No Pending Orders Awaiting Approval'}
                     </div>
                     <p style={{ margin: '0.35rem auto 0', color: '#64748b', fontSize: '0.84rem', maxWidth: '460px', lineHeight: 1.5 }}>
@@ -972,7 +972,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
                   <FileText size={20} strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 800, color: '#0f172a' }}>
+                  <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                     Review &amp; Confirm Order #{selectedOrderForReview.invoice_number}
                   </h2>
                   <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -1130,7 +1130,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
                         width: '100%',
                         height: '46px',
                         paddingRight: '35px',
-                        fontSize: '1.15rem',
+                        fontSize: 'var(--adm-fs-stat)',
                         fontWeight: 800,
                         color: '#0f172a',
                         border: '2px solid #3b82f6',
@@ -1358,7 +1358,7 @@ function AdminPendingOrdersPage({ onNavigate }) {
                   <ShieldAlert size={20} strokeWidth={2.4} color="#dc2626" />
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#991b1b' }}>
+                  <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#991b1b' }}>
                     Cancel Order #{selectedOrderForCancel.invoice_number}
                   </h2>
                   <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem', color: '#b91c1c' }}>

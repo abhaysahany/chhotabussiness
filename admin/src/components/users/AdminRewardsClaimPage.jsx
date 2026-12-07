@@ -310,7 +310,7 @@ function AdminRewardsClaimPage() {
                             }}
                           />
                         ) : (
-                          <div style={{ width: '40px', height: '40px', borderRadius: '6px', background: '#f3e8ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem' }}>
+                          <div style={{ width: '40px', height: '40px', borderRadius: '6px', background: '#f3e8ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h3)' }}>
                             🎁
                           </div>
                         )}
@@ -429,7 +429,7 @@ function AdminRewardsClaimPage() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                 {actionType === 'dispatch' && '🚚 Dispatch Reward Item'}
                 {actionType === 'delivered' && '✓ Confirm Delivery'}
                 {actionType === 'reject' && '❌ Reject Claim & Refund BP'}
@@ -438,7 +438,7 @@ function AdminRewardsClaimPage() {
                 type="button"
                 onClick={handleCloseAction}
                 disabled={isProcessing}
-                style={{ background: 'none', border: 'none', fontSize: '1.3rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>

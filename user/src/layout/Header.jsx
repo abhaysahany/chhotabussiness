@@ -202,7 +202,7 @@ function Header({ onToggleSidebar, user, onLogout, onNavigate }) {
                         padding: '0.75rem 1rem',
                       }}
                     >
-                      <div className={`notification-item-icon ${n.type}`} style={{ fontSize: '1.1rem', marginTop: '2px' }}>
+                      <div className={`notification-item-icon ${n.type}`} style={{ fontSize: 'var(--van-fs-h3)', marginTop: '2px' }}>
                         {getNotificationIcon(n.type)}
                       </div>
                       <div className="notification-item-content" style={{ flex: 1 }}>
@@ -278,7 +278,7 @@ function Header({ onToggleSidebar, user, onLogout, onNavigate }) {
           {showProfileMenu && (
             <div className="profile-dropdown-menu">
               <div className="profile-dropdown-header-user">
-                <div className="van-avatar" style={{ width: '38px', height: '38px', fontSize: '0.95rem', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div className="van-avatar" style={{ width: '36px', height: '36px', fontSize: 'var(--van-fs-body)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {userAvatarUrl ? (
                     <img
                       src={userAvatarUrl}
@@ -368,7 +368,7 @@ function Header({ onToggleSidebar, user, onLogout, onNavigate }) {
           <div className="van-modal-card" style={{ maxWidth: '620px' }} onClick={(e) => e.stopPropagation()}>
             <div className="van-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '1.25rem' }}>🔔</span>
+                <span style={{ fontSize: 'var(--van-fs-h2)' }}>🔔</span>
                 <h3 className="van-modal-title">All Notifications & Announcements</h3>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
@@ -384,7 +384,7 @@ function Header({ onToggleSidebar, user, onLogout, onNavigate }) {
                 <button
                   type="button"
                   onClick={() => setShowAllModal(false)}
-                  style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: 'var(--van-text-muted)', cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', fontSize: 'var(--van-fs-h2)', color: 'var(--van-text-muted)', cursor: 'pointer' }}
                 >
                   ×
                 </button>

@@ -412,7 +412,7 @@ function AdminProductsPage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Products Catalog Management
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -466,7 +466,7 @@ function AdminProductsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)' }}>
               {totalProducts}
             </div>
           </div>
@@ -511,7 +511,7 @@ function AdminProductsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#0d9488' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0d9488' }}>
               {activeProducts}
             </div>
           </div>
@@ -556,7 +556,7 @@ function AdminProductsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               {businessProducts}
             </div>
           </div>
@@ -601,7 +601,7 @@ function AdminProductsPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.6rem', color: '#9333ea' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
               {freelanceProducts}
             </div>
           </div>
@@ -1082,7 +1082,7 @@ function AdminProductsPage() {
                   {/* Body Content */}
                   <div style={{ padding: '1.15rem' }}>
                     <span className="adm-code-chip">{p.sku || `SKU-${p.id}`}</span>
-                    <h4 style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0f172a', margin: '0.4rem 0 0.25rem 0', lineHeight: 1.35 }}>
+                    <h4 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a', margin: '0.4rem 0 0.25rem 0', lineHeight: 1.35 }}>
                       {p.name}
                     </h4>
 
@@ -1185,7 +1185,7 @@ function AdminProductsPage() {
                   <Package size={20} strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                     {editingProduct ? 'Edit Catalog Product' : 'Create New Product'}
                   </h3>
                   <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>

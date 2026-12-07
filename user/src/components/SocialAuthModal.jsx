@@ -304,7 +304,7 @@ function SocialAuthModal({ provider, initialMode = 'login', onClose, onSocialSuc
             )}
           </div>
           <div>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, margin: 0 }}>
+            <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 700, margin: 0 }}>
               {mode === 'login' ? `Sign in with ${isGoogle ? 'Google' : 'Facebook'}` : `Sign up with ${isGoogle ? 'Google' : 'Facebook'}`}
             </h3>
             <p style={{ fontSize: '0.82rem', color: '#64748b', margin: '0.2rem 0 0 0' }}>
@@ -599,7 +599,7 @@ function SocialAuthModal({ provider, initialMode = 'login', onClose, onSocialSuc
                         {acc.email || '⚠️ No email linked (Click to provide email)'}
                       </div>
                     </div>
-                    <span className="select-arrow" style={{ color: '#94a3b8', fontSize: '1.1rem', marginLeft: '0.5rem' }}>→</span>
+                    <span className="select-arrow" style={{ color: '#94a3b8', fontSize: 'var(--van-fs-h3)', marginLeft: '0.5rem' }}>→</span>
                   </button>
                 );
               })}

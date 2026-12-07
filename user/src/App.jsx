@@ -242,7 +242,7 @@ function LoadingScreen({ appName }) {
           <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'linear-gradient(135deg, #0F4C81 0%, #1e3a5f 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(15, 76, 129, 0.2)' }}>
             <Building2 size={24} />
           </div>
-          <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '1.25rem', fontWeight: 900, color: '#0F4C81', letterSpacing: '-0.03em' }}>
+          <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0F4C81', letterSpacing: '-0.03em' }}>
             {appName}
           </div>
         </div>

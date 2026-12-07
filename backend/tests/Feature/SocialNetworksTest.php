@@ -69,46 +69,65 @@ class SocialNetworksTest extends TestCase
                 'business_group' => null,
             ]);
 
-        // Invalid payload triggers 422
+        // Invalid payload triggers 422 (missing/false number confirmation, short name, invalid count)
         $this->actingAs($user, 'sanctum')
             ->postJson('/api/user/whatsapp-group', [
                 'group_name' => 'A',
                 'member_count' => 0,
+                'number_confirmed' => false,
             ])
             ->assertStatus(422)
             ->assertJsonValidationErrors([
                 'group_name',
                 'member_count',
+                'number_confirmed',
             ]);
 
-        // Create Group 1 (ignoring any spoofed user_id)
+        // Valid name/count without number_confirmed must still be blocked
+        $this->actingAs($user, 'sanctum')
+            ->postJson('/api/user/whatsapp-group', [
+                'group_name' => 'Unconfirmed Group Attempt',
+                'member_count' => 120,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['number_confirmed']);
+
+        // Create Group 1 (ignoring any spoofed user_id or status='verified')
         $res1 = $this->actingAs($user, 'sanctum')
             ->postJson('/api/user/whatsapp-group', [
                 'user_id' => $otherUser->id,
+                'status' => 'verified',
                 'group_name' => 'Meerut Digital Promoters',
                 'member_count' => 250,
+                'number_confirmed' => true,
             ])
             ->assertStatus(201)
             ->assertJsonPath('status', 'success')
             ->assertJsonPath('is_updated', false)
             ->assertJsonPath('business_group.user_id', $user->id)
             ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters')
-            ->assertJsonPath('business_group.member_count', 250);
+            ->assertJsonPath('business_group.member_count', 250)
+            ->assertJsonPath('business_group.number_confirmed', true)
+            ->assertJsonPath('business_group.confirmed_official_number', BusinessGroup::OFFICIAL_WHATSAPP_NUMBER)
+            ->assertJsonPath('business_group.status', BusinessGroup::STATUS_PENDING);
 
         $group1Id = $res1->json('business_group.id');
 
-        // Create Group 2 — must store separate record without overwriting Group 1
+        // Create Group 2 — must store separate Pending record without overwriting Group 1
         $res2 = $this->actingAs($user, 'sanctum')
             ->postJson('/api/user/whatsapp-group', [
                 'group_name' => 'Delhi Wholesale Traders',
                 'member_count' => 480,
+                'number_confirmed' => true,
             ])
             ->assertStatus(201)
             ->assertJsonPath('status', 'success')
             ->assertJsonPath('is_updated', false)
             ->assertJsonPath('business_group.user_id', $user->id)
             ->assertJsonPath('business_group.group_name', 'Delhi Wholesale Traders')
-            ->assertJsonPath('business_group.member_count', 480);
+            ->assertJsonPath('business_group.member_count', 480)
+            ->assertJsonPath('business_group.number_confirmed', true)
+            ->assertJsonPath('business_group.status', BusinessGroup::STATUS_PENDING);
 
         $group2Id = $res2->json('business_group.id');
         $this->assertNotEquals($group1Id, $group2Id);
@@ -138,6 +157,7 @@ class SocialNetworksTest extends TestCase
             ->putJson("/api/user/whatsapp-group/{$group1Id}", [
                 'group_name' => 'Unauthorized Edit Attempt',
                 'member_count' => 999,
+                'number_confirmed' => true,
             ])
             ->assertStatus(403);
 
@@ -146,24 +166,40 @@ class SocialNetworksTest extends TestCase
             ->getJson("/api/user/whatsapp-group/{$group1Id}")
             ->assertStatus(200)
             ->assertJsonPath('business_group.id', $group1Id)
-            ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters');
+            ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters')
+            ->assertJsonPath('business_group.number_confirmed', true)
+            ->assertJsonPath('business_group.status', BusinessGroup::STATUS_PENDING);
 
-        // Owner edits Group 1 specifically — Group 2 must remain unchanged
+        // Owner cannot update Group 1 if confirmation checkbox is unchecked
+        $this->actingAs($user, 'sanctum')
+            ->putJson("/api/user/whatsapp-group/{$group1Id}", [
+                'group_name' => 'Unconfirmed Update Attempt',
+                'member_count' => 300,
+                'number_confirmed' => false,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['number_confirmed']);
+
+        // Owner edits Group 1 specifically — cannot self-verify and Group 2 must remain unchanged
         $this->actingAs($user, 'sanctum')
             ->putJson("/api/user/whatsapp-group/{$group1Id}", [
                 'group_name' => 'Meerut Digital Promoters Hub',
                 'member_count' => 420,
+                'number_confirmed' => true,
+                'status' => 'verified',
             ])
             ->assertStatus(200)
             ->assertJsonPath('is_updated', true)
             ->assertJsonPath('business_group.id', $group1Id)
             ->assertJsonPath('business_group.group_name', 'Meerut Digital Promoters Hub')
-            ->assertJsonPath('business_group.member_count', 420);
+            ->assertJsonPath('business_group.member_count', 420)
+            ->assertJsonPath('business_group.status', BusinessGroup::STATUS_PENDING);
 
         $this->assertEquals(2, BusinessGroup::where('user_id', $user->id)->count());
         $group2Fresh = BusinessGroup::find($group2Id);
         $this->assertEquals('Delhi Wholesale Traders', $group2Fresh->group_name);
         $this->assertEquals(480, (int) $group2Fresh->member_count);
+        $this->assertEquals(BusinessGroup::STATUS_PENDING, $group2Fresh->status);
     }
 
     public function test_business_links_returns_only_active_valid_links_or_empty_list(): void
@@ -263,14 +299,27 @@ class SocialNetworksTest extends TestCase
             'status' => 'active',
         ]);
 
-        $group = \App\Models\BusinessGroup::create([
+        $group1 = \App\Models\BusinessGroup::create([
             'user_id' => $user->id,
             'group_name' => 'Pune Wholesalers',
             'member_count' => 145,
-            'status' => 'active',
+            'number_confirmed' => true,
+            'confirmed_official_number' => BusinessGroup::OFFICIAL_WHATSAPP_NUMBER,
+            'number_confirmed_at' => now(),
+            'status' => BusinessGroup::STATUS_PENDING,
         ]);
 
-        // Active Admin can list, filter, validate, and edit
+        $group2 = \App\Models\BusinessGroup::create([
+            'user_id' => $user->id,
+            'group_name' => 'Mumbai Suppliers Hub',
+            'member_count' => 280,
+            'number_confirmed' => true,
+            'confirmed_official_number' => BusinessGroup::OFFICIAL_WHATSAPP_NUMBER,
+            'number_confirmed_at' => now(),
+            'status' => BusinessGroup::STATUS_PENDING,
+        ]);
+
+        // Active Admin can list, filter, validate, approve/reject, and edit independently
         $admin = \App\Models\Admin::where('status', 'active')->first()
             ?? \App\Models\Admin::create([
                 'name' => 'QA Admin',
@@ -289,50 +338,107 @@ class SocialNetworksTest extends TestCase
             ->assertJsonStructure([
                 'status',
                 'groups',
-                'stats' => ['total_groups', 'active_groups', 'inactive_groups', 'total_members'],
+                'stats' => [
+                    'total_groups',
+                    'pending_groups',
+                    'verified_groups',
+                    'rejected_groups',
+                    'active_groups',
+                    'inactive_groups',
+                    'total_members',
+                ],
             ]);
 
         $groups = collect($listRes->json('groups'));
-        $found = $groups->firstWhere('id', $group->id);
+        $found = $groups->firstWhere('id', $group1->id);
         $this->assertNotNull($found);
         $this->assertSame('Pune Wholesalers', $found['group_name']);
         $this->assertSame(145, $found['member_count']);
+        $this->assertTrue((bool) $found['number_confirmed']);
+        $this->assertSame(BusinessGroup::OFFICIAL_WHATSAPP_NUMBER, $found['confirmed_official_number']);
+        $this->assertSame('pending', $found['status']);
         $this->assertSame('Group Owner', $found['user']['name']);
 
         // Search filter matches our newly created group
         $searchRes = $this->withHeader('Authorization', 'Bearer ' . $adminToken)
             ->getJson('/api/admin/whatsapp-groups?search=' . urlencode('Pune Wholesalers'))
             ->assertStatus(200);
-        $this->assertNotNull(collect($searchRes->json('groups'))->firstWhere('id', $group->id));
+        $this->assertNotNull(collect($searchRes->json('groups'))->firstWhere('id', $group1->id));
 
         // Validation failure returns 422
         $this->withHeader('Authorization', 'Bearer ' . $adminToken)
-            ->putJson("/api/admin/whatsapp-groups/{$group->id}", [
+            ->putJson("/api/admin/whatsapp-groups/{$group1->id}", [
                 'group_name' => 'A',
                 'member_count' => 0,
             ])
             ->assertStatus(422)
             ->assertJsonValidationErrors(['group_name', 'member_count']);
 
-        // Valid Admin update persists to DB
+        // Empty update triggers 422
         $this->withHeader('Authorization', 'Bearer ' . $adminToken)
-            ->putJson("/api/admin/whatsapp-groups/{$group->id}", [
+            ->putJson("/api/admin/whatsapp-groups/{$group1->id}", [])
+            ->assertStatus(422);
+
+        // Admin approves Group 1 -> status changes to verified; Group 2 remains pending
+        $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->putJson("/api/admin/whatsapp-groups/{$group1->id}", [
                 'group_name' => 'Pune Wholesalers Updated',
                 'member_count' => 320,
-                'status' => 'inactive',
+                'status' => 'verified',
             ])
             ->assertStatus(200)
             ->assertJsonPath('status', 'success')
             ->assertJsonPath('group.group_name', 'Pune Wholesalers Updated')
             ->assertJsonPath('group.member_count', 320)
-            ->assertJsonPath('group.status', 'inactive');
+            ->assertJsonPath('group.status', 'verified');
 
         $this->assertDatabaseHas('business_groups', [
-            'id' => $group->id,
+            'id' => $group1->id,
             'group_name' => 'Pune Wholesalers Updated',
             'member_count' => 320,
-            'status' => 'inactive',
+            'status' => 'verified',
         ]);
+        $this->assertDatabaseHas('business_groups', [
+            'id' => $group2->id,
+            'status' => 'pending',
+        ]);
+
+        // Admin rejects Group 2 independently -> Group 1 stays verified
+        $this->withHeader('Authorization', 'Bearer ' . $adminToken)
+            ->putJson("/api/admin/whatsapp-groups/{$group2->id}", [
+                'status' => 'rejected',
+            ])
+            ->assertStatus(200)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('group.id', $group2->id)
+            ->assertJsonPath('group.group_name', 'Mumbai Suppliers Hub')
+            ->assertJsonPath('group.status', 'rejected');
+
+        $this->assertDatabaseHas('business_groups', [
+            'id' => $group1->id,
+            'status' => 'verified',
+        ]);
+        $this->assertDatabaseHas('business_groups', [
+            'id' => $group2->id,
+            'status' => 'rejected',
+        ]);
+
+        // User sees updated independent statuses
+        auth()->forgetGuards();
+        $userGroupsRes = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/user/whatsapp-group')
+            ->assertStatus(200);
+        $userGroups = collect($userGroupsRes->json('business_groups'));
+        $this->assertSame('verified', $userGroups->firstWhere('id', $group1->id)['status']);
+        $this->assertSame('rejected', $userGroups->firstWhere('id', $group2->id)['status']);
+
+        // Status filter returns matching verified and rejected subsets
+        auth()->forgetGuards();
+        $verifiedRes = $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/admin/whatsapp-groups?status=verified')
+            ->assertStatus(200);
+        $this->assertNotNull(collect($verifiedRes->json('groups'))->firstWhere('id', $group1->id));
+        $this->assertNull(collect($verifiedRes->json('groups'))->firstWhere('id', $group2->id));
 
         // Missing ID returns 404
         $this->withHeader('Authorization', 'Bearer ' . $adminToken)

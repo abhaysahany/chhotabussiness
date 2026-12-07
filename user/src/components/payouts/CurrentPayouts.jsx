@@ -236,7 +236,7 @@ function CurrentPayouts({ user, onNavigate }) {
       accessor: 'net_payable_amount',
       align: 'right',
       render: (val) => (
-        <span style={{ fontWeight: 900, color: '#059669', fontSize: '0.95rem' }}>
+        <span style={{ fontWeight: 900, color: '#059669', fontSize: 'var(--van-fs-tbl-td)' }}>
           {formatINR(val)}
         </span>
       ),
@@ -515,7 +515,7 @@ function CurrentPayouts({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.9rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#34d399',
                 marginTop: '0.15rem',
@@ -1036,7 +1036,7 @@ function CurrentPayouts({ user, onNavigate }) {
                   <FileText size={14} />
                   <span>PAYOUT SETTLEMENT VOUCHER</span>
                 </div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                   {selectedReceipt.payout_code}
                 </h3>
               </div>
@@ -1049,7 +1049,7 @@ function CurrentPayouts({ user, onNavigate }) {
                   borderRadius: '50%',
                   width: '38px',
                   height: '38px',
-                  fontSize: '1.25rem',
+                  fontSize: 'var(--van-fs-h2)',
                   fontWeight: 700,
                   color: '#475569',
                   cursor: 'pointer',
@@ -1096,7 +1096,7 @@ function CurrentPayouts({ user, onNavigate }) {
                 <span>Statutory 5% TDS (Sec 194H):</span>
                 <strong>- {formatINR(selectedReceipt.tds_deduction)}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.65rem 0', borderBottom: '2px solid #e2e8f0', fontSize: '1.05rem', color: '#059669' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.65rem 0', borderBottom: '2px solid #e2e8f0', fontSize: 'var(--van-fs-stat)', color: '#059669' }}>
                 <strong>Net Disbursed to Account:</strong>
                 <strong>{formatINR(selectedReceipt.net_payable_amount)}</strong>
               </div>

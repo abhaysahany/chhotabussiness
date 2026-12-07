@@ -351,7 +351,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
           >
             <Search size={28} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
             No products or services found
           </h3>
           <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '460px', margin: '0 auto 1.5rem auto' }}>
@@ -569,7 +569,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
                   <Share2 size={22} strokeWidth={2.2} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.3 }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', lineHeight: 1.3 }}>
                     Share & Earn Commissions
                   </h3>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748B' }}>
@@ -835,7 +835,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
                   {selectedItemForDetails.type === 'product' ? <Package size={22} /> : <Briefcase size={22} />}
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.3 }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', lineHeight: 1.3 }}>
                     {selectedItemForDetails.title}
                   </h3>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
@@ -872,15 +872,15 @@ function UserProductsServicesPage({ user, onNavigate }) {
             <div className="van-commerce-summary-grid">
               <div>
                 <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>Client Price</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', marginTop: '0.15rem' }}>₹{selectedItemForDetails.price.toLocaleString('en-IN')}</div>
+                <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#0F172A', marginTop: '0.15rem' }}>₹{selectedItemForDetails.price.toLocaleString('en-IN')}</div>
               </div>
               <div>
                 <div style={{ fontSize: '0.7rem', color: '#047857', fontWeight: 600, textTransform: 'uppercase' }}>Your Bonus</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#16A34A', marginTop: '0.15rem' }}>+₹{selectedItemForDetails.referralBonusAmount}</div>
+                <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#16A34A', marginTop: '0.15rem' }}>+₹{selectedItemForDetails.referralBonusAmount}</div>
               </div>
               <div>
                 <div style={{ fontSize: '0.7rem', color: '#6D28D9', fontWeight: 600, textTransform: 'uppercase' }}>Team Diamonds</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#7C3AED', marginTop: '0.15rem' }}>+{selectedItemForDetails.teamPointsBp}</div>
+                <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#7C3AED', marginTop: '0.15rem' }}>+{selectedItemForDetails.teamPointsBp}</div>
               </div>
             </div>
 

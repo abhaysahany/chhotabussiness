@@ -578,7 +578,7 @@ function AdminBusinessEntityPage() {
           {activeTab === 'categories' && (
             <div className="card" style={{ padding: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#1e293b' }}>
+                <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#1e293b' }}>
                   Business Entity Categories
                 </h3>
                 <span style={{ fontSize: '0.875rem', color: '#64748b' }}>
@@ -1056,10 +1056,10 @@ function AdminBusinessEntityPage() {
         <div className="modal-backdrop" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div className="modal-content" style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '520px', padding: '1.75rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0f172a' }}>
+              <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#0f172a' }}>
                 {editingCategory ? 'Edit Entity Category' : 'Create New Entity Category'}
               </h3>
-              <button onClick={() => setShowCategoryModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b' }}>×</button>
+              <button onClick={() => setShowCategoryModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#64748b' }}>×</button>
             </div>
 
             <form onSubmit={handleSaveCategory}>
@@ -1131,10 +1131,10 @@ function AdminBusinessEntityPage() {
         <div className="modal-backdrop" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div className="modal-content" style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '720px', maxHeight: '90vh', overflowY: 'auto', padding: '1.75rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0f172a' }}>
+              <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#0f172a' }}>
                 {editingBusiness ? 'Edit Business Entity Details' : 'Register Business Entity with Documents'}
               </h3>
-              <button onClick={() => setShowBusinessModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b' }}>×</button>
+              <button onClick={() => setShowBusinessModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#64748b' }}>×</button>
             </div>
 
             <form onSubmit={handleSaveBusiness}>
@@ -1350,10 +1350,10 @@ function AdminBusinessEntityPage() {
         <div className="modal-backdrop" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div className="modal-content" style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '720px', maxHeight: '90vh', overflowY: 'auto', padding: '1.75rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0f172a' }}>
+              <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#0f172a' }}>
                 {editingFreelancer ? 'Edit Freelancer Profile' : 'Register Freelancer with Documents'}
               </h3>
-              <button onClick={() => setShowFreelancerModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b' }}>×</button>
+              <button onClick={() => setShowFreelancerModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#64748b' }}>×</button>
             </div>
 
             <form onSubmit={handleSaveFreelancer}>
@@ -1568,10 +1568,10 @@ function AdminBusinessEntityPage() {
         <div className="modal-backdrop" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div className="modal-content" style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '560px', padding: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0f172a' }}>
+              <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#0f172a' }}>
                 Attached Documents: {viewingBusinessDocs.name}
               </h3>
-              <button onClick={() => setViewingBusinessDocs(null)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b' }}>×</button>
+              <button onClick={() => setViewingBusinessDocs(null)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#64748b' }}>×</button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
@@ -1608,10 +1608,10 @@ function AdminBusinessEntityPage() {
         <div className="modal-backdrop" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div className="modal-content" style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '560px', padding: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0f172a' }}>
+              <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#0f172a' }}>
                 Verification Documents: {viewingFreelancerDocs.name}
               </h3>
-              <button onClick={() => setViewingFreelancerDocs(null)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b' }}>×</button>
+              <button onClick={() => setViewingFreelancerDocs(null)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#64748b' }}>×</button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>

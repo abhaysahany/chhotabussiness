@@ -19,7 +19,7 @@ function VideoCardPreview({ asset, onPreviewClick }) {
 
   if (hasError) {
     return (
-      <div style={{ color: '#38bdf8', fontSize: '2.5rem', textAlign: 'center' }}>
+      <div style={{ color: '#38bdf8', fontSize: 'var(--adm-fs-emoji)', textAlign: 'center' }}>
         🎥
         <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.2rem' }}>Video Preview Unavailable</div>
       </div>
@@ -129,7 +129,7 @@ function ImageCardPreview({ asset, onPreviewClick }) {
 
   if (hasError || !asset.file_url) {
     return (
-      <div style={{ color: '#0284c7', fontSize: '2.5rem', textAlign: 'center' }}>
+      <div style={{ color: '#0284c7', fontSize: 'var(--adm-fs-emoji)', textAlign: 'center' }}>
         🖼️
         <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.2rem' }}>Image Preview Unavailable</div>
       </div>
@@ -213,7 +213,7 @@ function DocumentCardPreview({ asset, onPreviewClick }) {
       onClick={onPreviewClick}
       title="Click to preview PDF document"
     >
-      <div style={{ fontSize: '2.4rem', marginBottom: '0.25rem' }}>📄</div>
+      <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.25rem' }}>📄</div>
       <div
         style={{
           fontSize: '0.78rem',
@@ -260,7 +260,7 @@ function CardMediaPreview({ asset, onPreviewClick }) {
     default:
       return (
         <div
-          style={{ color: '#94a3b8', fontSize: '2.5rem', textAlign: 'center', cursor: 'pointer' }}
+          style={{ color: '#94a3b8', fontSize: 'var(--adm-fs-emoji)', textAlign: 'center', cursor: 'pointer' }}
           onClick={onPreviewClick}
           title="Click to preview content"
         >
@@ -756,26 +756,26 @@ function AdminContentLibraryPage() {
       {/* KPI Counters */}
       <div className="admin-content-kpis" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#e0f2fe', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>📁</div>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#e0f2fe', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)' }}>📁</div>
           <div>
             <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: '600' }}>Total Database Assets</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a' }}>{assets.length}</div>
+            <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#0f172a' }}>{assets.length}</div>
           </div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>📥</div>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)' }}>📥</div>
           <div>
             <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: '600' }}>Total Downloads</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a' }}>{totalDownloadsSum.toLocaleString()}</div>
+            <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#0f172a' }}>{totalDownloadsSum.toLocaleString()}</div>
           </div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.25rem', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#f3e8ff', color: '#9333ea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>🔗</div>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#f3e8ff', color: '#9333ea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)' }}>🔗</div>
           <div>
             <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: '600' }}>Total Shares</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a' }}>{totalSharesSum.toLocaleString()}</div>
+            <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#0f172a' }}>{totalSharesSum.toLocaleString()}</div>
           </div>
         </div>
       </div>
@@ -834,11 +834,11 @@ function AdminContentLibraryPage() {
       {/* Content Asset Cards / Table */}
       {loading ? (
         <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
-          <div style={{ fontSize: '1.2rem', fontWeight: 600 }}>Loading database content assets...</div>
+          <div style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 600 }}>Loading database content assets...</div>
         </div>
       ) : filteredAssets.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '4rem 2rem', background: '#ffffff', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>📁</div>
+          <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>📁</div>
           <h3 style={{ margin: '0 0 0.5rem 0', color: '#0f172a' }}>No Content Assets Found</h3>
           <p style={{ color: '#64748b', fontSize: '0.875rem', margin: '0 0 1.25rem 0' }}>
             {searchTerm || typeFilter !== 'all' || entityFilter !== 'all' ? 'Try adjusting your filters or search terms.' : 'Upload your first marketing content asset to save it to MySQL database.'}
@@ -872,7 +872,7 @@ function AdminContentLibraryPage() {
               <div style={{ padding: '1rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#0284c7', fontWeight: '700', marginBottom: '0.25rem' }}>{typeof asset.category === 'object' && asset.category !== null ? (asset.category.name || 'General') : String(asset.category || 'General')}</div>
-                  <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '0.95rem', fontWeight: '800', color: '#0f172a', lineHeight: '1.3' }}>{asset.title}</h4>
+                  <h4 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: '800', color: '#0f172a', lineHeight: '1.3' }}>{asset.title}</h4>
                   <div style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '0.65rem' }}>
                     🏢 <strong>{asset.entity_name}</strong>
                   </div>
@@ -967,14 +967,14 @@ function AdminContentLibraryPage() {
             {/* Modal Header */}
             <div style={{ background: 'linear-gradient(135deg, #0284c7 0%, #0f172a 100%)', padding: '1.25rem 1.5rem', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', margin: 0 }}>
+                <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', margin: 0 }}>
                   {editingAsset ? 'Edit Content Asset (Database)' : 'Upload New Content Asset (Database)'}
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.75rem', color: '#93c5fd' }}>
                   Saved directly to MySQL database table [content_assets]
                 </p>
               </div>
-              <button onClick={() => setShowUploadModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.4rem', cursor: 'pointer' }}>×</button>
+              <button onClick={() => setShowUploadModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 'var(--adm-fs-h2)', cursor: 'pointer' }}>×</button>
             </div>
 
             {errorMsg && (
@@ -994,7 +994,7 @@ function AdminContentLibraryPage() {
                   boxShadow: '0 2px 4px rgba(239, 68, 68, 0.1)',
                 }}
               >
-                <span style={{ fontSize: '1.1rem' }}>⚠️</span>
+                <span style={{ fontSize: 'var(--adm-fs-h3)' }}>⚠️</span>
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -1217,7 +1217,7 @@ function AdminContentLibraryPage() {
                         transition: 'all 0.15s ease',
                       }}
                     >
-                      <div style={{ fontSize: '1.8rem', marginBottom: '0.25rem' }}>
+                      <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.25rem' }}>
                         {formData.type === 'video' ? '🎥' : formData.type === 'image' ? '🖼️' : formData.type === 'audio' ? '🎵' : '📄'}
                       </div>
                       <div style={{ fontWeight: '700', fontSize: '0.85rem', color: '#0f172a' }}>
@@ -1387,7 +1387,7 @@ function AdminContentLibraryPage() {
                 <div style={{ minWidth: 0, overflow: 'hidden' }}>
                   <h3
                     style={{
-                      fontSize: '1.05rem',
+                      fontSize: 'var(--adm-fs-h3)',
                       fontWeight: '800',
                       margin: 0,
                       overflow: 'hidden',
@@ -1418,7 +1418,7 @@ function AdminContentLibraryPage() {
                     background: 'none',
                     border: 'none',
                     color: '#94a3b8',
-                    fontSize: '1.4rem',
+                    fontSize: 'var(--adm-fs-h2)',
                     cursor: 'pointer',
                     flexShrink: 0,
                     padding: 0,

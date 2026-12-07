@@ -326,7 +326,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
             <Layers size={26} strokeWidth={2.2} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#ffffff' }}>
+            <div style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, letterSpacing: '-0.02em', color: '#ffffff' }}>
               {summary.user_name || user?.name || 'Partner Member'}
             </div>
             <div
@@ -724,7 +724,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           }}
         >
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
               Level Income Distribution Records
             </h3>
             <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -815,7 +815,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                     >
                       <Package size={30} />
                     </div>
-                    <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem', fontSize: '1.15rem' }}>
+                    <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem', fontSize: 'var(--van-fs-h3)' }}>
                       No Level Income Records Found
                     </div>
                     <div style={{ fontSize: '0.85rem', color: '#64748b', maxWidth: '500px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
@@ -943,7 +943,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
 
                       {/* Amount */}
                       <td style={{ padding: '0.95rem 1.15rem', textAlign: 'right' }}>
-                        <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
+                        <span style={{ fontWeight: 800, color: '#0f172a', fontSize: 'var(--van-fs-tbl-td)' }}>
                           {formatINR(amountVal)}
                         </span>
                       </td>

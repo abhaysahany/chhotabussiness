@@ -219,7 +219,7 @@ function AdminSupportTicketsPage({ currentAdmin }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.65rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem', marginBottom: '0.75rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3569a7' }}>{selectedTicket.ticket_code || selectedTicket.id} • {selectedTicket.category}</span>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.15rem' }}>{selectedTicket.subject}</h3>
+                  <h3 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.15rem' }}>{selectedTicket.subject}</h3>
                   <span style={{ fontSize: '0.785rem', color: 'var(--text-muted)' }}>Submitted by: {selectedTicket.user_name} ({selectedTicket.user_email})</span>
                 </div>
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>

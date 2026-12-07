@@ -493,7 +493,7 @@ function TdsTaxSummary({ user, onNavigate }) {
             </span>
             <div
               style={{
-                fontSize: '1.65rem',
+                fontSize: 'var(--van-fs-kpi)',
                 fontWeight: 900,
                 color: '#ffffff',
                 fontFamily: 'monospace',
@@ -797,7 +797,7 @@ function TdsTaxSummary({ user, onNavigate }) {
                   <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#dc2626', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Form 16A Certificate Preview
                   </span>
-                  <h3 style={{ margin: '0.15rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#0f172a' }}>
+                  <h3 style={{ margin: '0.15rem 0 0 0', fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a' }}>
                     {selectedQuarter.quarter} ({selectedQuarter.period})
                   </h3>
                 </div>
@@ -846,7 +846,7 @@ function TdsTaxSummary({ user, onNavigate }) {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.45rem 0', borderBottom: '1px dashed #e2e8f0', color: '#dc2626' }}>
                 <span>Statutory 5% TDS Deposited:</span>
-                <strong style={{ fontFamily: 'monospace', fontSize: '0.98rem' }}>{formatINR(selectedQuarter.tds)}</strong>
+                <strong style={{ fontFamily: 'monospace', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedQuarter.tds)}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.45rem 0', borderBottom: '1px dashed #e2e8f0' }}>
                 <span style={{ color: '#64748b' }}>IT Challan & BSR Code:</span>

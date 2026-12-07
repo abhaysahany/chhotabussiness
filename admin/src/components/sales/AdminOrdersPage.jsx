@@ -405,7 +405,7 @@ function AdminOrdersPage() {
               </span>
             </div>
 
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em' }}>
               Order Management &amp; Settlements
             </h1>
             <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b', maxWidth: '680px', lineHeight: 1.5 }}>
@@ -460,7 +460,7 @@ function AdminOrdersPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.55rem', color: '#0f172a' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0f172a' }}>
               ₹{totalGross.toLocaleString('en-IN')}
             </div>
           </div>
@@ -505,7 +505,7 @@ function AdminOrdersPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.55rem', color: '#0d9488' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#0d9488' }}>
               ₹{totalCollected.toLocaleString('en-IN')}
             </div>
           </div>
@@ -550,7 +550,7 @@ function AdminOrdersPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.55rem', color: '#9333ea' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#9333ea' }}>
               ₹{totalAdminCommissionCollected.toLocaleString('en-IN')}
             </div>
           </div>
@@ -595,7 +595,7 @@ function AdminOrdersPage() {
             </div>
           </div>
           <div style={{ margin: '0.65rem 0 0.35rem 0' }}>
-            <div className="adm-kpi-val" style={{ fontSize: '1.55rem', color: '#d97706' }}>
+            <div className="adm-kpi-val" style={{ fontSize: 'var(--adm-fs-kpi)', color: '#d97706' }}>
               ₹{totalBalanceDue.toLocaleString('en-IN')}
             </div>
           </div>
@@ -796,7 +796,7 @@ function AdminOrdersPage() {
                     <div className="adm-3d-pod adm-pod-steel" style={{ width: '56px', height: '56px', margin: '0 auto 1rem auto' }}>
                       <Briefcase size={28} />
                     </div>
-                    <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0f172a' }}>No Orders Found</div>
+                    <div style={{ fontWeight: 800, fontSize: 'var(--adm-fs-h3)', color: '#0f172a' }}>No Orders Found</div>
                     <p style={{ margin: '0.35rem auto 0', color: '#64748b', fontSize: '0.84rem', maxWidth: '440px', lineHeight: 1.5 }}>
                       No order records match your selected search and filter criteria. Try resetting filters.
                     </p>
@@ -1071,7 +1071,7 @@ function AdminOrdersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                   🧾 Commercial Sales Invoice
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -1081,7 +1081,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedInvoiceForView(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -1182,7 +1182,7 @@ function AdminOrdersPage() {
             {/* Modal Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span>📋</span> Order Details & Payment History
                 </h3>
                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -1192,7 +1192,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedOrderForDetails(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.5rem', color: '#64748b', cursor: 'pointer', lineHeight: 1 }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer', lineHeight: 1 }}
               >
                 ×
               </button>
@@ -1351,7 +1351,7 @@ function AdminOrdersPage() {
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.6rem', marginBottom: '0.75rem' }}>
                       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>PROJECT VALUE</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
                           ₹{orderGross.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#64748b' }}>Total Order Value</div>
@@ -1359,7 +1359,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#475569', fontWeight: 600 }}>EXPECTED ADMIN CUT</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#475569', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#475569', marginTop: '0.15rem' }}>
                           ₹{orderExpectedCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#475569' }}>Rate: {orderRate}%</div>
@@ -1367,7 +1367,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#2563eb', fontWeight: 600 }}>CASH RECEIVED</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#2563eb', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#2563eb', marginTop: '0.15rem' }}>
                           ₹{orderReceived.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#2563eb' }}>{orderPayments.length} Cash Receipt{orderPayments.length > 1 ? 's' : ''}</div>
@@ -1375,7 +1375,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#d97706', fontWeight: 600 }}>REMAINING BALANCE</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: orderBalance > 0 ? '#d97706' : '#16a34a', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: orderBalance > 0 ? '#d97706' : '#16a34a', marginTop: '0.15rem' }}>
                           ₹{orderBalance.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#64748b' }}>Collectible from client</div>
@@ -1383,7 +1383,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#16a34a', fontWeight: 600 }}>CASH CUT COLLECTED</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#16a34a', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#16a34a', marginTop: '0.15rem' }}>
                           ₹{orderCollectedCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#16a34a' }}>From receipts</div>
@@ -1391,7 +1391,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#faf5ff', border: '1px solid #e9d5ff', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#7c3aed', fontWeight: 600 }}>DUMP ADMIN CUT</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#7c3aed', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#7c3aed', marginTop: '0.15rem' }}>
                           ₹{orderDumpAdminCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#7c3aed' }}>Approved write-off cut</div>
@@ -1399,7 +1399,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>REMAINING ADMIN CUT</div>
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: orderRemainingCut > 0 ? '#d97706' : '#16a34a', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: orderRemainingCut > 0 ? '#d97706' : '#16a34a', marginTop: '0.15rem' }}>
                           ₹{orderRemainingCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#64748b' }}>Expected - Cash - Dump</div>
@@ -1410,7 +1410,7 @@ function AdminOrdersPage() {
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.6rem', marginBottom: '1rem' }}>
                       <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#15803d', fontWeight: 700 }}>ALLOCATED ADMIN CUT</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#16a34a', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#16a34a', marginTop: '0.15rem' }}>
                           ₹{orderDistributedCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#16a34a' }}>From cash receipts</div>
@@ -1418,7 +1418,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#1d4ed8', fontWeight: 700 }}>DIRECT INCOME (40%)</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d4ed8', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#1d4ed8', marginTop: '0.15rem' }}>
                           ₹{directCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#2563eb' }}>Order cumulative</div>
@@ -1426,7 +1426,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#1d4ed8', fontWeight: 700 }}>LEVEL INCOME (40%)</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d4ed8', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#1d4ed8', marginTop: '0.15rem' }}>
                           ₹{levelCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#2563eb' }}>Order cumulative</div>
@@ -1434,7 +1434,7 @@ function AdminOrdersPage() {
 
                       <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.65rem' }}>
                         <div style={{ fontSize: '0.68rem', color: '#1d4ed8', fontWeight: 700 }}>REWARD INCOME (20%)</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d4ed8', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#1d4ed8', marginTop: '0.15rem' }}>
                           ₹{rewardCut.toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.62rem', color: '#2563eb' }}>Order cumulative</div>
@@ -1455,7 +1455,7 @@ function AdminOrdersPage() {
                       <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
                         <div>
                           <div style={{ fontSize: '0.68rem', color: '#6b21a8', fontWeight: 700 }}>DUMP ADMIN CUT ({orderRate}%)</div>
-                          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#6b21a8', marginTop: '0.1rem' }}>
+                          <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#6b21a8', marginTop: '0.1rem' }}>
                             ₹{orderDumpAdminCut.toLocaleString()}
                           </div>
                         </div>
@@ -1927,7 +1927,7 @@ function AdminOrdersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#6b21a8', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#6b21a8', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <span>🛡️</span> Review & Approve Dump Payment
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -1937,7 +1937,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDumpForReview(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -1963,7 +1963,7 @@ function AdminOrdersPage() {
                   <div style={{ background: '#faf5ff', border: '1px solid #e9d5ff', borderRadius: '10px', padding: '1rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
                       <span style={{ color: '#6b21a8', fontWeight: 600 }}>Requested Dump Amount:</span>
-                      <strong style={{ color: '#6b21a8', fontSize: '1.05rem' }}>₹{dumpAmt.toLocaleString()}</strong>
+                      <strong style={{ color: '#6b21a8', fontSize: 'var(--adm-fs-stat)' }}>₹{dumpAmt.toLocaleString()}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
                       <span style={{ color: '#64748b' }}>Approved Commission Rate:</span>
@@ -2073,7 +2073,7 @@ function AdminOrdersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#b91c1c', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#b91c1c', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <span>❌</span> Reject Dump Payment Request
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -2083,7 +2083,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDumpForReject(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -2172,7 +2172,7 @@ function AdminOrdersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: selectedDumpDetails.status === 'approved' ? '#6b21a8' : '#be123c', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: selectedDumpDetails.status === 'approved' ? '#6b21a8' : '#be123c', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <span>{selectedDumpDetails.status === 'approved' ? '🛡️' : '❌'}</span> Dump Audit Details
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -2182,7 +2182,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDumpDetails(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -2274,7 +2274,7 @@ function AdminOrdersPage() {
             {/* Modal Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span>💰</span> Distribute Income — Payment Receipt #{selectedPaymentForAllocation.id}
                 </h3>
                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -2284,7 +2284,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedPaymentForAllocation(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.5rem', color: '#64748b', cursor: 'pointer', lineHeight: 1 }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer', lineHeight: 1 }}
               >
                 ×
               </button>
@@ -2336,7 +2336,7 @@ function AdminOrdersPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1.25rem' }}>
                   <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
                     <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>THIS PAYMENT ADMIN CUT</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
                       ₹{Number(paymentAllocationData.payment_admin_cut).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.1rem' }}>Authoritative snapshot</div>
@@ -2344,7 +2344,7 @@ function AdminOrdersPage() {
 
                   <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
                     <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>PREVIOUSLY ALLOCATED</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#64748b', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#64748b', marginTop: '0.2rem' }}>
                       ₹{Number(paymentAllocationData.previously_allocated).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.1rem' }}>For this payment</div>
@@ -2352,7 +2352,7 @@ function AdminOrdersPage() {
 
                   <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '0.85rem' }}>
                     <div style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 700 }}>ELIGIBLE ADMIN CUT</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1d4ed8', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#1d4ed8', marginTop: '0.2rem' }}>
                       ₹{Number(paymentAllocationData.eligible_admin_cut).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#2563eb', marginTop: '0.1rem' }}>Eligible to allocate now</div>
@@ -2502,7 +2502,7 @@ function AdminOrdersPage() {
             {/* Modal Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span>💰</span> Distribute Income
                 </h3>
                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -2512,7 +2512,7 @@ function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedOrderForAllocation(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.5rem', color: '#64748b', cursor: 'pointer', lineHeight: 1 }}
+                style={{ background: 'none', border: 'none', fontSize: '1.15rem', color: '#64748b', cursor: 'pointer', lineHeight: 1 }}
               >
                 ×
               </button>
@@ -2564,7 +2564,7 @@ function AdminOrdersPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1.25rem' }}>
                   <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
                     <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>TOTAL ADMIN CUT</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
                       ₹{Number(allocationData.total_admin_cut).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.1rem' }}>Accrued so far</div>
@@ -2572,7 +2572,7 @@ function AdminOrdersPage() {
 
                   <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
                     <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>PREVIOUSLY ALLOCATED</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#64748b', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#64748b', marginTop: '0.2rem' }}>
                       ₹{Number(allocationData.previously_allocated).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.1rem' }}>Allocated Admin Cut</div>
@@ -2580,7 +2580,7 @@ function AdminOrdersPage() {
 
                   <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '0.85rem' }}>
                     <div style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 700 }}>ELIGIBLE ADMIN CUT</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1d4ed8', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#1d4ed8', marginTop: '0.2rem' }}>
                       ₹{Number(allocationData.eligible_admin_cut).toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#2563eb', marginTop: '0.1rem' }}>Eligible to allocate now</div>

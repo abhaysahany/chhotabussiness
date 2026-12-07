@@ -645,7 +645,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
               margin: '0 auto 1.25rem auto',
             }}
           />
-          <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>
+          <h4 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A' }}>
             Loading Network Data...
           </h4>
           <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748B' }}>
@@ -677,7 +677,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
           >
             <Users size={32} strokeWidth={2.4} />
           </div>
-          <h3 style={{ margin: '0 0 0.65rem 0', fontSize: '1.35rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
+          <h3 style={{ margin: '0 0 0.65rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
             No Direct Connections Found
           </h3>
           <p style={{ margin: '0 auto 1.85rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#64748B', lineHeight: 1.6 }}>
@@ -775,7 +775,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
                     background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
                     color: '#ffffff',
                     fontWeight: 850,
-                    fontSize: '1.4rem',
+                    fontSize: 'var(--van-fs-h2)',
                     boxShadow: '0 8px 18px -2px rgba(37, 99, 235, 0.35)',
                   }}
                 >

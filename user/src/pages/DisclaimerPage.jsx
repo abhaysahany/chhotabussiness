@@ -67,7 +67,7 @@ function DisclaimerPage({ onNavigate }) {
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255, 122, 0, 0.2)', color: '#fed7aa', padding: '0.25rem 0.75rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', marginBottom: '0.75rem' }}>
               <span>Transparency &amp; Platform Compliance</span>
             </div>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: '800', margin: '0 0 0.5rem 0', color: '#ffffff' }}>
+            <h1 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: '800', margin: '0 0 0.5rem 0', color: '#ffffff' }}>
               Disclaimer
             </h1>
             <p style={{ color: '#cbd5e1', fontSize: '0.9rem', maxWidth: '650px', margin: 0 }}>
@@ -100,7 +100,7 @@ function DisclaimerPage({ onNavigate }) {
               id={sec.id}
               style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}
             >
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#1E293B', marginBottom: '0.85rem' }}>
+              <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: '800', color: '#1E293B', marginBottom: '0.85rem' }}>
                 {sec.title}
               </h3>
               <div style={{ color: '#475569', fontSize: '0.9rem', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
@@ -111,7 +111,7 @@ function DisclaimerPage({ onNavigate }) {
 
           <div style={{ background: '#f8fafc', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <h4 style={{ margin: '0 0 0.25rem 0', fontSize: '0.95rem', fontWeight: '700', color: '#1E293B' }}>
+              <h4 style={{ margin: '0 0 0.25rem 0', fontSize: 'var(--van-fs-h4)', fontWeight: '700', color: '#1E293B' }}>
                 Review Full Terms &amp; Privacy Standards
               </h4>
               <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>

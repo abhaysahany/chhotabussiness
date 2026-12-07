@@ -479,7 +479,7 @@ function SupportTickets({ user }) {
                     </span>
                   </div>
 
-                  <h2 style={{ fontSize: '1.25rem', fontWeight: 850, color: '#0F172A', margin: '0 0 0.45rem 0', letterSpacing: '-0.015em', wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
+                  <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A', margin: '0 0 0.45rem 0', letterSpacing: '-0.015em', wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
                     {selectedTicket.subject}
                   </h2>
 
@@ -596,7 +596,7 @@ function SupportTickets({ user }) {
               <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                 <MessageSquare size={32} strokeWidth={2.2} />
               </div>
-              <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0F172A' }}>Select a Ticket</h3>
+              <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A' }}>Select a Ticket</h3>
               <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748B', textAlign: 'center' }}>
                 Choose any ticket from the queue on the left to review the resolution thread or send a reply.
               </p>
@@ -639,14 +639,14 @@ function SupportTickets({ user }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.95rem', marginBottom: '1.35rem' }}>
               <div>
                 <span className="van-card-badge-pill blue" style={{ fontSize: '0.68rem' }}>24/7 Priority Desk</span>
-                <h3 style={{ margin: '0.35rem 0 0 0', fontSize: '1.35rem', fontWeight: 850, color: '#0F172A', letterSpacing: '-0.01em' }}>
+                <h3 style={{ margin: '0.35rem 0 0 0', fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A', letterSpacing: '-0.01em' }}>
                   Raise New Support Ticket
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                style={{ background: '#F1F5F9', border: 'none', width: '34px', height: '34px', borderRadius: '50%', fontSize: '1.1rem', color: '#64748B', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ background: '#F1F5F9', border: 'none', width: '32px', height: '32px', borderRadius: '50%', fontSize: 'var(--van-fs-h3)', color: '#64748B', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 ✕
               </button>

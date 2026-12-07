@@ -33,7 +33,7 @@ function AdminNotFoundPage({ currentAdmin }) {
       >
         404
       </div>
-      <h2 style={{ fontSize: '1.5rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.5rem' }}>
+      <h2 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '700', color: '#1e293b', marginBottom: '0.5rem' }}>
         Admin Page Not Found
       </h2>
       <p style={{ color: '#64748b', maxWidth: '420px', marginBottom: '1.5rem', fontSize: '0.925rem' }}>

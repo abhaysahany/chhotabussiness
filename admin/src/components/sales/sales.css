@@ -31,7 +31,7 @@
   }
 
   .pro-sales-title-group h2 {
-    font-size: 1.35rem !important;
+    font-size: var(--adm-fs-hero) !important;
   }
 
   .pro-sales-card {
@@ -52,10 +52,10 @@
 }
 
 .pro-sales-title-group h2 {
-  font-size: 1.65rem;
+  font-size: var(--adm-fs-hero);
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 0.35rem 0;
+  margin: 0 0 0.3rem 0;
   letter-spacing: -0.02em;
 }
 
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.85rem;
+  font-size: var(--adm-fs-hero-sub);
   color: #94a3b8;
 }
 
@@ -94,11 +94,11 @@
 }
 
 .pro-sales-card-title {
-  font-size: 1.1rem;
+  font-size: var(--adm-fs-h2);
   font-weight: 800;
   color: #0f172a;
-  margin: 0 0 1.25rem 0;
-  padding-bottom: 0.75rem;
+  margin: 0 0 1.1rem 0;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid #f1f5f9;
   display: flex;
   align-items: center;
@@ -110,17 +110,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.6rem 0;
-  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  font-size: var(--adm-fs-body);
   color: #475569;
 }
 
 .summary-line.total {
   border-top: 2px stroke #cbd5e1;
   border-top-style: dashed;
-  margin-top: 0.75rem;
-  padding-top: 1rem;
-  font-size: 1.2rem;
+  margin-top: 0.65rem;
+  padding-top: 0.85rem;
+  font-size: var(--adm-fs-stat);
   font-weight: 800;
   color: #0f172a;
 }
@@ -181,7 +181,7 @@
 }
 
 .pro-orders-header-title {
-  font-size: 1.45rem;
+  font-size: var(--adm-fs-hero);
   font-weight: 800;
   color: #0f172a;
 }
@@ -233,10 +233,10 @@
 
 .pro-orders-search-wrap input {
   width: 100%;
-  padding: 0.6rem 0.9rem;
+  padding: 0.52rem 0.85rem;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
-  font-size: 0.85rem;
+  font-size: var(--adm-fs-input);
   color: #0f172a;
   box-sizing: border-box;
 }
@@ -249,10 +249,10 @@
 }
 
 .pro-orders-filter-controls select {
-  padding: 0.6rem 0.85rem;
+  padding: 0.52rem 0.8rem;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
-  font-size: 0.84rem;
+  font-size: var(--adm-fs-input);
   color: #334155;
   background: #ffffff;
   cursor: pointer;
@@ -354,7 +354,7 @@
   }
 
   .pro-orders-header-title {
-    font-size: 1.3rem !important;
+    font-size: var(--adm-fs-hero) !important;
   }
 
   .pro-orders-header-actions {
@@ -480,7 +480,7 @@
   }
 
   .pro-orders-header-title {
-    font-size: 1.2rem !important;
+    font-size: var(--adm-fs-hero) !important;
   }
 
   /* KPI Grid on Phones -> 1 Column */
@@ -642,7 +642,7 @@
 
 @media (max-width: 768px) {
   .pro-income-header-title-wrap h1 {
-    font-size: 1.3rem !important;
+    font-size: var(--adm-fs-hero) !important;
   }
 
   .pro-level-breakdown-grid {
@@ -664,7 +664,7 @@
 
 @media (max-width: 480px) {
   .pro-income-header-title-wrap h1 {
-    font-size: 1.15rem !important;
+    font-size: var(--adm-fs-hero) !important;
   }
 
   .pro-level-breakdown-grid {

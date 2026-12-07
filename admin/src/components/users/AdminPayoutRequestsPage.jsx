@@ -263,7 +263,7 @@ function AdminPayoutRequestsPage() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: '#e0f2fe', color: '#0369a1', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, marginBottom: '0.4rem', border: '1px solid #bae6fd' }}>
             <span>⚡</span> Action Queue • User Commission Withdrawals (Weekly Automated Batch)
           </div>
-          <h1 className="page-title" style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>
+          <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a' }}>
             User Payout Requests
           </h1>
           <p className="page-subtitle" style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b' }}>
@@ -316,7 +316,7 @@ function AdminPayoutRequestsPage() {
       <div className="pro-users-kpi-grid">
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #f59e0b' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>PENDING REQUESTS</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: pendingRequests.length > 0 ? '#d97706' : '#16a34a', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: pendingRequests.length > 0 ? '#d97706' : '#16a34a', marginTop: '0.35rem' }}>
             {pendingRequests.length} Requests
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -326,7 +326,7 @@ function AdminPayoutRequestsPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #2563eb' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>GROSS REQUESTED AMOUNT</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2563eb', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#2563eb', marginTop: '0.35rem' }}>
             ₹{totalPendingGross.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -336,7 +336,7 @@ function AdminPayoutRequestsPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #dc2626' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>TDS WITHHOLDING (5%)</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#dc2626', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#dc2626', marginTop: '0.35rem' }}>
             ₹{totalPendingTDS.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#dc2626', marginTop: '0.2rem' }}>
@@ -346,7 +346,7 @@ function AdminPayoutRequestsPage() {
 
         <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #16a34a' }}>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>NET PAYABLE TO MEMBERS</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#16a34a', marginTop: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#16a34a', marginTop: '0.35rem' }}>
             ₹{totalPendingNetPayable.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#16a34a', marginTop: '0.2rem' }}>
@@ -542,7 +542,7 @@ function AdminPayoutRequestsPage() {
                       <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#dc2626' }}>
                         -₹{Number(p.tdsDeduction).toLocaleString()} (5%)
                       </td>
-                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#16a34a', fontSize: '0.95rem' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#16a34a', fontSize: 'var(--adm-fs-body)' }}>
                         ₹{Number(p.netPayableAmount).toLocaleString()}
                       </td>
                       <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
@@ -628,7 +628,7 @@ function AdminPayoutRequestsPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                   ⚡ Authorize & Disburse User Payout
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -639,7 +639,7 @@ function AdminPayoutRequestsPage() {
                 type="button"
                 onClick={closeDisburseModal}
                 disabled={isProcessing}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -669,7 +669,7 @@ function AdminPayoutRequestsPage() {
                 <span style={{ color: '#dc2626' }}>Less: TDS Deduction (5% u/s 194H):</span>
                 <strong style={{ color: '#dc2626' }}>-₹{Number(selectedForDisburse.tdsDeduction).toLocaleString()}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #cbd5e1', paddingTop: '0.4rem', fontSize: '0.95rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #cbd5e1', paddingTop: '0.4rem', fontSize: 'var(--adm-fs-body)' }}>
                 <span style={{ color: '#166534', fontWeight: 800 }}>Net Disbursal Amount:</span>
                 <strong style={{ color: '#16a34a', fontWeight: 900 }}>₹{Number(selectedForDisburse.netPayableAmount).toLocaleString()}</strong>
               </div>
@@ -786,14 +786,14 @@ function AdminPayoutRequestsPage() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#dc2626' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#dc2626' }}>
                 ❌ Reject Payout Request
               </h3>
               <button
                 type="button"
                 onClick={closeRejectModal}
                 disabled={isProcessing}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', color: '#64748b', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--adm-fs-h2)', color: '#64748b', cursor: 'pointer' }}
               >
                 ×
               </button>
