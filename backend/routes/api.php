@@ -20,6 +20,7 @@ Route::get('/status', function () {
     $dbName = null;
     $connected = false;
     $dbStatus = "Database connection unavailable. Please check system logs.";
+    $dbError = null;
 
     try {
         $pdo = DB::connection()->getPdo();
@@ -27,6 +28,7 @@ Route::get('/status', function () {
         $dbStatus = "Connected to database [{$dbName}] successfully!";
         $connected = true;
     } catch (\Throwable $e) {
+        $dbError = $e->getMessage();
         \Illuminate\Support\Facades\Log::error("Database connection check failed: " . $e->getMessage());
     }
 
@@ -39,27 +41,39 @@ Route::get('/status', function () {
         }
     }
 
-    return response()->json([
+    $data = [
         'status' => $connected ? 'success' : 'degraded',
         'app_name' => $appName ?: 'Vyapar AdNET',
         'environment' => config('app.env'),
         'database_status' => $dbStatus,
         'database_connected' => $connected,
-        'database_name' => $dbName ?? 'N/A',
+        'database_name' => $dbName ?? config('database.connections.mysql.database'),
+        'database_host' => config('database.connections.mysql.host'),
+        'database_user' => config('database.connections.mysql.username'),
         'timestamp' => now()->toIso8601String(),
-    ], $connected ? 200 : 503);
+    ];
+
+    if (!$connected && $dbError) {
+        $data['db_error'] = $dbError;
+    }
+
+    return response()->json($data, $connected ? 200 : 503);
 });
 
 // Admin Panel API Endpoint
 Route::get('/admin/info', function () {
-    $appName = \App\Models\SystemSetting::get('app_name', config('app.name', 'AddNet')) ?: 'AddNet';
+    $appName = \App\Models\SystemSetting::get('app_name', config('app.name', 'Vyapar AdNET')) ?: 'Vyapar AdNET';
+    $totalUsers = \App\Models\User::count();
+    $activeOrders = \App\Models\Order::where('status', '!=', 'cancelled')->count();
+    $revenueToday = (float) \App\Models\SalePayment::whereDate('created_at', \Carbon\Carbon::today('Asia/Kolkata'))->sum('amount');
+
     return response()->json([
         'panel' => 'Admin Panel',
         'message' => "Welcome to {$appName} Admin Backend API",
         'stats' => [
-            'total_users' => 128,
-            'active_orders' => 42,
-            'revenue_today' => '$2,450',
+            'total_users' => $totalUsers,
+            'active_orders' => $activeOrders,
+            'revenue_today' => '₹' . number_format($revenueToday, 2),
             'server_health' => 'Optimal',
         ],
         'features' => ['User Management', 'Analytics', 'System Settings', 'Database Logs'],
@@ -70,17 +84,15 @@ use App\Http\Controllers\UserDashboardController;
 
 // User Panel API Endpoints
 Route::get('/user/info', function () {
-    $appName = \App\Models\SystemSetting::get('app_name', config('app.name', 'AddNet')) ?: 'AddNet';
+    $appName = \App\Models\SystemSetting::get('app_name', config('app.name', 'Vyapar AdNET')) ?: 'Vyapar AdNET';
+    $services = \App\Models\Service::where('status', 'active')->orderBy('id', 'desc')->pluck('name')->values()->all();
+    $supportEmail = \App\Models\SystemSetting::get('support_email', config('mail.from.address')) ?: null;
+
     return response()->json([
         'panel' => 'User Panel',
         'message' => "Welcome to {$appName} Customer Portal API",
-        'services' => [
-            'Business Setup',
-            'GST Registration',
-            'Accounting & Bookkeeping',
-            'Tax Filing',
-        ],
-        'support_email' => 'support@addnet.com',
+        'services' => $services,
+        'support_email' => $supportEmail,
     ]);
 });
 Route::get('/user/dashboard-stats', [UserDashboardController::class, 'getDashboardStats']);
@@ -89,6 +101,8 @@ Route::get('/user/dashboard/stats', [UserDashboardController::class, 'getDashboa
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\SocialNetworkController;
+use App\Http\Controllers\PublicEnquiryController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminSupportController;
 use App\Http\Controllers\Admin\EntityCategoryController;
@@ -102,7 +116,8 @@ Route::post('/admin/forgot-password', [AdminAuthController::class, 'forgotPasswo
 Route::post('/admin/verify-otp', [AdminAuthController::class, 'verifyOtp']);
 Route::post('/admin/reset-password', [AdminAuthController::class, 'resetPassword']);
 
-// Public Support Ticket Submission
+// Public Support Ticket & Homepage Enquiry Submission
+Route::post('/public/enquiry', [PublicEnquiryController::class, 'store']);
 Route::post('/support/tickets', [AdminSupportController::class, 'store']);
 Route::get('/admin/support/tickets', [AdminSupportController::class, 'index']);
 Route::get('/admin/support/tickets/{id}', [AdminSupportController::class, 'show']);
@@ -374,6 +389,7 @@ Route::get('/settings', [SystemSettingController::class, 'getSettings']);
 Route::post('/settings', [SystemSettingController::class, 'saveSettings']);
 Route::get('/settings/social-links', [SystemSettingController::class, 'getSocialLinks']);
 Route::post('/settings/social-links', [SystemSettingController::class, 'saveSocialLinks']);
+Route::get('/business-links', [SocialNetworkController::class, 'getBusinessLinks']);
 Route::get('/branding', [SystemSettingController::class, 'getBranding']);
 
 
@@ -433,6 +449,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user/profile', [UserProfileController::class, 'getProfile']);
     Route::post('/user/profile', [UserProfileController::class, 'updateProfile']);
     Route::put('/user/profile', [UserProfileController::class, 'updateProfile']);
+
+    // User Social Networks — WhatsApp Group Routes
+    Route::get('/user/whatsapp-group', [SocialNetworkController::class, 'getBusinessGroup']);
+    Route::get('/user/whatsapp-group/{id}', [SocialNetworkController::class, 'showBusinessGroup']);
+    Route::post('/user/whatsapp-group', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::put('/user/whatsapp-group/{id?}', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::get('/user/business-group', [SocialNetworkController::class, 'getBusinessGroup']);
+    Route::get('/user/business-group/{id}', [SocialNetworkController::class, 'showBusinessGroup']);
+    Route::post('/user/business-group', [SocialNetworkController::class, 'saveBusinessGroup']);
+    Route::put('/user/business-group/{id?}', [SocialNetworkController::class, 'saveBusinessGroup']);
     Route::post('/user/profile/photo', [UserProfileController::class, 'uploadPhoto']);
     Route::post('/user/profile-photo', [UserProfileController::class, 'uploadPhoto']);
     Route::delete('/user/profile/photo', [UserProfileController::class, 'removePhoto']);
@@ -457,17 +483,29 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/admin/settings/branding', [SystemSettingController::class, 'saveBranding']);
     Route::put('/admin/settings/branding', [SystemSettingController::class, 'saveBranding']);
 
-    // Admin Global Order-wise Direct Income Reporting Endpoints (Admin Phase 1)
+    // Admin Global Order-wise Direct & Level Income Reporting Endpoints
     Route::prefix('admin/income')->group(function () {
         Route::get('/direct-overview', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getDirectIncomeOverview']);
         Route::get('/direct-orders', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderDirectIncomeList']);
         Route::get('/direct-orders/{orderId}', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderDirectIncomeDetails']);
+
+        Route::get('/level-overview', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getLevelIncomeOverview']);
+        Route::get('/level-orders', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderLevelIncomeList']);
+        Route::get('/level-orders/{orderId}', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderLevelIncomeDetails']);
     });
 
-    // Admin Direct Income Aliases
+    // Admin Direct & Level Income Aliases
     Route::get('/admin/direct-income/overview', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getDirectIncomeOverview']);
     Route::get('/admin/direct-income/orders', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderDirectIncomeList']);
     Route::get('/admin/direct-income/orders/{orderId}', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderDirectIncomeDetails']);
+
+    Route::get('/admin/level-income/overview', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getLevelIncomeOverview']);
+    Route::get('/admin/level-income/orders', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderLevelIncomeList']);
+    Route::get('/admin/level-income/orders/{orderId}', [\App\Http\Controllers\Admin\AdminIncomeReportController::class, 'getOrderLevelIncomeDetails']);
+
+    // Admin Social WhatsApp Group Management
+    Route::get('/admin/whatsapp-groups', [SocialNetworkController::class, 'getAdminBusinessGroups']);
+    Route::put('/admin/whatsapp-groups/{id}', [SocialNetworkController::class, 'updateAdminBusinessGroup']);
 });
 
 

@@ -167,7 +167,7 @@ function AdminDirectIncomeDetailsPage() {
   const recSummary = getReconciliationStatus();
 
   return (
-    <div style={{ padding: '1.25rem', maxWidth: '1400px', margin: '0 auto', fontFamily: 'inherit', color: '#1e293b' }}>
+    <div className="admin-page-container pro-orders-container">
       {/* 1. TOP BAR / ACTION NAVIGATION */}
       <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <button
@@ -272,8 +272,8 @@ function AdminDirectIncomeDetailsPage() {
             boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
           }}
         >
-          <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>⚠️</div>
-          <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 700, color: '#991b1b' }}>
+          <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>⚠️</div>
+          <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 700, color: '#991b1b' }}>
             Unable to Load Order Details
           </h3>
           <p style={{ margin: '0 auto 1.25rem auto', fontSize: '0.82rem', color: '#b91c1c', maxWidth: '460px' }}>
@@ -331,7 +331,7 @@ function AdminDirectIncomeDetailsPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+                <h1 style={{ margin: 0, fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a' }}>
                   Order #{order.order_id || orderId}
                 </h1>
                 <span
@@ -407,13 +407,7 @@ function AdminDirectIncomeDetailsPage() {
           </div>
 
           {/* 2. FINANCIAL SUMMARY — ONLY TWO COMPACT CARDS */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '1rem',
-            }}
-          >
+          <div className="pro-income-details-grid">
             {/* Card A — Order Financial Overview */}
             <div
               style={{
@@ -453,24 +447,24 @@ function AdminDirectIncomeDetailsPage() {
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+              <div className="pro-orders-modal-grid-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.85rem' }}>
                 <div style={{ background: '#f8fafc', padding: '0.65rem 0.75rem', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Total Order Value</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
                     ₹{Number(parentFinancials.order_gross_amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
 
                 <div style={{ background: '#f8fafc', padding: '0.65rem 0.75rem', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Admin Cut Rate</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1e40af', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#1e40af', marginTop: '0.15rem' }}>
                     ₹{Number(parentFinancials.expected_admin_commission_cut || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
 
                 <div style={{ background: '#f8fafc', padding: '0.65rem 0.75rem', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Payment Received</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#059669', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#059669', marginTop: '0.15rem' }}>
                     ₹{Number(parentFinancials.cash_received || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
@@ -479,7 +473,7 @@ function AdminDirectIncomeDetailsPage() {
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Remaining Balance</div>
                   <div
                     style={{
-                      fontSize: '1.15rem',
+                      fontSize: 'var(--adm-fs-stat)',
                       fontWeight: 800,
                       color: Number(parentFinancials.remaining_order_balance || 0) > 0 ? '#d97706' : '#64748b',
                       marginTop: '0.15rem',
@@ -532,17 +526,17 @@ function AdminDirectIncomeDetailsPage() {
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+              <div className="pro-orders-modal-grid-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.85rem' }}>
                 <div style={{ background: '#f8fafc', padding: '0.65rem 0.75rem', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Expected Direct Income</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
                     ₹{Number(summary.expected_direct_income || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
 
                 <div style={{ background: '#f8fafc', padding: '0.65rem 0.75rem', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Distributed Direct Income</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#059669', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#059669', marginTop: '0.15rem' }}>
                     ₹{Number(summary.total_distributed_direct_income || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
@@ -551,7 +545,7 @@ function AdminDirectIncomeDetailsPage() {
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Pending Direct Income</div>
                   <div
                     style={{
-                      fontSize: '1.15rem',
+                      fontSize: 'var(--adm-fs-stat)',
                       fontWeight: 800,
                       color: Number(summary.pending_direct_income || 0) > 0 ? '#d97706' : '#64748b',
                       marginTop: '0.15rem',
@@ -565,7 +559,7 @@ function AdminDirectIncomeDetailsPage() {
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 500 }}>Approved Dump Amount</div>
                   <div
                     style={{
-                      fontSize: '1.15rem',
+                      fontSize: 'var(--adm-fs-stat)',
                       fontWeight: 800,
                       color: Number(summary.approved_dump_direct_income || 0) > 0 ? '#475569' : '#94a3b8',
                       marginTop: '0.15rem',
@@ -623,8 +617,8 @@ function AdminDirectIncomeDetailsPage() {
               </span>
             </div>
 
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left' }}>
+            <div className="table-responsive-inner" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left', minWidth: '650px' }}>
                 <thead>
                   <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#64748b' }}>
                     <th style={{ padding: '0.65rem 1rem', fontWeight: 600 }}>Receipt #</th>
@@ -650,9 +644,11 @@ function AdminDirectIncomeDetailsPage() {
                           <td colSpan={6} style={{ padding: 0 }}>
                             {/* Primary Row */}
                             <div
+                              className="pro-income-table-row-grid"
                               style={{
                                 display: 'grid',
                                 gridTemplateColumns: '1.2fr 1.5fr 1.5fr 1.5fr 1.2fr 1fr',
+                                minWidth: '650px',
                                 alignItems: 'center',
                                 padding: '0.65rem 1rem',
                                 background: isExpanded ? '#f8fafc' : 'transparent',
@@ -1070,8 +1066,8 @@ function AdminDirectIncomeDetailsPage() {
                       No approved dump write-offs for this order.
                     </div>
                   ) : (
-                    <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
-                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
+                    <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left', minWidth: '700px' }}>
                         <thead>
                           <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#64748b' }}>
                             <th style={{ padding: '0.55rem 0.75rem', fontWeight: 600 }}>Dump ID</th>

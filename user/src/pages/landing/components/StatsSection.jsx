@@ -11,26 +11,26 @@ function StatsSection() {
   const stats = [
     {
       number: '1,000+',
-      label: 'Verified Businesses',
-      desc: 'Software firms, IT agencies & freelancers',
+      label: 'Connected Businesses',
+      desc: 'Business owners, service & package providers',
       icon: <Building2 size={24} color="#0F4C81" />,
     },
     {
       number: '5,000+',
-      label: 'Happy Customers',
-      desc: 'Startups & enterprises served nationwide',
+      label: 'Platform Users & Partners',
+      desc: 'Active members expanding business connections',
       icon: <Users size={24} color="#16A34A" />,
     },
     {
       number: '100+',
       label: 'Cities Across India',
-      desc: 'Active promotional hub presence',
+      desc: 'Growing digital marketing & network reach',
       icon: <MapPin size={24} color="#FF7A00" />,
     },
     {
       number: '50+',
-      label: 'Specialized Categories',
-      desc: 'Covering IT, travel, design & legal',
+      label: 'Promoted Business Sectors',
+      desc: 'Services, products, packages & consulting',
       icon: <Layers size={24} color="#0284c7" />,
     },
   ];
@@ -41,13 +41,13 @@ function StatsSection() {
         {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 3rem auto' }}>
           <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fed7aa', padding: '4px 12px', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-            Proven Track Record
+            Business Network &amp; Growth
           </span>
           <h2 style={{ fontSize: '2.25rem', fontWeight: 900, color: '#ffffff', margin: '0.75rem 0 0.5rem 0' }}>
-            Driving Tangible Results Every Single Day
+            Grow Your Network, Grow Your Business!
           </h2>
           <p style={{ color: '#cbd5e1', fontSize: '1rem', margin: 0 }}>
-            Our promoter network connects growing service businesses with active buyers across India.
+            Helping business owners, service providers, and package providers generate opportunities through marketing and networking.
           </p>
         </div>
 

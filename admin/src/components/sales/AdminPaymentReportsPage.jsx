@@ -20,7 +20,7 @@ function AdminPaymentReportsPage({ onNavigate }) {
         }}
       >
         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🛡️</div>
-        <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0' }}>
+        <h2 style={{ fontSize: 'var(--adm-fs-hero)', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0' }}>
           Legacy Payment Commission Distribution Module Disabled
         </h2>
         <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: 1.6, margin: '0 auto 1.5rem auto', maxWidth: '620px' }}>

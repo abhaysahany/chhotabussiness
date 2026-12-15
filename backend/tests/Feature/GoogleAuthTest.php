@@ -98,7 +98,7 @@ class GoogleAuthTest extends TestCase
         $user = User::create([
             'name' => 'Prod User',
             'email' => 'prodfan@test.com',
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
             'password' => Hash::make('password123'),
             'provider' => 'google',
             'provider_id' => 'google-sub-prod-12345',
@@ -185,7 +185,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Existing Google Member',
             'email' => 'existing.google@test.com',
             'password' => Hash::make('password123'),
-            'sponsor_id' => 'CB100001',
+            'sponsor_id' => 'VAN100001',
             'provider' => 'google',
             'provider_id' => 'google_sub_linked_123',
             'avatar' => 'https://example.com/avatar.jpg',
@@ -263,7 +263,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Standard Email User',
             'email' => 'standard.user@test.com',
             'password' => Hash::make('secretpassword'),
-            'sponsor_id' => 'CB100001',
+            'sponsor_id' => 'VAN100001',
             'provider' => null,
             'provider_id' => null,
         ]);
@@ -325,7 +325,7 @@ class GoogleAuthTest extends TestCase
 
     public function test_google_register_creates_one_user_when_valid_sponsor_and_terms_accepted(): void
     {
-        $sponsor = User::first(); // Use existing sponsor (e.g. CB100001)
+        $sponsor = User::first(); // Use existing sponsor (e.g. VAN100001)
 
         $this->mockGoogleAuthService([
             'sub' => 'google_sub_new_user_789',
@@ -468,7 +468,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Standard Login User',
             'email' => 'standard.login@test.com',
             'password' => Hash::make('correct_password_123'),
-            'sponsor_id' => 'CB100001',
+            'sponsor_id' => 'VAN100001',
         ]);
 
         $response = $this->postJson('/api/login', [

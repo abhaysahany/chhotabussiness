@@ -65,7 +65,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
   };
 
   const copySponsorLink = () => {
-    const link = `${window.location.origin}/register?ref=${user?.user_code || 'CB100001'}`;
+    const link = `${window.location.origin}/register?ref=${user?.user_code || ''}`;
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);
 
@@ -344,20 +344,8 @@ function DirectConnectionsPage({ user, onNavigate }) {
           </div>
 
           {/* Bottom Row: Premium 3D Copy Sponsor Link Bar */}
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              background: 'rgba(15, 23, 42, 0.45)',
-              border: '1px solid rgba(255, 255, 255, 0.22)',
-              backdropFilter: 'blur(10px)',
-              borderRadius: '16px',
-              padding: '0.38rem 0.45rem 0.38rem 1.15rem',
-              boxShadow: '0 8px 24px -4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)',
-              gap: '0.95rem',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="van-directs-sponsor-pill-bar">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.8)', fontWeight: 600 }}>
                 Sponsor ID:
               </span>
@@ -374,13 +362,14 @@ function DirectConnectionsPage({ user, onNavigate }) {
                   border: '1px solid rgba(56, 189, 248, 0.25)',
                 }}
               >
-                {user?.user_code || 'CB100001'}
+                {user?.user_code || '—'}
               </span>
             </div>
 
             <button
               type="button"
               onClick={copySponsorLink}
+              className="van-directs-sponsor-copy-btn"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -656,7 +645,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
               margin: '0 auto 1.25rem auto',
             }}
           />
-          <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>
+          <h4 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A' }}>
             Loading Network Data...
           </h4>
           <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748B' }}>
@@ -688,7 +677,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
           >
             <Users size={32} strokeWidth={2.4} />
           </div>
-          <h3 style={{ margin: '0 0 0.65rem 0', fontSize: '1.35rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
+          <h3 style={{ margin: '0 0 0.65rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
             No Direct Connections Found
           </h3>
           <p style={{ margin: '0 auto 1.85rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#64748B', lineHeight: 1.6 }}>
@@ -786,7 +775,7 @@ function DirectConnectionsPage({ user, onNavigate }) {
                     background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
                     color: '#ffffff',
                     fontWeight: 850,
-                    fontSize: '1.4rem',
+                    fontSize: 'var(--van-fs-h2)',
                     boxShadow: '0 8px 18px -2px rgba(37, 99, 235, 0.35)',
                   }}
                 >

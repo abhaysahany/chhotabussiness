@@ -50,3 +50,19 @@ export const deleteContentAsset = async (id) => {
   const response = await api.delete(`/admin/content-assets/${id}`);
   return response.data;
 };
+
+/**
+ * Fetch user-submitted Social WhatsApp Business Groups for Admin Panel table
+ */
+export const getAdminWhatsAppGroups = async (params = {}) => {
+  const response = await api.get('/admin/whatsapp-groups', { params });
+  return response.data;
+};
+
+/**
+ * Update a WhatsApp Business Group record from Admin Panel
+ */
+export const updateAdminWhatsAppGroup = async (id, payload) => {
+  const response = await api.put(`/admin/whatsapp-groups/${id}`, payload);
+  return response.data;
+};

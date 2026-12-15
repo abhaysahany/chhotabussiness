@@ -76,10 +76,98 @@
   --van-sidebar-collapsed-width: 70px;
   --van-header-height: 64px;
 
+  /* Responsive Typography Scale Tokens */
+  --van-fs-hero: 1.3rem;
+  --van-fs-hero-sub: 0.81rem;
+  --van-fs-kpi: 1.28rem;
+  --van-fs-stat: 1.04rem;
+  --van-fs-h2: 1.04rem;
+  --van-fs-h3: 0.94rem;
+  --van-fs-h4: 0.875rem;
+  --van-fs-body: 0.8125rem;
+  --van-fs-sm: 0.78rem;
+  --van-fs-xs: 0.71rem;
+  --van-fs-label: 0.76rem;
+  --van-fs-input: 0.8125rem;
+  --van-fs-btn: 0.79rem;
+  --van-fs-btn-lg: 0.85rem;
+  --van-fs-tbl-th: 0.69rem;
+  --van-fs-tbl-td: 0.79rem;
+  --van-fs-emoji: 1.75rem;
+
   /* Backward Compatibility Aliases */
   --brand-primary-dark: var(--van-brand-navy);
   --brand-primary: var(--van-brand-blue);
   --brand-secondary: var(--van-brand-cyan);
   --brand-accent: var(--van-accent-amber);
   --bg-app: var(--van-bg-app);
+}
+
+/* Laptop / Compact Desktop (<= 1440px) */
+@media (max-width: 1440px) {
+  :root {
+    --van-fs-hero: 1.18rem;
+    --van-fs-hero-sub: 0.78rem;
+    --van-fs-kpi: 1.18rem;
+    --van-fs-stat: 0.96rem;
+    --van-fs-h2: 0.96rem;
+    --van-fs-h3: 0.9rem;
+    --van-fs-h4: 0.84rem;
+    --van-fs-body: 0.79rem;
+    --van-fs-sm: 0.76rem;
+    --van-fs-xs: 0.7rem;
+    --van-fs-label: 0.74rem;
+    --van-fs-input: 0.79rem;
+    --van-fs-btn: 0.77rem;
+    --van-fs-btn-lg: 0.82rem;
+    --van-fs-tbl-th: 0.68rem;
+    --van-fs-tbl-td: 0.77rem;
+    --van-fs-emoji: 1.6rem;
+  }
+}
+
+/* Tablet (<= 1023.98px) */
+@media (max-width: 1023.98px) {
+  :root {
+    --van-fs-hero: 1.12rem;
+    --van-fs-hero-sub: 0.76rem;
+    --van-fs-kpi: 1.12rem;
+    --van-fs-stat: 0.92rem;
+    --van-fs-h2: 0.94rem;
+    --van-fs-h3: 0.88rem;
+    --van-fs-h4: 0.82rem;
+    --van-fs-body: 0.78rem;
+    --van-fs-sm: 0.75rem;
+    --van-fs-xs: 0.69rem;
+    --van-fs-label: 0.73rem;
+    --van-fs-input: 0.8rem;
+    --van-fs-btn: 0.76rem;
+    --van-fs-btn-lg: 0.8rem;
+    --van-fs-tbl-th: 0.68rem;
+    --van-fs-tbl-td: 0.76rem;
+    --van-fs-emoji: 1.5rem;
+  }
+}
+
+/* Mobile (<= 767.98px) */
+@media (max-width: 767.98px) {
+  :root {
+    --van-fs-hero: 1.04rem;
+    --van-fs-hero-sub: 0.74rem;
+    --van-fs-kpi: 1.05rem;
+    --van-fs-stat: 0.88rem;
+    --van-fs-h2: 0.9rem;
+    --van-fs-h3: 0.85rem;
+    --van-fs-h4: 0.8rem;
+    --van-fs-body: 0.76rem;
+    --van-fs-sm: 0.73rem;
+    --van-fs-xs: 0.68rem;
+    --van-fs-label: 0.72rem;
+    --van-fs-input: 0.8125rem;
+    --van-fs-btn: 0.75rem;
+    --van-fs-btn-lg: 0.79rem;
+    --van-fs-tbl-th: 0.67rem;
+    --van-fs-tbl-td: 0.74rem;
+    --van-fs-emoji: 1.4rem;
+  }
 }

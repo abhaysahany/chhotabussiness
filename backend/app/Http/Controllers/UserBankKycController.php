@@ -338,13 +338,8 @@ class UserBankKycController extends Controller
             $user = User::where('email', $request->input('email'))->first();
         }
 
-        // Fallback: If not found, get the primary verified user
         if (!$user) {
-            $user = User::where('kyc_status', 'verified')->orderBy('id', 'asc')->first();
-        }
-
-        if (!$user) {
-            return response()->json(['status' => 'error', 'message' => 'User not found.'], 404);
+            return response()->json(['status' => 'error', 'message' => 'User not found. Please log in again.'], 401);
         }
 
         $kycStatus = strtolower($user->kyc_status ?? 'unverified');
@@ -361,7 +356,7 @@ class UserBankKycController extends Controller
         if ($banks->isEmpty() && !empty($user->account_number) && !empty($user->bank_name)) {
             $primaryBank = UserBankAccount::create([
                 'user_id' => $user->id,
-                'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+                'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
                 'bank_name' => $user->bank_name,
                 'account_number' => $user->account_number,
                 'ifsc_code' => $user->ifsc_code ?: 'N/A',
@@ -382,7 +377,7 @@ class UserBankKycController extends Controller
         if ($upis->isEmpty() && !empty($user->upi_id)) {
             $primaryUpi = UserUpiAccount::create([
                 'user_id' => $user->id,
-                'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+                'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
                 'upi_id' => $user->upi_id,
                 'holder_name' => $user->name,
                 'qr_code_image' => null,
@@ -536,7 +531,7 @@ class UserBankKycController extends Controller
 
         $bank = UserBankAccount::create([
             'user_id' => $user->id,
-            'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+            'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
             'bank_name' => $bankName,
             'account_number' => $accNumber,
             'ifsc_code' => $ifsc,
@@ -703,7 +698,7 @@ class UserBankKycController extends Controller
 
         $upi = UserUpiAccount::create([
             'user_id' => $user->id,
-            'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+            'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
             'upi_id' => $upiId,
             'holder_name' => $user->name, // Strictly registered user name
             'qr_code_image' => $qrCode,

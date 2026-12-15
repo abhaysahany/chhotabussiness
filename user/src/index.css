@@ -21,7 +21,6 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 html, body {
@@ -174,7 +173,7 @@ body {
 }
 
 .nav-arrow {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-xs);
   font-weight: 700;
   color: inherit;
 }
@@ -405,7 +404,7 @@ body {
 
 .profile-mini-arrow {
   color: #94a3b8;
-  font-size: 1.1rem;
+  font-size: var(--van-fs-sm);
   font-weight: 500;
 }
 
@@ -452,7 +451,7 @@ body {
 
 .nilova-brand-text {
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: var(--van-fs-h2);
   letter-spacing: 0.06em;
   color: #0f172a;
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -776,7 +775,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
   flex-shrink: 0;
 }
 
@@ -985,7 +984,7 @@ body {
 }
 
 .gen-ai-title {
-  font-size: 1.25rem;
+  font-size: var(--van-fs-h2);
   font-weight: 800;
   color: #0b132b;
   letter-spacing: -0.01em;
@@ -1040,7 +1039,7 @@ body {
 }
 
 .page-title {
-  font-size: 1.5rem;
+  font-size: var(--van-fs-hero);
   font-weight: 700;
   color: #101828;
 }
@@ -1102,7 +1101,7 @@ body {
 }
 
 .card-box-title {
-  font-size: 1.1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.01em;
@@ -1141,7 +1140,7 @@ body {
 }
 
 .empty-title {
-  font-size: 1.25rem;
+  font-size: var(--van-fs-h2);
   font-weight: 700;
   color: #101828;
   margin-bottom: 0.5rem;
@@ -1325,7 +1324,7 @@ body {
 }
 
 .brand-name {
-  font-size: 1.15rem;
+  font-size: var(--van-fs-h2);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #0F4C81;
@@ -1338,7 +1337,7 @@ body {
 }
 
 .welcome-title {
-  font-size: 1.5rem;
+  font-size: var(--van-fs-hero);
   font-weight: 700;
   color: #0f172a;
   margin-bottom: 0.4rem;
@@ -1476,9 +1475,9 @@ body {
   background: #FF7A00;
   color: #ffffff;
   border: none;
-  padding: 0.85rem 1rem;
+  padding: 0.72rem 1rem;
   border-radius: 0.6rem;
-  font-size: 0.95rem;
+  font-size: var(--van-fs-btn);
   font-weight: 700;
   cursor: pointer;
   margin-top: 0.5rem;
@@ -1648,7 +1647,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
 }
 
 .account-details {
@@ -1676,7 +1675,7 @@ body {
 /* Dashboard Legacy Compatibility */
 .status-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -1778,7 +1777,7 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
 
   /* Main wrapper takes 100% width on mobile */
   .pro-app-wrapper:not(.sidebar-is-collapsed) .pro-main-wrapper,
@@ -1793,7 +1792,7 @@ body {
     top: 0;
     left: 0;
     bottom: 0;
-    width: 260px !important;
+    width: min(270px, 85vw) !important;
     z-index: 1000;
     box-shadow: 4px 0 24px rgba(15, 23, 42, 0.15);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -1803,7 +1802,7 @@ body {
   .pro-sidebar.collapsed,
   .pro-app-wrapper.sidebar-is-collapsed .pro-sidebar {
     transform: translateX(-100%) !important;
-    width: 260px !important;
+    width: min(270px, 85vw) !important;
   }
 
   .pro-app-wrapper:not(.sidebar-is-collapsed) .pro-sidebar {
@@ -1910,15 +1909,12 @@ body {
   }
 
   /* Mobile Page Content Canvas */
-  .pro-page-content {
-    padding: 0.5rem 0.5rem 3.5rem 0.5rem !important;
-  }
-
+  .pro-page-content,
   .pro-page-content.pro-curved-canvas {
-    border-radius: 14px !important;
-    margin: 0.25rem 0.5rem 0.5rem 0.5rem !important;
-    min-height: calc(100vh - var(--header-height) - 60px);
-    padding-bottom: 3.5rem !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0.9rem 0.75rem 4.25rem 0.75rem !important;
+    min-height: calc(100vh - var(--van-header-height, 64px));
   }
 
   .gen-ai-header-row {
@@ -2162,7 +2158,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.2rem;
+  font-size: var(--van-fs-emoji);
   font-weight: 800;
 }
 
@@ -2204,7 +2200,7 @@ body {
 }
 
 .profile-user-fullname {
-  font-size: 1.5rem;
+  font-size: var(--van-fs-hero);
   font-weight: 800;
   color: #0f172a;
   margin: 0;
@@ -2458,7 +2454,7 @@ body {
 }
 
 .metric-value {
-  font-size: 1.2rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 800;
   color: #0f172a;
   margin-top: 0.15rem;
@@ -2572,7 +2568,7 @@ body {
 }
 
 .info-value {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-body);
   color: #0f172a;
   font-weight: 600;
 }
@@ -2676,7 +2672,7 @@ body {
 }
 
 .callout-content h3 {
-  font-size: 1.1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 700;
   color: #ffffff !important;
 }
@@ -2705,7 +2701,7 @@ body {
 }
 
 .form-section-title {
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 700;
   color: #0f172a;
   margin-bottom: 1rem;
@@ -2799,7 +2795,7 @@ body {
 /* Security & KYC Cards Box */
 .security-options-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
 }
 
@@ -2820,11 +2816,11 @@ body {
 }
 
 .security-icon-circle {
-  font-size: 1.5rem;
+  font-size: var(--van-fs-h2);
 }
 
 .security-box-header h4 {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-h4);
   font-weight: 700;
   color: #0f172a;
 }
@@ -2851,7 +2847,7 @@ body {
   border-radius: 50%;
   background: #10b981;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: var(--van-fs-h2);
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -3000,7 +2996,7 @@ body {
 }
 
 .doc-pill-icon {
-  font-size: 1.1rem;
+  font-size: var(--van-fs-h3);
 }
 
 .kyc-upload-dropzone {
@@ -3026,7 +3022,7 @@ body {
 }
 
 .dropzone-icon {
-  font-size: 1.75rem;
+  font-size: var(--van-fs-emoji);
 }
 
 .dropzone-title {
@@ -3051,7 +3047,7 @@ body {
 }
 
 .guarantee-icon {
-  font-size: 1.35rem;
+  font-size: var(--van-fs-h2);
 }
 
 /* VIRTUAL BANK CARD VISUALIZER */
@@ -3104,7 +3100,7 @@ body {
 }
 
 .card-bank-name {
-  font-size: 1.1rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   letter-spacing: 0.05em;
   color: #ffffff;
@@ -3113,7 +3109,7 @@ body {
 
 .card-number-display {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 1.25rem;
+  font-size: var(--van-fs-stat);
   font-weight: 700;
   letter-spacing: 0.16em;
   color: #f8fafc;
@@ -3295,7 +3291,7 @@ body {
 }
 
 .ticket-thread-title {
-  font-size: 1.15rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.01em;
@@ -3330,7 +3326,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: var(--van-fs-h3);
   flex-shrink: 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
@@ -3509,7 +3505,7 @@ body {
 .modal-close-btn {
   background: transparent;
   border: none;
-  font-size: 1.25rem;
+  font-size: var(--van-fs-h2);
   color: #64748b;
   cursor: pointer;
 }
@@ -3547,9 +3543,27 @@ body {
   background: #f8fafc !important;
 }
 
+.profile-cards-grid.contact-split {
+  grid-template-columns: 1fr 1.3fr;
+  align-items: stretch;
+}
+
+.contact-office-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+}
+
 /* Responsive Overrides */
 @media (max-width: 900px) {
-  .profile-cards-grid {
+  .profile-cards-grid,
+  .profile-cards-grid.contact-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-office-pills-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -3751,13 +3765,18 @@ div:has(input[placeholder*="Search entity name"]) ~ div:has(> table) {
   box-sizing: border-box !important;
 }
 
-/* Report Table Minimum Width to prevent column squeezing on smaller viewports */
-.page-container table,
-.page-container div > table,
+/* Report Table Minimum Width to prevent column squeezing on smaller viewports (excludes compact modal tables) */
+.page-container table:not(.van-modal-card table),
+.page-container div > table:not(.van-modal-card table),
 div:has(input[placeholder*="Search entity name"]) ~ div > table {
   width: 100% !important;
   min-width: 820px !important;
   border-collapse: separate !important;
+}
+
+.van-modal-card table {
+  min-width: 0 !important;
+  width: 100% !important;
 }
 
 /* All Column Headers */
@@ -3872,13 +3891,13 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   .page-container table thead th,
   div:has(input[placeholder*="Search entity name"]) ~ div > table thead th {
     padding: 0.6rem 0.65rem !important;
-    font-size: 0.72rem !important;
+    font-size: var(--van-fs-tbl-th) !important;
   }
 
   .page-container table tbody tr > td,
   div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td {
     padding: 0.65rem 0.65rem !important;
-    font-size: 0.8rem !important;
+    font-size: var(--van-fs-tbl-td) !important;
   }
 }
 
@@ -3913,7 +3932,7 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   }
 
   .user-page-container > div:first-child h1 {
-    font-size: 1.35rem !important;
+    font-size: var(--van-fs-hero) !important;
   }
 
   .user-page-container > div:first-child p {
@@ -3955,9 +3974,9 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   }
 
   .user-page-container > div[style*="linear-gradient"] > div:first-child > div:first-child {
-    width: 40px !important;
-    height: 40px !important;
-    font-size: 1.1rem !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: var(--van-fs-h3) !important;
     flex-shrink: 0 !important;
   }
 
@@ -3967,7 +3986,7 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   }
 
   .user-page-container > div[style*="linear-gradient"] > div:first-child > div:last-child > div:first-child {
-    font-size: 1rem !important;
+    font-size: var(--van-fs-h3) !important;
     word-break: break-word !important;
   }
 
@@ -4014,7 +4033,7 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   }
 
   .user-page-container > div[style*="grid"] > div > div:nth-child(2) {
-    font-size: 1.4rem !important;
+    font-size: var(--van-fs-kpi) !important;
     margin-top: 0.25rem !important;
   }
 
@@ -4116,17 +4135,17 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
 @media (max-width: 768px) {
   .user-page-container table {
     min-width: 800px !important;
-    font-size: 0.8rem !important;
+    font-size: var(--van-fs-tbl-td) !important;
   }
 
   .user-page-container table thead th {
     padding: 0.65rem 0.75rem !important;
-    font-size: 0.75rem !important;
+    font-size: var(--van-fs-tbl-th) !important;
   }
 
   .user-page-container table tbody td {
     padding: 0.65rem 0.75rem !important;
-    font-size: 0.78rem !important;
+    font-size: var(--van-fs-tbl-td) !important;
   }
 }
 
@@ -4161,7 +4180,7 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   }
 
   .user-page-container > div[style*="grid"] > div > div:nth-child(2) {
-    font-size: 1.25rem !important;
+    font-size: var(--van-fs-kpi) !important;
   }
 }
 
@@ -4196,7 +4215,7 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   white-space: normal !important;
   font-weight: 700 !important;
   color: #0f172a !important;
-  font-size: 1rem !important;
+  font-size: var(--van-fs-h3) !important;
   margin-bottom: 0.35rem !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -4227,7 +4246,7 @@ div:has(input[placeholder*="Search entity name"]) ~ div > table tbody tr > td:nt
   }
 
   .user-page-container table tbody td[colspan] div:nth-child(2) {
-    font-size: 0.95rem !important;
+    font-size: var(--van-fs-body) !important;
   }
 
   .user-page-container table tbody td[colspan] div[style*="max-width"],
@@ -4281,7 +4300,7 @@ div[style*="z-index:99999"][style*="rgb(15, 23, 42)"]:not(:has(form)):not(:has(d
   transform: translateX(-50%) !important;
   width: auto !important;
   max-width: min(420px, calc(100vw - 32px)) !important;
-  min-width: 260px !important;
+  min-width: min(260px, calc(100vw - 32px)) !important;
   box-sizing: border-box !important;
   padding: 0.65rem 1.15rem !important;
   font-size: 0.835rem !important;
@@ -4553,7 +4572,7 @@ div:has(> input[min="500"]) > div:first-child > div:has(> button) {
 
 .security-password-wrapper .pro-card-header .card-box-title {
   margin: 0 !important;
-  font-size: 1.1rem !important;
+  font-size: var(--van-fs-h3) !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
 }
@@ -4630,7 +4649,7 @@ div:has(> input[min="500"]) > div:first-child > div:has(> button) {
   }
 
   .security-password-wrapper .pro-card-header .card-box-title {
-    font-size: 1rem !important;
+    font-size: var(--van-fs-h3) !important;
   }
 
   .security-password-wrapper .pro-card-body {
@@ -4717,7 +4736,7 @@ div[style*="fixed"]:has(#primaryUpiCheck) > div > div:first-child {
 
 div[style*="fixed"]:has(#primaryBankCheck) > div > div:first-child h3,
 div[style*="fixed"]:has(#primaryUpiCheck) > div > div:first-child h3 {
-  font-size: 1.25rem !important;
+  font-size: var(--van-fs-h2) !important;
   line-height: 1.3 !important;
   word-break: break-word !important;
 }
@@ -5013,12 +5032,12 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
 
   /* Modal 1 Header */
   div[style*="fixed"]:has(#primaryBankCheck) > div > div:first-child h3 {
-    font-size: 1.15rem !important;
+    font-size: var(--van-fs-h2) !important;
   }
 
   /* Modal 2 Header */
   div[style*="fixed"]:has(#primaryUpiCheck) > div > div:first-child h3 {
-    font-size: 1.15rem !important;
+    font-size: var(--van-fs-h2) !important;
   }
 
   /* Inputs sizing */
@@ -5061,7 +5080,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
 
   div[style*="fixed"]:has(#primaryBankCheck) > div > div:first-child h3,
   div[style*="fixed"]:has(#primaryUpiCheck) > div > div:first-child h3 {
-    font-size: 1.05rem !important;
+    font-size: var(--van-fs-h2) !important;
   }
 
   form:has(#primaryBankCheck) label[for="primaryBankCheck"],
@@ -5093,7 +5112,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
 /* 2. Main Two-Column Layout (Desktop) */
 .support-tickets-grid {
   display: grid !important;
-  grid-template-columns: minmax(320px, 1fr) 2fr !important;
+  grid-template-columns: minmax(min(100%, 300px), 1fr) 2fr !important;
   gap: 1.5rem !important;
   align-items: flex-start !important;
   width: 100% !important;
@@ -5132,7 +5151,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
 
 .support-tickets-empty-placeholder p {
   margin: 0 !important;
-  font-size: 0.95rem !important;
+  font-size: var(--van-fs-body) !important;
   line-height: 1.5 !important;
   color: #64748b !important;
   text-align: center !important;
@@ -5171,7 +5190,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
   }
 
   .support-tickets-container h1 {
-    font-size: 1.35rem !important;
+    font-size: var(--van-fs-hero) !important;
     margin-bottom: 0.35rem !important;
     line-height: 1.25 !important;
   }
@@ -5279,7 +5298,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
   }
 
   .support-tickets-empty-placeholder span {
-    font-size: 2.5rem !important;
+    font-size: var(--van-fs-emoji) !important;
     margin-bottom: 0.35rem !important;
   }
 
@@ -5298,7 +5317,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
   }
 
   .support-tickets-thread-card > div:first-child h2 {
-    font-size: 1.05rem !important;
+    font-size: var(--van-fs-h3) !important;
   }
 
   /* Thread Messages scroll area */
@@ -5344,7 +5363,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
   }
 
   .support-ticket-modal-card h3 {
-    font-size: 1.15rem !important;
+    font-size: var(--van-fs-h2) !important;
   }
 }
 
@@ -5371,4 +5390,117 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
     padding: 0.6rem 0.65rem !important;
     font-size: 0.78rem !important;
   }
+}
+
+/* ==========================================================================
+   VYAPAR ADNET — GLOBAL FLOATING BACKGROUND WATERMARK (PUBLIC PAGES)
+   ========================================================================== */
+
+.van-public-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+/* Watermark Container: Centered, Fixed in Viewport, Behind Content */
+.van-public-watermark-wrap {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(72vw, 680px);
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.07;
+  user-select: none;
+  animation: vanWatermarkFloat 8.5s ease-in-out infinite alternate;
+}
+
+/* Watermark Image: Preserves True Aspect Ratio & Vibrant Brand Colors */
+.van-public-watermark-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Foreground Content: Stays Cleanly Above Watermark */
+.van-public-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Slow, Gentle, Smooth Floating Up and Down */
+@keyframes vanWatermarkFloat {
+  0% {
+    transform: translate(-50%, -50%) translateY(-22px);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(22px);
+  }
+}
+
+/* Accessibility: Disable Animation for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .van-public-watermark-wrap {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Responsive Watermark Sizing */
+@media (max-width: 1024px) {
+  .van-public-watermark-wrap {
+    width: min(80vw, 520px);
+    opacity: 0.065;
+  }
+}
+
+@media (max-width: 768px) {
+  .van-public-watermark-wrap {
+    width: min(88vw, 360px);
+    opacity: 0.06;
+  }
+}
+
+/* Ensure Public Page Wrapper Backgrounds Allow Watermark to Shine Through */
+.van-public-shell .cb-landing-wrapper {
+  background-color: transparent !important;
+}
+
+.van-public-shell .cb-hero-section {
+  background: transparent !important;
+}
+
+.van-public-shell .cb-categories-section,
+.van-public-shell .cb-how-it-works-section,
+.van-public-shell .cb-infographic-section,
+.van-public-shell .cb-benefits-section,
+.van-public-shell .cb-why-us-section,
+.van-public-shell .cb-stats-section,
+.van-public-shell .cb-testimonials-section,
+.van-public-shell .cb-about-us-section,
+.van-public-shell .cb-pricing-section,
+.van-public-shell .cb-faq-section {
+  background-color: transparent !important;
+}
+
+.van-public-shell .cb-auth-page {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.van-public-shell .van-legal-shell,
+.van-public-shell .van-legal-page,
+.van-public-shell .terms-page-container,
+.van-public-shell .privacy-page-container {
+  background-color: transparent !important;
 }

@@ -84,35 +84,19 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.75)',
-        backdropFilter: 'blur(4px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 99990,
-        padding: '1rem',
-      }}
+      className="pro-orders-modal-backdrop"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
+        className="pro-orders-modal-dialog"
         style={{
-          background: '#ffffff',
-          borderRadius: '16px',
-          width: '100%',
-          maxWidth: '960px',
-          maxHeight: '92vh',
+          padding: 0,
+          overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          overflow: 'hidden',
+          maxWidth: '960px',
         }}
       >
         {/* MODAL HEADER */}
@@ -128,7 +112,7 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
                 Order #{order.order_id || orderId} – Direct Income Audit Details
               </h3>
               <span
@@ -162,7 +146,7 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
               width: '32px',
               height: '32px',
               borderRadius: '8px',
-              fontSize: '1.25rem',
+              fontSize: '1.15rem',
               color: '#64748b',
               cursor: 'pointer',
               display: 'flex',
@@ -204,7 +188,7 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>⚠️</div>
+              <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>⚠️</div>
               <h4 style={{ margin: 0, color: '#991b1b', fontSize: '1rem', fontWeight: 700 }}>
                 Failed to Load Audit Details
               </h4>
@@ -353,9 +337,10 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
                 </div>
 
                 <div
+                  className="pro-orders-modal-grid-2col"
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                     gap: '1rem',
                   }}
                 >
@@ -558,8 +543,8 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
                   </span>
                 </div>
 
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
+                <div className="table-responsive-inner" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: '700px' }}>
                     <thead>
                       <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b' }}>
                         <th style={{ padding: '0.65rem 0.85rem' }}>Receipt #</th>
@@ -686,8 +671,8 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
                   </span>
                 </div>
 
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
+                <div className="table-responsive-inner" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: '700px' }}>
                     <thead>
                       <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b' }}>
                         <th style={{ padding: '0.65rem 0.85rem' }}>Ledger ID</th>
@@ -806,8 +791,8 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
                   ℹ️ <strong>Notice:</strong> Approved Dump represents a non-cash write-off of uncollectible installments and does not generate wallet credit.
                 </div>
 
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
+                <div className="table-responsive-inner" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: '700px' }}>
                     <thead>
                       <tr style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b' }}>
                         <th style={{ padding: '0.65rem 0.85rem' }}>Dump ID</th>
@@ -887,28 +872,28 @@ function AdminDirectIncomeDetailsModal({ orderId, onClose }) {
                 >
                   <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>1. Summary Table Total</div>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                       ₹{Number(reconciliation.summary_distributed || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </div>
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>2. Payments Direct Total</div>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                       ₹{Number(reconciliation.payments_distributed || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </div>
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>3. Ledger Direct Total</div>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                       ₹{Number(reconciliation.ledger_distributed || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </div>
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>4. Wallet Verified Credits</div>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                       ₹{Number(reconciliation.wallet_distributed || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </div>
                   </div>

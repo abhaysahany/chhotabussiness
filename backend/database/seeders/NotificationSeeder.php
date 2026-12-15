@@ -59,7 +59,7 @@ class NotificationSeeder extends Seeder
                 'type' => 'info',
                 'target_audience' => 'single_user',
                 'target_user_id' => $firstUser ? $firstUser->id : 1,
-                'target_user_code' => $firstUser ? ($firstUser->user_code ?: 'CB100001') : 'CB100001',
+                'target_user_code' => $firstUser ? ($firstUser->user_code ?: 'VAN100001') : 'VAN100001',
                 'target_user_name' => $firstUser ? $firstUser->name : 'Rahul Verma',
                 'action_url' => '/referral-link',
                 'recipients_count' => 1,

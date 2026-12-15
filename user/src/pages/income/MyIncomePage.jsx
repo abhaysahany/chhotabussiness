@@ -71,12 +71,6 @@ function MyIncomePage({ user, onNavigate }) {
     switch (Number(level)) {
       case 2:
         return { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe', share: '40% pool' };
-      case 3:
-        return { bg: '#ecfdf5', text: '#047857', border: '#a7f3d0', share: '30% pool' };
-      case 4:
-        return { bg: '#fffbeb', text: '#b45309', border: '#fde68a', share: '20% pool' };
-      case 5:
-        return { bg: '#faf5ff', text: '#7e22ce', border: '#e9d5ff', share: '10% pool' };
       default:
         return { bg: '#f1f5f9', text: '#334155', border: '#e2e8f0', share: 'Team tier' };
     }
@@ -110,7 +104,7 @@ function MyIncomePage({ user, onNavigate }) {
               My Income Hub
             </h1>
             <p className="van-catalog-hero-desc">
-              Unified real-time ledger for your Direct Income (40%) and Level Income (40% Pool across L2–L5) allocations calculated dynamically from verified database records.
+              Unified real-time ledger for your Direct Income (40%) and Level Income (40% Pool at Level 2) allocations calculated dynamically from verified database records.
             </p>
           </div>
         </div>
@@ -205,7 +199,7 @@ function MyIncomePage({ user, onNavigate }) {
             <Wallet size={26} strokeWidth={2.2} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#FFFFFF' }}>
+            <div style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, letterSpacing: '-0.02em', color: '#FFFFFF' }}>
               {memberName}
             </div>
             <div
@@ -296,7 +290,7 @@ function MyIncomePage({ user, onNavigate }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '1.15rem',
           marginBottom: '1.15rem',
         }}
@@ -414,7 +408,7 @@ function MyIncomePage({ user, onNavigate }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
           gap: '1.15rem',
           marginBottom: '1.75rem',
         }}
@@ -468,12 +462,12 @@ function MyIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Level Income (L2–L5)
+              Level Income (L2)
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-purple"
               style={{ animationDelay: '1.6s' }}
-              title="Indirect Level 2 to 5 Allocations"
+              title="Indirect Level 2 Allocations"
             >
               <Layers size={22} strokeWidth={2.4} />
             </div>
@@ -483,7 +477,7 @@ function MyIncomePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Levels 2–5 Team Pool
+              Level 2 Team Pool
             </span>
             <span className="van-card-badge-pill purple">
               Level 40%
@@ -666,7 +660,7 @@ function MyIncomePage({ user, onNavigate }) {
                 <Coins size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
                   Direct Income Ledger Records
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>
@@ -766,7 +760,7 @@ function MyIncomePage({ user, onNavigate }) {
                       >
                         <Coins size={26} />
                       </div>
-                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: '1.05rem' }}>
+                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: 'var(--van-fs-h3)' }}>
                         No Direct Income Records
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: '440px', margin: '0 auto' }}>
@@ -894,8 +888,8 @@ function MyIncomePage({ user, onNavigate }) {
                 <Layers size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
-                  Level Income Ledger Records (Levels 2 to 5)
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
+                  Level Income Ledger Records (Level 2)
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>
                   Database source: <code>level_incomes</code> table for Member <strong>{memberCode}</strong>
@@ -995,11 +989,11 @@ function MyIncomePage({ user, onNavigate }) {
                       >
                         <Layers size={26} />
                       </div>
-                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: '1.05rem' }}>
+                      <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: 'var(--van-fs-h3)' }}>
                         No Level Income Records
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: '440px', margin: '0 auto' }}>
-                        Your Level Income across Levels 2 through 5 will appear here once downstream team members activate orders.
+                        Your Level Income at Level 2 will appear here once downstream team members activate orders.
                       </div>
                     </td>
                   </tr>
@@ -1123,7 +1117,7 @@ function MyIncomePage({ user, onNavigate }) {
           <Info size={18} />
         </div>
         <div>
-          <strong style={{ color: '#1e293b' }}>Accounting Compliance Note:</strong> Direct Income (40% Admin Cut) and Level Income (40% pool distributed to Levels 2 to 5) are calculated dynamically from verified database records. All records belong strictly to authenticated member <strong>{memberCode}</strong>.
+          <strong style={{ color: '#1e293b' }}>Accounting Compliance Note:</strong> Direct Income (40% Admin Cut) and Level Income (40% pool distributed to Level 2) are calculated dynamically from verified database records. All records belong strictly to authenticated member <strong>{memberCode}</strong>.
         </div>
       </div>
     </div>

@@ -9,93 +9,8 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
-  // Sample Product & Service Items Data
-  const [items, setItems] = useState([
-    {
-      id: 1,
-      name: 'GST Registration & Tax Filing Package',
-      type: 'service',
-      category: 'Legal & Compliance',
-      price: 2999,
-      entityType: 'business',
-      entityName: 'AddNet Tax Advisory',
-      stockOrDuration: '1 Year Subscription',
-      status: 'active',
-      salesCount: 142,
-      image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=200&auto=format&fit=crop&q=80',
-      created_at: '2026-07-10',
-    },
-    {
-      id: 2,
-      name: 'Enterprise Cloud ERP Software Suite',
-      type: 'product',
-      category: 'Software & IT',
-      price: 14999,
-      entityType: 'business',
-      entityName: 'Skyline Technologies Pvt Ltd',
-      stockOrDuration: '50 Licenses Available',
-      status: 'active',
-      salesCount: 88,
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&auto=format&fit=crop&q=80',
-      created_at: '2026-07-15',
-    },
-    {
-      id: 3,
-      name: 'UI/UX Mobile App Design Consultation',
-      type: 'service',
-      category: 'Design & Creative',
-      price: 4999,
-      entityType: 'freelancer',
-      entityName: 'Priya Patel (UI/UX Freelancer)',
-      stockOrDuration: 'Per Project Basis',
-      status: 'active',
-      salesCount: 65,
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=200&auto=format&fit=crop&q=80',
-      created_at: '2026-07-20',
-    },
-    {
-      id: 4,
-      name: 'Professional Digital Marketing Starter Kit',
-      type: 'package',
-      category: 'Marketing & SEO',
-      price: 7999,
-      entityType: 'business',
-      entityName: 'GrowthX Media Solutions',
-      stockOrDuration: 'Monthly Recurring',
-      status: 'active',
-      salesCount: 110,
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&auto=format&fit=crop&q=80',
-      created_at: '2026-08-01',
-    },
-    {
-      id: 5,
-      name: 'Custom E-Commerce Store Setup',
-      type: 'service',
-      category: 'Software & IT',
-      price: 12499,
-      entityType: 'freelancer',
-      entityName: 'Rohan Sharma (Full Stack Dev)',
-      stockOrDuration: 'Deliver in 7 Days',
-      status: 'inactive',
-      salesCount: 24,
-      image: 'https://images.unsplash.com/photo-1556742049-0a67daf4095a?w=200&auto=format&fit=crop&q=80',
-      created_at: '2026-08-05',
-    },
-    {
-      id: 6,
-      name: 'Corporate Brand Identity & Logo Suite',
-      type: 'product',
-      category: 'Design & Creative',
-      price: 3499,
-      entityType: 'business',
-      entityName: 'PixelCraft Studio',
-      stockOrDuration: 'Unlimited Downloads',
-      status: 'active',
-      salesCount: 205,
-      image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=200&auto=format&fit=crop&q=80',
-      created_at: '2026-08-10',
-    },
-  ]);
+  // Product & Service Items State (no sample records)
+  const [items, setItems] = useState([]);
 
   // Form State for Adding New Item
   const [formData, setFormData] = useState({
@@ -165,7 +80,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
       stockOrDuration: formData.stockOrDuration || 'Standard Offering',
       status: 'active',
       salesCount: 0,
-      image: formData.image || 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=200',
+      image: formData.image || '',
       created_at: getTodayIndianDateString(),
     };
 
@@ -406,7 +321,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
           marginBottom: '1.5rem',
         }}
       >
-        <div style={{ flex: 1, minWidth: '260px' }}>
+        <div style={{ flex: 1, minWidth: 'min(100%, 260px)' }}>
           <input
             type="text"
             placeholder="Search by Title, Category, or Provider Entity..."
@@ -423,7 +338,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
           />
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
@@ -467,7 +382,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
       {/* Catalog Table */}
       <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
         <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0' }}>
-          <h3 style={{ fontSize: '1.1rem', fontWeight: '800', margin: 0, color: '#0f172a' }}>
+          <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', margin: 0, color: '#0f172a' }}>
             Catalog Inventory Directory ({filteredItems.length} Listings)
           </h3>
         </div>
@@ -489,7 +404,7 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
               {filteredItems.length === 0 ? (
                 <tr>
                   <td colSpan="7" style={{ padding: '3rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
-                    <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🛍️</div>
+                    <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>🛍️</div>
                     <p style={{ margin: 0, fontWeight: '600' }}>No listings found matching filters</p>
                   </td>
                 </tr>
@@ -609,8 +524,8 @@ function AdminProductsServicesPage({ initialTab = 'products-catalog', onNavigate
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '800', color: '#0f172a' }}>Add Product / Service Listing</h3>
-              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#94a3b8' }}>×</button>
+              <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: '800', color: '#0f172a' }}>Add Product / Service Listing</h3>
+              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.15rem', cursor: 'pointer', color: '#94a3b8' }}>×</button>
             </div>
 
             <form onSubmit={handleCreateSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

@@ -681,13 +681,15 @@ function SalesReportPage({ user }) {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.72)',
+            backgroundColor: 'rgba(15, 23, 42, 0.75)',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000,
-            padding: '1.25rem',
+            zIndex: 99999,
+            padding: '2.5rem 1.25rem',
+            overflowY: 'auto',
+            boxSizing: 'border-box',
           }}
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedOrder(null);
@@ -699,8 +701,12 @@ function SalesReportPage({ user }) {
               borderRadius: '22px',
               width: '100%',
               maxWidth: '600px',
+              maxHeight: 'calc(100vh - 5rem)',
+              margin: 'auto',
               boxShadow: '0 25px 60px -15px rgba(15, 23, 42, 0.35)',
               overflow: 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
               border: '1.5px solid #E2E8F0',
               animation: 'vanFadeScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
@@ -709,12 +715,13 @@ function SalesReportPage({ user }) {
             <div
               style={{
                 background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 50%, #0F172A 100%)',
-                padding: '1.35rem 1.6rem',
+                padding: '1.25rem 1.6rem',
                 color: '#FFFFFF',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 position: 'relative',
+                flexShrink: 0,
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
@@ -734,7 +741,7 @@ function SalesReportPage({ user }) {
                   <FileText size={20} color="#FFFFFF" strokeWidth={2.4} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
                     Invoice #{selectedOrder.id}
                   </h3>
                   <div style={{ fontSize: '0.78rem', color: '#BAE6FD', marginTop: '0.15rem', fontWeight: 650 }}>
@@ -766,16 +773,15 @@ function SalesReportPage({ user }) {
             </div>
 
             {/* Modal Body */}
-            <div style={{ padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+            <div style={{ padding: '1.4rem 1.6rem', display: 'flex', flexDirection: 'column', gap: '1.15rem', overflowY: 'auto', flex: '1 1 auto' }}>
               {/* 4-Grid Metadata */}
               <div
+                className="van-modal-split-grid"
                 style={{
                   background: '#F8FAFC',
                   padding: '1.15rem 1.25rem',
                   borderRadius: '14px',
                   border: '1.5px solid #E2E8F0',
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
                   gap: '1rem',
                 }}
               >
@@ -863,13 +869,13 @@ function SalesReportPage({ user }) {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.88rem' }}>
                   <span style={{ color: '#64748B', fontWeight: 650 }}>Total Project Gross Value:</span>
-                  <strong style={{ color: '#0F172A', fontSize: '0.98rem' }}>{formatINR(selectedOrder.amount)}</strong>
+                  <strong style={{ color: '#0F172A', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedOrder.amount)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.88rem' }}>
                   <span style={{ color: '#047857', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <CheckCircle2 size={14} /> Received Advance (Self BV):
                   </span>
-                  <strong style={{ color: '#047857', fontSize: '0.98rem' }}>{formatINR(selectedOrder.advancePayment)}</strong>
+                  <strong style={{ color: '#047857', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedOrder.advancePayment)}</strong>
                 </div>
                 <div
                   style={{
@@ -884,7 +890,7 @@ function SalesReportPage({ user }) {
                   <span style={{ color: '#B45309', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Clock size={14} /> Remaining Balance Due:
                   </span>
-                  <strong style={{ color: '#B45309', fontSize: '0.98rem' }}>{formatINR(selectedOrder.balanceDue)}</strong>
+                  <strong style={{ color: '#B45309', fontSize: 'var(--van-fs-body)' }}>{formatINR(selectedOrder.balanceDue)}</strong>
                 </div>
               </div>
             </div>
@@ -897,6 +903,7 @@ function SalesReportPage({ user }) {
                 borderTop: '1px solid #F1F5F9',
                 display: 'flex',
                 justifyContent: 'flex-end',
+                flexShrink: 0,
               }}
             >
               <button

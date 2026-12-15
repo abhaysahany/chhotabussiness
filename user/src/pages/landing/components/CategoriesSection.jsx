@@ -15,57 +15,57 @@ function CategoriesSection({ onCategorySelect }) {
   const categories = [
     {
       id: 'software-development',
-      title: 'Software Development',
-      description: 'Custom web apps, mobile applications, enterprise SaaS portals, and dedicated engineering teams.',
+      title: 'Business Network',
+      description: 'Connect with business owners and service providers, build lasting business connections, expand your business network, and create new opportunities.',
       icon: <Code size={26} color="#0F4C81" />,
       bg: '#e8f1f8',
-      popularTag: 'High Demand',
-      partnersCount: '340+ Verified Firms',
+      popularTag: 'Core Pillar',
+      partnersCount: 'Business Connections & Networking',
     },
     {
       id: 'it-solutions',
-      title: 'IT Solutions & Cloud',
-      description: 'Cloud migration, DevOps infrastructure, cybersecurity auditing, database administration, and hardware POS.',
+      title: 'Business Growth',
+      description: 'Grow your business through digital marketing, expand your market reach, promote your services, products, and packages, and drive profit generation.',
       icon: <Server size={26} color="#059669" />,
       bg: '#ecfdf5',
-      popularTag: 'Enterprise',
-      partnersCount: '190+ Providers',
+      popularTag: 'Digital Reach',
+      partnersCount: 'Marketing & Reach Expansion',
     },
     {
       id: 'digital-marketing',
-      title: 'Digital Marketing',
-      description: 'Search engine optimization (SEO), social media campaigns, Google Ads PPC, content branding, and lead funnels.',
+      title: 'Partner Program',
+      description: 'Join Vyapar AdNET as a business partner, connect businesses with our platform, bring projects and packages, and earn profit per business terms.',
       icon: <Megaphone size={26} color="#FF7A00" />,
       bg: '#fff3e6',
-      popularTag: 'Fast Growth',
-      partnersCount: '280+ Agencies',
+      popularTag: 'Partnership',
+      partnersCount: 'Collaborative Profit Opportunities',
     },
     {
       id: 'tour-travel',
-      title: 'Tour & Travel',
-      description: 'Corporate travel management, international holiday packages, hotel bookings, and commercial fleet rentals.',
+      title: 'Digital Marketing & Promotion',
+      description: 'Targeted promotional campaigns, social visibility, and structured outreach helping business owners and service providers attract genuine customers.',
       icon: <Plane size={26} color="#0284c7" />,
       bg: '#f0f9ff',
-      popularTag: 'Corporate',
-      partnersCount: '150+ Operators',
+      popularTag: 'Marketing',
+      partnersCount: 'Multi-Channel Brand Promotion',
     },
     {
       id: 'business-consulting',
-      title: 'Business Consulting',
-      description: 'GST compliance, corporate taxation, legal documentation, company registration, and financial auditing.',
+      title: 'Business Packages & Services',
+      description: 'Showcase and promote commercial packages and specialized services coordinated smoothly through the Entity Panel with verified providers and freelancers.',
       icon: <TrendingUp size={26} color="#7c3aed" />,
       bg: '#f5f3ff',
-      popularTag: 'Trusted',
-      partnersCount: '120+ Experts',
+      popularTag: 'Entity Support',
+      partnersCount: 'Entity-Coordinated Delivery',
     },
     {
       id: 'startup-services',
-      title: 'Startup Services',
-      description: 'Pitch deck creation, MVP prototyping, investor readiness, go-to-market advisory, and early traction hacking.',
+      title: 'Network Marketing & Referrals',
+      description: 'Strengthen market penetration through organized business networking where partners introduce enterprises, projects, and packages to the platform.',
       icon: <Rocket size={26} color="#db2777" />,
       bg: '#fdf2f8',
-      popularTag: 'New & Popular',
-      partnersCount: '110+ Hubs',
+      popularTag: 'Networking',
+      partnersCount: 'Structured Network Expansion',
     },
   ];
 
@@ -76,13 +76,13 @@ function CategoriesSection({ onCategorySelect }) {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-primary">
             <Sparkles size={13} />
-            <span>Discover High-Performing Sectors</span>
+            <span>Core Platform Pillars</span>
           </div>
           <h2 className="cb-section-title">
-            Trusted Service Categories
+            Business Network, Growth &amp; Promotion Categories
           </h2>
           <p className="cb-section-subtitle">
-            Explore verified service providers ready to deliver exceptional results for your business needs.
+            Explore how Vyapar AdNET helps business owners, service providers, and package providers promote offerings and create new business opportunities.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ function CategoriesSection({ onCategorySelect }) {
                   className="cb-btn-outline"
                   style={{ width: '100%', padding: '0.65rem 1rem', fontSize: '0.85rem' }}
                 >
-                  <span>Explore Providers</span>
+                  <span>Explore How It Works</span>
                   <ArrowRight size={15} />
                 </button>
               </div>

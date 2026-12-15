@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('payout_code')->unique(); // e.g. PAY-2026-101
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('user_code'); // e.g. CB100001
+            $table->string('user_code'); // e.g. VAN100001
             $table->string('member_name');
             $table->string('member_email')->nullable();
             $table->string('member_phone')->nullable();

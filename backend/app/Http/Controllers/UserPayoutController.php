@@ -170,7 +170,7 @@ class UserPayoutController extends Controller
                 UserPayout::create([
                     'payout_code' => $payoutCode,
                     'user_id' => $user->id,
-                    'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+                    'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
                     'member_name' => $user->name,
                     'member_email' => $user->email,
                     'member_phone' => $user->phone,
@@ -635,7 +635,7 @@ class UserPayoutController extends Controller
             $payout = UserPayout::create([
                 'payout_code' => $payoutCode,
                 'user_id' => $user->id,
-                'user_code' => $user->user_code ?: ('CB' . (100000 + $user->id)),
+                'user_code' => $user->user_code ?: ('VAN' . (100000 + $user->id)),
                 'member_name' => $user->name,
                 'member_email' => $user->email,
                 'member_phone' => $all['phone'] ?? $request->input('phone') ?? ($user->phone ?? ''),

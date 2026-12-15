@@ -26,6 +26,7 @@ import {
   TOKEN_KEY,
 } from './utils/sessionManager';
 import { getEntityProfile } from './api/entityService';
+import { useBranding } from './utils/branding';
 
 export const EntityAuthContext = React.createContext({
   checkingAuth: true,
@@ -78,6 +79,7 @@ function ProtectedRoute({ children, activeTab }) {
 }
 
 function App() {
+  useBranding();
   const [checkingAuth, setCheckingAuth] = React.useState(() => !!localStorage.getItem(TOKEN_KEY));
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
 

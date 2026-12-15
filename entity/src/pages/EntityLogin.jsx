@@ -11,6 +11,11 @@ import {
 
 function EntityLogin({ onLoginSuccess }) {
   const { appName, logoUrl } = useBranding();
+  const [logoFailed, setLogoFailed] = useState(false);
+
+  useEffect(() => {
+    setLogoFailed(false);
+  }, [logoUrl]);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
@@ -282,49 +287,51 @@ function EntityLogin({ onLoginSuccess }) {
     <div className="auth-page-container">
       {/* Brand Header */}
       <div className="auth-header">
-        <div className="brand-logo">
-          {logoUrl ? (
+        <div className="brand-logo" style={{ justifyContent: 'center' }}>
+          {logoUrl && !logoFailed ? (
             <img
               src={logoUrl}
               alt={appName}
-              style={{ width: '36px', height: '36px', borderRadius: '10px', objectFit: 'contain' }}
-              onError={(e) => { e.target.style.display = 'none'; }}
+              style={{ maxHeight: '52px', height: '52px', width: 'auto', maxWidth: '240px', objectFit: 'contain' }}
+              onError={() => setLogoFailed(true)}
             />
           ) : (
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect width="36" height="36" rx="10" fill="url(#entity-grad)" />
-              <path
-                d="M11 11H18C20.7614 11 23 13.2386 23 16V16C23 18.7614 20.7614 21 18 21H11V11Z"
-                fill="white"
-              />
-              <path
-                d="M18 21H25V25H18C15.2386 25 13 22.7614 13 20V20"
-                stroke="white"
-                strokeWidth="3.5"
-              />
-              <defs>
-                <linearGradient
-                  id="entity-grad"
-                  x1="0"
-                  y1="0"
-                  x2="36"
-                  y2="36"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#7a8439" />
-                  <stop offset="1" stopColor="#505726" />
-                </linearGradient>
-              </defs>
-            </svg>
+            <>
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="36" height="36" rx="10" fill="url(#entity-grad)" />
+                <path
+                  d="M11 11H18C20.7614 11 23 13.2386 23 16V16C23 18.7614 20.7614 21 18 21H11V11Z"
+                  fill="white"
+                />
+                <path
+                  d="M18 21H25V25H18C15.2386 25 13 22.7614 13 20V20"
+                  stroke="white"
+                  strokeWidth="3.5"
+                />
+                <defs>
+                  <linearGradient
+                    id="entity-grad"
+                    x1="0"
+                    y1="0"
+                    x2="36"
+                    y2="36"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#7a8439" />
+                    <stop offset="1" stopColor="#505726" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span className="brand-name">{appName}</span>
+              <span className="brand-badge entity-badge">ENTITY PANEL</span>
+            </>
           )}
-          <span className="brand-name">{appName}</span>
-          <span className="brand-badge entity-badge">ENTITY PANEL</span>
         </div>
         <h1 className="auth-title">Entity Portal Sign In</h1>
         <p className="auth-subtitle">
@@ -503,29 +510,13 @@ function EntityLogin({ onLoginSuccess }) {
 
       {/* FORGOT PASSWORD MODAL */}
       {showForgotModal && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            padding: '1rem',
-          }}
-        >
+        <div className="ent-modal-backdrop" style={{ zIndex: 1000 }}>
           <div
+            className="ent-modal-card ent-modal-card-padded"
             style={{
               background: '#ffffff',
               borderRadius: '16px',
-              width: '100%',
               maxWidth: '460px',
-              padding: '1.75rem',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
               position: 'relative',
             }}
@@ -588,12 +579,12 @@ function EntityLogin({ onLoginSuccess }) {
                   <label style={{ display: 'block', fontWeight: '600', fontSize: '0.8125rem', color: '#334155', marginBottom: '0.5rem' }}>
                     Select Entity Type *
                   </label>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={() => setResetEntityType('business')}
                       style={{
-                        flex: 1,
+                        flex: '1 1 130px',
                         padding: '0.65rem 0.5rem',
                         borderRadius: '8px',
                         border: resetEntityType === 'business' ? '2px solid #636B2F' : '1px solid #cbd5e1',
@@ -614,7 +605,7 @@ function EntityLogin({ onLoginSuccess }) {
                       type="button"
                       onClick={() => setResetEntityType('freelancer')}
                       style={{
-                        flex: 1,
+                        flex: '1 1 130px',
                         padding: '0.65rem 0.5rem',
                         borderRadius: '8px',
                         border: resetEntityType === 'freelancer' ? '2px solid #636B2F' : '1px solid #cbd5e1',
@@ -650,7 +641,7 @@ function EntityLogin({ onLoginSuccess }) {
                   {forgotFieldErrors.email && (<span style={{ color: "#ef4444", fontSize: "0.75rem", marginTop: "0.25rem", display: "block", fontWeight: 600 }}>⚠️ {forgotFieldErrors.email}</span>)}
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     onClick={() => setShowForgotModal(false)}
@@ -706,7 +697,7 @@ function EntityLogin({ onLoginSuccess }) {
                   {forgotFieldErrors.otp && (<span style={{ color: "#ef4444", fontSize: "0.75rem", marginTop: "0.25rem", display: "block", textAlign: "center", fontWeight: 600 }}>⚠️ {forgotFieldErrors.otp}</span>)}
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                   <button
                     type="button"
                     onClick={() => setForgotStep(1)}
@@ -715,7 +706,7 @@ function EntityLogin({ onLoginSuccess }) {
                     ← Change Email / Type
                   </button>
 
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={handleSendOtp}
@@ -784,7 +775,7 @@ function EntityLogin({ onLoginSuccess }) {
                   />
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     onClick={() => setForgotStep(2)}

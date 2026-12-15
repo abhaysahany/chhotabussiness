@@ -5,8 +5,6 @@ import {
   updateTicketStatus,
 } from '../api/adminService';
 
-const LOCAL_STORAGE_KEY = 'vyapar_support_tickets_v1';
-
 function AdminSupportDesk({ currentAdmin }) {
   const [tickets, setTickets] = useState([]);
   const [stats, setStats] = useState({ total: 0, open: 0, in_progress: 0, resolved: 0 });
@@ -22,50 +20,12 @@ function AdminSupportDesk({ currentAdmin }) {
     ? `${currentAdmin.name} (Admin)`
     : 'Senior Admin Support';
 
-  // Fetch Tickets from Database API + merge localStorage user tickets
+  // Fetch Tickets strictly from Database API
   const fetchTicketsData = async () => {
     setLoading(true);
     try {
-      // 1. Fetch from Laravel DB API
       const apiRes = await getSupportTickets(filterStatus, searchQuery);
-      let loadedTickets = apiRes.tickets || [];
-
-      // 2. Check localStorage for any tickets generated in user portal
-      const localData = localStorage.getItem(LOCAL_STORAGE_KEY) || localStorage.getItem('chhota_support_tickets_v1');
-      if (localData) {
-        try {
-          const parsedLocal = JSON.parse(localData);
-          if (Array.isArray(parsedLocal)) {
-            // Merge local tickets if not already in DB list
-            parsedLocal.forEach((lt) => {
-              const exists = loadedTickets.some(
-                (t) => t.ticket_code === lt.id || t.id === lt.id
-              );
-              if (!exists) {
-                loadedTickets.push({
-                  id: lt.id,
-                  ticket_code: lt.id,
-                  user_name: lt.user?.name || 'User',
-                  user_email: lt.user?.email || 'user@example.com',
-                  subject: lt.subject,
-                  category: lt.category || 'General',
-                  priority: lt.priority || 'Medium',
-                  status: lt.status || 'Open',
-                  messages: lt.messages.map((m) => ({
-                    id: m.id,
-                    sender_type: m.sender,
-                    sender_name: m.senderName || m.sender,
-                    message: m.text,
-                    created_at: m.timestamp || 'Just Now',
-                  })),
-                });
-              }
-            });
-          }
-        } catch (e) {
-          console.error('Error parsing localStorage support tickets:', e);
-        }
-      }
+      const loadedTickets = apiRes.tickets || [];
 
       setTickets(loadedTickets);
       if (apiRes.stats) {
@@ -106,35 +66,8 @@ function AdminSupportDesk({ currentAdmin }) {
 
     setSending(true);
     try {
-      // If ticket is integer ID, post to DB API
-      if (typeof selectedTicket.id === 'number') {
-        const res = await sendSupportReply(selectedTicket.id, adminReplyText, adminName);
-        if (res.status === 'success') {
-          setToastMessage(`Response sent to ${selectedTicket.user_name}!`);
-        }
-      } else {
-        // Handle local ticket update
-        const updated = tickets.map((t) => {
-          if (t.id === selectedTicket.id) {
-            return {
-              ...t,
-              status: 'In Progress',
-              messages: [
-                ...t.messages,
-                {
-                  id: `msg-${Date.now()}`,
-                  sender_type: 'admin',
-                  sender_name: adminName,
-                  message: adminReplyText,
-                  created_at: 'Just Now',
-                },
-              ],
-            };
-          }
-          return t;
-        });
-        setTickets(updated);
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+      const res = await sendSupportReply(selectedTicket.id, adminReplyText, adminName);
+      if (res.status === 'success') {
         setToastMessage(`Response sent to ${selectedTicket.user_name}!`);
       }
 
@@ -152,18 +85,7 @@ function AdminSupportDesk({ currentAdmin }) {
   const handleStatusChange = async (newStatus) => {
     if (!selectedTicket) return;
     try {
-      if (typeof selectedTicket.id === 'number') {
-        await updateTicketStatus(selectedTicket.id, newStatus);
-      } else {
-        const updated = tickets.map((t) => {
-          if (t.id === selectedTicket.id) {
-            return { ...t, status: newStatus };
-          }
-          return t;
-        });
-        setTickets(updated);
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-      }
+      await updateTicketStatus(selectedTicket.id, newStatus);
       setToastMessage(`Ticket status updated to ${newStatus}`);
       fetchTicketsData();
     } catch (err) {
@@ -218,21 +140,21 @@ function AdminSupportDesk({ currentAdmin }) {
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="card" style={{ padding: '1rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flex: 1 }}>
+      <div className="card pro-ticket-filter-bar" style={{ padding: '1rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap', flex: '1 1 240px', minWidth: 0 }}>
           <input
             type="text"
             className="form-input"
             placeholder="Search by ticket #, user name, or subject..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ maxWidth: '320px', height: '38px' }}
+            style={{ maxWidth: '320px', flex: '1 1 180px', minWidth: 0, height: '38px' }}
           />
           <select
             className="form-input"
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            style={{ width: '180px', height: '38px' }}
+            style={{ width: '180px', maxWidth: '100%', height: '38px' }}
           >
             <option value="All">All Statuses</option>
             <option value="Open">Open</option>
@@ -249,7 +171,7 @@ function AdminSupportDesk({ currentAdmin }) {
       {/* Main Support Grid Layout: Ticket Queue + Conversation Canvas */}
       <div className="status-grid" style={{ gridTemplateColumns: '1fr 2fr', gap: '1.5rem', alignItems: 'stretch' }}>
         {/* Left Column: Tickets Queue List */}
-        <div className="card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', height: '580px' }}>
+        <div className="card pro-ticket-queue-card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', height: '580px' }}>
           <h3 style={{ fontSize: '0.9375rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem' }}>
             Support Inquiries Queue ({tickets.length})
           </h3>
@@ -319,16 +241,16 @@ function AdminSupportDesk({ currentAdmin }) {
         </div>
 
         {/* Right Column: Active Conversation Canvas & Admin Reply Editor */}
-        <div className="card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', height: '580px' }}>
+        <div className="card pro-ticket-thread-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', height: '580px' }}>
           {selectedTicket ? (
             <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
               {/* Ticket Top Info Bar */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem', marginBottom: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.65rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem', marginBottom: '1rem' }}>
                 <div>
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3569a7' }}>
                     {selectedTicket.ticket_code || selectedTicket.id} • {selectedTicket.category || 'General'}
                   </div>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
+                  <h3 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                     {selectedTicket.subject}
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
@@ -433,7 +355,7 @@ function AdminSupportDesk({ currentAdmin }) {
                   required
                 ></textarea>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     Replying as: <strong>{adminName}</strong>
                   </span>

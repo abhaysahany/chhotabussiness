@@ -21,13 +21,13 @@ class DatabaseSeeder extends Seeder
             ['email' => 'user@vyaparadnet.com'],
             [
                 'name' => 'Vyapar Adnet Admin Sponsor',
-                'user_code' => 'CB100001',
+                'user_code' => 'VAN100001',
                 'password' => \Illuminate\Support\Facades\Hash::make('password123'),
             ]
         );
 
         if (empty($user->user_code)) {
-            $user->update(['user_code' => 'CB100001']);
+            $user->update(['user_code' => 'VAN100001']);
         }
 
         // 2. Essential system initialization seeders only

@@ -398,7 +398,7 @@ function UserMediaContentPage({ user }) {
           </div>
 
           {/* Entity Dropdown */}
-          <div className="van-catalog-select-wrap" style={{ width: '220px', flexShrink: 0 }}>
+          <div className="van-catalog-select-wrap" style={{ width: 'min(100%, 220px)', flexShrink: 0 }}>
             <Filter size={14} className="van-catalog-select-icon" />
             <select
               value={entityTab}
@@ -417,7 +417,7 @@ function UserMediaContentPage({ user }) {
 
       {/* Loading Skeleton */}
       {loading && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
           {[1, 2, 3].map((i) => (
             <div
               key={i}
@@ -472,7 +472,7 @@ function UserMediaContentPage({ user }) {
           >
             <FolderGit2 size={28} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
             No media assets found
           </h3>
           <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '460px', margin: '0 auto 1.5rem auto' }}>
@@ -506,7 +506,7 @@ function UserMediaContentPage({ user }) {
 
       {/* Media Content Assets Grid */}
       {!loading && filteredAssets.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
           {filteredAssets.map((asset) => {
             const assetType = (asset.type || 'image').toLowerCase();
             const isImage = assetType === 'image';
@@ -825,7 +825,7 @@ function UserMediaContentPage({ user }) {
               }}
             >
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
                   {previewingAsset.title}
                 </h3>
                 <span style={{ fontSize: '0.78rem', color: '#BAE6FD', fontWeight: 600 }}>

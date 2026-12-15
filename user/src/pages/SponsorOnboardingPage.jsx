@@ -145,7 +145,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
       {/* 1. Top Navigation Bar (Matches Login Page Topbar) */}
       <header className="cb-auth-topbar">
         <div className="cb-topbar-brand">
-          <BrandLogo size={42} alt={appName} />
+          <BrandLogo size={42} mobileSize={34} maxWidth={180} alt={appName} />
         </div>
 
         <button
@@ -186,7 +186,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                   </div>
                   <div className="cb-showcase-feature-text">
                     <h4>Instant Partner Activation</h4>
-                    <p>Your partner portal, referral code, and income tracking activate as soon as you proceed.</p>
+                    <p>Your user portal, referral link, and business growth tracking activate as soon as you proceed.</p>
                   </div>
                 </div>
 
@@ -196,7 +196,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                   </div>
                   <div className="cb-showcase-feature-text">
                     <h4>Verified Sponsor Connection</h4>
-                    <p>Enter a valid Sponsor ID to link your account directly under your upline team leader.</p>
+                    <p>Enter a valid Sponsor ID to link your account directly under your upline network partner.</p>
                   </div>
                 </div>
 
@@ -219,13 +219,13 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                 ))}
               </div>
               <p className="cb-testimonial-quote">
-                &quot;{appName} made our partner onboarding effortless with instant Google setup and transparent network tracking.&quot;
+                &quot;{appName} made our partner onboarding effortless with instant Google setup and transparent business network tracking.&quot;
               </p>
               <div className="cb-testimonial-author">
                 <div className="cb-author-avatar">R</div>
                 <div className="cb-author-info">
                   <span className="cb-author-name">Rajesh Sharma</span>
-                  <span className="cb-author-role">Enterprise IT Solutions Partner</span>
+                  <span className="cb-author-role">Business Network Partner</span>
                 </div>
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
 
             {/* Brand Logo Header (Logo-Only Presentation, Horizontally Centered) */}
             <div className="cb-auth-brand-header" style={{ marginBottom: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-              <BrandLogo size={96} mobileSize={80} alt={appName} />
+              <BrandLogo size={54} mobileSize={44} maxWidth={220} alt={appName} />
             </div>
 
             {/* Step Badge */}
@@ -306,7 +306,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                       setSponsorId(e.target.value.toUpperCase());
                       setErrorMessage('');
                     }}
-                    placeholder="e.g. CB100001"
+                    placeholder="e.g. VAN100001"
                     autoFocus
                     autoComplete="off"
                     disabled={submittingNext || submittingSkip}
@@ -394,7 +394,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
 
       {/* 3. Bottom Legal Footer (Matches Login Page Footer) */}
       <footer className="cb-auth-bottom-footer">
-        <span>© {new Date().getFullYear()} {appName} Pvt. Ltd. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {appName}. All rights reserved.</span>
       </footer>
     </div>
   );

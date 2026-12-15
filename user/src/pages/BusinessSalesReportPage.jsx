@@ -18,30 +18,10 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
     }
   }, [initialTab]);
 
-  // Sample Sales Report Data
-  const salesTransactions = [
-    { id: 'ORD-9821', customer: 'Apex Advisory Pvt Ltd', service: 'GST Registration & Filing', category: 'Tax & Compliance', amount: 15400, commission: 2310, status: 'Completed', date: '2026-08-16' },
-    { id: 'ORD-9822', customer: 'Rohan Sen (Freelancer)', service: 'Trademark Registration', category: 'Legal Services', amount: 8500, commission: 1275, status: 'Completed', date: '2026-08-15' },
-    { id: 'ORD-9823', customer: 'BlueShift Technologies', service: 'Private Limited Incorporation', category: 'Corporate Setup', amount: 24000, commission: 3600, status: 'Completed', date: '2026-08-14' },
-    { id: 'ORD-9824', customer: 'Priya Sharma (CA)', service: 'Annual ROC Compliance', category: 'Tax & Compliance', amount: 12500, commission: 1875, status: 'Processing', date: '2026-08-14' },
-    { id: 'ORD-9825', customer: 'GreenTech Innovations', service: 'ISO 9001 Certification', category: 'Quality & Audit', amount: 18000, commission: 2700, status: 'Completed', date: '2026-08-12' },
-    { id: 'ORD-9826', customer: 'DesignCraft Studio', service: 'MSME Udyam Registration', category: 'Government Schemes', amount: 4500, commission: 675, status: 'Completed', date: '2026-08-10' },
-  ];
-
-  const categoryPerformance = [
-    { category: 'Tax & Compliance', salesCount: 54, totalRevenue: 245000, growth: '+22.4%', color: '#6366f1' },
-    { category: 'Corporate Setup', salesCount: 38, totalRevenue: 182000, growth: '+15.8%', color: '#0284c7' },
-    { category: 'Legal Services', salesCount: 29, totalRevenue: 98500, growth: '+12.1%', color: '#7c3aed' },
-    { category: 'Quality & Audit', salesCount: 16, totalRevenue: 64000, growth: '+8.5%', color: '#10b981' },
-    { category: 'Government Schemes', salesCount: 42, totalRevenue: 52000, growth: '+31.0%', color: '#f59e0b' },
-  ];
-
-  const teamPerformance = [
-    { rank: 1, name: 'Sanjay Kumar', level: 'Diamond Executive', directSales: 18, teamSales: 64, volume: 184000, commissionEarned: 27600 },
-    { rank: 2, name: 'Neha Gupta', level: 'Platinum Director', directSales: 14, teamSales: 48, volume: 142000, commissionEarned: 21300 },
-    { rank: 3, name: 'Vikram Mehta', level: 'Gold Leader', directSales: 11, teamSales: 32, volume: 96000, commissionEarned: 14400 },
-    { rank: 4, name: 'Ananya Roy', level: 'Silver Specialist', directSales: 9, teamSales: 22, volume: 68000, commissionEarned: 10200 },
-  ];
+  // Database-driven Sales Report State
+  const salesTransactions = [];
+  const categoryPerformance = [];
+  const teamPerformance = [];
 
   const handleExport = (format) => {
     setExportSuccessMsg(`Report exported successfully as ${format.toUpperCase()}! Download starting...`);
@@ -84,7 +64,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.12)', padding: '0.25rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', color: '#bae6fd', marginBottom: '0.75rem', backdropFilter: 'blur(4px)' }}>
               <span>📊 Sales Performance & Revenue Analytics Reports</span>
             </div>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: '800', margin: '0 0 0.4rem 0', letterSpacing: '-0.02em', background: 'linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            <h1 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: '800', margin: '0 0 0.4rem 0', letterSpacing: '-0.02em', background: 'linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               Business Sales Performance Reports
             </h1>
             <p style={{ color: '#94a3b8', fontSize: '0.925rem', maxWidth: '650px', margin: 0, lineHeight: '1.5' }}>
@@ -146,7 +126,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
             <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Sales Revenue</span>
             <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#e0f2fe', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800' }}>💰</span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a' }}>₹{totalRevenueSum.toLocaleString()}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a' }}>₹{totalRevenueSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700', marginTop: '0.2rem' }}>▲ +18.4% vs last period</div>
         </div>
 
@@ -155,7 +135,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
             <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Orders Completed</span>
             <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#e0e7ff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800' }}>📦</span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a' }}>{salesTransactions.length} Orders</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a' }}>{salesTransactions.length} Orders</div>
           <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.2rem' }}>Avg Order: ₹{Math.round(totalRevenueSum / salesTransactions.length).toLocaleString()}</div>
         </div>
 
@@ -164,7 +144,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
             <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Commission Earned</span>
             <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#ecfdf5', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800' }}>🤝</span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a' }}>₹{totalCommissionSum.toLocaleString()}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a' }}>₹{totalCommissionSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700', marginTop: '0.2rem' }}>15% Commission Rate</div>
         </div>
 
@@ -173,7 +153,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
             <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Top Category</span>
             <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f3e8ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800' }}>🏆</span>
           </div>
-          <div style={{ fontSize: '1.35rem', fontWeight: '800', color: '#0f172a' }}>Tax & Compliance</div>
+          <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: '800', color: '#0f172a' }}>Tax & Compliance</div>
           <div style={{ fontSize: '0.78rem', color: '#7c3aed', fontWeight: '700', marginTop: '0.2rem' }}>₹2,45,000 Volume</div>
         </div>
       </div>
@@ -339,12 +319,12 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
 
       {/* TAB 2: CATEGORY REVENUE BREAKDOWN */}
       {activeTab === 'revenue-analytics' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
           {categoryPerformance.map((cat, idx) => (
             <div key={idx} style={{ background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '1.5rem', borderTop: `4px solid ${cat.color}`, boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
                 <div>
-                  <h4 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.2rem 0' }}>{cat.category}</h4>
+                  <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: '800', color: '#0f172a', margin: '0 0 0.2rem 0' }}>{cat.category}</h4>
                   <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{cat.salesCount} Orders Completed</div>
                 </div>
                 <span style={{ background: '#ecfdf5', color: '#047857', padding: '0.2rem 0.55rem', borderRadius: '12px', fontSize: '0.75rem', fontWeight: '800' }}>
@@ -352,7 +332,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
                 </span>
               </div>
 
-              <div style={{ fontSize: '1.65rem', fontWeight: '800', color: '#0f172a', marginBottom: '1rem' }}>
+              <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a', marginBottom: '1rem' }}>
                 ₹{cat.totalRevenue.toLocaleString()}
               </div>
 
@@ -406,7 +386,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
         <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', padding: '1.25rem', overflowX: 'auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#0f172a', margin: 0 }}>Tax Deduction & Compliance Voucher Ledger (Form 26AS)</h3>
+              <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: '800', color: '#0f172a', margin: 0 }}>Tax Deduction & Compliance Voucher Ledger (Form 26AS)</h3>
               <p style={{ fontSize: '0.8rem', color: '#64748b', margin: '0.2rem 0 0 0' }}>TDS deductions calculated @ 5% u/s 194H for commission income</p>
             </div>
             <span style={{ background: '#ecfdf5', color: '#047857', padding: '0.35rem 0.75rem', borderRadius: '12px', fontSize: '0.78rem', fontWeight: '700', border: '1px solid #86efac' }}>
@@ -458,8 +438,8 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0', width: '100%', maxWidth: '480px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
             <div style={{ background: 'linear-gradient(135deg, #0284c7 0%, #0f172a 100%)', padding: '1.25rem 1.5rem', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '800', margin: 0 }}>Export Business Sales Report</h3>
-              <button onClick={() => setShowExportModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.4rem', cursor: 'pointer' }}>×</button>
+              <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: '800', margin: 0 }}>Export Business Sales Report</h3>
+              <button onClick={() => setShowExportModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 'var(--van-fs-h2)', cursor: 'pointer' }}>×</button>
             </div>
 
             <div style={{ padding: '1.5rem' }}>
@@ -473,19 +453,19 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
                     Select your preferred format to export the sales performance and revenue audit summary.
                   </p>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                  <div className="van-modal-split-grid" style={{ gap: '0.75rem', marginBottom: '1.25rem' }}>
                     <button
                       onClick={() => handleExport('pdf')}
                       style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '1rem', borderRadius: '10px', textAlign: 'center', cursor: 'pointer', fontWeight: '700', color: '#0f172a' }}
                     >
-                      <span style={{ fontSize: '1.5rem', display: 'block', marginBottom: '0.35rem' }}>📄</span>
+                      <span style={{ fontSize: 'var(--van-fs-h2)', display: 'block', marginBottom: '0.35rem' }}>📄</span>
                       PDF Report Document
                     </button>
                     <button
                       onClick={() => handleExport('csv')}
                       style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '1rem', borderRadius: '10px', textAlign: 'center', cursor: 'pointer', fontWeight: '700', color: '#0f172a' }}
                     >
-                      <span style={{ fontSize: '1.5rem', display: 'block', marginBottom: '0.35rem' }}>📊</span>
+                      <span style={{ fontSize: 'var(--van-fs-h2)', display: 'block', marginBottom: '0.35rem' }}>📊</span>
                       Excel / CSV Spreadsheet
                     </button>
                   </div>

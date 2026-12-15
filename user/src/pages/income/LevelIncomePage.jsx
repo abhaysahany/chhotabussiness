@@ -78,13 +78,17 @@ function LevelIncomePage({ user, onNavigate }) {
     total_amount: 0,
     paid_amount: 0,
     balance_amount: 0,
+    dump_amount: 0,
   };
 
   const totalLevelIncome = Number(summary.total_amount ?? summary.totalAmount ?? 0);
-  const remainingBalance = Number(summary.balance_amount ?? summary.balanceAmount ?? 0);
+  const dumpAmount = Number(summary.dump_amount ?? summary.dumpAmount ?? 0);
   const totalPaid = Number(summary.paid_amount ?? summary.paidAmount ?? 0);
 
-  const allRecords = data?.records || [];
+  const allRecords = useMemo(
+    () => (data?.records || []).filter((rec) => Number(rec.level || rec.level_number || 2) <= 2),
+    [data]
+  );
 
   // Filter & Search Records
   const filteredRecords = useMemo(() => {
@@ -205,13 +209,13 @@ function LevelIncomePage({ user, onNavigate }) {
                 style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }}
               />
               <Sparkles size={13} />
-              <span>My Income • Team Levels (2 to 5) Dossier</span>
+              <span>My Income • Team Level 2 Dossier</span>
             </div>
             <h1 className="van-catalog-hero-title">
               Level Income
             </h1>
             <p className="van-catalog-hero-desc">
-              Track your indirect Level Income received across Level 2 (40%), Level 3 (30%), Level 4 (20%), and Level 5 (10%).
+              Track your indirect Level Income received at Level 2 (40% Level Pool).
             </p>
           </div>
         </div>
@@ -231,7 +235,7 @@ function LevelIncomePage({ user, onNavigate }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val">40% Pool</div>
-              <div className="van-catalog-stat-chip-lbl">Levels 2 to 5</div>
+              <div className="van-catalog-stat-chip-lbl">Level 2 Only</div>
             </div>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
@@ -311,7 +315,7 @@ function LevelIncomePage({ user, onNavigate }) {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
+              <span style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
                 {summary.user_name || user?.name || 'Partner Member'}
               </span>
               <span
@@ -363,7 +367,7 @@ function LevelIncomePage({ user, onNavigate }) {
               boxShadow: '0 4px 14px rgba(99, 102, 241, 0.15)',
             }}
           >
-            Level 2 – 5 Accounts (40% Pool)
+            Level 2 Team (40% Pool)
           </span>
         </div>
       </div>
@@ -447,7 +451,7 @@ function LevelIncomePage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* Card 2: Remaining Balance */}
+        {/* Card 2: Dump Amount */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #F59E0B, #D97706)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -460,25 +464,25 @@ function LevelIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Remaining Balance
+              Dump Amount
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-amber"
               style={{ animationDelay: '0.4s' }}
-              title="Available for Withdrawal / Payout"
+              title="Approved Dump Write-Off Amount"
             >
               <Clock size={22} strokeWidth={2.4} />
             </div>
           </div>
-          <div className="van-stat-card-value" style={{ color: remainingBalance > 0 ? '#B45309' : '#64748B' }}>
-            {formatINR(remainingBalance)}
+          <div className="van-stat-card-value" style={{ color: dumpAmount > 0 ? '#B45309' : '#64748B' }}>
+            {formatINR(dumpAmount)}
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Available for withdrawal / payout
+              Approved dump write-off amount
             </span>
             <span className="van-card-badge-pill amber" style={{ background: '#FEF3C7', color: '#92400E', border: '1px solid #FDE68A' }}>
-              Available
+              Dump Value
             </span>
           </div>
         </div>
@@ -547,10 +551,10 @@ function LevelIncomePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Across Levels 2, 3, 4, 5
+              Level 2 Indirect Team
             </span>
             <span className="van-card-badge-pill" style={{ background: '#F5F3FF', color: '#6D28D9', border: '1px solid #DDD6FE' }}>
-              4 Tiers
+              Level 2
             </span>
           </div>
         </div>
@@ -584,8 +588,8 @@ function LevelIncomePage({ user, onNavigate }) {
           </div>
           <span style={{ color: '#CBD5E1' }}>•</span>
           <div>
-            <span style={{ color: '#64748B', fontWeight: 650 }}>Active Pools: </span>
-            <strong style={{ color: '#4F46E5', fontWeight: 850 }}>Levels 2 to 5 (40% Pool)</strong>
+            <span style={{ color: '#64748B', fontWeight: 650 }}>Active Pool: </span>
+            <strong style={{ color: '#4F46E5', fontWeight: 850 }}>Level 2 (40% Pool)</strong>
           </div>
         </div>
 
@@ -702,11 +706,8 @@ function LevelIncomePage({ user, onNavigate }) {
                 onChange={handleLevelChange}
                 aria-label="Filter by Level Tier"
               >
-                <option value="all">All Levels (2 to 5)</option>
+                <option value="all">All Records (Level 2)</option>
                 <option value="2">Level 2 (40% Pool)</option>
-                <option value="3">Level 3 (30% Pool)</option>
-                <option value="4">Level 4 (20% Pool)</option>
-                <option value="5">Level 5 (10% Pool)</option>
               </select>
             </div>
 
@@ -736,8 +737,6 @@ function LevelIncomePage({ user, onNavigate }) {
                 <option value="oldest">Sort: Oldest First</option>
                 <option value="highest_amount">Sort: Highest Amount</option>
                 <option value="lowest_amount">Sort: Lowest Amount</option>
-                <option value="level_asc">Sort: Level (2 → 5)</option>
-                <option value="level_desc">Sort: Level (5 → 2)</option>
               </select>
             </div>
 
@@ -841,13 +840,13 @@ function LevelIncomePage({ user, onNavigate }) {
             >
               <Package size={30} />
             </div>
-            <h3 style={{ margin: '0 0 0.45rem 0', fontSize: '1.25rem', fontWeight: 850, color: '#0F172A' }}>
+            <h3 style={{ margin: '0 0 0.45rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A' }}>
               No Level Income Records Found
             </h3>
             <p style={{ margin: '0 auto 1.35rem auto', fontSize: '0.88rem', color: '#64748B', maxWidth: '480px' }}>
               {search || levelFilter !== 'all' || statusFilter !== 'all'
                 ? 'No level income records matched your current search or filter criteria. Try clearing filters to see all entries.'
-                : 'Your Level Income details will appear here automatically when eligible purchases from downline members in Levels 2 to 5 are processed.'}
+                : 'Your Level Income details will appear here automatically when eligible purchases from downline members at Level 2 are processed.'}
             </p>
             {hasActiveFilters && (
               <button
@@ -983,7 +982,7 @@ function LevelIncomePage({ user, onNavigate }) {
           <span>Vyapar Adnet Level Income Accounting System</span>
         </div>
         <div>
-          • <strong>System Allocation:</strong> Level Income represents the 40% Admin Cut pool distributed dynamically across team downlines: Level 2 = 40%, Level 3 = 30%, Level 4 = 20%, and Level 5 = 10%.
+          • <strong>System Allocation:</strong> Level Income represents the 40% Admin Cut pool distributed to Level 2 team uplines.
         </div>
         <div>
           • <strong>Direct Sponsor Exclusion:</strong> Direct sponsors receive Direct Income (Level 1 excluded from the level pool).

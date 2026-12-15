@@ -27,7 +27,7 @@ class MemberRewardsCatalogAndClaimTest extends TestCase
             'name' => 'Rewards Test Member',
             'email' => 'reward_member_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 5000.00, // Cash wallet should remain completely untouched
             'bp_balance' => 300.00,          // 300 Diamonds in sync with wallet

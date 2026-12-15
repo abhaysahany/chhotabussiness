@@ -62,7 +62,8 @@ function MlmEarningsPage({ user }) {
       ]);
 
       if (teamRes && teamRes.status === 'success') {
-        setTeamMembers(teamRes.teamMembers || []);
+        const twoLevelMembers = (teamRes.teamMembers || []).filter((m) => Number(m.level) >= 1 && Number(m.level) <= 2);
+        setTeamMembers(twoLevelMembers);
         setSummary(teamRes.summary || null);
       }
       if (directRes && directRes.status === 'success') {
@@ -144,15 +145,15 @@ function MlmEarningsPage({ user }) {
   // Direct / Base Commission Logs
   const baseCommissionLogs = useMemo(() => {
     return directMembers.map((member, idx) => {
-      const vol = Number(member.personalPv || member.personalBv || 1000);
+      const vol = Number(member.personalPv || member.personalBv || 0);
       const commRate = 10;
       const earned = Math.round((vol * commRate) / 100);
       return {
         id: `BC-${member.id}-${idx + 1}`,
         memberId: member.id,
         memberName: member.name,
-        rank: member.rank || 'Bronze Starter',
-        joiningDate: member.joiningDate || '2026-08-10',
+        rank: member.rank || 'Member',
+        joiningDate: member.joiningDate || '',
         businessVolume: vol,
         commPercent: `${commRate}%`,
         earnedCommission: earned,
@@ -161,21 +162,21 @@ function MlmEarningsPage({ user }) {
     });
   }, [directMembers]);
 
-  // Team Commission Logs (10 Generations at 2% Override per level)
+  // Team Commission Logs
   const teamCommissionLogs = useMemo(() => {
     return teamMembers.map((member, idx) => {
-      const vol = Number(member.groupPv || member.groupBv || member.personalPv || 5000);
+      const vol = Number(member.groupPv || member.groupBv || member.personalPv || 0);
       const level = member.level || 1;
-      const rate = 2;
+      const rate = parseFloat(String(member.levelCommissionPct || '0').replace('%', '')) || 0;
       const earned = Math.round((vol * rate) / 100);
       return {
         id: `TC-L${level}-${member.id}-${idx + 1}`,
         level: level,
         memberId: member.id,
         memberName: member.name,
-        rank: member.rank || 'Silver Leader',
-        sponsorName: member.sponsorName || 'Direct Team',
-        joiningDate: member.joiningDate || '2026-08-10',
+        rank: member.rank || 'Member',
+        sponsorName: member.sponsorName || '',
+        joiningDate: member.joiningDate || '',
         personalPv: member.personalPv || 0,
         groupPv: vol,
         overrideRate: `${rate}%`,
@@ -639,13 +640,13 @@ function MlmEarningsPage({ user }) {
                 style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }}
               />
               <Sparkles size={13} />
-              <span>10-Level Database Commission & Rewards Engine</span>
+              <span>2-Level Database Commission &amp; Rewards Engine</span>
             </div>
             <h1 className="van-catalog-hero-title">
               Network Income Overview
             </h1>
             <p className="van-catalog-hero-desc">
-              Live database audit with multi-column sorting, pagination DataTable, and 10-Level 2% overrides.
+              Live database audit with multi-column sorting, pagination DataTable, and Level 1 &amp; Level 2 reporting.
             </p>
           </div>
         </div>
@@ -682,9 +683,9 @@ function MlmEarningsPage({ user }) {
 
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
-                10 Levels
+                2 Levels
               </div>
-              <div className="van-catalog-stat-chip-lbl">2% Overrides</div>
+              <div className="van-catalog-stat-chip-lbl">L1 &amp; L2 Structure</div>
             </div>
           </div>
 
@@ -748,7 +749,7 @@ function MlmEarningsPage({ user }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Base + 10-Level Overrides
+              Direct + Level 2 Overrides
             </span>
             <span className="van-card-badge-pill" style={{ background: '#F5F3FF', color: '#7C3AED', border: '1px solid #DDD6FE' }}>
               Total Payout
@@ -792,7 +793,7 @@ function MlmEarningsPage({ user }) {
           </div>
         </div>
 
-        {/* Card 3: 10-Level Team Overrides */}
+        {/* Card 3: Level 2 Team Overrides */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #10B981, #059669)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -805,12 +806,12 @@ function MlmEarningsPage({ user }) {
                 fontSize: '0.78rem',
               }}
             >
-              10-Level Team Overrides
+              Level 2 Team Overrides
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-emerald"
               style={{ animationDelay: '0.8s' }}
-              title="10-Generation Turnover Earnings"
+              title="Level 2 Turnover Earnings"
             >
               <Layers size={22} strokeWidth={2.4} />
             </div>
@@ -820,10 +821,10 @@ function MlmEarningsPage({ user }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              2% Equal Split Per Level
+              Level 1 &amp; Level 2 Structure
             </span>
             <span className="van-card-badge-pill emerald">
-              20% Pool
+              Max Level 2
             </span>
           </div>
         </div>
@@ -891,7 +892,7 @@ function MlmEarningsPage({ user }) {
           className={`van-mlm-tab-btn ${activeTab === 'team' ? 'active emerald' : ''}`}
         >
           <Network size={15} />
-          <span>10-Level Team Overrides</span>
+          <span>Level 2 Team Overrides</span>
         </button>
 
         <button
@@ -984,14 +985,11 @@ function MlmEarningsPage({ user }) {
                 <select
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
-                  aria-label="Filter by Generation Level"
+                  aria-label="Filter by Level"
                 >
-                  <option value="all">All 10 Generations</option>
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((lvl) => (
-                    <option key={lvl} value={String(lvl)}>
-                      Generation Level {lvl} (2% Override)
-                    </option>
-                  ))}
+                  <option value="all">All Levels (1 &amp; 2)</option>
+                  <option value="1">Level 1 (Direct Team)</option>
+                  <option value="2">Level 2 (Level Team)</option>
                 </select>
               </div>
             )}
@@ -1097,7 +1095,7 @@ function MlmEarningsPage({ user }) {
         />
       )}
 
-      {/* TAB 3: TEAM COMMISSION (10-LEVEL OVERRIDES) (DataTable) */}
+      {/* TAB 3: TEAM COMMISSION (LEVEL 2 OVERRIDES) (DataTable) */}
       {activeTab === 'team' && (
         <DataTable
           columns={teamColumns}
@@ -1172,7 +1170,7 @@ function MlmEarningsPage({ user }) {
               <div style={{ fontSize: '0.74rem', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 750 }}>
                 Total Claims Done
               </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#4ADE80', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 900, color: '#4ADE80', marginTop: '0.2rem' }}>
                 {claimsList.length} Claims
               </div>
             </div>
@@ -1231,12 +1229,12 @@ function MlmEarningsPage({ user }) {
                         >
                           Milestone Tier
                         </span>
-                        <strong style={{ fontSize: '1.05rem', color: '#7C3AED', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                        <strong style={{ fontSize: 'var(--van-fs-h3)', color: '#7C3AED', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                           <Gem size={15} /> {reqDiamonds} Diamonds
                         </strong>
                       </div>
 
-                      <h4 style={{ fontSize: '1.15rem', fontWeight: 850, color: '#0F172A', margin: '0 0 0.4rem 0', lineHeight: 1.3 }}>
+                      <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 850, color: '#0F172A', margin: '0 0 0.4rem 0', lineHeight: 1.3 }}>
                         {reward.title}
                       </h4>
                       <p style={{ fontSize: '0.84rem', color: '#64748B', margin: '0 0 0.85rem 0', lineHeight: 1.45 }}>

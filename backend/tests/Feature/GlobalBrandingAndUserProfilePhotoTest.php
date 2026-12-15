@@ -19,6 +19,9 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
     protected User $user1;
     protected User $user2;
 
+    /** @var array<string, string|null> */
+    private array $staticAssetBackups = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -27,9 +30,22 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
             'database.connections.mysql.database' => env('DB_DATABASE', 'chhotabiz_test'),
         ]);
 
+        foreach ([
+            public_path('logo.png'),
+            base_path('../logo.png'),
+            public_path('images/logo-email.png'),
+            base_path('../images/logo-email.png'),
+            public_path('favicon.ico'),
+            base_path('../favicon.ico'),
+            public_path('favicon.png'),
+            base_path('../favicon.png'),
+        ] as $assetPath) {
+            $this->staticAssetBackups[$assetPath] = File::exists($assetPath) ? File::get($assetPath) : null;
+        }
+
         Admin::where('email', 'like', '%@test.com')->delete();
         User::where('email', 'like', '%@test.com')->delete();
-        SystemSetting::whereIn('key', ['app_name', 'company_logo'])->delete();
+        SystemSetting::whereIn('key', ['app_name', 'company_logo', 'company_favicon'])->delete();
 
         // Admin
         $this->admin = Admin::create([
@@ -46,7 +62,7 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
             'name' => 'Alice Member',
             'email' => 'alice_member@test.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB_ALICE01',
+            'user_code' => 'VAN_ALICE01',
             'sponsor_id' => 'ROOT',
             'status' => 'active',
             'sponsor_onboarding_status' => 'completed',
@@ -57,7 +73,7 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
             'name' => 'Bob Member',
             'email' => 'bob_member@test.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB_BOB02',
+            'user_code' => 'VAN_BOB02',
             'sponsor_id' => 'ROOT',
             'status' => 'active',
             'sponsor_onboarding_status' => 'completed',
@@ -66,9 +82,14 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
 
     protected function tearDown(): void
     {
+        foreach ($this->staticAssetBackups as $assetPath => $bytes) {
+            if ($bytes !== null) {
+                File::put($assetPath, $bytes);
+            }
+        }
         Admin::where('email', 'like', '%@test.com')->delete();
         User::where('email', 'like', '%@test.com')->delete();
-        SystemSetting::whereIn('key', ['app_name', 'company_logo'])->delete();
+        SystemSetting::whereIn('key', ['app_name', 'company_logo', 'company_favicon'])->delete();
         parent::tearDown();
     }
 
@@ -85,11 +106,15 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
                 'company_name',
                 'company_logo_url',
                 'logo_url',
+                'company_favicon',
+                'favicon_url',
                 'branding' => [
                     'app_name',
                     'company_name',
                     'company_logo_url',
                     'logo_url',
+                    'company_favicon',
+                    'favicon_url',
                 ],
             ]);
     }
@@ -134,10 +159,11 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
             ]);
         $this->assertEquals($savedLogo, $publicRes->json('company_logo'));
 
-        // Clean up uploaded test file
-        $diskPath = public_path($savedLogo);
-        if (File::exists($diskPath)) {
-            @File::delete($diskPath);
+        // Clean up uploaded test files
+        foreach ([public_path($savedLogo), base_path('../' . $savedLogo)] as $diskPath) {
+            if (File::exists($diskPath)) {
+                @File::delete($diskPath);
+            }
         }
     }
 
@@ -157,6 +183,84 @@ class GlobalBrandingAndUserProfilePhotoTest extends TestCase
         $res->assertStatus(200);
         $this->assertNull(SystemSetting::get('company_logo'));
         $this->assertStringContainsString('logo.png', $res->json('company_logo_url'));
+    }
+
+    /**
+     * Test Admin can upload valid favicons (.ico, .png, .svg) and invalid files are rejected
+     */
+    public function test_admin_can_upload_favicon_and_rejects_invalid_files(): void
+    {
+        // 1. Invalid file (.txt) must return 422
+        $badPath = sys_get_temp_dir() . '/invalid_fav_' . uniqid() . '.txt';
+        file_put_contents($badPath, 'not a favicon');
+        $badFile = new UploadedFile($badPath, 'invalid.txt', 'text/plain', null, true);
+
+        $badRes = $this->actingAs($this->admin, 'sanctum')
+            ->post('/api/admin/settings/branding', [
+                'company_favicon' => $badFile,
+            ]);
+        @unlink($badPath);
+        $badRes->assertStatus(422)
+            ->assertJsonValidationErrors(['company_favicon']);
+
+        // 2. Non-admin cannot upload favicon
+        $memberRes = $this->actingAs($this->user1, 'sanctum')
+            ->postJson('/api/admin/settings/branding', ['reset_favicon' => true]);
+        $memberRes->assertStatus(403);
+
+        // 3. Valid ICO upload succeeds and updates /api/branding with cache-busting
+        $icoTmp = sys_get_temp_dir() . '/test_fav_' . uniqid() . '.ico';
+        copy(public_path('logo/favicon.ico'), $icoTmp);
+        $icoFile = new UploadedFile($icoTmp, 'custom_favicon.ico', null, null, true);
+
+        $icoRes = $this->actingAs($this->admin, 'sanctum')
+            ->post('/api/admin/settings/branding', [
+                'app_name' => 'Vyapar AdNET',
+                'company_favicon' => $icoFile,
+            ]);
+        @unlink($icoTmp);
+
+        $icoRes->assertStatus(200)
+            ->assertJson(['status' => 'success']);
+
+        $savedFav = SystemSetting::get('company_favicon');
+        $this->assertNotEmpty($savedFav);
+        $this->assertStringStartsWith('uploads/branding/company_favicon_', $savedFav);
+        $this->assertStringEndsWith('.ico', $savedFav);
+
+        $favUrl = $icoRes->json('favicon_url');
+        $this->assertStringContainsString($savedFav, $favUrl);
+        $this->assertStringContainsString('?v=', $favUrl);
+
+        $publicRes = $this->getJson('/api/branding');
+        $publicRes->assertStatus(200);
+        $this->assertEquals($savedFav, $publicRes->json('company_favicon'));
+        $this->assertStringContainsString($savedFav, $publicRes->json('favicon_url'));
+
+        foreach ([public_path($savedFav), base_path('../' . $savedFav)] as $diskPath) {
+            if (File::exists($diskPath)) {
+                @File::delete($diskPath);
+            }
+        }
+    }
+
+    /**
+     * Test Admin can reset favicon independently without removing custom company logo
+     */
+    public function test_admin_can_reset_favicon_without_removing_logo(): void
+    {
+        SystemSetting::set('company_logo', 'uploads/branding/keep_my_logo.png', 'branding');
+        SystemSetting::set('company_favicon', 'uploads/branding/temp_favicon.png', 'branding');
+
+        $res = $this->actingAs($this->admin, 'sanctum')
+            ->postJson('/api/admin/settings/branding', [
+                'reset_favicon' => true,
+            ]);
+
+        $res->assertStatus(200);
+        $this->assertNull(SystemSetting::get('company_favicon'));
+        $this->assertStringContainsString('favicon.ico', $res->json('favicon_url'));
+        $this->assertEquals('uploads/branding/keep_my_logo.png', SystemSetting::get('company_logo'));
     }
 
     /**

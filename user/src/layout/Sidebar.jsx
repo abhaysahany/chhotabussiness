@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useBranding } from '../utils/branding';
 import BrandLogo from '../components/common/BrandLogo';
 
-function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
+function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLogout }) {
   const { appName, logoUrl } = useBranding();
   const location = useLocation();
   const navigate = useNavigate();
@@ -12,6 +12,20 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
   const [openMenus, setOpenMenus] = useState(() => ({
     contents: Boolean(currentPath?.startsWith('/content') || activePage?.startsWith('content-')),
     connections: Boolean(currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network'),
+    socialNetworks: Boolean(
+      currentPath?.startsWith('/social-networks') ||
+      currentPath === '/whatsapp-group' ||
+      currentPath === '/business-group' ||
+      currentPath === '/business-links' ||
+      currentPath === '/social-platform' ||
+      currentPath === '/social-platforms' ||
+      activePage?.startsWith('social-networks') ||
+      activePage === 'whatsapp-group' ||
+      activePage === 'business-group' ||
+      activePage === 'business-links' ||
+      activePage === 'social-platform' ||
+      activePage === 'social-platforms'
+    ),
     businessEntities: Boolean(currentPath?.startsWith('/business') || activePage?.startsWith('business-entities') || activePage === 'business-reports' || activePage?.startsWith('business-reports-')),
     businessReports: Boolean(currentPath?.startsWith('/reports') || activePage?.startsWith('reports-')),
     income: Boolean(currentPath?.includes('income') || activePage?.startsWith('income-') || activePage?.startsWith('user-income-') || activePage === 'my-income'),
@@ -29,6 +43,22 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
     }
     if (currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network') {
       setOpenMenus((prev) => ({ ...prev, connections: true }));
+    }
+    if (
+      currentPath?.startsWith('/social-networks') ||
+      currentPath === '/whatsapp-group' ||
+      currentPath === '/business-group' ||
+      currentPath === '/business-links' ||
+      currentPath === '/social-platform' ||
+      currentPath === '/social-platforms' ||
+      activePage?.startsWith('social-networks') ||
+      activePage === 'whatsapp-group' ||
+      activePage === 'business-group' ||
+      activePage === 'business-links' ||
+      activePage === 'social-platform' ||
+      activePage === 'social-platforms'
+    ) {
+      setOpenMenus((prev) => ({ ...prev, socialNetworks: true }));
     }
     if (currentPath?.startsWith('/business') || activePage?.startsWith('business-entities') || activePage === 'business-reports' || activePage?.startsWith('business-reports-')) {
       setOpenMenus((prev) => ({ ...prev, businessEntities: true }));
@@ -102,8 +132,22 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
       {/* Brand & System Logo Header (Logo-Only Presentation) */}
       <div className="van-sidebar-header">
         <div className="van-sidebar-brand" onClick={() => handleNav('/dashboard')} title={`${appName} Dashboard`} style={{ cursor: 'pointer' }}>
-          <BrandLogo size={52} alt={`${appName} Logo`} className="van-sidebar-logo-img" />
+          <BrandLogo size={44} mobileSize={36} maxWidth={collapsed ? 48 : 180} alt={`${appName} Logo`} className="van-sidebar-logo-img" />
         </div>
+        {!collapsed && (
+          <button
+            type="button"
+            className="sidebar-mobile-close-btn"
+            onClick={() => onCloseDrawer && onCloseDrawer()}
+            aria-label="Close navigation menu"
+            title="Close menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        )}
       </div>
 
       {/* Navigation Links */}
@@ -137,6 +181,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.contents || currentPath.startsWith('/content') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('contents')}
+            title="Content Management"
+            aria-label="Content Management"
           >
             <span className="nav-icon van-3d-icon-purple">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -171,13 +217,6 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Content Support</span>
               </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/content/social-platforms', ['content-social-platforms', 'social-platforms']) ? 'active' : ''}`}
-                onClick={() => handleNav('/content/social-platforms')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Social Platforms</span>
-              </button>
             </div>
           )}
         </div>
@@ -190,6 +229,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.connections || currentPath.startsWith('/network') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('connections')}
+            title="Network & Connections"
+            aria-label="Network & Connections"
           >
             <span className="nav-icon van-3d-icon-cyan">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -237,14 +278,56 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           )}
         </div>
 
-        {/* BUSINESS GROUP */}
+        {/* 3b. Social Networks Tab */}
+        <div className="nav-item">
+          <button
+            className={`nav-link ${openMenus.socialNetworks || currentPath.startsWith('/social-networks') || currentPath === '/whatsapp-group' || currentPath === '/business-group' || currentPath === '/business-links' || currentPath === '/social-platform' || currentPath === '/social-platforms' ? 'active-parent-pill' : ''}`}
+            onClick={() => toggleMenu('socialNetworks')}
+            title="Social Networks"
+            aria-label="Social Networks"
+          >
+            <span className="nav-icon van-3d-icon-sky">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </span>
+            {!collapsed && <span className="nav-text">Social Networks</span>}
+            {!collapsed && <span className="nav-arrow">{openMenus.socialNetworks ? <ChevronDown /> : <ChevronRight />}</span>}
+          </button>
+
+          {!collapsed && openMenus.socialNetworks && (
+            <div className="sub-nav-list">
+              <button
+                className={`sub-nav-link ${isPathActive('/social-networks/whatsapp-group', ['social-networks-whatsapp-group', 'whatsapp-group', 'social-networks/business-group', 'social-networks-business-group', 'business-group']) ? 'active' : ''}`}
+                onClick={() => handleNav('/social-networks/whatsapp-group')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">WhatsApp Group</span>
+              </button>
+              <button
+                className={`sub-nav-link ${isPathActive('/social-networks/social-platform', ['social-networks-social-platform', 'social-platform', 'social-platforms', 'content-social-platforms', 'content/social-platforms']) ? 'active' : ''}`}
+                onClick={() => handleNav('/social-networks/social-platform')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Social Platform</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/*
         <div className="nav-group-title">{!collapsed && 'BUSINESS'}</div>
 
-        {/* 4. Business Entities Tab */}
         <div className="nav-item">
           <button
             className={`nav-link ${openMenus.businessEntities || currentPath.startsWith('/business') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('businessEntities')}
+            title="Business"
+            aria-label="Business"
           >
             <span className="nav-icon van-3d-icon-amber">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -282,12 +365,16 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
             </div>
           )}
         </div>
+        */}
+      
 
         {/* 5. Business Reports Tab */}
         <div className="nav-item">
           <button
             className={`nav-link ${openMenus.businessReports || currentPath.startsWith('/reports') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('businessReports')}
+            title="Business Reports"
+            aria-label="Business Reports"
           >
             <span className="nav-icon van-3d-icon-rose">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -328,6 +415,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.income || currentPath.includes('income') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('income')}
+            title="My Income"
+            aria-label="My Income"
           >
             <span className="nav-icon van-3d-icon-emerald">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -364,6 +453,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.rewards || currentPath.startsWith('/payments/reward') || activePage?.startsWith('reward') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('rewards')}
+            title="Rewards"
+            aria-label="Rewards"
           >
             <span className="nav-icon van-3d-icon-amber">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -410,6 +501,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.payments || currentPath.startsWith('/payments/transaction') || currentPath === '/payments' || activePage?.startsWith('payment-transaction') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('payments')}
+            title="Payments"
+            aria-label="Payments"
           >
             <span className="nav-icon van-3d-icon-sky">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -439,6 +532,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.payouts || currentPath.startsWith('/payouts') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('payouts')}
+            title="Payouts"
+            aria-label="Payouts"
           >
             <span className="nav-icon van-3d-icon-teal">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -480,6 +575,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.settings || currentPath.startsWith('/profile') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('settings')}
+            title="Settings"
+            aria-label="Settings"
           >
             <span className="nav-icon van-3d-icon-indigo">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -518,6 +615,8 @@ function Sidebar({ collapsed, activePage, onNavigate, user, onLogout }) {
           <button
             className={`nav-link ${openMenus.support || currentPath.startsWith('/support') || currentPath === '/notifications' ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('support')}
+            title="Support"
+            aria-label="Support"
           >
             <span className="nav-icon van-3d-icon-cyan">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">

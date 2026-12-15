@@ -37,7 +37,7 @@ class OrderPaymentAccountingTest extends TestCase
             'name' => 'Accounting Customer',
             'email' => 'acctuser_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . rand(100000, 999999),
+            'user_code' => 'VAN' . rand(100000, 999999),
         ]);
     }
 
@@ -120,7 +120,7 @@ class OrderPaymentAccountingTest extends TestCase
             'entity_type' => 'business',
             'customer_name' => $this->user->name,
             'customer_user_code' => $this->user->user_code,
-            'sponsor' => 'CB100001',
+            'sponsor' => 'VAN100001',
             'item' => 'Solar Plant Installation',
             'item_type' => 'service',
             'gross_amount' => 100000.00,

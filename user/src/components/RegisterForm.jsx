@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import {
   Building2,
   Mail,
@@ -36,7 +37,97 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [sponsorId, setSponsorId] = useState('CB100201');
+  const location = useLocation();
+  const { refCode: routeRefCode } = useParams();
+  const [searchParams] = useSearchParams();
+
+  // Helper to extract referral code from URL query params, route params, or persisted storage
+  const getInitialSponsorId = () => {
+    try {
+      // 1. Route param /register/:refCode
+      if (routeRefCode && routeRefCode.trim()) {
+        const clean = routeRefCode.trim();
+        sessionStorage.setItem('vyapar_referral_code', clean);
+        localStorage.setItem('vyapar_referral_code', clean);
+        return clean;
+      }
+
+      // 2. Query params ?ref= or ?sponsor= or ?code=
+      const queryRef =
+        searchParams?.get('ref') ||
+        searchParams?.get('sponsor') ||
+        searchParams?.get('sponsor_id') ||
+        searchParams?.get('code') ||
+        searchParams?.get('r');
+
+      if (queryRef && queryRef.trim()) {
+        const clean = queryRef.trim();
+        sessionStorage.setItem('vyapar_referral_code', clean);
+        localStorage.setItem('vyapar_referral_code', clean);
+        return clean;
+      }
+
+      // 3. Fallback direct window.location.search parse
+      if (typeof window !== 'undefined' && window.location?.search) {
+        const raw = new URLSearchParams(window.location.search);
+        const rawRef =
+          raw.get('ref') ||
+          raw.get('sponsor') ||
+          raw.get('sponsor_id') ||
+          raw.get('code') ||
+          raw.get('r');
+        if (rawRef && rawRef.trim()) {
+          const clean = rawRef.trim();
+          sessionStorage.setItem('vyapar_referral_code', clean);
+          localStorage.setItem('vyapar_referral_code', clean);
+          return clean;
+        }
+      }
+
+      // 4. Stored referral code from earlier landing
+      const savedRef =
+        sessionStorage.getItem('vyapar_referral_code') ||
+        localStorage.getItem('vyapar_referral_code');
+
+      if (savedRef && savedRef.trim()) {
+        return savedRef.trim();
+      }
+    } catch (e) {
+      console.warn('Error reading referral code:', e);
+    }
+    return '';
+  };
+
+  const [sponsorId, setSponsorId] = useState(getInitialSponsorId);
+
+  // Synchronize sponsorId immediately if the URL query parameter (?ref=...) or route parameter changes
+  useEffect(() => {
+    const rawParams = new URLSearchParams(location.search || window.location.search);
+    const activeRef =
+      routeRefCode ||
+      searchParams.get('ref') ||
+      searchParams.get('sponsor') ||
+      searchParams.get('sponsor_id') ||
+      searchParams.get('code') ||
+      searchParams.get('r') ||
+      rawParams.get('ref') ||
+      rawParams.get('sponsor') ||
+      rawParams.get('sponsor_id') ||
+      rawParams.get('code') ||
+      rawParams.get('r');
+
+    if (activeRef && activeRef.trim()) {
+      const clean = activeRef.trim();
+      setSponsorId(clean);
+      clearFieldError('sponsor_id');
+      try {
+        sessionStorage.setItem('vyapar_referral_code', clean);
+        localStorage.setItem('vyapar_referral_code', clean);
+      } catch {
+        // ignore
+      }
+    }
+  }, [location.search, routeRefCode, searchParams]);
 
   // Real-time Auto-Verification Sponsor State
   const [sponsorStatus, setSponsorStatus] = useState(null); // { verified: boolean, name: string, user_code: string } | null
@@ -108,12 +199,12 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
         const status = err.response?.status;
         const rawMsg = err.response?.data?.message || '';
 
-        if (status === 503 || /SQLSTATE|Access denied|database|connection|PDOException/i.test(rawMsg)) {
+        if (status === 503 || /SQLSTATE|Access denied|PDOException/i.test(rawMsg)) {
           setSponsorError('Service temporarily unavailable. Please try again shortly.');
         } else if (rawMsg) {
           setSponsorError(rawMsg);
         } else {
-          setSponsorError('Invalid Sponsor ID. Sponsor does not exist in our database.');
+          setSponsorError('Invalid Sponsor ID. Sponsor does not exist.');
         }
       } finally {
         setVerifyingSponsor(false);
@@ -200,7 +291,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
         setFieldErrors(data.errors);
       }
       let msg = data?.message || err.message || 'Failed to send verification OTP to email.';
-      if (err.response?.status === 503 || /SQLSTATE|Access denied|database|connection|PDOException/i.test(msg)) {
+      if (err.response?.status === 503 || /SQLSTATE|Access denied|PDOException/i.test(msg)) {
         msg = 'Service temporarily unavailable. Please try again shortly.';
       }
       setErrorMessage(msg);
@@ -236,7 +327,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
       console.error('Resend OTP error:', err);
       const data = err.response?.data;
       let msg = data?.message || err.message || 'Failed to resend verification OTP.';
-      if (err.response?.status === 503 || /SQLSTATE|Access denied|database|connection|PDOException/i.test(msg)) {
+      if (err.response?.status === 503 || /SQLSTATE|Access denied|PDOException/i.test(msg)) {
         msg = 'Service temporarily unavailable. Please try again shortly.';
       }
       setErrorMessage(msg);
@@ -284,7 +375,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
         setFieldErrors(data.errors);
       }
       let msg = data?.message || err.message || 'Registration failed. Please verify the OTP and try again.';
-      if (err.response?.status === 503 || /SQLSTATE|Access denied|database|connection|PDOException/i.test(msg)) {
+      if (err.response?.status === 503 || /SQLSTATE|Access denied|PDOException/i.test(msg)) {
         msg = 'Service temporarily unavailable. Please try again shortly.';
       }
       setErrorMessage(msg);
@@ -381,22 +472,22 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
       <main className="cb-auth-main">
         <div className="cb-auth-container">
           
-          {/* Left Column: AddNet Value Showcase (Desktop) */}
+          {/* Left Column: Vyapar AdNET Value Showcase (Desktop) */}
           <div className="cb-auth-showcase">
             <div>
               {/* Top Pill Badge */}
               <div className="cb-showcase-badge">
                 <Sparkles size={13} />
-                <span>Zero Upfront Fee • High-Intent Deals</span>
+                <span>Your Business, Our Marketing!</span>
               </div>
 
               {/* Title */}
               <h2 className="cb-showcase-title">
-                Grow Your Business with <span className="text-orange">Quality Customers</span>
+                Grow Your <span className="text-orange">Network &amp; Business</span>
               </h2>
 
               <p className="cb-showcase-desc">
-                Join India's premier nationwide business promoter network. Connect with software clients, agency contracts, and service buyers with zero marketing risk.
+                Join {appName || 'Vyapar AdNET'} — a Business Growth and Marketing Platform focused on network marketing, digital marketing, and creating business opportunities.
               </p>
 
               {/* 3 Key Value Points */}
@@ -406,8 +497,8 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <Briefcase size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Pay Only When You Close</h4>
-                    <p>Zero upfront fees. You only pay a minor success-based commission when clients pay you.</p>
+                    <h4>Digital &amp; Network Marketing</h4>
+                    <p>Promote your services, products, and packages to expand business reach and generate opportunities.</p>
                   </div>
                 </div>
 
@@ -416,8 +507,8 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <ShieldCheck size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>100% Direct Customer Settlements</h4>
-                    <p>Clients pay directly into your company bank account. Complete cash flow independence.</p>
+                    <h4>Entity Panel Coordination</h4>
+                    <p>Contact the Entity Panel for service, package, or project requests coordinated smoothly with providers and freelancers.</p>
                   </div>
                 </div>
 
@@ -426,8 +517,8 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <Users size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Verified Sponsor & Downline Credits</h4>
-                    <p>Build your promoter team and earn ongoing referral incentives across all verified sales.</p>
+                    <h4>Partner Program &amp; Profit Sharing</h4>
+                    <p>Connect businesses with the platform and earn applicable business profit processed by Admin per terms.</p>
                   </div>
                 </div>
               </div>
@@ -441,13 +532,13 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                 ))}
               </div>
               <p className="cb-testimonial-quote">
-                "Signing up as a verified partner opened up corporate client leads we couldn't reach on our own. Transparent, simple, and high return."
+                "Joining {appName || 'Vyapar AdNET'} helped us connect with business owners and promote our packages seamlessly through an organized network."
               </p>
               <div className="cb-testimonial-author">
                 <div className="cb-author-avatar">A</div>
                 <div className="cb-author-info">
                   <span className="cb-author-name">Anand Kulkarni</span>
-                  <span className="cb-author-role">Director, Cloud & App Services</span>
+                  <span className="cb-author-role">Verified Partner Program Member</span>
                 </div>
               </div>
             </div>
@@ -458,7 +549,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
             
             {/* Brand Logo Header (Logo-Only Presentation, Horizontally Centered) */}
             <div className="cb-auth-brand-header" style={{ marginBottom: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-              <BrandLogo size={96} mobileSize={80} onClick={onBackToHome} style={{ cursor: onBackToHome ? 'pointer' : 'default' }} />
+              <BrandLogo size={54} mobileSize={44} maxWidth={220} onClick={onBackToHome} style={{ cursor: onBackToHome ? 'pointer' : 'default' }} />
             </div>
 
             {/* Switch Tabs (Login vs Register) */}
@@ -543,7 +634,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                         setSponsorId(e.target.value);
                         clearFieldError('sponsor_id');
                       }}
-                      placeholder="e.g. CB100201 (Mandatory)"
+                      placeholder="e.g. VAN100201 (Mandatory)"
                       required
                     />
                   </div>
@@ -595,7 +686,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                         setName(e.target.value);
                         clearFieldError('name');
                       }}
-                      placeholder="e.g. Rajesh Sharma / WebTech Agency"
+                      placeholder="e.g. Rajesh Sharma / Apex Enterprises"
                       autoComplete="name"
                       required
                     />
@@ -627,7 +718,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                         clearFieldError('email');
                         setShowLoginPrompt(false);
                       }}
-                      placeholder="partner@yourcompany.com"
+                      placeholder="partner@vyaparadnet.com"
                       autoComplete="email"
                       required
                     />
@@ -773,7 +864,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     <input
                       type="text"
                       className={`cb-input-field ${fieldErrors.otp ? 'has-error' : ''}`}
-                      style={{ textAlign: 'center', letterSpacing: '0.4em', fontSize: '1.25rem', fontWeight: 800 }}
+                      style={{ textAlign: 'center', letterSpacing: '0.4em', fontSize: 'var(--van-fs-stat)', fontWeight: 800 }}
                       value={otpCode}
                       onChange={(e) => {
                         setOtpCode(e.target.value.trim());
@@ -907,7 +998,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
 
       {/* 3. Bottom Legal Footer */}
       <footer className="cb-auth-bottom-footer">
-        <span>© {new Date().getFullYear()} {appName} Pvt. Ltd. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {appName}. All rights reserved.</span>
         <div style={{ display: 'flex', gap: '1.25rem' }}>
           <a
             href="#terms"
@@ -990,11 +1081,11 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                   <FileText size={20} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, fontFamily: 'Poppins, sans-serif' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, fontFamily: 'Poppins, sans-serif' }}>
                     {legalModalTab === 'terms' ? 'Terms and Conditions' : 'Privacy Policy'}
                   </h3>
                   <p style={{ margin: 0, fontSize: '0.75rem', color: '#cbd5e1' }}>
-                    {appName} Legal & Affiliate Operating Standards
+                    {appName} Legal &amp; Partner Operating Standards
                   </p>
                 </div>
               </div>
@@ -1102,36 +1193,36 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                   >
                     <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
                     <span>
-                      <strong>Mandatory Acceptance:</strong> You must agree to these terms before registering as an active promoter partner.
+                      <strong>Mandatory Acceptance:</strong> You must agree to these terms before registering as a partner user.
                     </span>
                   </div>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    1. Acceptance & Member Eligibility
+                    1. Acceptance &amp; Member Eligibility
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
                     By creating an account, you represent that you are at least 18 years old and entering with a valid, database-verified Sponsor ID. Accounts found with fraudulent or duplicate identities will be immediately deactivated.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    2. Genealogy Tree & Commission Distribution
+                    2. Business Network &amp; Profit Allocation
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    Affiliate commissions and referral rewards are calculated transparently based on verified product sales and team sales volume. Cross-sponsoring, poaching, or fraudulent order placement is strictly prohibited.
+                    Business profit allocations and network rewards are calculated transparently only when coordinated business generates profit, in accordance with platform business terms. No profits are guaranteed.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    3. Payouts & Mandatory KYC Compliance
+                    3. Admin Payouts &amp; Mandatory KYC Compliance
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    All commission payouts are subject to statutory Tax Deducted at Source (TDS) regulations. Users must complete full KYC (PAN Card and verified Bank Account) to submit payout requests.
+                    When business generates profit, applicable profit is calculated and payment is processed by the Admin under statutory Tax Deducted at Source (TDS) regulations. Users must complete full KYC (PAN Card and verified Bank Account) to submit payout requests.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    4. Marketplace Purchases & Returns
+                    4. Entity Coordination &amp; Service Packages
                   </h4>
                   <p style={{ margin: '0' }}>
-                    Products purchased via the platform are fulfilled by verified business entities. Return and replacement requests are subject to the 7-day inspection policy.
+                    Service, business package, and project requests contacted via the Entity Panel are coordinated through relevant independent service providers and freelancers under applicable package terms.
                   </p>
                 </>
               ) : (
@@ -1160,14 +1251,14 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                     1. Information We Collect
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    We collect your name, verified email, phone number, PAN Card, and Bank details for required statutory TDS tax compliance and commission transfers.
+                    We collect your name, verified email, phone number, PAN Card, and Bank details for required statutory TDS tax compliance and Admin-processed business profit transfers.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
                     2. How We Use Data
                   </h4>
                   <p style={{ margin: '0 0 1.25rem 0' }}>
-                    Your data is used strictly for account management, genealogy reward calculation, order deliveries, and fraud prevention. We never sell your personal information.
+                    Your data is used strictly for account management, business network reward calculation, Entity Panel coordination, and fraud prevention. We never sell your personal information.
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
@@ -1178,10 +1269,10 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
                   </p>
 
                   <h4 style={{ color: '#0F172A', fontWeight: 800, margin: '0 0 0.4rem 0', fontFamily: 'Poppins, sans-serif' }}>
-                    4. User Rights & Data Protection
+                    4. User Rights &amp; Data Protection
                   </h4>
                   <p style={{ margin: '0' }}>
-                    You have the right to review, update, or request deletion of your account data. Inquiries can be directed to our compliance team at <strong>privacy@addnet.com</strong>.
+                    You have the right to review, update, or request deletion of your account data. Inquiries can be directed to our compliance team at <strong>support@vyaparadnet.com</strong>.
                   </p>
                 </>
               )}

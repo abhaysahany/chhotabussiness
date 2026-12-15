@@ -51,13 +51,13 @@ function LiveHelpdesk({ user }) {
       const lower = text.toLowerCase();
 
       if (lower.includes('payout') || lower.includes('withdrawal') || lower.includes('pending')) {
-        botReplyText = "Bank withdrawals are processed in automated NEFT batches every 2 hours. Your current account status is Active and verified for IMPS settlements.";
+        botReplyText = "Please check the Payouts » Current Payouts or Payout History page in your portal to view your live database withdrawal status.";
       } else if (lower.includes('kyc') || lower.includes('approval') || lower.includes('document')) {
-        botReplyText = "Your KYC documents (Aadhaar & PAN) are 100% Approved and Verified in our compliance ledger.";
+        botReplyText = `Your current KYC status in the database is: ${(user?.kyc_status || 'unverified').toUpperCase()}. Please visit Profile » KYC Verification for details or document uploads.`;
       } else if (lower.includes('human') || lower.includes('agent') || lower.includes('speak')) {
         botReplyText = "To speak with a support specialist or track an issue, please submit an official Support Ticket via the Support Tickets menu. Our team responds during active business hours.";
       } else if (lower.includes('binary') || lower.includes('matching') || lower.includes('commission')) {
-        botReplyText = "Binary level matching bonus is calculated at 10% on the balanced business volume (BV) between your left and right leg team structure.";
+        botReplyText = "Commission rates are configured by Admin in real time. Please check Direct Income and Level Income pages for your database-calculated commission statements.";
       }
 
       setMessages((prev) => [
@@ -97,13 +97,13 @@ function LiveHelpdesk({ user }) {
         <div className="pro-card-header flex-between" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', color: '#fff' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <div style={{ position: 'relative' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', fontWeight: 800 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--van-fs-h2)', fontWeight: 800 }}>
                 🤖
               </div>
               <span className="status-dot-active" style={{ position: 'absolute', bottom: '0', right: '0', border: '2px solid #0f172a' }}></span>
             </div>
             <div>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>Vyapar AdNET Help Assistant</h3>
+              <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#ffffff' }}>Vyapar AdNET Help Assistant</h3>
               <span style={{ fontSize: '0.75rem', color: '#34d399', fontWeight: 600 }}>● Automated Help Assistant Active</span>
             </div>
           </div>

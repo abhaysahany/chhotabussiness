@@ -30,7 +30,7 @@ class RegistrationValidationTest extends TestCase
             'name' => 'Valid Sponsor',
             'email' => 'sponsor@regtest.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB999901',
+            'user_code' => 'VAN999901',
             'email_verified_at' => now(),
         ]);
     }

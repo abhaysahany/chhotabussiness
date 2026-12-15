@@ -61,10 +61,10 @@ function DashboardOverview({ user, onNavigate }) {
   };
 
   const userCode = data?.user?.userCode || user?.user_code || user?.sponsor_id || '';
-  const userName = data?.user?.name || user?.name || 'Partner Account';
-  const userEmail = data?.user?.email || user?.email || `${userCode}@addnet.com`;
-  const userRank = data?.user?.rank || user?.rank || 'Partner Member';
-  const kycStatus = data?.user?.kycStatus || user?.kyc_status || 'verified';
+  const userName = data?.user?.name || user?.name || '';
+  const userEmail = data?.user?.email || user?.email || '';
+  const userRank = data?.user?.rank || user?.rank || 'Member';
+  const kycStatus = data?.user?.kycStatus || user?.kyc_status || 'unverified';
   const userInitial = userName.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase() || 'U';
   const userAvatarUrl = user?.avatar_url || user?.avatar || null;
 
@@ -101,13 +101,7 @@ function DashboardOverview({ user, onNavigate }) {
 
   // ApexCharts: Revenue Growth Options & Series
   const revenueChartOptions = useMemo(() => {
-    const categories = data?.charts?.revenue?.categories || (
-      chartPeriod === '6m'
-        ? ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6']
-        : chartPeriod === '30d'
-        ? ['Week 1', 'Week 2', 'Week 3', 'Week 4']
-        : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-    );
+    const categories = data?.charts?.revenue?.categories || [];
 
     return {
       chart: {
@@ -254,7 +248,7 @@ function DashboardOverview({ user, onNavigate }) {
             },
             value: {
               show: true,
-              fontSize: '18px',
+              fontSize: '16px',
               fontWeight: 800,
               color: '#0F172A',
               offsetY: 4,
@@ -306,19 +300,19 @@ function DashboardOverview({ user, onNavigate }) {
       if (Array.isArray(item)) {
         return {
           name: item[0] || 'Member',
-          code: item[1] || 'CB100000',
+          code: item[1] || 'VAN100000',
           rank: item[2] || 'Partner',
           volumeBv: Number(item[3]) || 0,
-          avatar: item[4] || 'CB',
+          avatar: item[4] || 'VAN',
           color: item[5] || '#1E40AF',
         };
       }
       return {
         name: item.name || 'Member',
-        code: item.code || 'CB100000',
+        code: item.code || 'VAN100000',
         rank: item.rank || 'Partner',
         volumeBv: Number(item.volumeBv ?? item.volume_bv) || 0,
-        avatar: item.avatar || (item.name ? item.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'CB'),
+        avatar: item.avatar || (item.name ? item.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'VAN'),
         color: item.color || '#1E40AF',
       };
     });
@@ -356,7 +350,7 @@ function DashboardOverview({ user, onNavigate }) {
               <span>Vyapar AdNET Portal</span>
             </span>
           </div>
-          <h1 className="van-h1" style={{ fontSize: '1.85rem', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
+          <h1 className="van-h1" style={{ fontSize: 'var(--van-fs-hero)', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
             Business Executive Dashboard
           </h1>
           <p className="van-body" style={{ marginTop: '0.35rem', color: '#64748B', fontSize: '0.88rem' }}>
@@ -400,7 +394,7 @@ function DashboardOverview({ user, onNavigate }) {
 
             <div style={{ minWidth: 0 }}>
               {/* Primary Greeting */}
-              <h2 style={{ fontSize: '1.65rem', fontWeight: 800, margin: '0 0 0.35rem 0', color: 'var(--van-brand-navy)', letterSpacing: '-0.025em' }}>
+              <h2 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: 800, margin: '0 0 0.35rem 0', color: 'var(--van-brand-navy)', letterSpacing: '-0.025em' }}>
                 Welcome back, {userName}
               </h2>
 
@@ -468,7 +462,7 @@ function DashboardOverview({ user, onNavigate }) {
 
         {/* Live Referral Link Copier Toolbar — Spacious Two-Column Layout */}
         <div className="van-sponsor-hub-3d">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem', minWidth: '260px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem', minWidth: 'min(100%, 240px)' }}>
             <div className="van-share-3d-badge" title="Official Referral Sponsor Link">
               <Share2 size={18} />
             </div>
@@ -482,7 +476,7 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end', minWidth: '300px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end', minWidth: 'min(100%, 260px)' }}>
             <div className="van-sponsor-url-container">
               <span className="van-sponsor-dot-live" title="Active Sponsor Link" />
               <span className="van-sponsor-url-text">
@@ -519,7 +513,7 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--van-brand-navy)', margin: 0, letterSpacing: '-0.02em' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: 'var(--van-brand-navy)', margin: 0, letterSpacing: '-0.02em' }}>
                   Member Income Summary
                 </h3>
                 <span className="van-badge-portal-3d" style={{ padding: '0.18rem 0.55rem', fontSize: '0.7rem' }}>
@@ -543,7 +537,7 @@ function DashboardOverview({ user, onNavigate }) {
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
           {/* Income Card 1: Today's Income */}
           <div className="van-stat-card-premium" style={{ borderTop: '3.5px solid #10b981' }}>
             <div className="van-stat-card-top">
@@ -635,7 +629,7 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
             <div className="van-stat-card-bottom">
               <span className="van-card-badge-pill purple">
-                Levels 2–5 Team
+                Level 2 Team
               </span>
               <button
                 type="button"
@@ -651,7 +645,7 @@ function DashboardOverview({ user, onNavigate }) {
       </div>
 
       {/* 4 Core KPI Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.25rem' }}>
         {/* Core KPI 1: Available Wallet Balance */}
         <div className="van-stat-card-premium" style={{ borderTop: '3.5px solid #0284c7' }}>
           <div className="van-stat-card-top">
@@ -883,7 +877,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <Wallet size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     Withdraw
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -910,7 +904,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <UserCheck size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     Direct Team
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -937,7 +931,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <FileText size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     Sales Reports
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -964,7 +958,7 @@ function DashboardOverview({ user, onNavigate }) {
                   <ShieldCheck size={20} strokeWidth={2.4} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.15rem' }}>
                     KYC Security
                   </div>
                   <div className="van-text-xs van-text-muted" style={{ marginBottom: '0.35rem' }}>
@@ -1090,7 +1084,7 @@ function DashboardOverview({ user, onNavigate }) {
                 <div className="van-3d-empty-icon-badge van-3d-icon-blue" style={{ width: '56px', height: '56px', borderRadius: '16px', marginBottom: '1rem' }}>
                   <Wallet size={26} strokeWidth={2.2} />
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
                   No Recent Transactions
                 </div>
                 <p style={{ fontSize: '0.8rem', color: '#64748B', maxWidth: '340px', margin: '0 0 1.25rem 0', lineHeight: 1.5 }}>
@@ -1186,7 +1180,7 @@ function DashboardOverview({ user, onNavigate }) {
                 <div className="van-3d-empty-icon-badge van-3d-icon-amber" style={{ width: '56px', height: '56px', borderRadius: '16px', marginBottom: '1rem' }}>
                   <Bell size={26} strokeWidth={2.2} />
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
                   All Caught Up!
                 </div>
                 <p style={{ fontSize: '0.8rem', color: '#64748B', maxWidth: '280px', margin: '0 0 1.25rem 0', lineHeight: 1.5 }}>
@@ -1237,7 +1231,7 @@ function DashboardOverview({ user, onNavigate }) {
               <button
                 type="button"
                 onClick={() => setSelectedTxn(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: 'var(--van-text-muted)', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', fontSize: 'var(--van-fs-h2)', color: 'var(--van-text-muted)', cursor: 'pointer' }}
               >
                 ×
               </button>

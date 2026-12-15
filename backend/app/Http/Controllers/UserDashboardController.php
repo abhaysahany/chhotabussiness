@@ -74,8 +74,9 @@ class UserDashboardController extends Controller
                 ->whereDate('created_at', Carbon::today('Asia/Kolkata'))
                 ->sum('total_amount');
 
-            $levelIncomeTotal = (float) LevelIncome::where('user_code', $userCode)->sum('amount');
+            $levelIncomeTotal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->sum('amount');
             $todayLevelIncome = (float) LevelIncome::where('user_code', $userCode)
+                ->where('level', 2)
                 ->whereDate('created_at', Carbon::today('Asia/Kolkata'))
                 ->sum('amount');
         }
@@ -124,7 +125,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$mStart, $mEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereBetween('created_at', [$mStart, $mEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$mStart, $mEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -138,7 +139,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$wStart, $wEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereBetween('created_at', [$wStart, $wEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$wStart, $wEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -153,7 +154,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$dStart, $dEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereBetween('created_at', [$dStart, $dEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$dStart, $dEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -251,7 +252,7 @@ class UserDashboardController extends Controller
                     'type' => 'income',
                 ];
             }
-            $recentLevels = LevelIncome::where('user_code', $userCode)->latest()->take(3)->get();
+            $recentLevels = LevelIncome::where('user_code', $userCode)->where('level', 2)->latest()->take(3)->get();
             foreach ($recentLevels as $rl) {
                 $activityFeed[] = [
                     'id' => 'li_' . $rl->id,
@@ -270,10 +271,10 @@ class UserDashboardController extends Controller
             $leaderboard = $dbUsers->map(function ($u, $idx) use ($colors) {
                 return [
                     'name' => $u->name ?: 'Leader ' . ($idx + 1),
-                    'code' => $u->user_code ?: ('CB' . (100010 + $idx)),
+                    'code' => $u->user_code ?: ('VAN' . (100010 + $idx)),
                     'rank' => $u->rank ?: 'Member',
                     'volumeBv' => (int) ($u->group_pv ?: ($u->personal_pv ?: 0)),
-                    'avatar' => $u->name ? collect(explode(' ', $u->name))->map(fn($n) => $n[0] ?? '')->take(2)->join('') : 'CB',
+                    'avatar' => $u->name ? collect(explode(' ', $u->name))->map(fn($n) => $n[0] ?? '')->take(2)->join('') : 'VAN',
                     'color' => $colors[$idx % count($colors)],
                 ];
             })->values()->all();

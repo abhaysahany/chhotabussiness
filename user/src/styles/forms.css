@@ -10,7 +10,7 @@
 }
 
 .van-label {
-  font-size: 0.8rem;
+  font-size: var(--van-fs-label);
   font-weight: 600;
   color: var(--van-text-secondary);
   display: flex;
@@ -23,7 +23,7 @@
 .van-textarea {
   width: 100%;
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: var(--van-fs-input);
   color: var(--van-text-primary);
   background-color: var(--van-bg-card);
   border: 1px solid var(--van-border-default);

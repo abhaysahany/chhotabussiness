@@ -41,6 +41,8 @@ import AdminPaymentHistoryPage from './components/sales/AdminPaymentHistoryPage'
 // Import Income & Commissions Reporting Suite Pages
 import AdminDirectIncomePage from './components/sales/AdminDirectIncomePage';
 import AdminDirectIncomeDetailsPage from './components/sales/AdminDirectIncomeDetailsPage';
+import AdminLevelIncomePage from './components/sales/AdminLevelIncomePage';
+import AdminLevelIncomeDetailsPage from './components/sales/AdminLevelIncomeDetailsPage';
 
 // Import User Management Suite Pages
 import AdminUserDetailsPage from './components/users/AdminUserDetailsPage';
@@ -54,10 +56,14 @@ import AdminRewardsClaimPage from './components/users/AdminRewardsClaimPage';
 // Import Content Management Pages
 import AdminContentLibraryPage from './components/content/AdminContentLibraryPage';
 import AdminContentSupportUploadsPage from './components/content/AdminContentSupportUploadsPage';
+import AdminWhatsAppGroupsPage from './components/content/AdminWhatsAppGroupsPage';
 import AdminSettingsPage from './components/settings/AdminSettingsPage';
+import AdminProfilePage from './components/profile/AdminProfilePage';
 import AdminDashboardOverview from './components/dashboard/AdminDashboardOverview';
+import { useBranding } from './utils/branding';
 
 function App() {
+  useBranding();
   const navigate = useNavigate();
   const [currentAdmin, setCurrentAdmin] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -149,6 +155,9 @@ function App() {
       'income-direct': '/income/direct-orders',
       'income-direct-orders': '/income/direct-orders',
       'direct-income': '/income/direct-orders',
+      'income-level': '/income/level-orders',
+      'income-level-orders': '/income/level-orders',
+      'level-income': '/income/level-orders',
       'users-details': '/users',
       'users-kyc': '/users/kyc',
       'users-payout-requests': '/payouts/requests',
@@ -159,12 +168,14 @@ function App() {
       'content-library': '/content/library',
       'content-upload': '/content/library',
       'content-support-uploads': '/content/support',
+      'content-whatsapp-group': '/content/whatsapp-group',
       'support-notifications': '/notifications',
       notifications: '/notifications',
       'support-tickets': '/support/tickets',
       'support-live': '/support/live',
       'support-contact': '/support/contact',
       'support-kb': '/support/kb',
+      profile: '/profile',
       settings: '/settings',
       starter: '/starter',
     };
@@ -202,7 +213,7 @@ function App() {
         }
       />
 
-      {/* Public Auth Route */}
+      {/* Public Auth Routes */}
       <Route
         path="/login"
         element={
@@ -215,6 +226,36 @@ function App() {
             <Navigate to="/dashboard" replace />
           ) : (
             <AdminLoginForm onLoginSuccess={(admin) => setCurrentAdmin(admin)} />
+          )
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          checkingAuth ? (
+            <div className="auth-page-container">
+              <div className="spinner" style={{ width: '32px', height: '32px', borderColor: '#3b82f6 transparent transparent transparent' }}></div>
+              <p style={{ marginTop: '1rem', color: '#64748b', fontSize: '0.875rem' }}>Loading Admin Session...</p>
+            </div>
+          ) : currentAdmin ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <AdminLoginForm initialShowForgot={true} onLoginSuccess={(admin) => setCurrentAdmin(admin)} />
+          )
+        }
+      />
+      <Route
+        path="/reset-password"
+        element={
+          checkingAuth ? (
+            <div className="auth-page-container">
+              <div className="spinner" style={{ width: '32px', height: '32px', borderColor: '#3b82f6 transparent transparent transparent' }}></div>
+              <p style={{ marginTop: '1rem', color: '#64748b', fontSize: '0.875rem' }}>Loading Admin Session...</p>
+            </div>
+          ) : currentAdmin ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <AdminLoginForm initialShowForgot={true} onLoginSuccess={(admin) => setCurrentAdmin(admin)} />
           )
         }
       />
@@ -284,6 +325,14 @@ function App() {
         path="/income/direct-orders/:orderId"
         element={wrapProtected(<AdminDirectIncomeDetailsPage />)}
       />
+      <Route
+        path="/income/level-orders"
+        element={wrapProtected(<AdminLevelIncomePage />)}
+      />
+      <Route
+        path="/income/level-orders/:orderId"
+        element={wrapProtected(<AdminLevelIncomeDetailsPage />)}
+      />
 
       {/* User Management Suite */}
       <Route
@@ -324,6 +373,10 @@ function App() {
         path="/content/support"
         element={wrapProtected(<AdminContentSupportUploadsPage />)}
       />
+      <Route
+        path="/content/whatsapp-group"
+        element={wrapProtected(<AdminWhatsAppGroupsPage />)}
+      />
 
       {/* Support System Suite */}
       <Route
@@ -349,6 +402,10 @@ function App() {
 
       {/* System Settings & Starter Guide */}
       <Route
+        path="/profile"
+        element={wrapProtected(<AdminProfilePage currentAdmin={currentAdmin} />)}
+      />
+      <Route
         path="/settings"
         element={wrapProtected(<AdminSettingsPage />)}
       />
@@ -363,6 +420,9 @@ function App() {
       <Route path="/admin/income/direct-orders/:orderId" element={wrapProtected(<AdminDirectIncomeDetailsPage />)} />
       <Route path="/admin/direct-income/:orderId" element={wrapProtected(<AdminDirectIncomeDetailsPage />)} />
       <Route path="/orders/direct-income" element={<Navigate to="/income/direct-orders" replace />} />
+      <Route path="/admin/income/level-orders" element={<Navigate to="/income/level-orders" replace />} />
+      <Route path="/admin/income/level-orders/:orderId" element={wrapProtected(<AdminLevelIncomeDetailsPage />)} />
+      <Route path="/orders/level-income" element={<Navigate to="/income/level-orders" replace />} />
       <Route path="/orders/management" element={<Navigate to="/orders" replace />} />
       <Route path="/orders/dump-requests" element={<Navigate to="/orders/dumps" replace />} />
       <Route path="/sales" element={<Navigate to="/orders" replace />} />

@@ -14,28 +14,27 @@ function FaqSection() {
   const faqs = [
     {
       q: `How does ${appName || 'Vyapar AdNET'} work?`,
-      a: `${appName || 'Vyapar AdNET'} is a dedicated advertising network and B2B marketplace. Service providers (developers, IT agencies, tour operators, consultants) list their services with us. We run digital marketing and promotional campaigns to drive genuine customers to your listings. When customers contact you, you close the deal and receive direct payment.`,
+      a: `${appName || 'Vyapar AdNET'} is a Business Growth and Marketing Platform focused on network marketing, digital marketing, and business promotion. A person registers as a User, contacts the Entity Panel to request a service, business package, or project, and the Entity coordinates execution through relevant service providers and freelancers.`,
     },
     {
-      q: 'Who receives the customer payment?',
-      a: `The customer pays 100% directly to YOU (the Service Provider) via your bank account, official tax invoice, or UPI gateway. ${appName || 'Vyapar AdNET'} never holds your client funds in escrow.`,
+      q: `Does ${appName || 'Vyapar AdNET'} directly develop websites, apps, or IT services?`,
+      a: `No. ${appName || 'Vyapar AdNET'} is not an IT service development company and does not directly build websites, apps, CRM software, or IT products. Our core focus is promoting services, products, packages, and businesses offered by independent business owners and service providers.`,
     },
     {
-      q: `When do Service Providers pay ${appName || 'Vyapar AdNET'}?`,
-      a: `Service providers ONLY pay when they receive actual business and direct customer payment through ${appName || 'Vyapar AdNET'}. Registration is 100% free, catalog listing is free, and verified leads are delivered with zero upfront charges. If no business is generated, you pay ₹0.`,
-    },
-
-    {
-      q: 'Can I list multiple service categories and packages?',
-      a: 'Yes! Once registered, you can publish multiple products, services, pricing packages, and portfolio deliverables in our catalog across categories like Web Dev, Cloud Solutions, Digital Marketing, Travel, and Consulting.',
+      q: 'What is the role of the Entity Panel?',
+      a: 'Registered users contact the Entity Panel whenever they wish to request a business service, package, or project. The Entity manages coordination between the requester and the appropriate verified service providers or freelancers.',
     },
     {
-      q: 'Is registration free?',
-      a: 'Yes, basic partner registration and marketplace listing are 100% free. You can register your business profile, complete your PAN/Aadhaar KYC verification, and start receiving inquiries immediately.',
+      q: 'How is business profit calculated and paid?',
+      a: `When coordinated business activity generates profit, the applicable profit is calculated and payment is processed by the Admin according to ${appName || 'Vyapar AdNET'} business terms. Profits depend solely on actual business generation and are never promised upfront.`,
     },
     {
-      q: 'Why is PAN & Aadhaar KYC required for partners?',
-      a: 'Under Indian taxation regulations (Section 194H TDS compliance) and B2B marketplace integrity rules, all verified partner providers undergo identity and PAN validation to ensure buyers receive genuine, high-credibility services.',
+      q: 'How does the Partner Program work?',
+      a: `You can join ${appName || 'Vyapar AdNET'} as a business partner to connect business owners with our platform, introduce business projects, services, and packages, expand your business network, and participate in profit generation per applicable business terms.`,
+    },
+    {
+      q: 'Why is KYC verification required on the platform?',
+      a: 'Standard PAN, Aadhaar, and bank KYC verification protects business network integrity and ensures statutory tax compliance before the Admin processes applicable business profit payouts.',
     },
   ];
 
@@ -56,7 +55,7 @@ function FaqSection() {
             Frequently Asked Questions
           </h2>
           <p className="cb-section-subtitle">
-            Everything you need to know about our business promoter network, client flow, and payout model.
+            Clear answers about our Business Network, Business Growth marketing, Partner Program, Entity Panel coordination, and Admin profit processing.
           </p>
         </div>
 

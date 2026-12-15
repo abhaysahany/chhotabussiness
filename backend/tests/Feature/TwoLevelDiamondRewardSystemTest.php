@@ -47,7 +47,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
             'name' => 'Member A (Level 2 Sponsor)',
             'email' => 'member_a_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 0.00,
             'bp_balance' => 0.00,
@@ -59,7 +59,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
             'name' => 'Member B (Direct Sponsor)',
             'email' => 'member_b_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->memberA->user_code,
             'commission_balance' => 0.00,
             'bp_balance' => 0.00,
@@ -71,7 +71,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
             'name' => 'Member C (Buyer)',
             'email' => 'member_c_' . uniqid() . '@example.com',
             'password' => bcrypt('password123'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => $this->memberB->user_code,
             'commission_balance' => 0.00,
             'bp_balance' => 0.00,
@@ -138,15 +138,11 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
 
     public function test_percentage_split_and_two_level_diamond_distribution_spec_scenario(): void
     {
-        // Configure: Direct 40%, MLM Levels total 30% (L2=12, L3=8, L4=6, L5=4), Reward L1=20%, Reward L2=10%
+        // Configure: Direct 40%, Level 2 MLM 30% (Levels 3..5 removed), Reward L1=20%, Reward L2=10%
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 40,
-                'level_1_percent' => 0,
-                'level_2_percent' => 12,
-                'level_3_percent' => 8,
-                'level_4_percent' => 6,
-                'level_5_percent' => 4,
+                'level_2_percent' => 30,
                 'reward_level_1_percent' => 20,
                 'reward_level_2_percent' => 10,
             ])->assertStatus(200);
@@ -178,14 +174,14 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
         $this->assertEquals(4000.00, (float) $this->memberB->commission_balance); // Only Direct Income cash
 
         // Verify Member A (Sponsor's Sponsor) received 10 Diamonds in separate Diamond wallet
-        // AND ONLY Level 2 MLM Income cash (₹1,200 = 12% of ₹10,000), NOT Reward INR cash
+        // AND Level 2 MLM Income cash (₹3,000 = 30% of ₹10,000), NOT Reward INR cash
         $this->memberA->refresh();
         $walletA = DiamondWallet::where('user_id', $this->memberA->id)->first();
         $this->assertNotNull($walletA);
         $this->assertEquals(10.0, (float) $walletA->diamond_balance);
         $this->assertEquals(0.0, (float) $walletA->level_1_diamonds);
         $this->assertEquals(10.0, (float) $walletA->level_2_diamonds);
-        $this->assertEquals(1200.00, (float) $this->memberA->commission_balance); // Only Level 2 MLM cash
+        $this->assertEquals(3000.00, (float) $this->memberA->commission_balance); // Level 2 MLM cash only
 
         // Verify Member C (Buyer) received ZERO Sponsor Diamonds and ZERO cash
         $this->memberC->refresh();
@@ -212,11 +208,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 40,
-                'level_1_percent' => 0,
-                'level_2_percent' => 16,
-                'level_3_percent' => 12,
-                'level_4_percent' => 8,
-                'level_5_percent' => 4,
+                'level_2_percent' => 40,
                 'reward_level_1_percent' => 10,
                 'reward_level_2_percent' => 10,
             ])->assertStatus(200);
@@ -241,7 +233,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
             'name' => 'Diamonds Only User',
             'email' => 'd_only_' . uniqid() . '@example.com',
             'password' => bcrypt('password'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 0.00,
             'kyc_status' => 'verified',
@@ -272,11 +264,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 40,
-                'level_1_percent' => 0,
-                'level_2_percent' => 16,
-                'level_3_percent' => 12,
-                'level_4_percent' => 8,
-                'level_5_percent' => 4,
+                'level_2_percent' => 40,
                 'reward_level_1_percent' => 15,
                 'reward_level_2_percent' => 5,
             ])->assertStatus(200);
@@ -286,7 +274,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
             'name' => 'Root Buyer',
             'email' => 'rootb_' . uniqid() . '@example.com',
             'password' => bcrypt('password'),
-            'user_code' => 'CB' . random_int(1000000, 9999999),
+            'user_code' => 'VAN' . random_int(100000, 999999),
             'sponsor_id' => 'Root',
             'commission_balance' => 0.00,
         ]);
@@ -348,11 +336,7 @@ class TwoLevelDiamondRewardSystemTest extends TestCase
         $this->withHeader('Authorization', 'Bearer ' . $this->adminToken)
             ->postJson('/api/admin/commission-settings', [
                 'direct_percent' => 40,
-                'level_1_percent' => 0,
-                'level_2_percent' => 16,
-                'level_3_percent' => 12,
-                'level_4_percent' => 8,
-                'level_5_percent' => 4,
+                'level_2_percent' => 40,
                 'reward_level_1_percent' => 15,
                 'reward_level_2_percent' => 5,
             ])->assertStatus(200);

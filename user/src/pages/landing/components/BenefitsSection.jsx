@@ -18,19 +18,19 @@ import {
 function BenefitsSection() {
   const { appName } = useBranding();
   const providerBenefits = [
-    { title: 'Continuous Stream of Leads', desc: 'Get matched with high-intent corporate and retail clients without spending fortunes on ad agencies.', icon: <TrendingUp size={20} /> },
-    { title: '100% Direct Customer Relationships', desc: 'Own your customer relationships completely. No intermediary locks you out of future repeats.', icon: <Users size={20} /> },
-    { title: 'Pan-India Brand Visibility', desc: 'Expand your market reach across 100+ cities with our targeted promotion networks.', icon: <Eye size={20} /> },
-    { title: 'Enhanced Market Credibility', desc: 'Verified Partner badge elevates your conversion rate by over 45% with corporate buyers.', icon: <Award size={20} /> },
-    { title: 'Higher Turnovers & Profitability', desc: 'Pay commissions only when you close actual paying deals. Zero risk, pure ROI.', icon: <DollarSign size={20} /> },
+    { title: 'Expand Your Business Reach', desc: 'Promote your services, products, and business packages through digital marketing and network promotion.', icon: <TrendingUp size={20} /> },
+    { title: 'Strong Business Connections', desc: 'Connect with verified business owners, package providers, and partners across diverse cities.', icon: <Users size={20} /> },
+    { title: 'Focused Business Promotion', desc: 'Gain visibility across targeted marketing channels to attract new business opportunities and inquiries.', icon: <Eye size={20} /> },
+    { title: 'Organized Entity Coordination', desc: 'Receive well-structured project and service package requests coordinated smoothly through the Entity Panel.', icon: <Award size={20} /> },
+    { title: 'Business Profit Opportunities', desc: 'Participate in transparent business profit generation when coordinated activity generates profit per terms.', icon: <DollarSign size={20} /> },
   ];
 
   const customerBenefits = [
-    { title: '100% Verified Service Providers', desc: 'Every listed provider undergoes GST/PAN and identity document verification.', icon: <ShieldCheck size={20} /> },
-    { title: 'Transparent Rate Comparison', desc: 'Compare portfolios, case studies, and transparent pricing packages easily.', icon: <Scale size={20} /> },
-    { title: 'Direct Negotiation & Billing', desc: 'Communicate directly with founders and delivery heads without annoying middleman markups.', icon: <CheckCircle2 size={20} /> },
-    { title: 'Safe & Direct Payments', desc: 'Pay directly via official invoice, NEFT, RTGS, or UPI with full GST tax input credit.', icon: <DollarSign size={20} /> },
-    { title: 'Dedicated Priority Support', desc: `${appName || 'Vyapar AdNET'} client relationship desk helps you quickly resolve any queries.`, icon: <Clock size={20} /> },
+    { title: 'Verified Providers & Freelancers', desc: 'Access relevant service providers and freelancers coordinated through our structured platform network.', icon: <ShieldCheck size={20} /> },
+    { title: 'Seamless Entity Panel Support', desc: 'Contact the Entity Panel directly to request any service, business package, or custom project requirement.', icon: <Scale size={20} /> },
+    { title: 'Partner Program Participation', desc: 'Join as a business partner, connect businesses to the platform, and participate in growth opportunities.', icon: <CheckCircle2 size={20} /> },
+    { title: 'Admin-Processed Profit Payouts', desc: 'When business generates profit, applicable profit is calculated and processed by the Admin per business terms.', icon: <DollarSign size={20} /> },
+    { title: 'Dedicated Network Guidance', desc: `${appName || 'Vyapar AdNET'} support desk assists registered users and partners with platform coordination.`, icon: <Clock size={20} /> },
   ];
 
   return (
@@ -40,19 +40,19 @@ function BenefitsSection() {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-primary">
             <Sparkles size={13} />
-            <span>Dual Advantage</span>
+            <span>Platform Value</span>
           </div>
           <h2 className="cb-section-title">
-            Built to Benefit Both Providers & Clients
+            Built for Business Owners, Providers &amp; Partners
           </h2>
           <p className="cb-section-subtitle">
-            A win-win business ecosystem connecting skilled service enterprises with customers seeking high-quality execution.
+            An integrated Business Growth and Marketing ecosystem creating opportunities for providers, users, and partners alike.
           </p>
         </div>
 
         {/* Two Column Layout */}
         <div className="cb-benefits-grid">
-          {/* Left Column: For Service Providers */}
+          {/* Left Column: For Business & Service Providers */}
           <div className="cb-benefit-column" style={{ borderTop: '4px solid #0F4C81' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.75rem' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#e8f1f8', color: '#0F4C81', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -60,9 +60,9 @@ function BenefitsSection() {
               </div>
               <div>
                 <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--cb-text-dark)', margin: 0 }}>
-                  For Service Providers
+                  For Business &amp; Package Providers
                 </h3>
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>IT Firms, Agencies, Developers & Freelancers</span>
+                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Business Owners, Service Providers &amp; Freelancers</span>
               </div>
             </div>
 
@@ -85,7 +85,7 @@ function BenefitsSection() {
             </div>
           </div>
 
-          {/* Right Column: For End Customers */}
+          {/* Right Column: For Registered Users & Partners */}
           <div className="cb-benefit-column" style={{ borderTop: '4px solid #FF7A00' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.75rem' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fff3e6', color: '#FF7A00', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -93,9 +93,9 @@ function BenefitsSection() {
               </div>
               <div>
                 <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--cb-text-dark)', margin: 0 }}>
-                  For End Customers
+                  For Users &amp; Business Partners
                 </h3>
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Startups, Corporations & Individuals</span>
+                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Registered Users, Networkers &amp; Growth Partners</span>
               </div>
             </div>
 

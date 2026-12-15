@@ -171,11 +171,11 @@ class AdminDashboardController extends Controller
             $topAffiliates = $dbTopUsers->map(function ($u, $idx) use ($colors) {
                 return [
                     'name' => $u->name ?: 'Affiliate ' . ($idx + 1),
-                    'code' => $u->user_code ?: ('CB' . (100010 + $idx)),
+                    'code' => $u->user_code ?: ('VAN' . (100010 + $idx)),
                     'rank' => $u->rank ?: 'Member',
                     'earnings' => (float) ($u->commission_balance ?: 0),
                     'volumeBv' => (int) ($u->group_pv ?: ($u->personal_pv ?: 0)),
-                    'avatar' => $u->name ? collect(explode(' ', $u->name))->map(fn($n) => $n[0] ?? '')->take(2)->join('') : 'CB',
+                    'avatar' => $u->name ? collect(explode(' ', $u->name))->map(fn($n) => $n[0] ?? '')->take(2)->join('') : 'VAN',
                     'color' => $colors[$idx % count($colors)],
                 ];
             })->values()->all();

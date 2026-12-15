@@ -19,7 +19,7 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  final _sponsorController = TextEditingController(text: 'CB100201');
+  final _sponsorController = TextEditingController();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -405,7 +405,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         // SPONSOR ID WITH REAL-TIME VERIFICATION
                         CustomTextField(
                           label: 'Sponsor ID',
-                          hintText: 'e.g. CB100201 (Mandatory)',
+                          hintText: 'e.g. VAN100201 (Mandatory)',
                           controller: _sponsorController,
                           prefixIcon: Icons.group_outlined,
                           isRequired: true,

@@ -10,6 +10,8 @@ import DirectConnectionsPage from './pages/network/DirectConnectionsPage';
 import TeamConnectionsPage from './pages/network/TeamConnectionsPage';
 import GenealogyTreePage from './pages/network/GenealogyTreePage';
 import ReferralLinkPage from './pages/network/ReferralLinkPage';
+import WhatsAppGroupPage from './pages/social/WhatsAppGroupPage';
+import BusinessLinksPage from './pages/social/BusinessLinksPage';
 import PersonalProfile from './components/settings/PersonalProfile';
 import SecurityPassword from './components/settings/SecurityPassword';
 import KycVerification from './components/settings/KycVerification';
@@ -42,6 +44,7 @@ import UserContentSupportPage from './pages/UserContentSupportPage';
 import UserNotificationsPage from './pages/UserNotificationsPage';
 import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import DisclaimerPage from './pages/DisclaimerPage';
 import LandingPage from './pages/landing/LandingPage';
 import DirectIncomePage from './pages/income/DirectIncomePage';
 import MemberDirectIncomeDetailsPage from './pages/income/MemberDirectIncomeDetailsPage';
@@ -49,6 +52,7 @@ import LevelIncomePage from './pages/income/LevelIncomePage';
 import LevelIncomeDetailsPage from './pages/income/LevelIncomeDetailsPage';
 import MyIncomePage from './pages/income/MyIncomePage';
 import SponsorOnboardingPage from './pages/SponsorOnboardingPage';
+import publicWatermarkLogo from './assets/vyapar-adnet.png';
 import {
   getSystemStatus,
   getUserInfo,
@@ -105,6 +109,21 @@ export const pageToRouteMap = {
   'network/referral': '/network/referral',
   'network-referral': '/network/referral',
   'connections-referral': '/network/referral',
+
+  // Social Networks
+  'social-networks': '/social-networks/whatsapp-group',
+  'social-networks/whatsapp-group': '/social-networks/whatsapp-group',
+  'social-networks-whatsapp-group': '/social-networks/whatsapp-group',
+  'whatsapp-group': '/social-networks/whatsapp-group',
+  'social-networks/business-group': '/social-networks/whatsapp-group',
+  'social-networks-business-group': '/social-networks/whatsapp-group',
+  'business-group': '/social-networks/whatsapp-group',
+  'social-networks/social-platform': '/social-networks/social-platform',
+  'social-networks-social-platform': '/social-networks/social-platform',
+  'social-platform': '/social-networks/social-platform',
+  'social-networks/business-links': '/social-networks/business-links',
+  'social-networks-business-links': '/social-networks/business-links',
+  'business-links': '/social-networks/business-links',
 
   // Settings & Profile
   profile: '/profile',
@@ -182,9 +201,9 @@ export const pageToRouteMap = {
   'content-media': '/content/library',
   'content-banners': '/content/library',
   'content-posts': '/content/library',
-  'content/social-platforms': '/content/social-platforms',
-  'content-social-platforms': '/content/social-platforms',
-  'social-platforms': '/content/social-platforms',
+  'content/social-platforms': '/social-networks/social-platform',
+  'content-social-platforms': '/social-networks/social-platform',
+  'social-platforms': '/social-networks/social-platform',
   'content/support': '/content/support',
   'content-support': '/content/support',
   'content-faq': '/content/support',
@@ -210,6 +229,7 @@ export const pageToRouteMap = {
   'terms-conditions': '/terms',
   privacy: '/privacy',
   'privacy-policy': '/privacy',
+  disclaimer: '/disclaimer',
   empty: '/empty',
 };
 
@@ -222,7 +242,7 @@ function LoadingScreen({ appName }) {
           <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'linear-gradient(135deg, #0F4C81 0%, #1e3a5f 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(15, 76, 129, 0.2)' }}>
             <Building2 size={24} />
           </div>
-          <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '1.25rem', fontWeight: 900, color: '#0F4C81', letterSpacing: '-0.03em' }}>
+          <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0F4C81', letterSpacing: '-0.03em' }}>
             {appName}
           </div>
         </div>
@@ -251,8 +271,8 @@ function ProtectedRoute({ user, loading, appName }) {
   return <Outlet />;
 }
 
-// Public Route Guard (redirects already authenticated users)
-function PublicRoute({ user, loading, appName, redirectIfAuthenticated = true }) {
+// Public Route Guard with Global Floating Background Watermark for All Public Pages
+function PublicRoute({ user, loading, appName, logoUrl, redirectIfAuthenticated = true }) {
   if (loading) {
     return <LoadingScreen appName={appName} />;
   }
@@ -264,7 +284,26 @@ function PublicRoute({ user, loading, appName, redirectIfAuthenticated = true })
     return <Navigate to="/dashboard" replace />;
   }
 
-  return <Outlet />;
+  return (
+    <div className="van-public-shell">
+      {/* Global Floating Centered Background Watermark for All Public Pages */}
+      <div className="van-public-watermark-wrap" aria-hidden="true">
+        <img
+          src={logoUrl || publicWatermarkLogo}
+          alt=""
+          className="van-public-watermark-logo"
+          onError={(e) => {
+            if (e.currentTarget.src !== publicWatermarkLogo) {
+              e.currentTarget.src = publicWatermarkLogo;
+            }
+          }}
+        />
+      </div>
+      <div className="van-public-content">
+        <Outlet />
+      </div>
+    </div>
+  );
 }
 
 // Master Layout Wrapper for User Panel
@@ -285,7 +324,7 @@ function UserPanelLayout({ user, onLogout, onNavigate }) {
 
 // Main App Inner Router Component
 function AppContent() {
-  const { appName } = useBranding();
+  const { appName, logoUrl } = useBranding();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -349,6 +388,27 @@ function AppContent() {
     };
     initAuth();
   }, []);
+
+  // Capture and persist referral code across navigation (?ref=, ?sponsor=, ?code=)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(location.search || window.location.search);
+      const ref =
+        params.get('ref') ||
+        params.get('sponsor') ||
+        params.get('sponsor_id') ||
+        params.get('code') ||
+        params.get('r');
+
+      if (ref && ref.trim()) {
+        const clean = ref.trim();
+        sessionStorage.setItem('vyapar_referral_code', clean);
+        localStorage.setItem('vyapar_referral_code', clean);
+      }
+    } catch {
+      // ignore
+    }
+  }, [location.search]);
 
   // Fetch dashboard info when authenticated
   useEffect(() => {
@@ -444,7 +504,7 @@ function AppContent() {
       {/* ============================================================== */}
       {/* PUBLIC ROUTES (Landing, Login, Register)                      */}
       {/* ============================================================== */}
-      <Route element={<PublicRoute user={user} loading={loading} appName={appName} redirectIfAuthenticated={false} />}>
+      <Route element={<PublicRoute user={user} loading={loading} appName={appName} logoUrl={logoUrl} redirectIfAuthenticated={false} />}>
         {/* Root Route: Shows Landing Page if guest, redirects to /dashboard if logged in */}
         <Route
           path="/"
@@ -459,7 +519,15 @@ function AppContent() {
               <LandingPage
                 onLoginClick={() => handleNavigate('/login')}
                 onRegisterClick={() => handleNavigate('/register')}
-                onNavigateLegal={(page) => handleNavigate(page === 'terms' || page === 'terms-conditions' ? '/terms' : '/privacy')}
+                onNavigateLegal={(page) =>
+                  handleNavigate(
+                    page === 'terms' || page === 'terms-conditions'
+                      ? '/terms'
+                      : page === 'disclaimer'
+                        ? '/disclaimer'
+                        : '/privacy'
+                  )
+                }
               />
             )
           }
@@ -471,9 +539,9 @@ function AppContent() {
         <Route
           path="/privacy"
           element={
-            <div style={{ minHeight: '100vh', background: '#f8fafc', padding: '2rem 1rem' }}>
-              <div style={{ maxWidth: '1000px', margin: '0 auto 1.5rem auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div className="van-legal-shell">
+              <div className="van-legal-topbar">
+                <div className="van-legal-topbar-actions">
                   <button
                     type="button"
                     onClick={() => handleNavigate(user ? '/dashboard' : '/')}
@@ -508,9 +576,9 @@ function AppContent() {
         <Route
           path="/terms"
           element={
-            <div style={{ minHeight: '100vh', background: '#f8fafc', padding: '2rem 1rem' }}>
-              <div style={{ maxWidth: '1000px', margin: '0 auto 1.5rem auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div className="van-legal-shell">
+              <div className="van-legal-topbar">
+                <div className="van-legal-topbar-actions">
                   <button
                     type="button"
                     onClick={() => handleNavigate(user ? '/dashboard' : '/')}
@@ -541,10 +609,46 @@ function AppContent() {
           }
         />
         <Route path="/terms-conditions" element={<Navigate to="/terms" replace />} />
+
+        <Route
+          path="/disclaimer"
+          element={
+            <div className="van-legal-shell">
+              <div className="van-legal-topbar">
+                <div className="van-legal-topbar-actions">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate(user ? '/dashboard' : '/')}
+                    style={{ background: '#071B49', color: '#ffffff', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                  >
+                    ← {user ? 'Back to Dashboard' : 'Back to Homepage'}
+                  </button>
+                  {!user && (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate('/register')}
+                      style={{ background: '#13C66A', color: '#06132F', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '8px', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      Get Started
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('/terms')}
+                  style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', padding: '0.6rem 1rem', borderRadius: '8px', fontWeight: '600', fontSize: '0.82rem', cursor: 'pointer' }}
+                >
+                  View Terms & Conditions →
+                </button>
+              </div>
+              <DisclaimerPage onNavigate={(page) => handleNavigate(page === 'dashboard' ? (user ? '/dashboard' : '/register') : `/${page}`)} />
+            </div>
+          }
+        />
       </Route>
 
       {/* Auth Entry Routes (Redirect to /dashboard if already logged in) */}
-      <Route element={<PublicRoute user={user} loading={loading} appName={appName} redirectIfAuthenticated={true} />}>
+      <Route element={<PublicRoute user={user} loading={loading} appName={appName} logoUrl={logoUrl} redirectIfAuthenticated={true} />}>
         <Route
           path="/login"
           element={
@@ -560,6 +664,19 @@ function AppContent() {
         />
         <Route
           path="/register"
+          element={
+            <RegisterForm
+              onRegisterSuccess={handleRegister}
+              onGoogleSuccess={handleGoogleAuthSuccess}
+              onSwitchToLogin={() => handleNavigate('/login')}
+              onBackToHome={() => handleNavigate('/')}
+              onSocialClick={(provider) => redirectToSocialProvider(provider, 'register')}
+              onOpenLegalPage={(page) => handleNavigate(page === 'terms' ? '/terms' : '/privacy')}
+            />
+          }
+        />
+        <Route
+          path="/register/:refCode"
           element={
             <RegisterForm
               onRegisterSuccess={handleRegister}
@@ -641,6 +758,24 @@ function AppContent() {
           <Route path="/network-referral" element={<Navigate to="/network/referral" replace />} />
           <Route path="/connections-referral" element={<Navigate to="/network/referral" replace />} />
 
+          {/* 3b. Social Networks */}
+          <Route path="/social-networks" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/social-networks/whatsapp-group" element={<WhatsAppGroupPage user={user} />} />
+          <Route path="/social-networks-whatsapp-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/whatsapp-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/social-networks/business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/social-networks-business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+          <Route path="/business-group" element={<Navigate to="/social-networks/whatsapp-group" replace />} />
+
+          <Route path="/social-networks/social-platform" element={<UserSocialPlatformsPage user={user} onNavigate={handleNavigate} />} />
+          <Route path="/social-networks-social-platform" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-networks/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-platform" element={<Navigate to="/social-networks/social-platform" replace />} />
+
+          <Route path="/social-networks/business-links" element={<BusinessLinksPage user={user} />} />
+          <Route path="/social-networks-business-links" element={<Navigate to="/social-networks/business-links" replace />} />
+          <Route path="/business-links" element={<Navigate to="/social-networks/business-links" replace />} />
+
           {/* 4. Settings & Profile */}
           <Route path="/profile" element={<PersonalProfile user={user} onNavigate={handleNavigate} onUpdateUser={setUser} />} />
           <Route path="/profile/security" element={<SecurityPassword user={user} onNavigate={handleNavigate} />} />
@@ -661,13 +796,13 @@ function AppContent() {
           <Route path="/payouts/current" element={<CurrentPayouts user={user} onNavigate={handleNavigate} />} />
           <Route path="/current-payouts" element={<Navigate to="/payouts/current" replace />} />
 
-          <Route path="/payouts/history" element={<PayoutHistory user={user} />} />
+          <Route path="/payouts/history" element={<PayoutHistory user={user} onNavigate={handleNavigate} />} />
           <Route path="/payout-history" element={<Navigate to="/payouts/history" replace />} />
 
           <Route path="/payouts/withdraw" element={<RequestWithdrawal user={user} onNavigate={handleNavigate} />} />
           <Route path="/payout-withdraw" element={<Navigate to="/payouts/withdraw" replace />} />
 
-          <Route path="/payouts/tds" element={<TdsTaxSummary user={user} />} />
+          <Route path="/payouts/tds" element={<TdsTaxSummary user={user} onNavigate={handleNavigate} />} />
           <Route path="/payout-tds" element={<Navigate to="/payouts/tds" replace />} />
 
           {/* 6. Payments & Earnings */}
@@ -677,7 +812,7 @@ function AppContent() {
           <Route path="/payments/rewards/:rewardId" element={<RewardItemDetailPage user={user} onNavigate={handleNavigate} />} />
           <Route path="/reward-details" element={<Navigate to="/payments/rewards" replace />} />
 
-          <Route path="/payments/rewards-claimed" element={<RewardsClaimed user={user} />} />
+          <Route path="/payments/rewards-claimed" element={<RewardsClaimed user={user} onNavigate={handleNavigate} />} />
           <Route path="/payments/rewards/claimed" element={<Navigate to="/payments/rewards-claimed" replace />} />
           <Route path="/rewards-claimed" element={<Navigate to="/payments/rewards-claimed" replace />} />
 
@@ -732,9 +867,9 @@ function AppContent() {
           <Route path="/content-banners" element={<Navigate to="/content/library" replace />} />
           <Route path="/content-posts" element={<Navigate to="/content/library" replace />} />
 
-          <Route path="/content/social-platforms" element={<UserSocialPlatformsPage user={user} onNavigate={handleNavigate} />} />
-          <Route path="/content-social-platforms" element={<Navigate to="/content/social-platforms" replace />} />
-          <Route path="/social-platforms" element={<Navigate to="/content/social-platforms" replace />} />
+          <Route path="/content/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/content-social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
+          <Route path="/social-platforms" element={<Navigate to="/social-networks/social-platform" replace />} />
 
           <Route path="/content/support" element={<UserContentSupportPage user={user} onNavigate={handleNavigate} />} />
           <Route path="/content-support" element={<Navigate to="/content/support" replace />} />

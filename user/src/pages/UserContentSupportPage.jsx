@@ -180,9 +180,9 @@ function UserContentSupportPage({ user, onNavigate }) {
 
       {/* 2-Tier Structured Filter & Search Toolbar */}
       <div className="van-library-toolbar-3d">
-        {/* Tier 1: Category Tabs + Total Counter (Clean Single-Line Alignment) */}
-        <div className="van-library-toolbar-top" style={{ flexWrap: 'nowrap', gap: '1rem' }}>
-          <div className="van-catalog-segmented-switch" style={{ flex: 1, minWidth: 0 }}>
+        {/* Tier 1: Category Tabs + Total Counter */}
+        <div className="van-library-toolbar-top" style={{ gap: '0.85rem' }}>
+          <div className="van-catalog-segmented-switch" style={{ flex: '1 1 280px', minWidth: 0 }}>
             {CATEGORY_TABS.map((tab) => {
               const IconComp = tab.icon;
               const isActive = activeCategory === tab.id;
@@ -268,7 +268,7 @@ function UserContentSupportPage({ user, onNavigate }) {
 
       {/* Loading Skeleton */}
       {loading && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
           {[1, 2, 3].map((i) => (
             <div
               key={i}
@@ -323,7 +323,7 @@ function UserContentSupportPage({ user, onNavigate }) {
           >
             <HelpCircle size={28} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
             No Support Topics Found
           </h3>
           <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '460px', margin: '0 auto 1.5rem auto' }}>
@@ -356,7 +356,7 @@ function UserContentSupportPage({ user, onNavigate }) {
 
       {/* Support Topic Cards Grid */}
       {!loading && supportTopics.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
           {supportTopics.map((topic) => (
             <div key={topic.id} className="van-product-card-3d">
               {/* Video Thumbnail Header */}
@@ -567,7 +567,7 @@ function UserContentSupportPage({ user, onNavigate }) {
                 <span style={{ fontSize: '0.72rem', color: '#BAE6FD', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   {activeTopic.category} • Official Guide
                 </span>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.2rem 0 0 0', color: '#FFFFFF' }}>
+                <h3 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 800, margin: '0.2rem 0 0 0', color: '#FFFFFF' }}>
                   {activeTopic.title}
                 </h3>
               </div>
@@ -620,7 +620,7 @@ function UserContentSupportPage({ user, onNavigate }) {
               {/* Step-by-Step Article Guide */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.75rem' }}>
                 <FileText size={18} color="#2563EB" />
-                <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                <h4 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                   Step-by-Step Help Guide
                 </h4>
               </div>

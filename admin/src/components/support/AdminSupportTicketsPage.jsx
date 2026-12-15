@@ -11,8 +11,6 @@ import {
   getInputErrorStyle,
 } from '../../utils/validation';
 
-const LOCAL_STORAGE_KEY = 'vyapar_support_tickets_v1';
-
 function AdminSupportTicketsPage({ currentAdmin }) {
   const [tickets, setTickets] = useState([]);
   const [selectedTicketId, setSelectedTicketId] = useState(null);
@@ -32,41 +30,6 @@ function AdminSupportTicketsPage({ currentAdmin }) {
     try {
       const apiRes = await getSupportTickets(filterStatus, searchQuery);
       let loadedTickets = apiRes.tickets || [];
-
-      // Merge local tickets
-      const localData = localStorage.getItem(LOCAL_STORAGE_KEY) || localStorage.getItem('chhota_support_tickets_v1');
-      if (localData) {
-        try {
-          const parsed = JSON.parse(localData);
-          if (Array.isArray(parsed)) {
-            parsed.forEach((lt) => {
-              const exists = loadedTickets.some((t) => t.ticket_code === lt.id || t.id === lt.id);
-              if (!exists) {
-                loadedTickets.push({
-                  id: lt.id,
-                  ticket_code: lt.id,
-                  user_name: lt.user?.name || 'User',
-                  user_email: lt.user?.email || 'user@example.com',
-                  subject: lt.subject,
-                  category: lt.category || 'General',
-                  priority: lt.priority || 'Medium',
-                  status: lt.status || 'Open',
-                  created_at: lt.createdAt || 'Just Now',
-                  messages: (lt.messages || []).map((m) => ({
-                    id: m.id,
-                    sender_type: m.sender,
-                    sender_name: m.senderName || m.sender,
-                    message: m.text,
-                    created_at: m.timestamp || 'Just Now',
-                  })),
-                });
-              }
-            });
-          }
-        } catch (e) {
-          console.error('Error parsing local tickets:', e);
-        }
-      }
 
       // Category Filter
       if (filterCategory !== 'All') {
@@ -111,31 +74,7 @@ function AdminSupportTicketsPage({ currentAdmin }) {
     setReplyError('');
     setSending(true);
     try {
-      if (typeof selectedTicket.id === 'number') {
-        await sendSupportReply(selectedTicket.id, trimmed, adminName);
-      } else {
-        const updated = tickets.map((t) => {
-          if (t.id === selectedTicket.id) {
-            return {
-              ...t,
-              status: 'In Progress',
-              messages: [
-                ...t.messages,
-                {
-                  id: `msg-${Date.now()}`,
-                  sender_type: 'admin',
-                  sender_name: adminName,
-                  message: trimmed,
-                  created_at: 'Just Now',
-                },
-              ],
-            };
-          }
-          return t;
-        });
-        setTickets(updated);
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-      }
+      await sendSupportReply(selectedTicket.id, trimmed, adminName);
       setToastMessage(`Response sent to ${selectedTicket.user_name}!`);
       setAdminReplyText('');
       setReplyError('');
@@ -153,18 +92,7 @@ function AdminSupportTicketsPage({ currentAdmin }) {
   const handleStatusUpdate = async (newStatus) => {
     if (!selectedTicket) return;
     try {
-      if (typeof selectedTicket.id === 'number') {
-        await updateTicketStatus(selectedTicket.id, newStatus);
-      } else {
-        const updated = tickets.map((t) => {
-          if (t.id === selectedTicket.id) {
-            return { ...t, status: newStatus };
-          }
-          return t;
-        });
-        setTickets(updated);
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-      }
+      await updateTicketStatus(selectedTicket.id, newStatus);
       setToastMessage(`Ticket status marked as ${newStatus}`);
       fetchTickets();
     } catch (err) {
@@ -198,7 +126,7 @@ function AdminSupportTicketsPage({ currentAdmin }) {
       )}
 
       {/* Filter Bar */}
-      <div className="card" style={{ padding: '1rem', marginBottom: '1.25rem', display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+      <div className="card pro-ticket-filter-bar">
         <input
           type="text"
           className="form-input"
@@ -239,9 +167,9 @@ function AdminSupportTicketsPage({ currentAdmin }) {
       </div>
 
       {/* Main Grid: Ticket Queue & Active Thread */}
-      <div className="status-grid" style={{ gridTemplateColumns: '1fr 2fr', gap: '1.25rem', alignItems: 'stretch' }}>
+      <div className="pro-ticket-split-grid">
         {/* Left List */}
-        <div className="card" style={{ padding: '1.25rem', height: '580px', display: 'flex', flexDirection: 'column' }}>
+        <div className="card pro-ticket-queue-card">
           <h3 style={{ fontSize: '0.9375rem', fontWeight: 700, marginBottom: '0.75rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem' }}>
             Inquiries Queue ({tickets.length})
           </h3>
@@ -285,16 +213,16 @@ function AdminSupportTicketsPage({ currentAdmin }) {
         </div>
 
         {/* Right Thread View */}
-        <div className="card" style={{ padding: '1.25rem', height: '580px', display: 'flex', flexDirection: 'column' }}>
+        <div className="card pro-ticket-thread-card">
           {selectedTicket ? (
             <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem', marginBottom: '0.75rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.65rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem', marginBottom: '0.75rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3569a7' }}>{selectedTicket.ticket_code || selectedTicket.id} • {selectedTicket.category}</span>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.15rem' }}>{selectedTicket.subject}</h3>
+                  <h3 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.15rem' }}>{selectedTicket.subject}</h3>
                   <span style={{ fontSize: '0.785rem', color: 'var(--text-muted)' }}>Submitted by: {selectedTicket.user_name} ({selectedTicket.user_email})</span>
                 </div>
-                <div style={{ display: 'flex', gap: '0.4rem' }}>
+                <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                   <button className="btn-primary" style={{ backgroundColor: '#10b981', padding: '0.35rem 0.65rem', fontSize: '0.75rem' }} onClick={() => handleStatusUpdate('Resolved')}>
                     ✓ Resolve
                   </button>
@@ -332,7 +260,7 @@ function AdminSupportTicketsPage({ currentAdmin }) {
               </div>
 
               {/* Preset Shortcuts */}
-              <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.5rem' }}>
+              <div className="pro-ticket-shortcuts">
                 <button
                   type="button"
                   className="btn-secondary"
@@ -390,7 +318,7 @@ function AdminSupportTicketsPage({ currentAdmin }) {
                 <div style={{ marginBottom: '0.5rem' }}>
                   <FieldError error={replyError} />
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Replying as: {adminName}</span>
                   <button type="submit" className="btn-primary" disabled={sending} style={{ padding: '0.4rem 0.85rem', cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1 }}>
                     {sending ? 'Sending...' : '🚀 Send Reply'}

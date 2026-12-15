@@ -212,7 +212,7 @@ function AdminContentSupportUploadsPage() {
   const totalHelpful = topics.reduce((sum, item) => sum + (Number(item.helpful_count) || 0), 0);
 
   return (
-    <div style={{ padding: '1.5rem 2rem', backgroundColor: '#f8fafc', minHeight: '100vh' }}>
+    <div className="admin-page-container admin-content-container" style={{ backgroundColor: '#f8fafc', minHeight: '100vh' }}>
       {/* Toast Alert */}
       {toastMsg && (
         <div style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', backgroundColor: '#059669', color: '#fff', padding: '0.85rem 1.35rem', borderRadius: '10px', fontWeight: '700', boxShadow: '0 10px 25px -5px rgba(5,150,105,0.4)', zIndex: 2000, fontSize: '0.875rem' }}>
@@ -221,14 +221,14 @@ function AdminContentSupportUploadsPage() {
       )}
 
       {/* Hero Banner Header */}
-      <div style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%)', borderRadius: '16px', padding: '2rem 2.25rem', color: '#ffffff', marginBottom: '2rem', boxShadow: '0 10px 30px -5px rgba(49, 46, 129, 0.3)' }}>
+      <div className="admin-content-hero" style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%)', borderRadius: '16px', padding: '2rem 2.25rem', color: '#ffffff', marginBottom: '2rem', boxShadow: '0 10px 30px -5px rgba(49, 46, 129, 0.3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem' }}>
           <div>
             <span style={{ background: 'rgba(255,255,255,0.12)', padding: '0.25rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', color: '#c7d2fe', display: 'inline-block', marginBottom: '0.75rem' }}>
               🎧 User Content Support & Video Tutorial Manager • MySQL Database
             </span>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: '800', margin: '0 0 0.4rem 0', color: '#ffffff' }}>Content Support & Help Topics</h1>
-            <p style={{ color: '#94a3b8', fontSize: '0.925rem', maxWidth: '650px', margin: 0 }}>
+            <h1 style={{ fontWeight: '800', margin: '0 0 0.4rem 0', color: '#ffffff' }}>Content Support & Help Topics</h1>
+            <p style={{ color: '#94a3b8', maxWidth: '650px', margin: 0 }}>
               Upload YouTube video guides, help topics, FAQs, and step-by-step documentation saved directly in MySQL database to display in the Member Panel's Content Support section.
             </p>
           </div>
@@ -255,26 +255,26 @@ function AdminContentSupportUploadsPage() {
       </div>
 
       {/* KPI Metrics */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
+      <div className="admin-content-kpis" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
         <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #6366f1' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Database Support Topics</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>{topics.length} Guides</div>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>{topics.length} Guides</div>
           <div style={{ fontSize: '0.78rem', color: '#6366f1', fontWeight: '700' }}>Live in MySQL DB</div>
         </div>
         <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #ef4444' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Video Tutorials</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>▶️ {topics.filter(t => t.youtube_url).length} Videos</div>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>▶️ {topics.filter(t => t.youtube_url).length} Videos</div>
           <div style={{ fontSize: '0.78rem', color: '#dc2626', fontWeight: '700' }}>Embedded Video Guides</div>
         </div>
         <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #10b981' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>User Views & Likes</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>👁️ {totalViews.toLocaleString()}</div>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>👁️ {totalViews.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700' }}>👍 {totalHelpful.toLocaleString()} Helpful Votes</div>
         </div>
       </div>
 
       {/* Filter Controls Bar */}
-      <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', marginBottom: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="admin-content-filters" style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', marginBottom: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center' }}>
         <input
           type="text"
           placeholder="Search support topic, video title, article or FAQ..."
@@ -308,15 +308,15 @@ function AdminContentSupportUploadsPage() {
       {/* LOADING STATE */}
       {loading && (
         <div style={{ textAlign: 'center', padding: '3rem', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
-          <div style={{ fontSize: '1.1rem', fontWeight: '700', color: '#6366f1' }}>⏳ Loading Support Topics from Database...</div>
+          <div style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: '700', color: '#6366f1' }}>⏳ Loading Support Topics from Database...</div>
         </div>
       )}
 
       {/* EMPTY STATE */}
       {!loading && topics.length === 0 && (
         <div style={{ textAlign: 'center', padding: '3.5rem 1rem', background: '#fff', borderRadius: '14px', border: '1px dashed #cbd5e1' }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>📹</div>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#1e293b' }}>No Support Topics Found</h3>
+          <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.5rem' }}>📹</div>
+          <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', color: '#1e293b' }}>No Support Topics Found</h3>
           <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: '1.25rem' }}>Start by uploading your first support video guide & article to the database.</p>
           <button onClick={() => handleOpenModal()} style={{ background: '#6366f1', color: '#fff', border: 'none', padding: '0.65rem 1.25rem', borderRadius: '8px', fontWeight: '800', cursor: 'pointer' }}>
             ➕ Upload New Support Video & Article
@@ -326,14 +326,16 @@ function AdminContentSupportUploadsPage() {
 
       {/* GRID CARDS VIEW */}
       {!loading && topics.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+        <div className="admin-content-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem' }}>
           {topics.map((topic) => (
             <div key={topic.id} style={{ background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column' }}>
               {/* Video Thumbnail Header */}
               <div style={{ height: '175px', backgroundColor: '#0f172a', position: 'relative', overflow: 'hidden', cursor: 'pointer' }} onClick={() => setInspectingTopic(topic)}>
-                <img src={topic.thumbnail || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500'} alt={topic.title} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
+                {topic.thumbnail ? (
+                  <img src={topic.thumbnail} alt={topic.title} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} onError={(e) => { e.target.style.display = 'none'; }} />
+                ) : null}
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(239, 68, 68, 0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '1.4rem', boxShadow: '0 4px 14px rgba(0,0,0,0.4)' }}>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(239, 68, 68, 0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 'var(--adm-fs-h2)', boxShadow: '0 4px 14px rgba(0,0,0,0.4)' }}>
                     ▶
                   </div>
                 </div>
@@ -347,7 +349,7 @@ function AdminContentSupportUploadsPage() {
 
               <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.4rem 0', lineHeight: '1.3' }}>{topic.title}</h4>
+                  <h4 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: '800', color: '#0f172a', margin: '0 0 0.4rem 0', lineHeight: '1.3' }}>{topic.title}</h4>
                   <p style={{ fontSize: '0.8rem', color: '#64748b', margin: '0 0 0.75rem 0', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{topic.summary}</p>
                 </div>
 
@@ -377,16 +379,16 @@ function AdminContentSupportUploadsPage() {
       {/* CREATE / EDIT SUPPORT TOPIC MODAL */}
       {showModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-          <div style={{ background: '#fff', borderRadius: '14px', width: '100%', maxWidth: '640px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
+          <div style={{ background: '#fff', borderRadius: '14px', width: '100%', maxWidth: '640px', maxHeight: '92vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', boxSizing: 'border-box' }}>
             <div style={{ background: 'linear-gradient(135deg, #312e81 0%, #4338ca 100%)', padding: '1.25rem 1.5rem', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', margin: 0 }}>{editingTopic ? 'Edit Support Topic' : 'Upload New Support Video & Article'}</h3>
+                <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', margin: 0 }}>{editingTopic ? 'Edit Support Topic' : 'Upload New Support Video & Article'}</h3>
                 <span style={{ fontSize: '0.75rem', color: '#c7d2fe' }}>Saves directly to MySQL Database</span>
               </div>
-              <button onClick={() => setShowModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.4rem', cursor: 'pointer' }}>×</button>
+              <button onClick={() => setShowModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 'var(--adm-fs-h2)', cursor: 'pointer' }}>×</button>
             </div>
 
-            <form onSubmit={handleSaveTopic} style={{ padding: '1.5rem', maxHeight: '75vh', overflowY: 'auto' }}>
+            <form onSubmit={handleSaveTopic} style={{ padding: '1.5rem', overflowY: 'auto' }}>
               {modalBannerError && (
                 <div style={{ backgroundColor: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca', padding: '0.65rem 0.85rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.82rem', fontWeight: 600 }}>
                   ⚠️ {modalBannerError}
@@ -409,7 +411,7 @@ function AdminContentSupportUploadsPage() {
                 <FieldError error={modalErrors.title} />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="admin-content-modal-grid">
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#475569', marginBottom: '0.35rem' }}>Category Module *</label>
                   <select value={formData.category} onChange={(e) => setFormData({ ...formData, category: e.target.value })} style={{ width: '100%', padding: '0.55rem', fontSize: '0.835rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none' }}>
@@ -471,7 +473,7 @@ function AdminContentSupportUploadsPage() {
                 <textarea rows={5} value={formData.article_body} onChange={(e) => setFormData({ ...formData, article_body: e.target.value })} placeholder="Detailed help instructions, markdown bullet steps, etc..." style={{ width: '100%', padding: '0.55rem', fontSize: '0.835rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', resize: 'vertical' }} />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="admin-content-modal-grid">
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#475569', marginBottom: '0.35rem' }}>FAQ Question (Optional)</label>
                   <input type="text" value={formData.faq_question} onChange={(e) => setFormData({ ...formData, faq_question: e.target.value })} placeholder="Quick FAQ question..." style={{ width: '100%', padding: '0.55rem', fontSize: '0.835rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none' }} />
@@ -496,13 +498,13 @@ function AdminContentSupportUploadsPage() {
       {/* INSPECT TOPIC & YOUTUBE PLAYER MODAL */}
       {inspectingTopic && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.85)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '1rem' }}>
-          <div style={{ background: '#fff', borderRadius: '16px', width: '100%', maxWidth: '680px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)' }}>
+          <div style={{ background: '#fff', borderRadius: '16px', width: '100%', maxWidth: '680px', maxHeight: '92vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', boxSizing: 'border-box' }}>
             <div style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)', padding: '1.25rem 1.5rem', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', color: '#818cf8', fontWeight: '800', textTransform: 'uppercase' }}>{typeof inspectingTopic.category === 'object' && inspectingTopic.category !== null ? (inspectingTopic.category.name || 'General') : String(inspectingTopic.category || 'General')}</span>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', margin: '0.2rem 0 0 0', color: '#fff' }}>{inspectingTopic.title}</h3>
+                <h3 style={{ fontSize: 'var(--adm-fs-h2)', fontWeight: '800', margin: '0.2rem 0 0 0', color: '#fff' }}>{inspectingTopic.title}</h3>
               </div>
-              <button onClick={() => setInspectingTopic(null)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.5rem', cursor: 'pointer' }}>×</button>
+              <button onClick={() => setInspectingTopic(null)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 'var(--adm-fs-h2)', cursor: 'pointer' }}>×</button>
             </div>
 
             <div style={{ padding: '1.5rem', maxHeight: '70vh', overflowY: 'auto' }}>
@@ -517,7 +519,7 @@ function AdminContentSupportUploadsPage() {
                 </div>
               )}
 
-              <h4 style={{ fontSize: '0.95rem', fontWeight: '800', color: '#0f172a', marginBottom: '0.5rem' }}>Help Article Guide</h4>
+              <h4 style={{ fontSize: 'var(--adm-fs-h3)', fontWeight: '800', color: '#0f172a', marginBottom: '0.5rem' }}>Help Article Guide</h4>
               <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', whiteSpace: 'pre-wrap', background: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
                 {inspectingTopic.article_body || 'No written guide provided for this topic.'}
               </div>

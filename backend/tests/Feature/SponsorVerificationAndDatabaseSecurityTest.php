@@ -26,14 +26,14 @@ class SponsorVerificationAndDatabaseSecurityTest extends TestCase
     public function test_verify_sponsor_succeeds_with_valid_sponsor_code(): void
     {
         $sponsor = User::create([
-            'user_code' => 'CB888801',
+            'user_code' => 'VAN888801',
             'name' => 'Test Sponsor User',
             'email' => 'sponsor1@sponsortest.com',
             'password' => Hash::make('password123'),
         ]);
 
         $response = $this->postJson('/api/verify-sponsor', [
-            'sponsor_id' => 'CB888801',
+            'sponsor_id' => 'VAN888801',
         ]);
 
         $response->assertStatus(200)
@@ -42,7 +42,7 @@ class SponsorVerificationAndDatabaseSecurityTest extends TestCase
                 'verified' => true,
                 'sponsor' => [
                     'name' => 'Test Sponsor User',
-                    'user_code' => 'CB888801',
+                    'user_code' => 'VAN888801',
                     'email' => 'sponsor1@sponsortest.com',
                 ],
             ]);
@@ -51,14 +51,14 @@ class SponsorVerificationAndDatabaseSecurityTest extends TestCase
     public function test_verify_sponsor_case_insensitive(): void
     {
         User::create([
-            'user_code' => 'CB888802',
+            'user_code' => 'VAN888802',
             'name' => 'Case Insensitive Sponsor',
             'email' => 'sponsor2@sponsortest.com',
             'password' => Hash::make('password123'),
         ]);
 
         $response = $this->postJson('/api/verify-sponsor', [
-            'sponsor_id' => 'cb888802',
+            'sponsor_id' => 'van888802',
         ]);
 
         $response->assertStatus(200)
@@ -98,14 +98,14 @@ class SponsorVerificationAndDatabaseSecurityTest extends TestCase
     public function test_verify_member_succeeds_with_valid_code(): void
     {
         User::create([
-            'user_code' => 'CB888803',
+            'user_code' => 'VAN888803',
             'name' => 'Member AutoFill User',
             'email' => 'member3@sponsortest.com',
             'password' => Hash::make('password123'),
         ]);
 
         $response = $this->postJson('/api/verify-member', [
-            'member_id' => 'CB888803',
+            'member_id' => 'VAN888803',
         ]);
 
         $response->assertStatus(200)
@@ -113,7 +113,7 @@ class SponsorVerificationAndDatabaseSecurityTest extends TestCase
                 'status' => 'success',
                 'verified' => true,
                 'member' => [
-                    'user_code' => 'CB888803',
+                    'user_code' => 'VAN888803',
                     'name' => 'Member AutoFill User',
                     'email' => 'member3@sponsortest.com',
                 ],
@@ -143,7 +143,7 @@ class SponsorVerificationAndDatabaseSecurityTest extends TestCase
             ]);
 
             $response = $this->postJson('/api/verify-sponsor', [
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
             ]);
 
             $response->assertStatus(503)

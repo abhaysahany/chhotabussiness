@@ -80,7 +80,7 @@ class BrandingSettingsTest extends TestCase
             'name' => 'Regular Member',
             'email' => 'regmember@test.com',
             'password' => Hash::make('password123'),
-            'user_code' => 'CB999988',
+            'user_code' => 'VAN999988',
         ]);
 
         $resUser = $this->actingAs($regularUser, 'sanctum')

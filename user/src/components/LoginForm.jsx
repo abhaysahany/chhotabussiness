@@ -35,8 +35,8 @@ import {
 
 function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackToHome, onOpenLegalPage, onGoogleSuccess }) {
   const { appName, logoUrl } = useBranding();
-  const [email, setEmail] = useState('user@addnet.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -353,13 +353,13 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
       <main className="cb-auth-main">
         <div className="cb-auth-container">
           
-          {/* Left Column: AddNet Value Showcase (Desktop) */}
+          {/* Left Column: Vyapar AdNET Value Showcase (Desktop) */}
           <div className="cb-auth-showcase">
             <div>
               {/* Pill Badge */}
               <div className="cb-showcase-badge">
                 <Sparkles size={13} />
-                <span>Zero Upfront Cost • Pay On Deals</span>
+                <span>Business Growth &amp; Marketing Platform</span>
               </div>
 
               {/* Title */}
@@ -368,7 +368,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
               </h2>
 
               <p className="cb-showcase-desc">
-                Access your real-time promoter network, monitor closing sales, track multi-tier commission payouts, and scale your client base across India.
+                Access your business network, coordinate service and package requests with the Entity Panel, track business profit generation, and grow your reach across India.
               </p>
 
               {/* 3 Key Value Points */}
@@ -378,8 +378,8 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     <Briefcase size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Pay Only When You Close</h4>
-                    <p>No monthly subscription or advertising risk. Pay a small commission only on closed revenue.</p>
+                    <h4>Entity Panel Coordination</h4>
+                    <p>Contact the Entity Panel to coordinate requested services, business packages, and projects with relevant providers and freelancers.</p>
                   </div>
                 </div>
 
@@ -388,8 +388,8 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     <ShieldCheck size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Direct Customer Settlements</h4>
-                    <p>Clients pay 100% directly to your company account. Full financial control always.</p>
+                    <h4>Admin Profit Processing</h4>
+                    <p>When business generates profit, applicable profit is calculated and processed by Admin according to business terms.</p>
                   </div>
                 </div>
 
@@ -398,8 +398,8 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     <Users size={18} />
                   </div>
                   <div className="cb-showcase-feature-text">
-                    <h4>Multi-Tier Network Earnings</h4>
-                    <p>Transparent genealogy tree tracking and instant TDS-compliant tax summaries.</p>
+                    <h4>Business Network &amp; Growth</h4>
+                    <p>Expand your business connections, monitor network growth, and review transparent TDS-compliant tax summaries.</p>
                   </div>
                 </div>
               </div>
@@ -413,13 +413,13 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 ))}
               </div>
               <p className="cb-testimonial-quote">
-                "{appName} connected our software development agency with over 28 genuine corporate clients within the first 60 days."
+                "{appName} helped us connect with business owners, promote our service packages, and grow our market network steadily."
               </p>
               <div className="cb-testimonial-author">
                 <div className="cb-author-avatar">R</div>
                 <div className="cb-author-info">
                   <span className="cb-author-name">Rajesh Sharma</span>
-                  <span className="cb-author-role">Enterprise IT Solutions Partner</span>
+                  <span className="cb-author-role">Business Growth &amp; Network Partner</span>
                 </div>
               </div>
             </div>
@@ -430,7 +430,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
             
             {/* Brand Logo Header (Logo-Only Presentation, Horizontally Centered) */}
             <div className="cb-auth-brand-header" style={{ marginBottom: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-              <BrandLogo size={96} mobileSize={80} onClick={onBackToHome} style={{ cursor: onBackToHome ? 'pointer' : 'default' }} />
+              <BrandLogo size={54} mobileSize={44} maxWidth={220} onClick={onBackToHome} style={{ cursor: onBackToHome ? 'pointer' : 'default' }} />
             </div>
 
             {/* Switch Tabs (Login vs Register) */}
@@ -521,7 +521,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                     className="cb-input-field"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setFieldErrors(prev => ({ ...prev, email: null })); }}
-                    placeholder="partner@addnet.com"
+                    placeholder="partner@vyaparadnet.com"
                     autoComplete="email"
                     required
                   />
@@ -655,7 +655,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
 
       {/* 3. Bottom Legal Footer */}
       <footer className="cb-auth-bottom-footer">
-        <span>© {new Date().getFullYear()} {appName} Pvt. Ltd. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {appName}. All rights reserved.</span>
         <div style={{ display: 'flex', gap: '1.25rem' }}>
           <a
             href="#terms"
@@ -747,7 +747,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 <KeyRound size={22} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
                   Link Google Account
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748B' }}>
@@ -878,7 +878,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 <KeyRound size={22} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0F172A', fontFamily: 'Poppins, sans-serif' }}>
                   Reset Password
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748B' }}>
@@ -928,7 +928,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                       className="cb-input-field"
                       value={forgotLogin}
                       onChange={(e) => setForgotLogin(e.target.value)}
-                      placeholder="e.g. partner@addnet.com or AD12345"
+                      placeholder="e.g. partner@vyaparadnet.com or VAN100001"
                       required
                       autoFocus
                     />
@@ -988,7 +988,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                       value={forgotOtp}
                       onChange={(e) => setForgotOtp(e.target.value.replace(/[^0-9]/g, ''))}
                       placeholder="123456"
-                      style={{ letterSpacing: '0.3em', fontWeight: 700, fontSize: '1.1rem' }}
+                      style={{ letterSpacing: '0.3em', fontWeight: 700, fontSize: 'var(--van-fs-stat)' }}
                       autoFocus
                     />
                   </div>
@@ -1143,7 +1143,7 @@ function LoginForm({ onLoginSuccess, onSwitchToRegister, onSocialClick, onBackTo
                 >
                   <CheckCircle2 size={32} />
                 </div>
-                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0F172A', fontSize: '1.15rem', fontWeight: 700 }}>
+                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0F172A', fontSize: 'var(--van-fs-h3)', fontWeight: 700 }}>
                   Password Reset Successfully!
                 </h4>
                 <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>

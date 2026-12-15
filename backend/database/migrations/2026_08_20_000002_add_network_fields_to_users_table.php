@@ -31,8 +31,8 @@ return new class extends Migration
             }
         });
 
-        // Ensure Root user (CB100001) is Crown Diamond with active rank
-        DB::table('users')->where('user_code', 'CB100001')->update([
+        // Ensure Root user (VAN100001) is Crown Diamond with active rank
+        DB::table('users')->where('user_code', 'VAN100001')->update([
             'rank' => 'Crown Diamond',
             'status' => 'active',
             'location' => 'Mumbai, Maharashtra',
@@ -41,18 +41,18 @@ return new class extends Migration
             'kyc_status' => 'verified',
         ]);
 
-        // Seed 7-Level generation hierarchy linked to CB100001
+        // Seed 7-Level generation hierarchy linked to VAN100001
         $defaultPassword = Hash::make('password123');
 
         $networkSeedUsers = [
-            // --- LEVEL 1 (Direct to CB100001) ---
+            // --- LEVEL 1 (Direct to VAN100001) ---
             [
-                'user_code' => 'CB100201',
+                'user_code' => 'VAN100201',
                 'name' => 'Rahul Sharma',
                 'email' => 'rahul.sharma@gmail.com',
                 'phone' => '+91 98765 43210',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'rank' => 'Gold Executive',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -65,12 +65,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(60),
             ],
             [
-                'user_code' => 'CB100202',
+                'user_code' => 'VAN100202',
                 'name' => 'Priya Verma',
                 'email' => 'priya.v@outlook.com',
                 'phone' => '+91 98123 45678',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'rank' => 'Silver Leader',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -83,12 +83,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(55),
             ],
             [
-                'user_code' => 'CB100203',
+                'user_code' => 'VAN100203',
                 'name' => 'Amitabh Kumar',
                 'email' => 'amitabh.k@yahoo.com',
                 'phone' => '+91 97654 32109',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'rank' => 'Platinum Pro',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -101,12 +101,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(45),
             ],
             [
-                'user_code' => 'CB100204',
+                'user_code' => 'VAN100204',
                 'name' => 'Sneha Kulkarni',
                 'email' => 'sneha.kul@gmail.com',
                 'phone' => '+91 99887 76655',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'rank' => 'Bronze Starter',
                 'status' => 'inactive',
                 'kyc_status' => 'unverified',
@@ -119,12 +119,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(30),
             ],
             [
-                'user_code' => 'CB100205',
+                'user_code' => 'VAN100205',
                 'name' => 'Vikramaditya Singh',
                 'email' => 'vikram.singh@gmail.com',
                 'phone' => '+91 91234 56789',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100001',
+                'sponsor_id' => 'VAN100001',
                 'rank' => 'Diamond Director',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -137,14 +137,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(25),
             ],
 
-            // --- LEVEL 2 (Sponsored by Rahul Sharma CB100201 & Priya Verma CB100202) ---
+            // --- LEVEL 2 (Sponsored by Rahul Sharma VAN100201 & Priya Verma VAN100202) ---
             [
-                'user_code' => 'CB100301',
+                'user_code' => 'VAN100301',
                 'name' => 'Rohan Mehra',
                 'email' => 'rohan.m@gmail.com',
                 'phone' => '+91 98222 33344',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100201',
+                'sponsor_id' => 'VAN100201',
                 'rank' => 'Gold Executive',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -157,12 +157,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(40),
             ],
             [
-                'user_code' => 'CB100302',
+                'user_code' => 'VAN100302',
                 'name' => 'Neha Gupta',
                 'email' => 'neha.g@gmail.com',
                 'phone' => '+91 98333 44455',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100201',
+                'sponsor_id' => 'VAN100201',
                 'rank' => 'Bronze Starter',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -175,12 +175,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(35),
             ],
             [
-                'user_code' => 'CB100303',
+                'user_code' => 'VAN100303',
                 'name' => 'Deepak Patel',
                 'email' => 'deepak.p@gmail.com',
                 'phone' => '+91 98444 55566',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100202',
+                'sponsor_id' => 'VAN100202',
                 'rank' => 'Silver Leader',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -193,14 +193,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(32),
             ],
 
-            // --- LEVEL 3 (Sponsored by Rohan Mehra CB100301) ---
+            // --- LEVEL 3 (Sponsored by Rohan Mehra VAN100301) ---
             [
-                'user_code' => 'CB100401',
+                'user_code' => 'VAN100401',
                 'name' => 'Aarav Joshi',
                 'email' => 'aarav.j@gmail.com',
                 'phone' => '+91 98555 66677',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100301',
+                'sponsor_id' => 'VAN100301',
                 'rank' => 'Silver Leader',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -213,12 +213,12 @@ return new class extends Migration
                 'updated_at' => now()->subDays(28),
             ],
             [
-                'user_code' => 'CB100402',
+                'user_code' => 'VAN100402',
                 'name' => 'Kavita Nair',
                 'email' => 'kavita.n@gmail.com',
                 'phone' => '+91 98666 77788',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100301',
+                'sponsor_id' => 'VAN100301',
                 'rank' => 'Bronze Starter',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -231,14 +231,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(24),
             ],
 
-            // --- LEVEL 4 (Sponsored by Aarav Joshi CB100401) ---
+            // --- LEVEL 4 (Sponsored by Aarav Joshi VAN100401) ---
             [
-                'user_code' => 'CB100501',
+                'user_code' => 'VAN100501',
                 'name' => 'Vikas Pandey',
                 'email' => 'vikas.p@gmail.com',
                 'phone' => '+91 98777 88899',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100401',
+                'sponsor_id' => 'VAN100401',
                 'rank' => 'Diamond Director',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -251,14 +251,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(20),
             ],
 
-            // --- LEVEL 5 (Sponsored by Vikas Pandey CB100501) ---
+            // --- LEVEL 5 (Sponsored by Vikas Pandey VAN100501) ---
             [
-                'user_code' => 'CB100601',
+                'user_code' => 'VAN100601',
                 'name' => 'Manish Tiwari',
                 'email' => 'manish.t@gmail.com',
                 'phone' => '+91 98888 99900',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100501',
+                'sponsor_id' => 'VAN100501',
                 'rank' => 'Platinum Pro',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -271,14 +271,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(15),
             ],
 
-            // --- LEVEL 6 (Sponsored by Manish Tiwari CB100601) ---
+            // --- LEVEL 6 (Sponsored by Manish Tiwari VAN100601) ---
             [
-                'user_code' => 'CB100701',
+                'user_code' => 'VAN100701',
                 'name' => 'Sunil Choudhary',
                 'email' => 'sunil.c@gmail.com',
                 'phone' => '+91 98999 00011',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100601',
+                'sponsor_id' => 'VAN100601',
                 'rank' => 'Gold Executive',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -291,14 +291,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(10),
             ],
 
-            // --- LEVEL 7 (Sponsored by Sunil Choudhary CB100701) ---
+            // --- LEVEL 7 (Sponsored by Sunil Choudhary VAN100701) ---
             [
-                'user_code' => 'CB100801',
+                'user_code' => 'VAN100801',
                 'name' => 'Karan Singhal',
                 'email' => 'karan.s@gmail.com',
                 'phone' => '+91 99000 11122',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100701',
+                'sponsor_id' => 'VAN100701',
                 'rank' => 'Silver Leader',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -311,14 +311,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(5),
             ],
 
-            // --- LEVEL 8 (Sponsored by Karan Singhal CB100801) ---
+            // --- LEVEL 8 (Sponsored by Karan Singhal VAN100801) ---
             [
-                'user_code' => 'CB100901',
+                'user_code' => 'VAN100901',
                 'name' => 'Pooja Hegde',
                 'email' => 'pooja.h@gmail.com',
                 'phone' => '+91 99111 22233',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100801',
+                'sponsor_id' => 'VAN100801',
                 'rank' => 'Bronze Starter',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -331,14 +331,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(4),
             ],
 
-            // --- LEVEL 9 (Sponsored by Pooja Hegde CB100901) ---
+            // --- LEVEL 9 (Sponsored by Pooja Hegde VAN100901) ---
             [
-                'user_code' => 'CB101001',
+                'user_code' => 'VAN101001',
                 'name' => 'Naveen Reddy',
                 'email' => 'naveen.r@gmail.com',
                 'phone' => '+91 99222 33344',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB100901',
+                'sponsor_id' => 'VAN100901',
                 'rank' => 'Silver Leader',
                 'status' => 'active',
                 'kyc_status' => 'verified',
@@ -351,14 +351,14 @@ return new class extends Migration
                 'updated_at' => now()->subDays(3),
             ],
 
-            // --- LEVEL 10 (Sponsored by Naveen Reddy CB101001) ---
+            // --- LEVEL 10 (Sponsored by Naveen Reddy VAN101001) ---
             [
-                'user_code' => 'CB101101',
+                'user_code' => 'VAN101101',
                 'name' => 'Divya Bansal',
                 'email' => 'divya.b@gmail.com',
                 'phone' => '+91 99333 44455',
                 'password' => $defaultPassword,
-                'sponsor_id' => 'CB101001',
+                'sponsor_id' => 'VAN101001',
                 'rank' => 'Bronze Starter',
                 'status' => 'active',
                 'kyc_status' => 'verified',

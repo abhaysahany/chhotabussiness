@@ -7,6 +7,10 @@ import {
   Building2,
   Users,
 } from 'lucide-react';
+import vikramadityaPhoto from '../../../assets/testimonials/vikramaditya-singhania.jpg';
+import meeraPhoto from '../../../assets/testimonials/dr-meera-nambiar.jpg';
+import rohanPhoto from '../../../assets/testimonials/rohan-sharma.jpg';
+import rajeshPhoto from '../../../assets/testimonials/rajesh-agrawal.jpg';
 
 function TestimonialsSection() {
   const [filter, setFilter] = useState('all'); // 'all' | 'provider' | 'customer'
@@ -18,11 +22,11 @@ function TestimonialsSection() {
       name: 'Vikramaditya Singhania',
       role: 'Founder & CEO, Apex Cloud Technologies',
       location: 'Bengaluru, Karnataka',
-      avatar: '👨‍💼',
+      avatar: vikramadityaPhoto,
       rating: 5,
-      text: 'AddNet completely revolutionized our lead generation. Within 60 days of partnering, we closed 14 high-value enterprise SaaS clients. The direct payment model is completely transparent and hassle-free!',
+      text: 'Vyapar AdNET strengthened our market presence through digital marketing and business networking. Connecting with partners and receiving project requests via the Entity Panel opened valuable business opportunities.',
       tag: 'Service Provider',
-      metric: '₹28L+ New Revenue',
+      metric: 'Expanded Market Reach',
     },
     {
       id: 2,
@@ -30,11 +34,11 @@ function TestimonialsSection() {
       name: 'Dr. Meera Nambiar',
       role: 'Director, MedTech Hospitalities',
       location: 'Kochi, Kerala',
-      avatar: '👩‍⚕️',
+      avatar: meeraPhoto,
       rating: 5,
-      text: 'We needed a customized clinic management portal and hospital POS billing app. Through AddNet, we connected directly with a verified dev team in Pune. We paid them directly on milestone delivery without any third-party escrow markup.',
-      tag: 'End Customer',
-      metric: 'Delivered in 3 Weeks',
+      text: 'After registering on Vyapar AdNET, we contacted the Entity Panel with our operational package requirements. The Entity coordinated cleanly with capable service providers and freelancers from start to finish.',
+      tag: 'Business User',
+      metric: 'Smooth Entity Support',
     },
     {
       id: 3,
@@ -42,11 +46,11 @@ function TestimonialsSection() {
       name: 'Rohan Sharma',
       role: 'Lead Architect, DevCraft Studio (Freelance)',
       location: 'Pune, Maharashtra',
-      avatar: '👨‍💻',
+      avatar: rohanPhoto,
       rating: 5,
-      text: 'As a freelance developer, managing sales calls and marketing used to consume 60% of my time. AddNet brings me qualified project inquiries daily. I build, get paid directly, and focus on code.',
+      text: 'Collaborating as an independent specialist via Vyapar AdNET lets me focus on execution while the Entity Panel coordinates client requirements and Admin settles applicable profit per platform business terms.',
       tag: 'Service Provider',
-      metric: '8 Active Retainers',
+      metric: 'Reliable Coordination',
     },
     {
       id: 4,
@@ -54,11 +58,11 @@ function TestimonialsSection() {
       name: 'Rajesh Agrawal',
       role: 'Managing Partner, Agrawal Logistics & Warehousing',
       location: 'Indore, Madhya Pradesh',
-      avatar: '🏢',
+      avatar: rajeshPhoto,
       rating: 5,
-      text: 'Finding trusted digital marketing agencies was a nightmare until we tried AddNet. We hired an SEO agency with verified GST and portfolio. Our organic leads grew by 180% in 4 months.',
-      tag: 'End Customer',
-      metric: '180% Lead Growth',
+      text: 'Through the Vyapar AdNET Partner Program and Business Network, we promoted our service packages across new regions, built meaningful B2B connections, and created steady business growth opportunities.',
+      tag: 'Partner Program',
+      metric: 'Stronger Network',
     },
   ];
 
@@ -71,13 +75,13 @@ function TestimonialsSection() {
         <div className="cb-section-header">
           <div className="cb-badge cb-badge-primary">
             <Sparkles size={13} />
-            <span>Real Partner Success Stories</span>
+            <span>Community Stories</span>
           </div>
           <h2 className="cb-section-title">
-            Loved by Providers & Customers Alike
+            Trusted by Business Owners, Providers &amp; Partners
           </h2>
           <p className="cb-section-subtitle">
-            Hear how businesses are scaling and clients are discovering trusted service partners across India.
+            See how businesses expand their reach and users collaborate through Vyapar AdNET across India.
           </p>
 
           {/* Toggle Filter Chips */}
@@ -96,7 +100,7 @@ function TestimonialsSection() {
                 cursor: 'pointer',
               }}
             >
-              All Reviews
+              All Stories
             </button>
             <button
               type="button"
@@ -128,7 +132,7 @@ function TestimonialsSection() {
                 cursor: 'pointer',
               }}
             >
-              End Customers
+              Users &amp; Partners
             </button>
           </div>
         </div>
@@ -165,9 +169,21 @@ function TestimonialsSection() {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--cb-border)', paddingTop: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem' }}>
-                    {t.avatar}
-                  </div>
+                  <img
+                    src={t.avatar}
+                    alt={t.name}
+                    style={{
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
+                      border: '2px solid #ffffff',
+                      boxShadow: '0 2px 8px rgba(15, 76, 129, 0.12)',
+                      flexShrink: 0,
+                    }}
+                    loading="lazy"
+                  />
                   <div>
                     <strong style={{ fontSize: '0.9rem', color: 'var(--cb-text-dark)', display: 'block' }}>
                       {t.name}

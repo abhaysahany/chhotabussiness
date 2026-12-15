@@ -313,7 +313,7 @@ function DirectIncomePage({ user, onNavigate }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 900,
-              fontSize: '1.5rem',
+              fontSize: 'var(--van-fs-kpi)',
               boxShadow: '0 6px 18px rgba(56, 189, 248, 0.35)',
               flexShrink: 0,
             }}
@@ -322,7 +322,7 @@ function DirectIncomePage({ user, onNavigate }) {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
+              <span style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
                 {data?.user?.name || user?.name || 'Partner Member'}
               </span>
               <span
@@ -836,7 +836,7 @@ function DirectIncomePage({ user, onNavigate }) {
             >
               <Package size={30} />
             </div>
-            <h3 style={{ margin: '0 0 0.45rem 0', fontSize: '1.25rem', fontWeight: 850, color: '#0F172A' }}>
+            <h3 style={{ margin: '0 0 0.45rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A' }}>
               No Direct Income Orders Found
             </h3>
             <p style={{ margin: '0 auto 1.35rem auto', fontSize: '0.88rem', color: '#64748B', maxWidth: '480px' }}>

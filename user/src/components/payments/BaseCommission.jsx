@@ -12,9 +12,14 @@ function BaseCommission({ user }) {
   const [datePreset, setDatePreset] = useState('All');
   const [toastMessage, setToastMessage] = useState('');
 
-  const userCode = user?.user_code || 'CB100001';
+  const userCode = user?.user_code || '';
 
   const fetchDirects = async () => {
+    if (!userCode) {
+      setDirects([]);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       const res = await getDirectConnections({ user_code: userCode });
@@ -53,21 +58,21 @@ function BaseCommission({ user }) {
 
   const commissionLogs = useMemo(() => {
     return directs.map((member, idx) => {
-      const vol = Number(member.personalPv || member.personalBv || 1000);
+      const vol = Number(member.personalPv || member.personalBv || 0);
       const rate = 10; // 10% direct commission
       const earned = Math.round((vol * rate) / 100);
       return {
-        id: `REF-${member.id || idx + 1000}`,
+        id: `REF-${member.id || idx + 1}`,
         buyer: member.name,
         userCode: member.id,
         email: member.email || 'N/A',
-        rank: member.rank || 'Bronze Starter',
+        rank: member.rank || 'Member',
         packageJoined: `Self Volume (${formatNumberIN(vol)} BV)`,
         rate: `${rate}%`,
         amount: earned,
         volume: vol,
-        date: member.joiningDate || '2026-08-10',
-        dateDisplay: member.joiningDate ? formatDate(member.joiningDate) : '10 Aug 2026',
+        date: member.joiningDate || '',
+        dateDisplay: member.joiningDate ? formatDate(member.joiningDate) : '—',
         status: member.status === 'active' ? 'Credited to Wallet' : 'Pending Verification',
       };
     });
@@ -142,7 +147,7 @@ function BaseCommission({ user }) {
     <div className="page-container">
       {/* Page Header */}
       <div style={{ marginBottom: '1.5rem' }}>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', margin: '0 0 0.3rem 0' }}>
+        <h1 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: '800', color: '#0f172a', margin: '0 0 0.3rem 0' }}>
           Base Commission (Direct Sponsor Income)
         </h1>
         <p style={{ color: '#64748b', fontSize: '0.9rem', margin: 0 }}>
@@ -154,13 +159,13 @@ function BaseCommission({ user }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #16a34a' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>TOTAL BASE COMMISSION</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#16a34a', margin: '0.3rem 0' }}>{formatINR(totalReferralEarned)}</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#16a34a', margin: '0.3rem 0' }}>{formatINR(totalReferralEarned)}</div>
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>100% Credited to Wallet</div>
         </div>
 
         <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #2563eb' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>ACTIVE DIRECT SPONSORS</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>{directs.length} Direct Partners</div>
+          <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>{directs.length} Direct Partners</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Level 1 MySQL Records</div>
         </div>
       </div>

@@ -29,7 +29,7 @@
 }
 
 .van-card-title {
-  font-size: 0.95rem;
+  font-size: var(--van-fs-h3);
   font-weight: 700;
   color: var(--van-text-primary);
   margin: 0;
@@ -195,7 +195,7 @@
 }
 
 .van-stat-value {
-  font-size: 1.55rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 800;
   color: var(--van-text-primary);
   font-variant-numeric: tabular-nums;
@@ -292,7 +292,7 @@
 }
 
 .van-modal-title {
-  font-size: 1.05rem;
+  font-size: var(--van-fs-h2);
   font-weight: 700;
   color: var(--van-text-primary);
 }
@@ -384,7 +384,7 @@
   background: none;
   border: none;
   color: #94a3b8;
-  font-size: 1.75rem;
+  font-size: var(--van-fs-h2);
   cursor: pointer;
   line-height: 1;
   width: 36px;
@@ -449,48 +449,50 @@
 .available-rewards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
 }
 
 @media (max-width: 1024px) {
   .available-rewards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1.25rem;
   }
 }
 
 @media (max-width: 640px) {
   .available-rewards-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
   }
 }
 
 .reward-product-card {
   background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  border: 1.5px solid #e2e8f0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
 .reward-product-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -6px rgba(15, 23, 42, 0.11), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
   border-color: #cbd5e1;
 }
 
 .reward-product-card.eligible {
-  border-color: #bbf7d0;
+  border-color: #86efac;
 }
 
 .reward-product-card.eligible:hover {
-  border-color: #86efac;
+  border-color: #34d399;
+  box-shadow: 0 18px 36px -6px rgba(16, 185, 129, 0.2);
 }
 
 .reward-product-card.locked {
@@ -499,11 +501,202 @@
 
 .reward-product-card.locked:hover {
   border-color: #fde68a;
+  box-shadow: 0 18px 36px -6px rgba(245, 158, 11, 0.15);
 }
 
 /* ==========================================================================
    PREMIUM SPACIOUS 3D STAT CARDS (CLEAN & BREATHABLE)
    ========================================================================== */
+.van-rewards-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .van-rewards-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .van-rewards-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.van-payouts-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1240px) {
+  .van-payouts-kpi-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .van-payouts-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .van-payouts-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.van-kyc-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .van-kyc-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   KYC Verification Desk — Premium Luxury & 3D Animated Components
+   ========================================================================== */
+.van-kyc-card {
+  background: #FFFFFF;
+  border-radius: 22px;
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.03), inset 0 1px 0 #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.van-kyc-card:hover {
+  box-shadow: 0 20px 40px -6px rgba(15, 23, 42, 0.08), 0 8px 18px -2px rgba(15, 23, 42, 0.03);
+  border-color: #CBD5E1;
+}
+
+.van-kyc-card-accent-blue {
+  border-top: 4px solid #2563EB;
+}
+
+.van-kyc-card-accent-amber {
+  border-top: 4px solid #F59E0B;
+}
+
+.van-kyc-card-accent-emerald {
+  border-top: 4px solid #10B981;
+}
+
+/* 3D Pod Floating Animation */
+.van-3d-pod-float {
+  animation: van-avatar-smooth-float 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform: translateZ(0);
+}
+
+.van-kyc-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.85rem 1.25rem;
+  border: 2px dashed #93C5FD;
+  border-radius: 16px;
+  background: #F8FAFC;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+  position: relative;
+}
+
+.van-kyc-dropzone:hover {
+  background: #F0F7FF;
+  border-color: #2563EB;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.12);
+}
+
+.van-kyc-dropzone.error {
+  border-color: #F87171;
+  background: #FEF2F2;
+}
+
+.van-kyc-input-box {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.72rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  font-size: var(--van-fs-input);
+  font-weight: 800;
+  font-family: monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  outline: none;
+  color: #0F172A;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.van-kyc-input-box:focus {
+  border-color: #2563EB;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.van-kyc-input-box.error {
+  border-color: #EF4444;
+  background: #FEF2F2;
+}
+
+.van-kyc-stepper-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.van-kyc-stepper-track::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 23px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, #CBD5E1 0, #CBD5E1 5px, transparent 5px, transparent 10px);
+  z-index: 0;
+}
+
+.van-kyc-checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.van-kyc-checklist-row:hover {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+  transform: translateX(3px);
+}
+
 .van-stat-card-premium {
   background: #FFFFFF;
   border-radius: 14px;
@@ -540,10 +733,10 @@
 }
 
 .van-stat-card-title {
-  font-size: 0.76rem;
+  font-size: var(--van-fs-xs);
   font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -551,7 +744,7 @@
 }
 
 .van-stat-card-value {
-  font-size: 1.75rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 800;
   color: #0F172A;
   letter-spacing: -0.02em;
@@ -560,7 +753,9 @@
   font-variant-numeric: tabular-nums;
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 0.4rem;
+  overflow-wrap: anywhere;
 }
 
 .van-stat-card-bottom {
@@ -908,17 +1103,20 @@
    Brand Logo (Logo-Only Presentation & Responsive Sizing)
    ========================================================================== */
 .brand-logo-img {
-  width: var(--brand-logo-size, 56px);
-  height: var(--brand-logo-size, 56px);
+  height: var(--brand-logo-height, var(--brand-logo-size, 48px));
+  max-height: var(--brand-logo-max-height, 56px);
+  width: auto;
+  max-width: var(--brand-logo-max-width, 220px);
   object-fit: contain;
-  aspect-ratio: 1 / 1;
   display: block;
 }
 
 @media (max-width: 768px) {
   .brand-logo-img {
-    width: var(--brand-logo-mobile-size, var(--brand-logo-size, 56px));
-    height: var(--brand-logo-mobile-size, var(--brand-logo-size, 56px));
+    height: var(--brand-logo-mobile-height, var(--brand-logo-mobile-size, 38px));
+    max-height: 42px;
+    width: auto;
+    max-width: 160px;
   }
 }
 
@@ -1073,7 +1271,7 @@
   border-radius: 8px;
   padding: 0.45rem 0.95rem;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: var(--van-fs-btn);
   color: var(--van-brand-navy);
   display: inline-flex;
   align-items: center;
@@ -1172,7 +1370,7 @@
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  font-size: 1.55rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 900;
   overflow: hidden;
   box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
@@ -1229,7 +1427,7 @@
 .van-btn-action-3d {
   height: 36px;
   padding: 0 0.95rem;
-  font-size: 0.79rem;
+  font-size: var(--van-fs-btn);
   font-weight: 700;
   border-radius: 9px;
   display: inline-flex;
@@ -1591,7 +1789,7 @@
 }
 
 .van-chart-heading {
-  font-size: 0.98rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: var(--van-brand-navy);
   margin: 0;
@@ -2021,6 +2219,7 @@
   align-items: center;
   gap: 1.5rem;
   flex: 1;
+  min-width: 0;
 }
 
 .van-catalog-hero-icon-orb {
@@ -2044,7 +2243,8 @@
 .van-catalog-hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.22);
   padding: 0.32rem 0.9rem;
@@ -2055,10 +2255,12 @@
   backdrop-filter: blur(8px);
   letter-spacing: 0.025em;
   margin-bottom: 0.55rem;
+  max-width: 100%;
+  line-height: 1.35;
 }
 
 .van-catalog-hero-title {
-  font-size: 1.75rem;
+  font-size: var(--van-fs-hero);
   font-weight: 800;
   color: #FFFFFF;
   margin: 0 0 0.35rem 0;
@@ -2078,8 +2280,10 @@
 
 .van-catalog-hero-stats {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.85rem;
   flex-shrink: 0;
+  max-width: 100%;
 }
 
 .van-catalog-stat-chip {
@@ -2089,7 +2293,7 @@
   border-radius: 16px;
   padding: 0.85rem 1.15rem;
   text-align: center;
-  min-width: 110px;
+  min-width: min(100%, 104px);
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -2102,7 +2306,7 @@
 }
 
 .van-catalog-stat-chip-val {
-  font-size: 1.3rem;
+  font-size: var(--van-fs-stat);
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.2;
@@ -2199,7 +2403,7 @@
 
 .van-catalog-search-wrap {
   flex: 1;
-  min-width: 260px;
+  min-width: min(100%, 240px);
   position: relative;
   display: flex;
   align-items: center;
@@ -2214,7 +2418,7 @@
 
 .van-catalog-search-input {
   width: 100%;
-  padding: 0.65rem 1rem 0.65rem 2.6rem;
+  padding: 0.65rem 2.2rem 0.65rem 2.6rem;
   border-radius: 12px;
   border: 1.5px solid #E2E8F0;
   font-size: 0.86rem;
@@ -2425,7 +2629,7 @@
 }
 
 .van-product-title {
-  font-size: 1.05rem;
+  font-size: var(--van-fs-h3);
   font-weight: 800;
   color: #0F172A;
   line-height: 1.35;
@@ -2478,7 +2682,7 @@
 }
 
 .van-product-price-amount {
-  font-size: 1.35rem;
+  font-size: var(--van-fs-kpi);
   font-weight: 900;
   color: #0F172A;
   letter-spacing: -0.02em;
@@ -2621,7 +2825,7 @@
   border: none;
   border-bottom: 2.5px solid #1E40AF;
   border-radius: 12px;
-  font-size: 0.84rem;
+  font-size: var(--van-fs-btn);
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -2651,7 +2855,13 @@
   }
   .van-catalog-hero-stats {
     width: 100%;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr));
+    gap: 0.65rem;
+  }
+  .van-catalog-stat-chip {
+    min-width: 0;
+    padding: 0.7rem 0.55rem;
   }
   .van-catalog-filter-bar {
     flex-direction: column;
@@ -2659,7 +2869,109 @@
   }
   .van-catalog-segmented-switch {
     width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: visible;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+  .van-catalog-tab-btn {
+    flex: 1 1 auto;
     justify-content: center;
+    padding: 0.48rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .van-catalog-select-wrap,
+  .van-catalog-select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.van-directs-sponsor-pill-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 0.38rem 0.45rem 0.38rem 1.15rem;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  gap: 0.75rem 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .van-catalog-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    width: 100%;
+  }
+  .van-catalog-hero-icon-orb {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    flex: none;
+  }
+  .van-catalog-hero-content > div:not(.van-catalog-hero-icon-orb) {
+    width: 100%;
+    min-width: 0;
+  }
+  .van-catalog-hero-desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .van-catalog-stat-chip-val {
+    font-size: var(--van-fs-stat);
+  }
+  .van-catalog-stat-chip-lbl {
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+  }
+  .van-directs-hero-action-col > div:has(.van-catalog-stat-chip) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr)) !important;
+    gap: 0.65rem !important;
+    width: 100% !important;
+  }
+  .van-directs-hero-action-col > div:not(:has(.van-catalog-stat-chip)) {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .van-directs-hero-action-col .van-btn-share-3d,
+  .van-directs-hero-action-col > button {
+    width: 100%;
+    justify-content: center;
+    white-space: normal !important;
+    text-align: center;
+  }
+  .van-directs-sponsor-pill-bar {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.65rem 0.75rem;
+    gap: 0.6rem;
+  }
+  .van-directs-sponsor-copy-btn {
+    flex: 1 1 160px;
+    justify-content: center;
+    white-space: normal !important;
+    padding: 0.58rem 0.9rem !important;
+  }
+  .van-catalog-filter-bar,
+  .van-library-toolbar-3d {
+    padding: 0.85rem;
+    gap: 0.75rem;
+    border-radius: 16px;
+  }
+  .van-catalog-search-input {
+    font-size: 0.82rem;
+    padding: 0.6rem 2.15rem 0.6rem 2.35rem;
   }
 }
 
@@ -2895,7 +3207,7 @@
 
 .van-social-card-title {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: var(--van-fs-h2);
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.3;
@@ -3188,7 +3500,41 @@
 .van-dir-search-wrap {
   position: relative;
   flex: 1 1 380px;
-  min-width: 260px;
+  min-width: min(100%, 260px);
+}
+
+.van-dir-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.van-dir-clear-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #e2e8f0;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+  transition: all 0.15s ease;
+  z-index: 2;
+}
+
+.van-dir-clear-btn:hover {
+  background: #cbd5e1;
+  color: #0f172a;
 }
 
 .van-dir-search-icon-pod {
@@ -3210,9 +3556,9 @@
 
 .van-dir-search-input {
   width: 100%;
-  height: 46px;
+  height: 44px;
   padding: 0 2.6rem 0 3.35rem;
-  font-size: 0.88rem;
+  font-size: var(--van-fs-input);
   font-weight: 600;
   color: #0F172A;
   background: #F8FAFC;
@@ -3338,6 +3684,9 @@
   color: #1E293B;
   cursor: pointer;
   padding: 0;
+  min-width: 0;
+  flex: 1;
+  max-width: 100%;
 }
 
 .van-dir-actions-cluster {
@@ -3382,12 +3731,27 @@
 }
 
 @media (max-width: 768px) {
+  .van-dir-toolbar-3d {
+    padding: 1rem !important;
+    margin-bottom: 1.35rem !important;
+    border-radius: 16px;
+  }
+  .van-dir-toolbar-3d[style*="display: flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
   .van-dir-toolbar-top {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+  .van-dir-toolbar-top > div {
+    flex-wrap: wrap;
   }
   .van-dir-search-wrap {
-    width: 100%;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
   }
   .van-dir-view-switcher {
     width: 100%;
@@ -3397,20 +3761,40 @@
     flex: 1;
     justify-content: center;
   }
+  .van-dir-toolbar-divider {
+    margin: 0.85rem 0;
+  }
   .van-dir-toolbar-bottom {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
   }
   .van-dir-filters-cluster {
     width: 100%;
   }
+  .van-dir-filters-cluster > div:first-child {
+    flex: 1 1 100%;
+    margin-right: 0 !important;
+  }
   .van-dir-filter-capsule {
-    flex: 1 1 calc(50% - 0.5rem);
-    min-width: 140px;
+    flex: 1 1 calc(50% - 0.35rem);
+    min-width: 0;
+    max-width: 100%;
   }
   .van-dir-actions-cluster {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+@media (max-width: 540px) {
+  .van-dir-search-input {
+    font-size: var(--van-fs-input);
+    padding: 0 2.4rem 0 3.15rem;
+  }
+  .van-dir-filter-capsule {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }
 
@@ -3419,7 +3803,7 @@
    ========================================================================== */
 .van-revenue-domains-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.5rem;
   margin-bottom: 2.5rem;
 }
@@ -3495,7 +3879,7 @@
 
 .van-mlm-reward-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -3515,6 +3899,3468 @@
   border-color: #93C5FD;
   box-shadow: 0 18px 36px -4px rgba(37, 99, 235, 0.16), inset 0 1px 0 #FFFFFF;
 }
+
+/* ==========================================================================
+   VIP PERSONAL PROFILE IDENTITY HUB & EXECUTIVE SUITE
+   Tailored distinctive design with 3D metallic pods & smooth float animations
+   ========================================================================== */
+
+.van-profile-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Luxury Showcase Hero Card */
+.van-profile-hero-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 
+    0 10px 30px -5px rgba(15, 23, 42, 0.06),
+    0 4px 12px -2px rgba(15, 23, 42, 0.02),
+    inset 0 1px 0 #FFFFFF;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Luxury Cover Banner - Clean, Open & Calming */
+.van-profile-cover-banner {
+  height: 120px;
+  background: linear-gradient(135deg, #091325 0%, #0f2449 40%, #1e3a8a 75%, #0369a1 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.van-profile-cover-mesh {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.2) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 20px 20px;
+  pointer-events: none;
+}
+
+.van-profile-cover-badges {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 2;
+}
+
+.van-profile-status-live {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(167, 243, 208, 0.8);
+  color: #047857;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.van-profile-dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+  animation: van-pulse-dot 2s infinite ease-in-out;
+}
+
+/* Profile Showcase Header Body - Structured Card Architecture */
+.van-profile-hero-body {
+  padding: 0 2rem 1.65rem 2rem;
+  position: relative;
+}
+
+/* Top Identity & Action Row */
+.van-profile-top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.van-profile-identity-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex: 1;
+  min-width: min(100%, 260px);
+}
+
+/* 3D Floating Avatar Pod */
+.van-profile-avatar-pod {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 4px solid #FFFFFF;
+  background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%);
+  box-shadow: 
+    0 12px 28px -4px rgba(15, 23, 42, 0.22),
+    0 4px 10px rgba(15, 23, 42, 0.1),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  margin-top: -3.4rem;
+  z-index: 5;
+  animation: van-avatar-smooth-float 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform: translateZ(0);
+}
+
+.van-profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.van-profile-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--van-fs-emoji);
+  font-weight: 900;
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 45%, #0B192C 100%);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  letter-spacing: -0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+.van-avatar-specular-gloss {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+}
+
+.van-avatar-quick-upload-3d {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 6;
+}
+
+.van-avatar-quick-upload-3d:hover {
+  transform: scale(1.15) rotate(8deg);
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.55);
+}
+
+/* User Info Section */
+.van-profile-meta-block {
+  flex: 1;
+  min-width: min(100%, 240px);
+  padding-bottom: 0.15rem;
+}
+
+.van-profile-name-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.van-profile-fullname {
+  font-size: var(--van-fs-hero);
+  font-weight: 850;
+  color: #0F172A;
+  margin: 0;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.van-profile-gold-crown {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.15);
+}
+
+.van-profile-contact-sub {
+  color: #64748B;
+  font-size: 0.86rem;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+/* Soft Divider Line */
+.van-profile-divider-line {
+  height: 1px;
+  background: #F1F5F9;
+  margin: 1.15rem 0;
+  width: 100%;
+}
+
+/* 3-Column Credential Mini-Cards Row */
+.van-profile-credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .van-profile-credentials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-profile-cred-card {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.02);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.van-profile-cred-card:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -3px rgba(15, 23, 42, 0.08);
+}
+
+.van-cred-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF !important;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.van-cred-card-icon.purple {
+  background: linear-gradient(135deg, #A855F7 0%, #7C3AED 100%);
+  border: 1px solid #C084FC;
+}
+
+.van-cred-card-icon.blue {
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  border: 1px solid #93C5FD;
+}
+
+.van-cred-card-icon.cyan {
+  background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+  border: 1px solid #BAE6FD;
+}
+
+.van-cred-card-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.van-cred-card-lbl {
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: #64748B;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.van-cred-card-val-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.van-cred-card-val {
+  font-size: var(--van-fs-body);
+  font-weight: 850;
+  color: #0F172A;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.van-cred-card-sub {
+  font-size: 0.75rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.van-clean-copy-btn {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.van-clean-copy-btn:hover {
+  background: #DBEAFE;
+  transform: translateY(-1px);
+}
+
+/* Right Side - Action Button */
+.van-profile-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
+  flex-shrink: 0;
+}
+
+.van-btn-profile-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.van-btn-profile-primary:hover {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.van-btn-profile-secondary {
+  background: #FFFFFF;
+  color: #334155;
+  border: 1.5px solid #CBD5E1;
+  padding: 0.65rem 1.35rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+}
+
+.van-btn-profile-secondary:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0F172A;
+  transform: translateY(-1px);
+}
+
+/* Luxury Segmented Pill Navigation Tabs */
+.van-profile-nav-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  padding: 0.65rem 1.75rem;
+  overflow-x: auto;
+}
+
+.van-profile-tab-pill {
+  background: transparent;
+  border: 1.5px solid transparent;
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: #64748B;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.van-profile-tab-pill:hover {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.van-profile-tab-pill.active {
+  background: #FFFFFF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.van-btn-profile-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.van-btn-profile-primary:hover {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.van-btn-profile-secondary {
+  background: #FFFFFF;
+  color: #334155;
+  border: 1.5px solid #CBD5E1;
+  padding: 0.65rem 1.35rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+}
+
+.van-btn-profile-secondary:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0F172A;
+  transform: translateY(-1px);
+}
+
+/* Luxury Segmented Pill Navigation Tabs */
+.van-profile-nav-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  padding: 0.65rem 1.75rem;
+  overflow-x: auto;
+}
+
+.van-profile-tab-pill {
+  background: transparent;
+  border: 1.5px solid transparent;
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: #64748B;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.van-profile-tab-pill:hover {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.van-profile-tab-pill.active {
+  background: #FFFFFF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* 4 Executive KPI Metric Cards in 1 Row */
+.van-profile-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 1100px) {
+  .van-profile-metrics-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .van-profile-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-profile-kpi-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 154px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 14px -2px rgba(15, 23, 42, 0.04),
+    0 2px 4px -1px rgba(15, 23, 42, 0.02),
+    inset 0 1px 0 #FFFFFF;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateZ(0);
+}
+
+.van-profile-kpi-card.purple {
+  background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.08) 0%, transparent 65%), #FFFFFF;
+}
+
+.van-profile-kpi-card.emerald {
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.08) 0%, transparent 65%), #FFFFFF;
+}
+
+.van-profile-kpi-card.blue {
+  background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08) 0%, transparent 65%), #FFFFFF;
+}
+
+.van-profile-kpi-card.cyan {
+  background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.08) 0%, transparent 65%), #FFFFFF;
+}
+
+.van-profile-kpi-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(203, 213, 225, 0.95);
+  box-shadow: 
+    0 16px 32px -4px rgba(15, 23, 42, 0.1),
+    0 4px 8px -1px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.van-profile-kpi-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+}
+
+.van-profile-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.van-profile-kpi-lbl {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.van-profile-kpi-val {
+  font-size: var(--van-fs-kpi);
+  font-weight: 850;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin: 0.2rem 0 0.85rem 0;
+  line-height: 1.15;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.van-profile-kpi-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid #F8FAFC;
+  padding-top: 0.65rem;
+}
+
+.van-profile-kpi-desc {
+  font-size: 0.76rem;
+  color: #64748B;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Detailed Information Identity Cards Grid */
+.van-profile-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+@media (max-width: 950px) {
+  .van-profile-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-profile-info-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.92);
+  overflow: hidden;
+  box-shadow: 
+    0 6px 18px -3px rgba(15, 23, 42, 0.05),
+    0 2px 6px -1px rgba(15, 23, 42, 0.02),
+    inset 0 1px 0 #FFFFFF;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.van-profile-info-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08);
+}
+
+.van-profile-card-header {
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+}
+
+.van-profile-header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.van-profile-card-h3 {
+  font-size: var(--van-fs-h3);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.van-profile-card-body {
+  padding: 1.35rem;
+  flex: 1;
+}
+
+.van-profile-field-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem 1rem;
+}
+
+@media (max-width: 520px) {
+  .van-profile-field-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-profile-field-pod {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.van-profile-field-pod:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.06);
+}
+
+.van-profile-field-pod.full-width {
+  grid-column: 1 / -1;
+}
+
+.van-profile-field-lbl {
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: #64748B;
+  letter-spacing: 0.04em;
+}
+
+.van-profile-field-val {
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+/* Tactile Copy Button */
+.van-clean-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #1D4ED8;
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.12);
+}
+
+.van-clean-copy-btn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+.van-clean-copy-btn:active {
+  transform: scale(0.96);
+}
+
+.van-clean-copy-btn.copied {
+  background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+  color: #15803D;
+  border-color: #86EFAC;
+}
+
+.van-profile-bio-box {
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+  border: 1px dashed #BFDBFE;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.55;
+  position: relative;
+  font-style: italic;
+}
+
+/* Quick Compliance Gateway Badges */
+.van-compliance-row-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Statutory KYC & Security Vault Tiles */
+.van-security-vault-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.van-security-vault-tile:hover {
+  background: #FFFFFF;
+  border-color: #93C5FD;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -3px rgba(37, 99, 235, 0.08);
+}
+
+.van-security-vault-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.van-vault-micro-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.van-security-vault-tile:hover .van-vault-micro-icon {
+  transform: scale(1.06) rotate(3deg);
+}
+
+.van-vault-micro-icon.purple {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
+}
+
+.van-vault-micro-icon.emerald {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+}
+
+.van-vault-micro-icon.blue {
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+}
+
+.van-security-tile-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.van-security-status-badge {
+  font-size: 0.68rem;
+  font-weight: 750;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.van-security-status-badge.verified {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #86EFAC;
+}
+
+.van-security-status-badge.linked {
+  background: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #C7D2FE;
+}
+
+.van-security-status-badge.protected {
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+}
+
+.van-vault-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.van-vault-action-btn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.van-compliance-item-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  transition: all 0.2s ease;
+}
+
+.van-compliance-item-tile:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.van-compliance-info-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.van-compliance-dot-ok {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+.van-compliance-name {
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: #0F172A;
+}
+
+.van-compliance-desc {
+  font-size: 0.75rem;
+  color: #64748B;
+  margin-top: 0.1rem;
+}
+
+/* Edit Tab Form Styles */
+.van-profile-edit-studio {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.van-profile-edit-header {
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+}
+
+.van-profile-edit-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.van-avatar-studio-box {
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+  border: 1.5px dashed #BFDBFE;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.van-profile-form-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .van-profile-form-grid-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-profile-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.van-profile-input-label {
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.van-profile-edit-footer {
+  padding: 1.25rem 1.75rem;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Callout bottom bar */
+.van-profile-callout-bar {
+  background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #172554 100%) !important;
+  border-radius: 20px !important;
+  padding: 1.5rem 1.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.35), 0 0 20px rgba(59, 130, 246, 0.12) !important;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.van-profile-callout-bar::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-profile-callout-left {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex: 1;
+  min-width: 260px;
+}
+
+.van-callout-3d-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 13px !important;
+  flex-shrink: 0;
+}
+
+.van-callout-text-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.van-callout-heading {
+  margin: 0 !important;
+  font-size: var(--van-fs-h3) !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.35 !important;
+}
+
+.van-callout-desc {
+  margin: 0.3rem 0 0 0 !important;
+  font-size: 0.86rem !important;
+  color: #93C5FD !important;
+  line-height: 1.45 !important;
+}
+
+.van-callout-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 0.92rem;
+  font-weight: 750;
+  padding: 0.72rem 1.45rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.van-callout-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.06);
+}
+
+.van-callout-action-btn:active {
+  transform: translateY(0);
+}
+
+/* ========================================================================== */
+/* SECURITY & PASSWORD VAULT REDESIGN SYSTEM                                   */
+/* ========================================================================== */
+
+.van-security-page-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Hero Banner */
+.van-security-hero-card {
+  position: relative;
+  background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  padding: 1.75rem 2rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.35), 0 0 25px rgba(59, 130, 246, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.van-security-hero-card::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-security-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-width: min(100%, 260px);
+  position: relative;
+  z-index: 2;
+}
+
+.van-security-hero-icon-pod {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  box-shadow: 
+    0 8px 20px rgba(37, 99, 235, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  animation: vanFloatPod 4s ease-in-out infinite;
+}
+
+.van-security-hero-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.van-security-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.van-security-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #93C5FD;
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.02em;
+}
+
+.van-security-glass-badge.green {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+.van-security-hero-h1 {
+  margin: 0;
+  font-size: var(--van-fs-hero);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.van-security-hero-p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #93C5FD;
+  line-height: 1.45;
+  max-width: 600px;
+}
+
+.van-security-hero-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.van-security-stat-pod {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0.75rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  backdrop-filter: blur(12px);
+  min-width: 130px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.van-security-stat-lbl {
+  font-size: 0.68rem;
+  font-weight: 750;
+  color: #93C5FD;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.van-security-stat-val {
+  font-size: var(--van-fs-h3);
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Grid Layout */
+.van-security-main-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+@media (max-width: 950px) {
+  .van-security-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Security Cards */
+.van-security-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  box-shadow: 
+    0 6px 18px -3px rgba(15, 23, 42, 0.05),
+    0 2px 6px -1px rgba(15, 23, 42, 0.02),
+    inset 0 1px 0 #FFFFFF;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.van-security-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08);
+}
+
+.van-security-card-stripe {
+  height: 3.5px;
+  width: 100%;
+}
+
+.van-security-card-stripe.blue {
+  background: linear-gradient(90deg, #3B82F6 0%, #8B5CF6 100%);
+}
+
+.van-security-card-stripe.emerald {
+  background: linear-gradient(90deg, #10B981 0%, #06B6D4 100%);
+}
+
+.van-security-card-stripe.amber {
+  background: linear-gradient(90deg, #F59E0B 0%, #EF4444 100%);
+}
+
+.van-security-card-header {
+  padding: 1.15rem 1.45rem;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+}
+
+.van-security-card-h2 {
+  font-size: var(--van-fs-h3);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.van-security-card-body {
+  padding: 1.5rem;
+}
+
+/* Form Styles */
+.van-sec-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.van-sec-label {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.van-sec-label .req {
+  color: #EF4444;
+}
+
+.van-sec-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.van-sec-input-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.van-sec-input {
+  width: 100%;
+  padding: 0.68rem 2.75rem 0.68rem 2.55rem;
+  font-size: var(--van-fs-input);
+  font-weight: 600;
+  color: #0F172A;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.van-sec-input:focus {
+  background: #FFFFFF;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.van-sec-input.error {
+  border-color: #EF4444;
+  background: #FEF2F2;
+}
+
+.van-sec-eye-btn {
+  position: absolute;
+  right: 0.85rem;
+  background: none;
+  border: none;
+  color: #64748B;
+  cursor: pointer;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.van-sec-eye-btn:hover {
+  color: #0F172A;
+  background: #F1F5F9;
+}
+
+/* Password Strength Meter */
+.van-pw-strength-wrap {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.van-pw-strength-track {
+  height: 5px;
+  background: #E2E8F0;
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.van-pw-strength-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.van-pw-strength-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+/* Social Connection Notice */
+.van-social-notice-box {
+  background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+  border: 1px solid #86EFAC;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: #166534;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* Alert Boxes */
+.van-sec-alert-error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: #B91C1C;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Submit Button */
+.van-sec-submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  font-size: var(--van-fs-btn);
+  font-weight: 750;
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  margin-top: 0.5rem;
+}
+
+.van-sec-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+  filter: brightness(1.05);
+}
+
+.van-sec-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.van-sec-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* 2FA Content */
+.van-2fa-benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1rem 0 1.35rem 0;
+}
+
+.van-2fa-benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.van-2fa-benefit-item svg {
+  color: #10B981;
+  flex-shrink: 0;
+}
+
+.van-2fa-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 750;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.van-2fa-toggle-btn.enable {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.van-2fa-toggle-btn.enable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.45);
+}
+
+.van-2fa-toggle-btn.disable {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.van-2fa-toggle-btn.disable:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+/* Active Login Sessions */
+.van-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.van-session-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  transition: all 0.2s ease;
+}
+
+.van-session-tile:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.05);
+}
+
+.van-session-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.van-session-icon-pod {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #DBEAFE;
+}
+
+.van-session-icon-pod.mobile {
+  background: #F5F3FF;
+  color: #7C3AED;
+  border-color: #EDE9FE;
+}
+
+.van-session-title {
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: #0F172A;
+  margin: 0;
+}
+
+.van-session-meta {
+  font-size: 0.74rem;
+  color: #64748B;
+  margin: 0.15rem 0 0 0;
+}
+
+/* Security Safeguards Callout at Bottom */
+.van-security-safeguard-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 820px) {
+  .van-security-safeguard-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-safeguard-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+}
+
+.van-safeguard-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.van-safeguard-icon.blue {
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+.van-safeguard-icon.emerald {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.van-safeguard-icon.amber {
+  background: #FFFBEB;
+  color: #D97706;
+}
+
+.van-safeguard-title {
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: #0F172A;
+  margin: 0;
+}
+
+.van-safeguard-desc {
+  font-size: 0.74rem;
+  color: #64748B;
+  margin: 0.15rem 0 0 0;
+}
+
+/* ========================================================================== */
+/* KYC SUBMITTED IDENTIFICATION & DOCUMENT PROOFS CARDS REDESIGN               */
+/* ========================================================================== */
+
+.van-kyc-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 950px) {
+  .van-kyc-review-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.van-kyc-review-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(226, 232, 240, 0.92);
+  overflow: hidden;
+  box-shadow: 
+    0 6px 18px -3px rgba(15, 23, 42, 0.05),
+    0 2px 6px -1px rgba(15, 23, 42, 0.02),
+    inset 0 1px 0 #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.van-kyc-review-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08);
+}
+
+.van-kyc-review-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.van-kyc-field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.van-kyc-field-pod {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  border-radius: 14px;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.van-kyc-field-pod:hover {
+  background: #FFFFFF;
+  border-color: #93C5FD;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+.van-kyc-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.van-kyc-doc-pod {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: all 0.22s ease;
+}
+
+.van-kyc-doc-pod:hover {
+  background: #FFFFFF;
+  border-color: #93C5FD;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -3px rgba(37, 99, 235, 0.08);
+}
+
+.van-kyc-doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 0.65rem 0.95rem;
+  gap: 0.85rem;
+  transition: border-color 0.2s ease;
+}
+
+.van-kyc-thumb-box {
+  position: relative;
+  width: 76px;
+  height: 50px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid #CBD5E1;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: #0F172A;
+}
+
+.van-kyc-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.van-kyc-thumb-box:hover .van-kyc-thumb-img {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+.van-kyc-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.van-kyc-thumb-box:hover .van-kyc-thumb-overlay {
+  opacity: 1;
+}
+
+.van-kyc-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+  color: #1E40AF;
+  font-size: 0.88rem;
+  font-weight: 750;
+  padding: 0.8rem 1.4rem;
+  border-radius: 12px;
+  border: 1.5px solid #BFDBFE;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+}
+
+.van-kyc-edit-btn:hover {
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.van-kyc-edit-btn:active {
+  transform: translateY(0);
+}
+
+/* ========================================================================== */
+/* NOTIFICATIONS & ANNOUNCEMENTS COMMUNICATIONS DESK REDESIGN                  */
+/* ========================================================================== */
+
+.van-notify-page-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 3.5rem;
+}
+
+/* Luxury Hero Banner */
+.van-notify-hero-card {
+  position: relative;
+  background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  padding: 1.75rem 2.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.35), 0 0 25px rgba(59, 130, 246, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.van-notify-hero-card::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-notify-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-width: min(100%, 260px);
+  position: relative;
+  z-index: 2;
+}
+
+.van-notify-hero-icon-pod {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #FFFFFF;
+  box-shadow: 
+    0 8px 20px rgba(217, 119, 6, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  animation: vanFloatPod 4s ease-in-out infinite;
+}
+
+.van-notify-hero-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.van-notify-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.van-notify-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #93C5FD;
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.02em;
+}
+
+.van-notify-glass-badge.amber {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #FCD34D;
+}
+
+.van-notify-hero-h1 {
+  margin: 0;
+  font-size: var(--van-fs-hero);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.van-notify-hero-p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #93C5FD;
+  line-height: 1.45;
+  max-width: 650px;
+}
+
+.van-notify-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.van-notify-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.van-notify-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1.5px);
+}
+
+.van-notify-glass-btn.primary {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.van-notify-glass-btn.primary:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
+}
+
+/* Filter & Search Bar */
+.van-notify-control-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.van-notify-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: min(100%, 260px);
+}
+
+.van-notify-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.van-notify-search-input {
+  width: 100%;
+  padding: 0.65rem 2.5rem 0.65rem 2.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0F172A;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.van-notify-search-input:focus {
+  background: #FFFFFF;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.van-notify-search-clear {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.van-notify-search-clear:hover {
+  color: #0F172A;
+  background: #E2E8F0;
+}
+
+.van-notify-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.van-notify-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #475569;
+}
+
+.van-notify-pill:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+  transform: translateY(-1px);
+}
+
+.van-notify-pill.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+}
+
+.van-notify-pill.active.unread {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  border-color: #059669;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+}
+
+.van-notify-pill.active.announcement {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  border-color: #6D28D9;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.3);
+}
+
+.van-notify-pill.active.success {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  border-color: #0369A1;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+}
+
+.van-notify-pill.active.warning {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  border-color: #D97706;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+}
+
+.van-notify-pill-badge {
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 0.7rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 9999px;
+  font-weight: 800;
+}
+
+.van-notify-pill.active .van-notify-pill-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+/* Notification Feed Items */
+.van-notify-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.van-notify-item-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  padding: 1.25rem 1.45rem;
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.van-notify-item-card:hover {
+  transform: translateY(-2px);
+  border-color: #93C5FD;
+  box-shadow: 0 8px 22px -3px rgba(37, 99, 235, 0.09);
+}
+
+.van-notify-item-card.unread {
+  background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
+  border-color: #86EFAC;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.08);
+}
+
+.van-notify-item-card.unread::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+}
+
+.van-notify-item-icon-pod {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.van-notify-item-card:hover .van-notify-item-icon-pod {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.van-notify-item-icon-pod.success {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.van-notify-item-icon-pod.warning {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+}
+
+.van-notify-item-icon-pod.announcement {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
+}
+
+.van-notify-item-icon-pod.info {
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.van-notify-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.van-notify-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.van-notify-title {
+  margin: 0;
+  font-size: var(--van-fs-h3);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.van-notify-time {
+  font-size: 0.75rem;
+  color: #64748B;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.van-notify-message {
+  margin: 0 0 0.85rem 0;
+  font-size: 0.865rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.van-notify-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.65rem;
+}
+
+.van-notify-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.van-notify-action-pill:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+}
+
+/* Luxury Empty State */
+.van-notify-empty-box {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.van-notify-empty-box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-notify-empty-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  color: #2563EB;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+  animation: vanFloatPod 4s ease-in-out infinite;
+}
+
+.van-notify-empty-title {
+  margin: 0;
+  font-size: var(--van-fs-h2);
+  font-weight: 850;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.van-notify-empty-p {
+  margin: 0;
+  color: #64748B;
+  font-size: 0.88rem;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+/* ========================================================================== */
+/* SUPPORT TICKETS & MEMBER INQUIRIES DESK REDESIGN                           */
+/* ========================================================================== */
+
+.van-support-page-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 3.5rem;
+}
+
+/* Hero Banner */
+.van-support-hero-card {
+  position: relative;
+  background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  padding: 1.75rem 2.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.35), 0 0 25px rgba(59, 130, 246, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.van-support-hero-card::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-support-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-width: min(100%, 260px);
+  position: relative;
+  z-index: 2;
+}
+
+.van-support-hero-icon-pod {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  box-shadow: 
+    0 8px 20px rgba(2, 132, 199, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  animation: vanFloatPod 4s ease-in-out infinite;
+}
+
+.van-support-hero-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.van-support-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.van-support-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #93C5FD;
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.02em;
+}
+
+.van-support-glass-badge.cyan {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: #67E8F9;
+}
+
+.van-support-hero-h1 {
+  margin: 0;
+  font-size: var(--van-fs-hero);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.van-support-hero-p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #93C5FD;
+  line-height: 1.45;
+  max-width: 650px;
+}
+
+.van-support-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* Control & Filter Bar */
+.van-support-filter-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.van-support-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: min(100%, 250px);
+}
+
+.van-support-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.van-support-search-input {
+  width: 100%;
+  padding: 0.65rem 2.2rem 0.65rem 2.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0F172A;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.van-support-search-input:focus {
+  background: #FFFFFF;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.van-support-select-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.van-support-select {
+  padding: 0.58rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-size: var(--van-fs-input);
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.van-support-select:focus {
+  background: #FFFFFF;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Two Column Layout */
+.van-support-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(min(100%, 300px), 1fr) 1.85fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 950px) {
+  .van-support-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ticket List Column */
+.van-support-list-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  max-height: 720px;
+}
+
+.van-support-list-header {
+  padding: 1.15rem 1.35rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.van-support-list-body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: #FAFAFC;
+}
+
+.van-ticket-item-pod {
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.van-ticket-item-pod:hover {
+  background: #FFFFFF;
+  border-color: #93C5FD;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -2px rgba(37, 99, 235, 0.08);
+}
+
+.van-ticket-item-pod.active {
+  background: linear-gradient(180deg, #F0F7FF 0%, #E0F0FE 100%);
+  border-color: #3B82F6;
+  box-shadow: 0 6px 18px -2px rgba(37, 99, 235, 0.16);
+  position: relative;
+}
+
+.van-ticket-code-badge {
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: #1D4ED8;
+  font-weight: 850;
+  background: #DBEAFE;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid #BFDBFE;
+  letter-spacing: 0.02em;
+}
+
+.van-ticket-item-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.35;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Thread Column */
+.van-support-thread-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  max-height: 720px;
+}
+
+.van-support-thread-header {
+  padding: 1.25rem 1.6rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.van-support-thread-body {
+  padding: 1.5rem;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  background: #F8FAFC;
+}
+
+.van-thread-bubble {
+  max-width: 82%;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.van-thread-bubble.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  border: 1.5px solid #BFDBFE;
+  border-bottom-right-radius: 4px;
+}
+
+.van-thread-bubble.support {
+  align-self: flex-start;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-bottom-left-radius: 4px;
+}
+
+.van-support-reply-bar {
+  padding: 1.1rem 1.45rem;
+  background: #FFFFFF;
+  border-top: 1px solid #F1F5F9;
+}
+
+/* ========================================================================== */
+/* KNOWLEDGE BASE & MEMBER FAQS DESK REDESIGN                                  */
+/* ========================================================================== */
+
+.van-kb-page-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 3.5rem;
+}
+
+/* Hero Banner */
+.van-kb-hero-card {
+  position: relative;
+  background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  padding: 1.75rem 2.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.35), 0 0 25px rgba(59, 130, 246, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.van-kb-hero-card::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-kb-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-width: min(100%, 260px);
+  position: relative;
+  z-index: 2;
+}
+
+.van-kb-hero-icon-pod {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+  color: #FFFFFF;
+  box-shadow: 
+    0 8px 20px rgba(79, 70, 229, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  animation: vanFloatPod 4s ease-in-out infinite;
+}
+
+.van-kb-hero-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.van-kb-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.van-kb-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #93C5FD;
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.02em;
+}
+
+.van-kb-glass-badge.indigo {
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #A5B4FC;
+}
+
+.van-kb-hero-h1 {
+  margin: 0;
+  font-size: var(--van-fs-hero);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.van-kb-hero-p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #93C5FD;
+  line-height: 1.45;
+  max-width: 650px;
+}
+
+.van-kb-hero-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* Spotlight Search Card */
+.van-kb-search-spotlight {
+  background: linear-gradient(135deg, #1E1B4B 0%, #2E1065 50%, #1E293B 100%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(139, 92, 246, 0.25);
+  padding: 2.25rem 2rem;
+  text-align: center;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.25), 0 0 20px rgba(139, 92, 246, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.van-kb-search-spotlight::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.van-kb-spotlight-title {
+  margin: 0 0 0.4rem 0;
+  font-size: var(--van-fs-hero);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.015em;
+  position: relative;
+  z-index: 2;
+}
+
+.van-kb-spotlight-subtitle {
+  margin: 0 0 1.5rem 0;
+  color: #C7D2FE;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+
+.van-kb-search-input-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.van-kb-search-input {
+  width: 100%;
+  padding: 0.72rem 2.6rem 0.72rem 2.6rem;
+  border-radius: 9999px;
+  font-size: var(--van-fs-input);
+  font-weight: 600;
+  color: #0F172A;
+  background: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.van-kb-search-input:focus {
+  border-color: #38BDF8;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+}
+
+.van-kb-search-icon {
+  position: absolute;
+  left: 1.15rem;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.van-kb-search-clear {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #64748B;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.van-kb-search-clear:hover {
+  color: #0F172A;
+  background: #E2E8F0;
+}
+
+.van-kb-popular-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.van-kb-tag-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #E0E7FF;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.van-kb-tag-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Category Pills Bar */
+.van-kb-categories-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.van-kb-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  background: #FFFFFF;
+  color: #475569;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.van-kb-category-pill:hover {
+  border-color: #93C5FD;
+  color: #1D4ED8;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.van-kb-category-pill.active {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+}
+
+/* Accordion FAQs Card */
+.van-kb-faq-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+}
+
+.van-kb-faq-header {
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.van-kb-faq-body {
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.van-kb-accordion-row {
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.van-kb-accordion-row:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.05);
+}
+
+.van-kb-accordion-row.open {
+  border-color: #93C5FD;
+  background: #FFFFFF;
+  border-left: 4px solid #2563EB;
+  box-shadow: 0 8px 20px -3px rgba(37, 99, 235, 0.08);
+}
+
+.van-kb-question-bar {
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  gap: 1rem;
+}
+
+.van-kb-question-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.van-kb-q-icon-pod {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EFF6FF;
+  color: #2563EB;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.van-kb-accordion-row.open .van-kb-q-icon-pod {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.van-kb-q-text {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.van-kb-answer-box {
+  padding: 0 1.35rem 1.25rem 3.45rem;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.85rem;
+}
+
+/* Callout Bar at Bottom */
+.van-kb-support-bar {
+  background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
+  border-radius: 18px;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  padding: 1.5rem 1.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.35);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   RESPONSIVE PAGE & MODAL UTILITY GRIDS (ALL BREAKPOINTS 320px -> 1441px+)
+   ========================================================================== */
+.van-modal-split-grid,
+.van-form-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.van-reward-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.van-claim-stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  position: relative;
+}
+
+.van-commerce-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 0.85rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.van-share-social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+/* Public Legal Pages (/privacy & /terms) */
+.van-legal-shell {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 1.5rem 1rem;
+}
+
+.van-legal-topbar {
+  max-width: 1000px;
+  margin: 0 auto 1.25rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.van-legal-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.van-legal-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem 1rem;
+  color: #0f172a;
+}
+
+.van-legal-hero {
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+}
+
+.van-legal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.van-legal-toc {
+  position: sticky;
+  top: 1rem;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+@media (max-width: 960px) {
+  .van-directs-hero-action-col {
+    align-items: flex-start !important;
+    width: 100%;
+  }
+
+  .van-reward-detail-grid,
+  .van-legal-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .van-legal-toc {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .van-security-hero-card,
+  .van-notify-hero-card,
+  .van-support-hero-card,
+  .van-kb-hero-card,
+  .van-kb-search-spotlight,
+  .van-kb-support-bar {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+    gap: 1.15rem;
+  }
+
+  .van-catalog-hero-3d {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+    gap: 1.15rem;
+  }
+
+  .van-catalog-hero-title {
+    font-size: var(--van-fs-hero);
+  }
+
+  .van-profile-hero-body {
+    padding: 0 1rem 1.25rem 1rem;
+  }
+
+  .van-profile-fullname {
+    font-size: var(--van-fs-hero);
+  }
+
+  .van-kb-answer-box {
+    padding: 0.75rem 1rem 1rem 1rem;
+  }
+
+  .van-support-list-card,
+  .van-support-thread-card {
+    min-height: 420px;
+  }
+
+  .van-kyc-card-pad {
+    padding: 1.15rem 0.9rem !important;
+    border-radius: 16px !important;
+  }
+
+  .van-kyc-name-banner {
+    padding: 0.9rem !important;
+    gap: 0.75rem !important;
+    border-radius: 14px !important;
+  }
+
+  .van-kyc-section-box {
+    padding: 1rem 0.9rem !important;
+    border-radius: 14px !important;
+  }
+
+  .van-kyc-section-header {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 0.65rem !important;
+  }
+
+  .van-kyc-input-box {
+    font-size: var(--van-fs-input);
+    letter-spacing: 1px;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .van-kyc-dropzone {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .van-kyc-review-body {
+    padding: 1rem 0.9rem;
+    gap: 1rem;
+  }
+
+  .van-kyc-doc-row {
+    flex-wrap: wrap;
+    padding: 0.65rem 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .van-kyc-step-pod {
+    padding: 0.85rem 0.95rem !important;
+  }
+
+  .van-legal-page {
+    padding: 0.75rem 0.25rem 2rem 0.25rem;
+  }
+
+  .van-legal-hero {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .van-modal-split-grid,
+  .van-form-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .van-commerce-summary-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .van-claim-stepper-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .van-claim-stepper-grid > div {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: left !important;
+  }
+
+  .van-claim-stepper-grid > div > div:first-child {
+    margin: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .van-share-social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .van-security-hero-icon-pod,
+  .van-notify-hero-icon-pod,
+  .van-support-hero-icon-pod,
+  .van-kb-hero-icon-pod,
+  .van-catalog-hero-icon-orb {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+}
+
+
+
+
+
+
 
 
 

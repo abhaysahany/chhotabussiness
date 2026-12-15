@@ -18,128 +18,23 @@ function AdminReceivePaymentPage() {
   const [activeDistributionLog, setActiveDistributionLog] = useState(null);
 
   // Active Sales with Outstanding Balance Payments and Commission Parameters
-  const [balanceSales, setBalanceSales] = useState([
-    {
-      id: 'INV-2026-081',
-      date: '2026-08-17 18:30',
-      customer: 'Rahul Verma',
-      email: 'rahul.verma@example.com',
-      sponsor: 'Vikram Singh (ID: #1001)',
-      item: 'Enterprise Cloud ERP Suite',
-      businessEntity: 'Skyline Technologies Pvt Ltd',
-      totalValue: 17698,
-      advancePaid: 10000,
-      balanceDue: 7698,
-      directIncomePercent: 10,
-      levelIncomePercent: 7,
-      teamBizCountPercent: 100,
-      status: 'partial',
-    },
-    {
-      id: 'INV-2026-079',
-      date: '2026-08-15 11:45',
-      customer: 'Vikram Singh',
-      email: 'vikram.singh@example.com',
-      sponsor: 'Amit Shah (ID: #920)',
-      item: 'Digital Growth Accelerator Bundle',
-      businessEntity: 'GrowthX Media Solutions',
-      totalValue: 9438,
-      advancePaid: 0,
-      balanceDue: 9438,
-      directIncomePercent: 10,
-      levelIncomePercent: 7,
-      teamBizCountPercent: 100,
-      status: 'pending',
-    },
-    {
-      id: 'INV-2026-077',
-      date: '2026-08-14 10:15',
-      customer: 'Pooja Mehta',
-      email: 'pooja.m@example.com',
-      sponsor: 'Rohan Gupta (ID: #975)',
-      item: 'Custom E-Commerce Store Architecture',
-      businessEntity: 'Rohan Sharma (Full Stack Dev)',
-      totalValue: 14748,
-      advancePaid: 5000,
-      balanceDue: 9748,
-      directIncomePercent: 10,
-      levelIncomePercent: 7,
-      teamBizCountPercent: 100,
-      status: 'partial',
-    },
-    {
-      id: 'INV-2026-074',
-      date: '2026-08-10 16:20',
-      customer: 'Amit Patel',
-      email: 'amit.patel@example.com',
-      sponsor: 'Ankit Mehta (ID: #990)',
-      item: 'Smart POS Hardware Terminal Unit',
-      businessEntity: 'Apex Financial Systems',
-      totalValue: 21830,
-      advancePaid: 2000,
-      balanceDue: 19830,
-      directIncomePercent: 10,
-      levelIncomePercent: 7,
-      teamBizCountPercent: 100,
-      status: 'partial',
-    },
-  ]);
+  const [balanceSales, setBalanceSales] = useState([]);
 
   // Dumped Projects Archive Log
-  const [dumpedProjects, setDumpedProjects] = useState([
-    {
-      id: 'INV-2026-068',
-      date: '2026-08-02',
-      customer: 'Suresh Raina',
-      sponsor: 'GrowthX Agency',
-      item: 'Full Organic SEO Campaign',
-      businessEntity: 'GrowthX Media Solutions',
-      totalValue: 9438,
-      advancePaid: 2000,
-      lostBalance: 7438,
-      reason: 'Payment Deadline Exceeded (30+ Days Unresponsive)',
-      dumped_at: '2026-08-16',
-    },
-  ]);
+  const [dumpedProjects, setDumpedProjects] = useState([]);
 
   // Received Payments & Network Commission Clearance History Ledger
-  const [clearedLedger, setClearedLedger] = useState([
-    {
-      id: 'PAY-2026-990',
-      date: '2026-08-16 16:40',
-      payerName: 'Anita Sharma',
-      sponsor: 'Suresh Kumar (ID: #960)',
-      invoiceId: 'INV-2026-080',
-      item: 'GST Registration & Annual Tax Filing',
-      businessEntity: 'AddNet Tax Advisory',
-      amountReceived: 3538,
-      directIncome: 353.8,
-      levelIncomePool: 247.66,
-      perLevelIncome: 35.38,
-      teamBizVolume: 3538,
-      paymentMode: 'Credit Card (POS)',
-      account: 'Razorpay Gateway',
-      utr: 'UTR-PAY-441092',
-    },
-  ]);
+  const [clearedLedger, setClearedLedger] = useState([]);
 
   // 7 Upline Levels Network Chain
-  const uplineNetworkChain = [
-    { level: 1, title: '2nd Upline (Level 1)', name: 'Ankit Mehta', memberId: '#990' },
-    { level: 2, title: '3rd Upline (Level 2)', name: 'Neha Sharma', memberId: '#982' },
-    { level: 3, title: '4th Upline (Level 3)', name: 'Rohan Gupta', memberId: '#975' },
-    { level: 4, title: '5th Upline (Level 4)', name: 'Suresh Kumar', memberId: '#960' },
-    { level: 5, title: '6th Upline (Level 5)', name: 'Pooja Verma', memberId: '#952' },
-    { level: 6, title: '7th Upline (Level 6)', name: 'Deepak Joshi', memberId: '#940' },
-    { level: 7, title: '8th Upline (Level 7)', name: 'Amit Shah', memberId: '#920' },
-  ];
+  const uplineNetworkChain = [];
 
   // Currently Selected Balance Sale Form State
-  const [selectedSaleId, setSelectedSaleId] = useState(balanceSales[0]?.id || '');
-  const [receivedAmount, setReceivedAmount] = useState(balanceSales[0]?.balanceDue.toString() || '7698');
+  const [selectedSaleId, setSelectedSaleId] = useState('');
+  const [receivedAmount, setReceivedAmount] = useState('0');
   const [paymentMode, setPaymentMode] = useState('UPI / QR Code Scan');
-  const [depositAccount, setDepositAccount] = useState('AddNet HDFC Current A/C (*9812)');
-  const [utrReference, setUtrReference] = useState(`UTR-BAL-${Math.floor(100000 + Math.random() * 900000)}`);
+  const [depositAccount, setDepositAccount] = useState('');
+  const [utrReference, setUtrReference] = useState('');
 
   const activeSale = useMemo(() => {
     return balanceSales.find((s) => s.id === selectedSaleId) || balanceSales[0];
@@ -489,7 +384,7 @@ function AdminReceivePaymentPage() {
                           setReceivedAmount(e.target.value);
                           setPayErrors((prev) => ({ ...prev, receivedAmount: undefined }));
                         }}
-                        style={{ fontSize: '1.1rem', fontWeight: '800', color: '#059669', borderColor: '#10b981', ...getInputErrorStyle(payErrors.receivedAmount) }}
+                        style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#059669', borderColor: '#10b981', ...getInputErrorStyle(payErrors.receivedAmount) }}
                         required
                       />
                       <FieldError error={payErrors.receivedAmount} />
@@ -541,7 +436,7 @@ function AdminReceivePaymentPage() {
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
                       <div style={{ background: '#e0e7ff', padding: '0.65rem 0.85rem', borderRadius: '10px' }}>
                         <div style={{ fontSize: '0.74rem', color: '#3730a3', fontWeight: '700' }}>Direct Sponsor Payout</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#312e81', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#312e81', marginTop: '0.15rem' }}>
                           +₹{Math.round(directSponsorComm).toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#4338ca' }}>({activeSale?.directIncomePercent}% on Balance)</div>
@@ -549,7 +444,7 @@ function AdminReceivePaymentPage() {
 
                       <div style={{ background: '#f3e8ff', padding: '0.65rem 0.85rem', borderRadius: '10px' }}>
                         <div style={{ fontSize: '0.74rem', color: '#6b21a8', fontWeight: '700' }}>7-Level Income Payout</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#581c87', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#581c87', marginTop: '0.15rem' }}>
                           +₹{Math.round(perLevelComm).toLocaleString()} <span style={{ fontSize: '0.75rem' }}>/ level</span>
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#7e22ce' }}>Pool: ₹{Math.round(levelCommPool).toLocaleString()} ({activeSale?.levelIncomePercent}%)</div>
@@ -557,7 +452,7 @@ function AdminReceivePaymentPage() {
 
                       <div style={{ background: '#dcfce7', padding: '0.65rem 0.85rem', borderRadius: '10px' }}>
                         <div style={{ fontSize: '0.74rem', color: '#166534', fontWeight: '700' }}>Team Biz Count Volume</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#14532d', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: 'var(--adm-fs-stat)', fontWeight: '800', color: '#14532d', marginTop: '0.15rem' }}>
                           +₹{Math.round(teamBizVol).toLocaleString()}
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#15803d' }}>Credited to 7 Uplines ({activeSale?.teamBizCountPercent}%)</div>
@@ -619,7 +514,7 @@ function AdminReceivePaymentPage() {
                     <button
                       type="button"
                       className="pro-btn-create"
-                      style={{ width: '100%', justifyContent: 'center', padding: '0.9rem', fontSize: '0.95rem', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+                      style={{ width: '100%', justifyContent: 'center', padding: '0.8rem', fontSize: 'var(--adm-fs-btn)', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
                       onClick={handleReceiveBalancePayment}
                     >
                       💳 Receive Balance & Credit Income
@@ -658,6 +553,7 @@ function AdminReceivePaymentPage() {
               <h3>Pending Balance Sales Directory ({balanceSales.length} Orders)</h3>
             </div>
 
+            <div className="table-responsive">
             <table className="pro-table">
               <thead>
                 <tr>
@@ -713,6 +609,7 @@ function AdminReceivePaymentPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         </>
       )}
@@ -724,6 +621,7 @@ function AdminReceivePaymentPage() {
             <h3>Cleared Balance Receipts & Network Income Log ({clearedLedger.length} Receipts)</h3>
           </div>
 
+          <div className="table-responsive">
           <table className="pro-table">
             <thead>
               <tr>
@@ -782,6 +680,7 @@ function AdminReceivePaymentPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -792,6 +691,7 @@ function AdminReceivePaymentPage() {
             <h3>Dumped & Abandoned Projects Archive ({dumpedProjects.length} Records)</h3>
           </div>
 
+          <div className="table-responsive">
           <table className="pro-table">
             <thead>
               <tr>
@@ -835,6 +735,7 @@ function AdminReceivePaymentPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -919,6 +820,7 @@ function AdminReceivePaymentPage() {
               👥 7-Level Upline Income & Team Biz Distribution
             </div>
 
+            <div className="table-responsive">
             <table className="pro-table" style={{ fontSize: '0.82rem' }}>
               <thead>
                 <tr>
@@ -947,6 +849,7 @@ function AdminReceivePaymentPage() {
                 ))}
               </tbody>
             </table>
+            </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.25rem' }}>
               <button className="pro-btn-create" style={{ padding: '0.65rem 1.4rem' }} onClick={() => setShowNetworkModal(false)}>

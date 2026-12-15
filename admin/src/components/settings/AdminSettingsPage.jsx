@@ -1,70 +1,84 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useBranding, broadcastBrandingUpdate } from '../../utils/branding';
+import {
+  useBranding,
+  broadcastBrandingUpdate,
+  DEFAULT_LOGO_URL,
+  DEFAULT_FAVICON_URL,
+} from '../../utils/branding';
 import api from '../../api/axios';
 import { isValidUrl, isValidPercentage, FieldError, getInputErrorStyle } from '../../utils/validation';
 
 const DEFAULT_SOCIAL_LINKS = {
   youtube: {
-    enabled: true,
-    channelUrl: 'https://youtube.com/@addnet',
-    handle: '@AddNetOfficial',
-    followers: '125K+ Subscribers',
-    embedVideoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
-    featuredVideoTitle: 'Platform Compensation Architecture & Scaling Guide',
+    enabled: false,
+    channelUrl: '',
+    handle: '',
+    followers: '',
+    embedVideoUrl: '',
+    featuredVideoTitle: '',
   },
   instagram: {
-    enabled: true,
-    profileUrl: 'https://instagram.com/addnet_official',
-    handle: '@addnet_official',
-    followers: '85K+ Followers',
+    enabled: false,
+    profileUrl: '',
+    handle: '',
+    followers: '',
   },
   whatsapp: {
-    enabled: true,
-    channelUrl: 'https://whatsapp.com/channel/addnet',
-    handle: 'AddNet Official Alerts',
-    followers: '60K+ Members',
+    enabled: false,
+    channelUrl: '',
+    handle: '',
+    followers: '',
   },
   telegram: {
-    enabled: true,
-    channelUrl: 'https://t.me/addnet_network',
-    handle: '@addnet_network',
-    followers: '45K+ Subscribers',
+    enabled: false,
+    channelUrl: '',
+    handle: '',
+    followers: '',
   },
   linkedin: {
-    enabled: true,
-    companyUrl: 'https://linkedin.com/company/addnet',
-    handle: 'AddNet System',
-    followers: '25K+ Followers',
+    enabled: false,
+    companyUrl: '',
+    handle: '',
+    followers: '',
   },
   facebook: {
-    enabled: true,
-    pageUrl: 'https://facebook.com/addnet',
-    handle: 'AddNet Community',
-    followers: '90K+ Members',
+    enabled: false,
+    pageUrl: '',
+    handle: '',
+    followers: '',
   },
   twitter: {
-    enabled: true,
-    profileUrl: 'https://twitter.com/addnet',
-    handle: '@addnet',
-    followers: '30K+ Followers',
+    enabled: false,
+    profileUrl: '',
+    handle: '',
+    followers: '',
   },
 };
 
 function AdminSettingsPage() {
-  const { appName: globalAppName, logoUrl: globalLogoUrl } = useBranding();
+  const { appName: globalAppName, logoUrl: globalLogoUrl, faviconUrl: globalFaviconUrl } = useBranding();
   const [activeTab, setActiveTab] = useState('branding'); // 'branding' | 'social' | 'compensation'
   const [toastMessage, setToastMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
   // 0. Application Branding Settings State
   const [appNameInput, setAppNameInput] = useState(globalAppName || 'Vyapar AdNET');
-  const [currentLogoUrl, setCurrentLogoUrl] = useState(globalLogoUrl || '/logo.png');
+  const [currentLogoUrl, setCurrentLogoUrl] = useState(globalLogoUrl || DEFAULT_LOGO_URL);
   const [logoFile, setLogoFile] = useState(null);
   const [logoPreview, setLogoPreview] = useState(null);
+  const [headerPreviewFailed, setHeaderPreviewFailed] = useState(false);
+  const [currentFaviconUrl, setCurrentFaviconUrl] = useState(globalFaviconUrl || DEFAULT_FAVICON_URL);
+  const [faviconFile, setFaviconFile] = useState(null);
+  const [faviconPreview, setFaviconPreview] = useState(null);
   const [brandingSaving, setBrandingSaving] = useState(false);
   const [brandingError, setBrandingError] = useState('');
   const [brandingSuccess, setBrandingSuccess] = useState('');
   const logoInputRef = useRef(null);
+  const faviconInputRef = useRef(null);
+
+  useEffect(() => {
+    setHeaderPreviewFailed(false);
+  }, [logoPreview, currentLogoUrl]);
 
   // 1. Social Media Links State
   const [socialLinks, setSocialLinks] = useState(DEFAULT_SOCIAL_LINKS);
@@ -98,6 +112,9 @@ function AdminSettingsPage() {
           }
           if (bData.company_logo_url || bData.logo_url) {
             setCurrentLogoUrl(bData.company_logo_url || bData.logo_url);
+          }
+          if (bData.favicon_url || bData.company_favicon_url) {
+            setCurrentFaviconUrl(bData.favicon_url || bData.company_favicon_url);
           }
         }
         if (socialRes.status === 'fulfilled' && socialRes.value.data?.socialLinks) {
@@ -135,6 +152,34 @@ function AdminSettingsPage() {
     }
   };
 
+  const handleFaviconFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const allowedExts = ['ico', 'png', 'svg', 'jpg', 'jpeg', 'webp'];
+    if (!allowedExts.includes(ext)) {
+      const msg = 'Supported favicon formats: ICO, PNG, SVG, JPG, JPEG, WEBP.';
+      setBrandingError(msg);
+      showToast(msg);
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      const msg = 'Favicon file size exceeds 2MB limit.';
+      setBrandingError(msg);
+      showToast(msg);
+      e.target.value = '';
+      return;
+    }
+
+    setFaviconFile(file);
+    setFaviconPreview(URL.createObjectURL(file));
+    setBrandingError('');
+    setBrandingSuccess('');
+  };
+
   const handleResetLogo = async () => {
     if (!window.confirm('Reset company logo back to platform default?')) return;
     setBrandingSaving(true);
@@ -144,7 +189,8 @@ function AdminSettingsPage() {
       const res = await api.post('/admin/settings/branding', { reset_logo: true });
       setLogoFile(null);
       setLogoPreview(null);
-      const updatedLogo = res.data?.company_logo_url || '/logo.png';
+      if (logoInputRef.current) logoInputRef.current.value = '';
+      const updatedLogo = res.data?.company_logo_url || DEFAULT_LOGO_URL;
       setCurrentLogoUrl(updatedLogo);
       broadcastBrandingUpdate({ company_logo_url: updatedLogo });
       const msg = '✓ Company logo reset to default successfully!';
@@ -153,6 +199,32 @@ function AdminSettingsPage() {
     } catch (err) {
       console.error('Error resetting logo:', err);
       const msg = err.response?.data?.message || 'Failed to reset logo.';
+      setBrandingError(msg);
+      showToast(msg);
+    } finally {
+      setBrandingSaving(false);
+    }
+  };
+
+  const handleResetFavicon = async () => {
+    if (!window.confirm('Reset website favicon back to platform default?')) return;
+    setBrandingSaving(true);
+    setBrandingError('');
+    setBrandingSuccess('');
+    try {
+      const res = await api.post('/admin/settings/branding', { reset_favicon: true });
+      setFaviconFile(null);
+      setFaviconPreview(null);
+      if (faviconInputRef.current) faviconInputRef.current.value = '';
+      const updatedFavicon = res.data?.favicon_url || DEFAULT_FAVICON_URL;
+      setCurrentFaviconUrl(updatedFavicon);
+      broadcastBrandingUpdate({ favicon_url: updatedFavicon });
+      const msg = '✓ Website favicon reset to default successfully!';
+      setBrandingSuccess(msg);
+      showToast(msg);
+    } catch (err) {
+      console.error('Error resetting favicon:', err);
+      const msg = err.response?.data?.message || 'Failed to reset favicon.';
       setBrandingError(msg);
       showToast(msg);
     } finally {
@@ -176,10 +248,15 @@ function AdminSettingsPage() {
     setBrandingSaving(true);
     try {
       let res;
-      if (logoFile) {
+      if (logoFile || faviconFile) {
         const formData = new FormData();
         formData.append('app_name', trimmed);
-        formData.append('company_logo', logoFile);
+        if (logoFile) {
+          formData.append('company_logo', logoFile);
+        }
+        if (faviconFile) {
+          formData.append('company_favicon', faviconFile);
+        }
         res = await api.post('/admin/settings/branding', formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
@@ -189,17 +266,26 @@ function AdminSettingsPage() {
 
       const updatedName = res.data?.app_name || trimmed;
       const updatedLogo = res.data?.company_logo_url || currentLogoUrl;
+      const updatedFavicon = res.data?.favicon_url || currentFaviconUrl;
 
       setAppNameInput(updatedName);
       if (updatedLogo) {
         setCurrentLogoUrl(updatedLogo);
       }
+      if (updatedFavicon) {
+        setCurrentFaviconUrl(updatedFavicon);
+      }
       setLogoFile(null);
       setLogoPreview(null);
+      setFaviconFile(null);
+      setFaviconPreview(null);
+      if (logoInputRef.current) logoInputRef.current.value = '';
+      if (faviconInputRef.current) faviconInputRef.current.value = '';
 
       broadcastBrandingUpdate({
         app_name: updatedName,
         company_logo_url: updatedLogo,
+        favicon_url: updatedFavicon,
       });
 
       const successMsg = `✓ Application branding updated to "${updatedName}" and synchronized across all portals!`;
@@ -302,7 +388,7 @@ function AdminSettingsPage() {
   const simAdminRetained = Math.max(0, 100 - simTotalAllocated);
 
   return (
-    <div style={{ padding: '1.5rem 2rem', backgroundColor: '#f8fafc', minHeight: '100vh' }}>
+    <div className="admin-settings-container">
       {/* Toast Alert */}
       {toastMessage && (
         <div
@@ -326,20 +412,20 @@ function AdminSettingsPage() {
       )}
 
       {/* Header Banner */}
-      <div style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #3569a7 100%)', borderRadius: '16px', padding: '2rem 2.25rem', color: '#ffffff', marginBottom: '1.75rem', boxShadow: '0 10px 30px -5px rgba(49, 46, 129, 0.3)' }}>
+      <div className="admin-settings-hero">
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.12)', padding: '0.25rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', color: '#c7d2fe', marginBottom: '0.75rem' }}>
           <span>⚙️ Platform Settings & Master Configurations</span>
         </div>
-        <h1 style={{ fontSize: '1.85rem', fontWeight: '800', margin: '0 0 0.4rem 0', color: '#ffffff' }}>
+        <h1>
           Platform Master Settings
         </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '0.925rem', maxWidth: '750px', margin: 0 }}>
+        <p>
           Manage official social media links, embedded channel feeds, and the network commission compensation rules across all user portals.
         </p>
       </div>
 
       {/* Tab Navigation */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.75rem', background: '#ffffff', padding: '0.4rem', borderRadius: '12px', border: '1px solid #e2e8f0', width: 'fit-content', flexWrap: 'wrap' }}>
+      <div className="admin-settings-tabs">
         <button
           type="button"
           onClick={() => setActiveTab('branding')}
@@ -402,17 +488,17 @@ function AdminSettingsPage() {
       {/* TAB 0: APPLICATION BRANDING / APP NAME & LOGO */}
       {activeTab === 'branding' && (
         <form onSubmit={handleSaveBranding}>
-          <div style={{ maxWidth: '820px', background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '2rem', boxShadow: '0 4px 16px rgba(0,0,0,0.03)', marginBottom: '2rem' }}>
+          <div className="admin-settings-card">
             
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1.25rem' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1.25rem' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--adm-fs-h2)', flexShrink: 0 }}>
                 🎨
               </div>
-              <div>
-                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Global Company Branding Management</h2>
+              <div style={{ minWidth: 0, flex: '1 1 220px' }}>
+                <h2 style={{ margin: 0, fontSize: 'var(--adm-fs-h2)', fontWeight: 800, color: '#0f172a' }}>Global Company Branding Management</h2>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>
-                  Centrally control the official Company Logo and Name. Updates immediately synchronize across the User Panel, Admin Panel, Entity Panel, and landing pages.
+                  Centrally control the official Company Logo, Favicon, and Name. Updates immediately synchronize across the User Panel, Admin Panel, Entity Panel, and Public Frontend.
                 </p>
               </div>
             </div>
@@ -453,8 +539,8 @@ function AdminSettingsPage() {
                   required
                   style={{
                     width: '100%',
-                    padding: '0.75rem 1rem',
-                    fontSize: '1rem',
+                    padding: '0.6rem 0.9rem',
+                    fontSize: 'var(--adm-fs-input)',
                     fontWeight: 600,
                     borderRadius: '10px',
                     border: '1.5px solid #cbd5e1',
@@ -479,14 +565,16 @@ function AdminSettingsPage() {
               </p>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
-                {/* Logo Preview Circle / Box */}
-                <div style={{ width: '72px', height: '72px', borderRadius: '16px', background: '#ffffff', border: '2px dashed #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                {/* Logo Preview Container */}
+                <div style={{ minWidth: '80px', maxWidth: '200px', height: '60px', borderRadius: '12px', background: '#ffffff', border: '2px dashed #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '6px 12px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                   <img
-                    src={logoPreview || currentLogoUrl || '/logo.png'}
+                    src={logoPreview || currentLogoUrl || DEFAULT_LOGO_URL}
                     alt="Company Logo Preview"
-                    style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                    style={{ maxHeight: '48px', height: '48px', width: 'auto', maxWidth: '100%', objectFit: 'contain' }}
                     onError={(e) => {
-                      e.target.src = '/logo.png';
+                      if (!e.currentTarget.src.endsWith(DEFAULT_LOGO_URL)) {
+                        e.currentTarget.src = DEFAULT_LOGO_URL;
+                      }
                     }}
                   />
                 </div>
@@ -570,35 +658,155 @@ function AdminSettingsPage() {
               </div>
             </div>
 
-            {/* Live Visual Preview Box */}
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.75rem' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
-                Live Portal Header Preview
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.75rem 1.25rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '3px' }}>
+            {/* Section 3: Official Website Favicon Upload & Management */}
+            <div style={{ marginBottom: '1.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#1e293b', marginBottom: '0.4rem' }}>
+                Official Website Favicon
+              </label>
+              <p style={{ margin: '0 0 1rem 0', fontSize: '0.8rem', color: '#64748b' }}>
+                Upload the browser tab icon (favicon) displayed across Admin, User, Entity Panels, and Public Frontend. Supported formats: ICO, PNG, SVG, JPG, WEBP (Max 2MB).
+              </p>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+                {/* Favicon Preview Container */}
+                <div style={{ width: '56px', height: '56px', borderRadius: '12px', background: '#ffffff', border: '2px dashed #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                   <img
-                    src={logoPreview || currentLogoUrl || '/logo.png'}
-                    alt="Logo Header Preview"
-                    style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                    src={faviconPreview || currentFaviconUrl || DEFAULT_FAVICON_URL}
+                    alt="Website Favicon Preview"
+                    style={{ width: '32px', height: '32px', objectFit: 'contain' }}
                     onError={(e) => {
-                      e.target.src = '/logo.png';
+                      if (!e.currentTarget.src.endsWith(DEFAULT_FAVICON_URL)) {
+                        e.currentTarget.src = DEFAULT_FAVICON_URL;
+                      }
                     }}
                   />
                 </div>
-                <div>
-                  <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '1.15rem', fontWeight: 900, color: '#0F4C81' }}>
-                    {appNameInput.trim() || 'Vyapar AdNET'}
+
+                {/* Upload & Action Buttons */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => faviconInputRef.current && faviconInputRef.current.click()}
+                      style={{
+                        background: '#3b82f6',
+                        color: '#ffffff',
+                        border: 'none',
+                        padding: '0.55rem 1rem',
+                        borderRadius: '8px',
+                        fontSize: '0.825rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                      }}
+                    >
+                      <span>🖼️</span> Choose New Favicon File
+                    </button>
+                    <input
+                      ref={faviconInputRef}
+                      type="file"
+                      accept=".ico,image/x-icon,image/vnd.microsoft.icon,image/png,image/svg+xml,image/jpeg,image/webp"
+                      style={{ display: 'none' }}
+                      onChange={handleFaviconFileChange}
+                    />
+
+                    {faviconFile && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFaviconFile(null);
+                          setFaviconPreview(null);
+                          if (faviconInputRef.current) faviconInputRef.current.value = '';
+                        }}
+                        style={{
+                          background: '#f1f5f9',
+                          color: '#64748b',
+                          border: '1px solid #cbd5e1',
+                          padding: '0.55rem 0.85rem',
+                          borderRadius: '8px',
+                          fontSize: '0.8rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Cancel Selection
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleResetFavicon}
+                      disabled={brandingSaving}
+                      style={{
+                        background: '#ffffff',
+                        color: '#dc2626',
+                        border: '1px solid #fecaca',
+                        padding: '0.55rem 0.85rem',
+                        borderRadius: '8px',
+                        fontSize: '0.8rem',
+                        fontWeight: 600,
+                        cursor: brandingSaving ? 'not-allowed' : 'pointer',
+                      }}
+                    >
+                      ↺ Reset Favicon to Default
+                    </button>
                   </div>
-                  <span style={{ fontSize: '0.68rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
-                    Business Promoter Network
+                  {faviconFile && (
+                    <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>
+                      ✓ Selected favicon: {faviconFile.name} ({(faviconFile.size / 1024).toFixed(1)} KB) - click Save below to apply.
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Live Visual Preview Box */}
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.75rem' }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
+                Live Portal Header &amp; Browser Tab Preview
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', minHeight: '60px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.75rem 1.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  {!headerPreviewFailed ? (
+                    <img
+                      src={logoPreview || currentLogoUrl || DEFAULT_LOGO_URL}
+                      alt="Logo Header Preview"
+                      style={{ maxHeight: '44px', height: '44px', width: 'auto', maxWidth: '220px', objectFit: 'contain' }}
+                      onError={() => setHeaderPreviewFailed(true)}
+                    />
+                  ) : (
+                    <div>
+                      <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'var(--adm-fs-h3)', fontWeight: 900, color: '#0F4C81' }}>
+                        {appNameInput.trim() || 'Vyapar AdNET'}
+                      </div>
+                      <span style={{ fontSize: '0.68rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
+                        Business Promoter Network
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.4rem 0.85rem', maxWidth: '240px' }}>
+                  <img
+                    src={faviconPreview || currentFaviconUrl || DEFAULT_FAVICON_URL}
+                    alt="Browser Tab Favicon Preview"
+                    style={{ width: '16px', height: '16px', objectFit: 'contain', flexShrink: 0 }}
+                    onError={(e) => {
+                      if (!e.currentTarget.src.endsWith(DEFAULT_FAVICON_URL)) {
+                        e.currentTarget.src = DEFAULT_FAVICON_URL;
+                      }
+                    }}
+                  />
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#334155', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {appNameInput.trim() || 'Vyapar AdNET'}
                   </span>
                 </div>
               </div>
             </div>
 
             {/* Save Button */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+            <div className="admin-settings-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               <button
                 type="submit"
                 disabled={brandingSaving}
@@ -645,14 +853,14 @@ function AdminSettingsPage() {
       {/* TAB 1: SOCIAL MEDIA PLATFORMS & LINKS */}
       {activeTab === 'social' && (
         <form onSubmit={handleSaveSocialLinks}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+          <div className="admin-settings-social-grid">
             
             {/* 1. YouTube */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#ef4444' }}>▶️</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#ef4444' }}>▶️</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>YouTube Channel & Video Embed</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>YouTube Channel & Video Embed</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Displayed on User Portal Social Platforms page</span>
                 </div>
               </div>
@@ -667,7 +875,7 @@ function AdminSettingsPage() {
                     style={{ width: '100%', padding: '0.55rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="admin-settings-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>Handle</label>
                     <input
@@ -702,9 +910,9 @@ function AdminSettingsPage() {
             {/* 2. Instagram */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#e1306c' }}>📸</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#e1306c' }}>📸</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Instagram Profile</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Instagram Profile</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Daily reels and story broadcast link</span>
                 </div>
               </div>
@@ -719,7 +927,7 @@ function AdminSettingsPage() {
                     style={{ width: '100%', padding: '0.55rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="admin-settings-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>Handle</label>
                     <input
@@ -745,9 +953,9 @@ function AdminSettingsPage() {
             {/* 3. WhatsApp Channel */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#22c55e' }}>💬</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#22c55e' }}>💬</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>WhatsApp Official Alerts Channel</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>WhatsApp Official Alerts Channel</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Instant broadcast alerts and payout notices</span>
                 </div>
               </div>
@@ -762,7 +970,7 @@ function AdminSettingsPage() {
                     style={{ width: '100%', padding: '0.55rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="admin-settings-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>Channel Name</label>
                     <input
@@ -788,9 +996,9 @@ function AdminSettingsPage() {
             {/* 4. Telegram Channel */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#0284c7' }}>✈️</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#0284c7' }}>✈️</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Telegram Channel</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Telegram Channel</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>PDF resources, zoom links, and materials</span>
                 </div>
               </div>
@@ -805,7 +1013,7 @@ function AdminSettingsPage() {
                     style={{ width: '100%', padding: '0.55rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="admin-settings-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>Handle</label>
                     <input
@@ -831,9 +1039,9 @@ function AdminSettingsPage() {
             {/* 5. LinkedIn */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#0a66c2' }}>💼</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#0a66c2' }}>💼</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>LinkedIn Page</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>LinkedIn Page</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>B2B announcements and partnerships</span>
                 </div>
               </div>
@@ -848,7 +1056,7 @@ function AdminSettingsPage() {
                     style={{ width: '100%', padding: '0.55rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="admin-settings-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>Company Name</label>
                     <input
@@ -874,9 +1082,9 @@ function AdminSettingsPage() {
             {/* 6. Facebook */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', color: '#1877f2' }}>👥</span>
+                <span style={{ fontSize: 'var(--adm-fs-h2)', color: '#1877f2' }}>👥</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Facebook Community</h3>
+                  <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>Facebook Community</h3>
                   <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Community group and official page</span>
                 </div>
               </div>
@@ -891,7 +1099,7 @@ function AdminSettingsPage() {
                     style={{ width: '100%', padding: '0.55rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="admin-settings-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>Community Name</label>
                     <input
@@ -915,7 +1123,7 @@ function AdminSettingsPage() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+          <div className="admin-settings-save-bar">
             <button
               type="submit"
               style={{
@@ -939,15 +1147,15 @@ function AdminSettingsPage() {
       {/* TAB 2: COMPENSATION & 40/20/20 SETTINGS */}
       {activeTab === 'compensation' && (
         <form onSubmit={handleSaveCompensation}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', gap: '1.5rem', alignItems: 'start' }}>
+          <div className="admin-settings-comp-layout">
             {/* Left Column: Form Controls */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* 1. Business Points (BP) Valuation */}
               <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '1.5rem' }}>💎</span>
+                  <span style={{ fontSize: 'var(--adm-fs-h2)' }}>💎</span>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                       1. Business Points (BP) Valuation & Depth
                     </h3>
                     <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -956,7 +1164,7 @@ function AdminSettingsPage() {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="admin-settings-bp-grid">
                   <div>
                     <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '0.4rem' }}>
                       1 BP Monetary Value (₹)
@@ -986,9 +1194,9 @@ function AdminSettingsPage() {
               {/* 2. Platform Fee Percentage Allocations */}
               <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '1.5rem' }}>📊</span>
+                  <span style={{ fontSize: 'var(--adm-fs-h2)' }}>📊</span>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <h3 style={{ margin: 0, fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                       2. Default Platform Fee Allocations (Pool = 100%)
                     </h3>
                     <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
@@ -1054,7 +1262,7 @@ function AdminSettingsPage() {
 
             {/* Right Column: Live Simulation */}
             <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-              <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: '0 0 1rem 0', fontSize: 'var(--adm-fs-h3)', fontWeight: 800, color: '#0f172a' }}>
                 🧮 Live Breakdown (₹1,000 Admin Fee)
               </h3>
 
