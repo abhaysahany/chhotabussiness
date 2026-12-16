@@ -144,3 +144,11 @@ export const removeUserProfilePhoto = async () => {
   const response = await api.delete('/user/profile/photo');
   return response.data;
 };
+
+/**
+ * Public User Profile Lookup by username / slug / user_code
+ */
+export const getPublicUserProfile = async (username) => {
+  const response = await api.get(`/public/users/${encodeURIComponent(username)}`);
+  return response.data;
+};

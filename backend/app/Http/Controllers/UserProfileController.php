@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class UserProfileController extends Controller
 {
@@ -206,5 +208,154 @@ class UserProfileController extends Controller
             'avatar_url' => null,
             'user' => $user->fresh(),
         ]);
+    }
+
+    /**
+     * Publicly retrieve a registered user's profile details by username, slugified name, or user_code.
+     * Returns 404 if no registered user matches.
+     */
+    public function getPublicProfile(Request $request, string $username)
+    {
+        $rawIdentifier = trim(urldecode($username));
+        if ($rawIdentifier === '' || mb_strlen($rawIdentifier) > 120) {
+            return response()->json([
+                'status' => 'error',
+                'found' => false,
+                'message' => 'User not found.',
+            ], 404);
+        }
+
+        $lowerRaw = strtolower($rawIdentifier);
+        $slug = Str::slug($rawIdentifier);
+        $selectCols = [
+            'id',
+            'name',
+            'email',
+            'phone',
+            'user_code',
+            'avatar',
+            'rank',
+            'status',
+            'kyc_status',
+            'city',
+            'state',
+            'country',
+            'location',
+            'bio',
+            'created_at',
+        ];
+
+        $hasUsernameColumn = Schema::hasColumn('users', 'username');
+        if ($hasUsernameColumn) {
+            $selectCols[] = 'username';
+        }
+
+        // 1. Direct lookup on username (if present), user_code, or exact name
+        $user = User::select($selectCols)
+            ->where(function ($query) use ($hasUsernameColumn, $lowerRaw, $slug) {
+                if ($hasUsernameColumn) {
+                    $query->whereRaw('LOWER(username) = ?', [$lowerRaw]);
+                    if ($slug !== '') {
+                        $query->orWhereRaw('LOWER(username) = ?', [$slug]);
+                    }
+                }
+                $query->orWhereRaw('LOWER(user_code) = ?', [$lowerRaw])
+                    ->orWhereRaw('LOWER(TRIM(name)) = ?', [$lowerRaw])
+                    ->orWhereRaw('LOWER(REPLACE(TRIM(name), " ", "-")) = ?', [$lowerRaw]);
+            })
+            ->first();
+
+        // 2. Fallback normalized slug matching (handles punctuation/extra spaces/name-code slugs)
+        if (!$user && $slug !== '') {
+            $user = User::select($selectCols)
+                ->orderBy('id')
+                ->get()
+                ->first(function ($candidate) use ($slug, $hasUsernameColumn) {
+                    if ($hasUsernameColumn && !empty($candidate->username) && Str::slug($candidate->username) === $slug) {
+                        return true;
+                    }
+                    if (!empty($candidate->name) && Str::slug($candidate->name) === $slug) {
+                        return true;
+                    }
+                    if (!empty($candidate->name) && !empty($candidate->user_code) && Str::slug($candidate->name . '-' . $candidate->user_code) === $slug) {
+                        return true;
+                    }
+                    return false;
+                });
+        }
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'found' => false,
+                'message' => 'Registered user not found.',
+            ], 404);
+        }
+
+        $directConnectionsCount = User::where('sponsor_id', $user->user_code)
+            ->orWhere('sponsor_id', (string) $user->id)
+            ->count();
+
+        $kycStatus = strtolower((string) ($user->kyc_status ?? 'pending'));
+        $isKycVerified = in_array($kycStatus, ['verified', 'approved'], true);
+        $publicUsername = ($hasUsernameColumn && !empty($user->username))
+            ? $user->username
+            : (Str::slug($user->name ?: '') ?: $user->user_code);
+
+        $locationParts = array_filter([
+            $user->city ? trim($user->city) : null,
+            $user->state ? trim($user->state) : null,
+            $user->country ? trim($user->country) : null,
+        ]);
+        $formattedLocation = !empty($locationParts)
+            ? implode(', ', $locationParts)
+            : ($user->location ? trim($user->location) : null);
+
+        return response()->json([
+            'status' => 'success',
+            'found' => true,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'username' => $publicUsername,
+                'user_code' => $user->user_code,
+                'avatar_url' => $user->avatar_url,
+                'rank' => $user->rank ?: 'Authorized Partner',
+                'status' => $user->status ?: 'active',
+                'kyc_verified' => $isKycVerified,
+                'city' => $user->city,
+                'state' => $user->state,
+                'country' => $user->country ?: 'India',
+                'location' => $formattedLocation,
+                'bio' => $user->bio,
+                'email_masked' => $this->maskEmail($user->email),
+                'phone_masked' => $this->maskPhone($user->phone),
+                'direct_connections_count' => $directConnectionsCount,
+                'joined_at' => $user->created_at?->toIso8601String(),
+                'referral_path' => '/register/' . ($user->user_code ?: $user->id),
+            ],
+        ]);
+    }
+
+    private function maskEmail(?string $email): ?string
+    {
+        if (empty($email) || !str_contains($email, '@')) {
+            return null;
+        }
+        [$local, $domain] = explode('@', $email, 2);
+        $visible = mb_substr($local, 0, min(2, mb_strlen($local)));
+        return $visible . str_repeat('*', max(2, mb_strlen($local) - mb_strlen($visible))) . '@' . $domain;
+    }
+
+    private function maskPhone(?string $phone): ?string
+    {
+        if (empty($phone)) {
+            return null;
+        }
+        $digits = preg_replace('/\D+/', '', $phone);
+        if (strlen($digits) < 4) {
+            return null;
+        }
+        return str_repeat('*', max(4, strlen($digits) - 4)) . substr($digits, -4);
     }
 }

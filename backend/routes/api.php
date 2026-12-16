@@ -154,6 +154,7 @@ Route::prefix('admin')->group(function () {
 Route::get('/public/categories', [EntityCategoryController::class, 'index']);
 Route::get('/public/businesses', [BusinessEntityController::class, 'index']);
 Route::get('/public/freelancers', [FreelancerEntityController::class, 'index']);
+Route::get('/public/users/{username}', [UserProfileController::class, 'getPublicProfile']);
 
 // Media & Marketing Content Asset Management API Endpoints (MySQL Database Backed)
 use App\Http\Controllers\ContentAssetController;

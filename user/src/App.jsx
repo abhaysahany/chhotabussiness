@@ -52,6 +52,10 @@ import LevelIncomePage from './pages/income/LevelIncomePage';
 import LevelIncomeDetailsPage from './pages/income/LevelIncomeDetailsPage';
 import MyIncomePage from './pages/income/MyIncomePage';
 import SponsorOnboardingPage from './pages/SponsorOnboardingPage';
+import PublicUserProfilePage from './pages/PublicUserProfilePage';
+import NotFoundPage from './pages/NotFoundPage';
+import CampaignUserResolver from './components/common/CampaignUserResolver';
+import { CAMPAIGNS } from './config/campaigns';
 import publicWatermarkLogo from './assets/vyapar-adnet.png';
 import {
   getSystemStatus,
@@ -231,6 +235,8 @@ export const pageToRouteMap = {
   'privacy-policy': '/privacy',
   disclaimer: '/disclaimer',
   empty: '/empty',
+  notFound: '/404',
+  404: '/404',
 };
 
 // Loading Screen Component
@@ -897,9 +903,31 @@ function AppContent() {
       </Route>
 
       {/* ============================================================== */}
+      {/* DYNAMIC PUBLIC USER PROFILE & 404 ROUTES                       */}
+      {/* ============================================================== */}
+      <Route element={<PublicRoute user={user} loading={loading} appName={appName} logoUrl={logoUrl} redirectIfAuthenticated={false} />}>
+        <Route path="/404" element={<NotFoundPage user={user} onNavigate={handleNavigate} />} />
+        {CAMPAIGNS.map((campaign) => (
+          <Route
+            key={campaign.slug}
+            path={`/${campaign.slug}/:username`}
+            element={
+              <CampaignUserResolver
+                currentUser={user}
+                onNavigate={handleNavigate}
+                campaign={campaign}
+                Component={campaign.component}
+              />
+            }
+          />
+        ))}
+        <Route path="/:username" element={<PublicUserProfilePage currentUser={user} onNavigate={handleNavigate} />} />
+      </Route>
+
+      {/* ============================================================== */}
       {/* 404 / CATCH-ALL FALLBACK ROUTE                                 */}
       {/* ============================================================== */}
-      <Route path="*" element={<Navigate to={user ? '/dashboard' : '/login'} replace />} />
+      <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
   );
 }
