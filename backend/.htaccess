@@ -1,0 +1,32 @@
+# ==============================================================================
+# VYAPAR AdNET BACKEND — SECURITY & ROUTING (.htaccess)
+# Target: public_html/backend/.htaccess
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Forward Authorization & X-XSRF-Token Headers
+    SetEnvIfNoCase ^Authorization$ "(.+)" HTTP_AUTHORIZATION=$1
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Block direct access to sensitive files and private Laravel directories
+    RewriteRule \.(zip|tar|gz|rar|7z|bak|sql|log|env|ini|conf|sh|ps1|md|xml|json|lock)$ - [F,L,NC]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^artisan$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|email-templates|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L,NC]
+
+    # Allow public/ directory (including internal rewrites to public/index.php)
+    RewriteRule ^public(/.*)?$ - [L]
+
+    # Route any remaining backend requests through public/index.php
+    RewriteRule ^(.*)$ public/index.php [L,QSA]
+</IfModule>
