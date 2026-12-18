@@ -41,8 +41,12 @@ export const getCurrentUser = async () => {
   return response.data;
 };
 
-export const logoutUser = async () => {
-  const response = await api.post('/logout');
+export const logoutUser = async (bearerToken = null) => {
+  const config = { timeout: 4000 };
+  if (bearerToken) {
+    config.headers = { Authorization: `Bearer ${bearerToken}` };
+  }
+  const response = await api.post('/logout', {}, config);
   return response.data;
 };
 

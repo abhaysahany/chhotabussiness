@@ -10,8 +10,12 @@ export const getAdminProfile = async () => {
   return response.data;
 };
 
-export const adminLogout = async () => {
-  const response = await api.post('/admin/logout');
+export const adminLogout = async (bearerToken = null) => {
+  const config = { timeout: 4000 };
+  if (bearerToken) {
+    config.headers = { Authorization: `Bearer ${bearerToken}` };
+  }
+  const response = await api.post('/admin/logout', {}, config);
   return response.data;
 };
 

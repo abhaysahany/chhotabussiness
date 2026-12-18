@@ -1287,10 +1287,12 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $user = auth('sanctum')->user() ?: $request->user();
-        if ($user && method_exists($user, 'currentAccessToken') && $user->currentAccessToken()) {
-            $user->currentAccessToken()->delete();
+        $deleted = false;
+        if ($user && method_exists($user, 'currentAccessToken') && ($accessToken = $user->currentAccessToken())) {
+            $accessToken->delete();
+            $deleted = true;
         }
-        if ($request->bearerToken()) {
+        if (! $deleted && $request->bearerToken()) {
             \App\Models\PersonalAccessToken::findToken($request->bearerToken())?->delete();
         }
 

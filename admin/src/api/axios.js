@@ -57,7 +57,7 @@ api.interceptors.request.use(
     }
 
     const token = localStorage.getItem(TOKEN_KEY);
-    if (token) {
+    if (token && !config.headers.Authorization) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -72,7 +72,9 @@ api.interceptors.response.use(
     const requestUrl = error.config?.url || '';
     const isAuthRequest =
       requestUrl.includes('/admin/login') ||
+      requestUrl.includes('/admin/logout') ||
       requestUrl.includes('/login') ||
+      requestUrl.includes('/logout') ||
       requestUrl.includes('/forgot-password') ||
       requestUrl.includes('/reset-password');
 

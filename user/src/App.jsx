@@ -490,18 +490,15 @@ function AppContent() {
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      if (token) {
-        await logoutUser();
-      }
-    } catch (err) {
-      console.error('Logout error:', err);
-    } finally {
-      clearSession('manual', false);
-      setToken(null);
-      setUser(null);
-      navigate('/login', { replace: true });
+  const handleLogout = () => {
+    const activeToken = token || localStorage.getItem(TOKEN_KEY);
+    clearSession('manual', false);
+    setToken(null);
+    setUser(null);
+    navigate('/login', { replace: true });
+
+    if (activeToken) {
+      logoutUser(activeToken).catch(() => {});
     }
   };
 

@@ -117,15 +117,14 @@ function App() {
     };
   }, []);
 
-  const handleLogout = async () => {
-    try {
-      await adminLogout();
-    } catch (err) {
-      console.error('Logout error:', err);
-    } finally {
-      clearSession('manual', false);
-      setCurrentAdmin(null);
-      navigate('/login', { replace: true });
+  const handleLogout = () => {
+    const activeToken = localStorage.getItem(TOKEN_KEY);
+    clearSession('manual', false);
+    setCurrentAdmin(null);
+    navigate('/login', { replace: true });
+
+    if (activeToken) {
+      adminLogout(activeToken).catch(() => {});
     }
   };
 
