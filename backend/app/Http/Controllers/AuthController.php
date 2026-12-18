@@ -1520,7 +1520,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $frontendUrl = rtrim((string) config('services.marketing_tool.url', 'http://localhost:5175'), '/');
+        $frontendUrl = $this->resolveMarketingToolUrl('url', 'http://localhost:5175', $request);
         $secret = (string) config('services.marketing_tool.sso_secret', '');
         $ttl = max(30, (int) config('services.marketing_tool.sso_ttl', 60));
 
@@ -1565,7 +1565,7 @@ class AuthController extends Controller
      */
     private function syncUserToMarketingTool(User $user): void
     {
-        $apiUrl = rtrim((string) config('services.marketing_tool.api_url', 'http://127.0.0.1:8001'), '/');
+        $apiUrl = $this->resolveMarketingToolUrl('api_url', 'http://127.0.0.1:8001');
         $secret = (string) config('services.marketing_tool.sso_secret', '');
 
         if ($apiUrl === '' || $secret === '') {
@@ -1604,5 +1604,28 @@ class AuthController extends Controller
                 'error' => $e->getMessage(),
             ]);
         }
+    }
+
+    /**
+     * Resolve Marketing Tool frontend/API base URL safely across local dev and live domains.
+     * Never leak localhost/127.0.0.1 URLs when serving on a live domain like vyaparadnet.com.
+     */
+    private function resolveMarketingToolUrl(string $configKey, string $defaultLocalUrl, ?Request $request = null): string
+    {
+        $configured = rtrim((string) config("services.marketing_tool.{$configKey}", $defaultLocalUrl), '/');
+        $req = $request ?? request();
+        $host = strtolower(trim((string) ($req?->getHost() ?: parse_url((string) config('app.url'), PHP_URL_HOST) ?: '')));
+        $isLocalHost = $host === ''
+            || in_array($host, ['localhost', '127.0.0.1', '::1', '0.0.0.0'], true)
+            || str_ends_with($host, '.local');
+
+        $pointsToLocal = preg_match('#^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?(/|$)#i', $configured) === 1;
+
+        if (! $isLocalHost && ($configured === '' || $pointsToLocal)) {
+            $rootHost = preg_replace('/^(www|admin|entity|marketing)\./i', '', $host);
+            return 'https://marketing.' . $rootHost;
+        }
+
+        return $configured;
     }
 }

@@ -18,7 +18,7 @@ class AuthController extends Controller
     {
         return response()->json([
             'message' => 'Direct registration is disabled. Please register via the Main Panel and launch Marketing Tool from your dashboard.',
-            'main_panel_url' => rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/'),
+            'main_panel_url' => SsoController::resolveMainPanelUrl($request),
         ], 403);
     }
 
@@ -29,7 +29,7 @@ class AuthController extends Controller
     {
         return response()->json([
             'message' => 'Direct login is disabled. Please sign in to the Main Panel and click Marketing Tool in your sidebar.',
-            'main_panel_url' => rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/'),
+            'main_panel_url' => SsoController::resolveMainPanelUrl($request),
         ], 403);
     }
 

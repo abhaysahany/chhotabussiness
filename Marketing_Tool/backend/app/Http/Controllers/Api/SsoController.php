@@ -227,4 +227,26 @@ class SsoController extends Controller
 
         return "{$frontendUrl}/sso-login?payload={$payload}&sig={$sig}";
     }
+
+    /**
+     * Resolve Main Panel base URL safely across local dev and live subdomains (e.g. marketing.vyaparadnet.com).
+     */
+    public static function resolveMainPanelUrl(?Request $request = null): string
+    {
+        $configured = rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/');
+        $req = $request ?? request();
+        $host = strtolower(trim((string) ($req?->getHost() ?: parse_url((string) config('app.url'), PHP_URL_HOST) ?: '')));
+        $isLocalHost = $host === ''
+            || in_array($host, ['localhost', '127.0.0.1', '::1', '0.0.0.0'], true)
+            || str_ends_with($host, '.local');
+
+        $pointsToLocal = preg_match('#^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?(/|$)#i', $configured) === 1;
+
+        if (! $isLocalHost && ($configured === '' || $pointsToLocal)) {
+            $mainHost = preg_replace('/^marketing\./i', '', $host);
+            return 'https://' . $mainHost;
+        }
+
+        return $configured;
+    }
 }

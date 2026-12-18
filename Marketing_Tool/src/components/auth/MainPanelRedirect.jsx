@@ -5,10 +5,30 @@ import { useSettings } from '../../context/SettingsContext';
 
 const DEFAULT_MAIN_PANEL_URL = 'http://localhost:5174';
 
+function isLocalHostname(hostname = '') {
+  const h = String(hostname).toLowerCase();
+  return !h || h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || h.endsWith('.local');
+}
+
+function pointsToLocalhost(url = '') {
+  return /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?(\/|$)/i.test(String(url).trim());
+}
+
 export function getMainPanelUrl(settings, path = '/login') {
-  const base = (settings?.main_panel_url || import.meta.env.VITE_MAIN_PANEL_URL || DEFAULT_MAIN_PANEL_URL)
+  let base = (settings?.main_panel_url || import.meta.env.VITE_MAIN_PANEL_URL || '')
     .toString()
+    .trim()
     .replace(/\/+$/, '');
+
+  if (typeof window !== 'undefined' && !isLocalHostname(window.location.hostname)) {
+    if (!base || pointsToLocalhost(base)) {
+      const mainHost = window.location.hostname.replace(/^marketing\./i, '');
+      base = `https://${mainHost}`;
+    }
+  } else if (!base) {
+    base = DEFAULT_MAIN_PANEL_URL;
+  }
+
   if (!path) return base;
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;
 }

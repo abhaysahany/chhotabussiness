@@ -8,7 +8,7 @@ const DEFAULT_SETTINGS = {
   support_email: '',
   logo_url: '',
   favicon_url: '',
-  main_panel_url: 'http://localhost:5174',
+  main_panel_url: '',
 };
 
 const SettingsContext = createContext({

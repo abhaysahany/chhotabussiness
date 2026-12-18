@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Storage;
 
 class SettingsController extends Controller
 {
-    public function show(): JsonResponse
+    public function show(Request $request): JsonResponse
     {
         $settings = AppSetting::getAllMap();
-        $settings['main_panel_url'] = rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/');
+        $settings['main_panel_url'] = SsoController::resolveMainPanelUrl($request);
 
         return response()->json([
             'settings' => $settings,
@@ -64,7 +64,7 @@ class SettingsController extends Controller
         AppSetting::setMany($updates);
 
         $settings = AppSetting::getAllMap();
-        $settings['main_panel_url'] = rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/');
+        $settings['main_panel_url'] = SsoController::resolveMainPanelUrl($request);
 
         return response()->json([
             'message' => 'Project settings updated successfully.',

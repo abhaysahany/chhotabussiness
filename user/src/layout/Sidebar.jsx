@@ -103,6 +103,17 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
     }
   };
 
+  const normalizeSsoUrlForCurrentHost = (rawUrl) => {
+    if (!rawUrl || typeof window === 'undefined') return rawUrl;
+    const host = window.location.hostname.toLowerCase();
+    const isLocal = !host || host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host.endsWith('.local');
+    if (!isLocal && /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?/i.test(rawUrl)) {
+      const rootHost = host.replace(/^(www|admin|entity|marketing)\./i, '');
+      return rawUrl.replace(/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?/i, `https://marketing.${rootHost}`);
+    }
+    return rawUrl;
+  };
+
   const prefetchMarketingToolSso = () => {
     const cache = ssoCacheRef.current;
     const isFresh = cache.url && Date.now() - cache.fetchedAt < 25000;
@@ -111,7 +122,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
     const req = getMarketingToolSsoUrl()
       .then((data) => {
         if (data?.sso_url) {
-          cache.url = data.sso_url;
+          cache.url = normalizeSsoUrlForCurrentHost(data.sso_url);
           cache.fetchedAt = Date.now();
         }
         return data;
@@ -165,11 +176,12 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
       const data = cache.promise ? await cache.promise : await getMarketingToolSsoUrl();
       cache.url = '';
       cache.fetchedAt = 0;
-      if (data?.sso_url) {
+      const targetUrl = normalizeSsoUrlForCurrentHost(data?.sso_url);
+      if (targetUrl) {
         if (newTab && !newTab.closed) {
-          newTab.location.replace(data.sso_url);
+          newTab.location.replace(targetUrl);
         } else {
-          window.open(data.sso_url, '_blank', 'noopener,noreferrer');
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
         }
         return;
       }
