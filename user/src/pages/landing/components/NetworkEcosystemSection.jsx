@@ -12,7 +12,11 @@ import {
 
 function NetworkEcosystemSection() {
   const [sectionRef, isVisible] = useInView();
-  const { appName } = useBranding();
+  const { appName, logoUrl } = useBranding();
+  const hubLogoUrl =
+    logoUrl && !logoUrl.includes('company_logo_vyapar') && !logoUrl.endsWith('/logo.png')
+      ? logoUrl
+      : '/logo/logo-stacked.png';
 
   const socialChannels = [
     { name: 'WhatsApp Groups', role: 'Community Broadcast & Sharing', Icon: WhatsAppIcon, color: '#13C66A' },
@@ -91,7 +95,7 @@ function NetworkEcosystemSection() {
           {/* Center Hub: Official VYAPAR ADNET Branding */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
             <div className="va-ecosystem-hub">
-              <BrandLogo size={46} mobileSize={38} maxWidth={170} alt={`${appName || 'VYAPAR ADNET'} Hub`} />
+              <BrandLogo logoUrl={hubLogoUrl} size={74} mobileSize={56} maxWidth={165} alt={`${appName || 'VYAPAR ADNET'} Hub`} />
               <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#FF7A00', marginTop: '0.55rem' }}>
                 Advertise. Connect. Earn.
               </div>

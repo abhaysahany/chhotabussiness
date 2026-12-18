@@ -262,6 +262,7 @@ function AdminLoginForm({ onLoginSuccess, initialShowForgot = false }) {
               src={logoUrl}
               alt={appName}
               className="admin-login-logo"
+              style={{ height: '54px', width: 'auto', maxWidth: '230px', objectFit: 'contain', display: 'block' }}
               onError={() => setLogoFailed(true)}
             />
           ) : (

@@ -34,7 +34,7 @@ function AdminSidebar({
   onLogout,
   currentAdmin,
 }) {
-  const { appName, logoUrl } = useBranding();
+  const { appName, logoUrl, faviconUrl } = useBranding();
   const [logoFailed, setLogoFailed] = useState(false);
   const location = useLocation();
   const currentPath = location.pathname;
@@ -48,7 +48,7 @@ function AdminSidebar({
 
   useEffect(() => {
     setLogoFailed(false);
-  }, [logoUrl]);
+  }, [logoUrl, faviconUrl, isCollapsed]);
 
   const [entitiesOpen, setEntitiesOpen] = useState(() => currentPath.startsWith('/entities'));
   const [productsOpen, setProductsOpen] = useState(() => currentPath.startsWith('/products'));
@@ -75,15 +75,15 @@ function AdminSidebar({
       {/* Sidebar Top Logo */}
       <div className="sidebar-header" style={{ borderBottom: '1px solid rgba(226, 232, 240, 0.7)' }}>
         <div className="sidebar-brand">
-          {logoUrl && !logoFailed ? (
+          {(isCollapsed ? (faviconUrl || logoUrl) : logoUrl) && !logoFailed ? (
             <img
-              src={logoUrl}
+              src={isCollapsed ? (faviconUrl || logoUrl) : logoUrl}
               alt={appName}
               style={{
-                maxHeight: '38px',
-                height: '38px',
+                maxHeight: isCollapsed ? '34px' : '40px',
+                height: isCollapsed ? '34px' : '40px',
                 width: 'auto',
-                maxWidth: isCollapsed ? '44px' : '170px',
+                maxWidth: isCollapsed ? '38px' : '185px',
                 objectFit: 'contain',
                 filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.06))',
               }}

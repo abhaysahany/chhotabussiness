@@ -22,6 +22,11 @@ class SystemSettingController extends Controller
         }
 
         $diskPath = public_path($path);
+        if (!File::exists($diskPath) && $path !== $defaultFilename) {
+            $path = $defaultFilename;
+            $diskPath = public_path($path);
+        }
+
         $version = File::exists($diskPath) ? filemtime($diskPath) : $fallbackVersion;
 
         return url($path) . ($version ? '?v=' . $version : '');
@@ -69,7 +74,7 @@ class SystemSettingController extends Controller
                 }
             }
 
-            foreach (['../user/dist', '../admin/dist', '../entity/dist'] as $distRel) {
+            foreach (['../user/public', '../user/public/logo', '../admin/public', '../admin/public/logo', '../user/dist', '../admin/dist', '../entity/dist'] as $distRel) {
                 $distPath = base_path($distRel);
                 if (File::isDirectory($distPath)) {
                     @File::copy($sourcePath, $distPath . '/' . $targetName);

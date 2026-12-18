@@ -143,8 +143,15 @@ function UserContentSupportPage({ user, onNavigate }) {
       {/* Hero Header Banner (2-Color Gradient with 3D Depth) */}
       <div className="van-catalog-hero-3d">
         <div className="van-catalog-hero-content">
-          <div className="van-catalog-hero-icon-orb">
-            <BookOpen size={30} strokeWidth={2.2} />
+          <div className="van-catalog-hero-icon-orb" style={{ padding: 0, overflow: 'hidden', background: 'transparent' }}>
+            <img
+              src="/logo/learning-hub.png"
+              alt="AdNET Learning Hub"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
           </div>
           <div>
             <div className="van-catalog-hero-badge">
@@ -366,12 +373,12 @@ function UserContentSupportPage({ user, onNavigate }) {
                 title="Click to watch video guide"
               >
                 <img
-                  src={topic.thumbnail || '/logo.png'}
+                  src={topic.thumbnail || '/logo/learning-hub.png'}
                   alt={topic.title}
                   className="van-media-preview-img"
                   onError={(e) => {
                     e.target.onerror = null;
-                    e.target.src = '/logo.png';
+                    e.target.src = '/logo/learning-hub.png';
                   }}
                 />
                 <div className="van-product-media-scrim" />

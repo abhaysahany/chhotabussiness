@@ -5,7 +5,7 @@ import BrandLogo from '../components/common/BrandLogo';
 import { getMarketingToolSsoUrl } from '../api/userService';
 
 function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLogout }) {
-  const { appName, logoUrl } = useBranding();
+  const { appName, logoUrl, faviconUrl } = useBranding();
   const location = useLocation();
   const navigate = useNavigate();
   const [launchingMarketingTool, setLaunchingMarketingTool] = useState(false);
@@ -216,7 +216,14 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
       {/* Brand & System Logo Header (Logo-Only Presentation) */}
       <div className="van-sidebar-header">
         <div className="van-sidebar-brand" onClick={() => handleNav('/dashboard')} title={`${appName} Dashboard`} style={{ cursor: 'pointer' }}>
-          <BrandLogo size={44} mobileSize={36} maxWidth={collapsed ? 48 : 180} alt={`${appName} Logo`} className="van-sidebar-logo-img" />
+          <BrandLogo
+            logoUrl={collapsed ? faviconUrl : logoUrl}
+            size={collapsed ? 34 : 44}
+            mobileSize={36}
+            maxWidth={collapsed ? 38 : 185}
+            alt={`${appName} Logo`}
+            className="van-sidebar-logo-img"
+          />
         </div>
         {!collapsed && (
           <button
