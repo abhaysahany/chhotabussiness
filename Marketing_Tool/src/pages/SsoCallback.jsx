@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import AuthLayout from '../components/auth/AuthLayout';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
+import { getMainPanelUrl } from '../components/auth/MainPanelRedirect';
 
 export default function SsoCallback() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { verifySso } = useAuth();
+  const { settings } = useSettings();
 
   const [status, setStatus] = useState('verifying'); // verifying | success | error
   const [message, setMessage] = useState('Verifying your Main Panel session...');
@@ -69,9 +72,13 @@ export default function SsoCallback() {
         </div>
 
         {status === 'error' && (
-          <Link to="/login" className="btn btn-primary" style={{ marginTop: 8 }}>
-            Go to Direct Login
-          </Link>
+          <a
+            href={getMainPanelUrl(settings, '/dashboard')}
+            className="btn btn-primary"
+            style={{ marginTop: 8 }}
+          >
+            Return to Main Panel
+          </a>
         )}
       </div>
 

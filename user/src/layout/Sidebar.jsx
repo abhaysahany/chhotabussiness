@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useBranding } from '../utils/branding';
 import BrandLogo from '../components/common/BrandLogo';
+import { getMarketingToolSsoUrl } from '../api/userService';
 
 function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLogout }) {
   const { appName, logoUrl } = useBranding();
   const location = useLocation();
   const navigate = useNavigate();
+  const [launchingMarketingTool, setLaunchingMarketingTool] = useState(false);
   const currentPath = location.pathname;
 
   const [openMenus, setOpenMenus] = useState(() => ({
@@ -100,6 +102,24 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
     }
   };
 
+  const handleMarketingToolLaunch = async () => {
+    if (launchingMarketingTool) return;
+    setLaunchingMarketingTool(true);
+    try {
+      const data = await getMarketingToolSsoUrl();
+      if (data?.sso_url) {
+        window.location.href = data.sso_url;
+        return;
+      }
+      alert(data?.message || 'Unable to launch Marketing Tool right now.');
+    } catch (err) {
+      const msg = err?.response?.data?.message || 'Unable to launch Marketing Tool right now. Please try again.';
+      alert(msg);
+    } finally {
+      setLaunchingMarketingTool(false);
+    }
+  };
+
   const isPathActive = (primaryPath, aliases = []) => {
     if (currentPath === primaryPath) return true;
     if (aliases.some((a) => currentPath === a || currentPath === `/${a}`)) return true;
@@ -170,6 +190,29 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
               </svg>
             </span>
             {!collapsed && <span className="nav-text">Dashboard</span>}
+          </button>
+        </div>
+
+        {/* 2. Marketing Tool (SSO Auto-Login) */}
+        <div className="nav-item">
+          <button
+            type="button"
+            className="nav-link"
+            onClick={handleMarketingToolLaunch}
+            disabled={launchingMarketingTool}
+            title="Open Marketing Tool (Auto Login)"
+          >
+            <span className="nav-icon van-3d-icon-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m3 11 18-5v12L3 14v-3z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+            </span>
+            {!collapsed && (
+              <span className="nav-text">
+                {launchingMarketingTool ? 'Opening Marketing Tool...' : 'Marketing Tool'}
+              </span>
+            )}
           </button>
         </div>
 

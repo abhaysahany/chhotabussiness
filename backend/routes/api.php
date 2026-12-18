@@ -445,6 +445,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/user/sponsor-onboarding', [AuthController::class, 'handleSponsorOnboarding']);
     Route::post('/user/complete-sponsor-onboarding', [AuthController::class, 'completeSponsorOnboarding']);
     Route::post('/user/skip-sponsor-onboarding', [AuthController::class, 'skipSponsorOnboarding']);
+    Route::match(['get', 'post'], '/user/marketing-tool-sso', [AuthController::class, 'marketingToolSsoLink']);
 
     // User Profile Management & Avatar Photo Routes
     Route::get('/user/profile', [UserProfileController::class, 'getProfile']);

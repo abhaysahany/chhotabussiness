@@ -12,8 +12,11 @@ class SettingsController extends Controller
 {
     public function show(): JsonResponse
     {
+        $settings = AppSetting::getAllMap();
+        $settings['main_panel_url'] = rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/');
+
         return response()->json([
-            'settings' => AppSetting::getAllMap(),
+            'settings' => $settings,
         ]);
     }
 

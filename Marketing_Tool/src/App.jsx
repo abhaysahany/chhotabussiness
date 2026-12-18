@@ -8,13 +8,11 @@ import AdminOverview from './pages/AdminOverview';
 import AdminSettings from './pages/AdminSettings';
 import Dashboard from './pages/Dashboard';
 import LeadGeneration from './pages/LeadGeneration';
-import Login from './pages/Login';
+import MainPanelRedirect from './components/auth/MainPanelRedirect';
 import MarketingPlanner from './pages/MarketingPlanner';
 import ModulePlaceholder from './pages/ModulePlaceholder';
 import NewLeads from './pages/NewLeads';
-import Register from './pages/Register';
 import SsoCallback from './pages/SsoCallback';
-import SsoTest from './pages/SsoTest';
 import StrategyGenealogy from './pages/StrategyGenealogy';
 import StrategyManagement from './pages/StrategyManagement';
 import WhatsappMarketing from './pages/WhatsappMarketing';
@@ -37,10 +35,10 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<MainPanelRedirect path="/login" />} />
+          <Route path="/register" element={<MainPanelRedirect path="/register" />} />
           <Route path="/sso-login" element={<SsoCallback />} />
-          <Route path="/sso-test" element={<SsoTest />} />
+          <Route path="/sso-test" element={<MainPanelRedirect path="/dashboard" />} />
 
           <Route
             path="/dashboard"

@@ -42,4 +42,10 @@ return [
         'allowed_origins' => array_filter(array_map('trim', explode(',', env('GOOGLE_ALLOWED_ORIGINS', 'https://vyaparadnet.com,http://localhost:5174,http://127.0.0.1:5174')))),
     ],
 
+    'marketing_tool' => [
+        'url' => rtrim((string) env('MARKETING_TOOL_URL', 'http://localhost:5175'), '/'),
+        'sso_secret' => env('MARKETING_TOOL_SSO_SECRET', 'marketing-tool-dev-sso-secret-key-2026'),
+        'sso_ttl' => (int) env('MARKETING_TOOL_SSO_TTL', 60),
+    ],
+
 ];

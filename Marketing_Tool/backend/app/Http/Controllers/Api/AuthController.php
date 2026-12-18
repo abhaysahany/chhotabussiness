@@ -12,88 +12,25 @@ use Illuminate\Support\Facades\Http;
 class AuthController extends Controller
 {
     /**
-     * Register a new user directly on the Marketing Tool.
+     * Direct standalone registration is disabled. Users must register and log in via Main Panel SSO.
      */
     public function register(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:mt_users,email'],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'role' => ['nullable', 'string', 'max:80'],
-            'business_name' => ['nullable', 'string', 'max:150'],
-            'password' => ['required', 'string', 'min:6'],
-        ]);
-
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'role' => $validated['role'] ?? 'Marketer',
-            'business_name' => $validated['business_name'] ?? null,
-            'password' => $validated['password'],
-        ]);
-
-        $user->syncRootAdminAccess();
-
-        $token = $user->createToken('marketing-tool-auth')->plainTextToken;
-
         return response()->json([
-            'message' => 'Registration successful.',
-            'user' => $user,
-            'token' => $token,
-        ], 201);
+            'message' => 'Direct registration is disabled. Please register via the Main Panel and launch Marketing Tool from your dashboard.',
+            'main_panel_url' => rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/'),
+        ], 403);
     }
 
     /**
-     * Log in with email & password (supports local DB + optional Main Panel fallback).
+     * Direct standalone login is disabled. Users must authenticate via Main Panel SSO.
      */
     public function login(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
-        ]);
-
-        $user = User::where('email', $validated['email'])->first();
-
-        if ($user && Hash::check($validated['password'], $user->password)) {
-            $user->syncRootAdminAccess();
-            $user->syncRootAdminAccess();
-
-        $token = $user->createToken('marketing-tool-auth')->plainTextToken;
-
-            return response()->json([
-                'message' => 'Login successful.',
-                'user' => $user,
-                'token' => $token,
-            ]);
-        }
-
-        // Optional: Verify credentials against Main Panel API if configured
-        $verifyUrl = config('sso.main_panel_verify_url');
-        if (! empty($verifyUrl)) {
-            $syncedUser = $this->verifyWithMainPanel(
-                $validated['email'],
-                $validated['password'],
-                $verifyUrl
-            );
-
-            if ($syncedUser) {
-                $syncedUser->syncRootAdminAccess();
-                $token = $syncedUser->createToken('marketing-tool-auth')->plainTextToken;
-
-                return response()->json([
-                    'message' => 'Login successful (synced from Main Panel).',
-                    'user' => $syncedUser,
-                    'token' => $token,
-                ]);
-            }
-        }
-
         return response()->json([
-            'message' => 'Invalid email or password.',
-        ], 401);
+            'message' => 'Direct login is disabled. Please sign in to the Main Panel and click Marketing Tool in your sidebar.',
+            'main_panel_url' => rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/'),
+        ], 403);
     }
 
     /**

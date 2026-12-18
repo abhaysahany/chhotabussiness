@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   Bell,
   ChevronDown,
   LayoutGrid,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSettings } from '../../context/SettingsContext';
+import { getMainPanelUrl } from '../auth/MainPanelRedirect';
 
 export default function Header({ onToggleSidebar }) {
   const { user, isAdmin, logout } = useAuth();
@@ -28,9 +30,12 @@ export default function Header({ onToggleSidebar }) {
     .slice(0, 2)
     .toUpperCase();
 
+  const mainPanelHomeUrl = getMainPanelUrl(settings, '/dashboard');
+  const mainPanelLoginUrl = getMainPanelUrl(settings, '/login');
+
   const handleLogout = async () => {
     await logout();
-    navigate('/login', { replace: true });
+    window.location.replace(mainPanelLoginUrl);
   };
 
   return (
@@ -82,6 +87,15 @@ export default function Header({ onToggleSidebar }) {
       </div>
 
       <div className="header-right">
+        <a
+          href={mainPanelHomeUrl}
+          className="header-badge"
+          title="Return to Main Panel Dashboard"
+          style={{ textDecoration: 'none', color: 'inherit' }}
+        >
+          <ArrowLeft size={13} />
+          <span>Main Panel</span>
+        </a>
         <span className="header-badge">
           <span className="header-badge-dot" />
           <span>{user?.main_panel_user_id ? 'SSO Linked' : 'Active'}</span>

@@ -151,8 +151,8 @@ class SsoController extends Controller
      */
     public function testLink(Request $request): JsonResponse
     {
-        if (! app()->environment(['local', 'testing'])) {
-            return response()->json(['message' => 'Not available in production.'], 403);
+        if (! app()->environment(['local', 'testing']) || ! config('sso.enable_dev_test', false)) {
+            return response()->json(['message' => 'Direct SSO test links are disabled. Launch via the Main Panel.'], 403);
         }
 
         $ssoUrl = $this->buildSignedSsoUrl([
@@ -175,8 +175,8 @@ class SsoController extends Controller
      */
     public function testRedirect(Request $request)
     {
-        if (! app()->environment(['local', 'testing'])) {
-            abort(403, 'Not available in production.');
+        if (! app()->environment(['local', 'testing']) || ! config('sso.enable_dev_test', false)) {
+            abort(403, 'Direct SSO test links are disabled. Launch via the Main Panel.');
         }
 
         $ssoUrl = $this->buildSignedSsoUrl([

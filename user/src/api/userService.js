@@ -152,3 +152,11 @@ export const getPublicUserProfile = async (username) => {
   const response = await api.get(`/public/users/${encodeURIComponent(username)}`);
   return response.data;
 };
+
+/**
+ * Generate a short-lived signed SSO launch URL to auto-login into Marketing Tool.
+ */
+export const getMarketingToolSsoUrl = async () => {
+  const response = await api.post('/user/marketing-tool-sso');
+  return response.data;
+};

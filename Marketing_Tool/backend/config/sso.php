@@ -20,15 +20,16 @@ return [
     | Main Panel URL & Optional Credential Verify Endpoint
     |--------------------------------------------------------------------------
     */
-    'main_panel_url' => env('MAIN_PANEL_URL', 'http://localhost:8080'),
+    'main_panel_url' => env('MAIN_PANEL_URL', 'http://localhost:5174'),
     'main_panel_verify_url' => env('MAIN_PANEL_VERIFY_URL', ''),
+    'enable_dev_test' => (bool) env('SSO_ENABLE_DEV_TEST', false),
 
     /*
     |--------------------------------------------------------------------------
     | Marketing Tool Frontend URL
     |--------------------------------------------------------------------------
     */
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5175'),
 
     /*
     |--------------------------------------------------------------------------

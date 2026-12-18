@@ -1500,4 +1500,57 @@ class AuthController extends Controller
             ], 503);
         }
     }
+
+    /**
+     * Generate a short-lived signed SSO launch URL for the authenticated user
+     * to auto-login into Marketing Tool without separate credentials.
+     */
+    public function marketingToolSsoLink(Request $request)
+    {
+        $user = $request->user();
+        if (! $user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        $frontendUrl = rtrim((string) config('services.marketing_tool.url', 'http://localhost:5175'), '/');
+        $secret = (string) config('services.marketing_tool.sso_secret', '');
+        $ttl = max(30, (int) config('services.marketing_tool.sso_ttl', 60));
+
+        if ($secret === '') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Marketing Tool SSO is not configured on the server.',
+            ], 503);
+        }
+
+        $memberCode = trim((string) ($user->user_code ?? ''));
+        $memberId = $memberCode !== '' ? $memberCode : (string) $user->id;
+
+        $payload = [
+            'user_id' => $memberId,
+            'member_id' => $memberId,
+            'name' => (string) ($user->name ?? 'Member'),
+            'email' => strtolower(trim((string) $user->email)),
+            'phone' => (string) ($user->phone ?? ''),
+            'role' => strtoupper($memberId) === 'VAN100001' ? 'Root Admin' : 'Marketer',
+            'business_name' => (string) ($user->location ?? $user->city ?? 'Vyapar AdNET'),
+            'exp' => now()->addSeconds($ttl)->timestamp,
+            'nonce' => Str::random(24),
+        ];
+
+        $json = json_encode($payload, JSON_UNESCAPED_SLASHES);
+        $encodedPayload = rtrim(strtr(base64_encode($json), '+/', '-_'), '=');
+        $signature = hash_hmac('sha256', $encodedPayload, $secret);
+
+        $ssoUrl = $frontendUrl . '/sso-login?payload=' . urlencode($encodedPayload) . '&sig=' . urlencode($signature);
+
+        return response()->json([
+            'status' => 'success',
+            'sso_url' => $ssoUrl,
+            'expires_in' => $ttl,
+        ]);
+    }
 }
