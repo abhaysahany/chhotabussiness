@@ -1,0 +1,67 @@
+# ==============================================================================
+# MARKETING SUITE (Marketing_Tool) — PRODUCTION ROUTING & SECURITY (.htaccess)
+# Target: public_html/marketing/.htaccess (Subdomain: https://marketing.vyaparadnet.com)
+# Architecture: React SPA (dist/ root) + Laravel API (backend/public/index.php)
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # --------------------------------------------------------------------------
+    # 0. FastCGI & PHP-FPM Authorization Header Forwarding
+    # --------------------------------------------------------------------------
+    SetEnvIfNoCase ^Authorization$ "(.+)" HTTP_AUTHORIZATION=$1
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # --------------------------------------------------------------------------
+    # 1. Security Denial Rules (Source, Sensitive Files & Private Backend Dirs)
+    # --------------------------------------------------------------------------
+    RewriteRule \.(zip|tar|gz|rar|7z|bak|sql|log|env|ini|conf|sh|ps1)$ - [F,L,NC]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^(src|node_modules|whatsapp-gateway)(/.*)?$ - [F,L,NC]
+    RewriteRule ^backend/\.env - [F,L]
+    RewriteRule ^backend/(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L,NC]
+    RewriteRule ^backend/?$ - [F,L,NC]
+
+    # --------------------------------------------------------------------------
+    # 2. Laravel Backend Routes (/api, /s, /share, /sso-test-redirect, /up)
+    # --------------------------------------------------------------------------
+    RewriteRule ^api(/.*)?$ backend/public/index.php [L,QSA]
+    RewriteRule ^s(/.*)?$ backend/public/index.php [L,QSA]
+    RewriteRule ^share(/.*)?$ backend/public/index.php [L,QSA]
+    RewriteRule ^sso-test-redirect/?$ backend/public/index.php [L,QSA]
+    RewriteRule ^up/?$ backend/public/index.php [L,QSA]
+
+    # --------------------------------------------------------------------------
+    # 3. Storage & Media Serving (Symlink + Laravel Fallback)
+    # --------------------------------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{DOCUMENT_ROOT}/backend/public/storage/$1 -f
+    RewriteRule ^storage/(.*)$ backend/public/storage/$1 [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^storage(/.*)?$ backend/public/index.php [L,QSA]
+
+    # --------------------------------------------------------------------------
+    # 4. Backend Public Assets Direct Passthrough
+    # --------------------------------------------------------------------------
+    RewriteCond %{REQUEST_URI} ^/backend/public(/.*)?$
+    RewriteRule ^ - [L]
+
+    # --------------------------------------------------------------------------
+    # 5. Frontend Static Assets & React SPA Fallback
+    # --------------------------------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ index.html [L]
+</IfModule>
