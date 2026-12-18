@@ -1548,7 +1548,7 @@ class AuthController extends Controller
         $encodedPayload = rtrim(strtr(base64_encode($json), '+/', '-_'), '=');
         $signature = hash_hmac('sha256', $encodedPayload, $secret);
 
-        $ssoUrl = $frontendUrl . '/sso-login?payload=' . urlencode($encodedPayload) . '&sig=' . urlencode($signature);
+        $ssoUrl = $frontendUrl . '/dashboard?payload=' . urlencode($encodedPayload) . '&sig=' . urlencode($signature);
 
         return response()->json([
             'status' => 'success',

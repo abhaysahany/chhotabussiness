@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useBranding } from '../utils/branding';
 import BrandLogo from '../components/common/BrandLogo';
@@ -9,6 +9,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
   const location = useLocation();
   const navigate = useNavigate();
   const [launchingMarketingTool, setLaunchingMarketingTool] = useState(false);
+  const ssoCacheRef = useRef({ url: '', fetchedAt: 0, promise: null });
   const currentPath = location.pathname;
 
   const [openMenus, setOpenMenus] = useState(() => ({
@@ -102,8 +103,49 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
     }
   };
 
+  const prefetchMarketingToolSso = () => {
+    const cache = ssoCacheRef.current;
+    const isFresh = cache.url && Date.now() - cache.fetchedAt < 25000;
+    if (isFresh || cache.promise) return cache.promise;
+
+    const req = getMarketingToolSsoUrl()
+      .then((data) => {
+        if (data?.sso_url) {
+          cache.url = data.sso_url;
+          cache.fetchedAt = Date.now();
+        }
+        return data;
+      })
+      .catch(() => null)
+      .finally(() => {
+        cache.promise = null;
+      });
+
+    cache.promise = req;
+    return req;
+  };
+
+  useEffect(() => {
+    if (!user) return undefined;
+    const timer = setTimeout(() => {
+      prefetchMarketingToolSso();
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [user?.id]);
+
   const handleMarketingToolLaunch = async () => {
     if (launchingMarketingTool) return;
+
+    const cache = ssoCacheRef.current;
+    const isFresh = cache.url && Date.now() - cache.fetchedAt < 25000;
+    if (isFresh) {
+      const targetUrl = cache.url;
+      cache.url = '';
+      cache.fetchedAt = 0;
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     setLaunchingMarketingTool(true);
 
     // Open the tab synchronously inside the click handler so browsers do not block it
@@ -111,16 +153,18 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
     if (newTab) {
       try {
         newTab.opener = null;
-        newTab.document.title = 'Opening Marketing Tool...';
+        newTab.document.title = 'Opening Marketing Dashboard...';
         newTab.document.body.innerHTML =
-          '<div style="font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#334155;font-size:15px;">Opening Marketing Tool Dashboard...</div>';
+          '<div style="font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#334155;font-size:15px;">Opening Marketing Dashboard...</div>';
       } catch (_) {
         // Ignore cross-origin or DOM write errors on blank popup
       }
     }
 
     try {
-      const data = await getMarketingToolSsoUrl();
+      const data = cache.promise ? await cache.promise : await getMarketingToolSsoUrl();
+      cache.url = '';
+      cache.fetchedAt = 0;
       if (data?.sso_url) {
         if (newTab && !newTab.closed) {
           newTab.location.replace(data.sso_url);
@@ -218,6 +262,8 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
           <button
             type="button"
             className="nav-link"
+            onMouseEnter={prefetchMarketingToolSso}
+            onFocus={prefetchMarketingToolSso}
             onClick={handleMarketingToolLaunch}
             disabled={launchingMarketingTool}
             title="Open Marketing Tool Dashboard in New Tab"

@@ -1,96 +1,66 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
-import AuthLayout from '../components/auth/AuthLayout';
+import { Navigate, useSearchParams } from 'react-router-dom';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
 import { getMainPanelUrl } from '../components/auth/MainPanelRedirect';
 
 export default function SsoCallback() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const { verifySso } = useAuth();
+  const { isAuthenticated, loading, ssoError } = useAuth();
   const { settings } = useSettings();
 
-  const [status, setStatus] = useState('verifying'); // verifying | success | error
-  const [message, setMessage] = useState('Verifying your Main Panel session...');
-  const hasRun = useRef(false);
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
-  useEffect(() => {
-    if (hasRun.current) return;
-    hasRun.current = true;
-
-    const payload = searchParams.get('payload');
-    const sig = searchParams.get('sig');
-
-    if (!payload || !sig) {
-      setStatus('error');
-      setMessage('Missing SSO parameters. Please launch again from the Main Panel or sign in directly.');
-      return;
-    }
-
-    verifySso(payload, sig)
-      .then(() => {
-        setStatus('success');
-        setMessage('Authenticated! Opening your Marketing Dashboard...');
-        navigate('/dashboard', { replace: true });
-      })
-      .catch((err) => {
-        setStatus('error');
-        setMessage(err.message || 'SSO verification failed.');
-      });
-  }, [searchParams, verifySso, navigate]);
+  const hasParams = Boolean(searchParams.get('payload') && searchParams.get('sig'));
+  const showError = (!loading && ssoError) || (!loading && !hasParams);
+  const message = showError
+    ? ssoError || 'Missing SSO session parameters. Please launch Marketing Tool from your Main Panel sidebar.'
+    : 'Opening your Marketing Dashboard...';
 
   return (
-    <AuthLayout
-      title="Main Panel Auto-Login"
-      subtitle="Connecting your Main Panel account with Marketing Automation."
-      stepLabel="SSO"
-      stepNumber="✓"
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'var(--bg-canvas, #F4F5F7)',
+        padding: 24,
+        textAlign: 'center',
+        gap: 14,
+      }}
     >
-      <div
-        style={{
-          padding: '28px 24px',
-          border: '1px solid var(--border-color)',
-          borderRadius: 'var(--radius-card)',
-          backgroundColor: 'var(--bg-canvas)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-          gap: 14,
-        }}
-      >
-        {status === 'verifying' && (
-          <Loader2 size={36} color="var(--primary)" className="spin-icon" />
-        )}
-        {status === 'success' && <CheckCircle2 size={36} color="var(--success)" />}
-        {status === 'error' && <AlertCircle size={36} color="var(--danger)" />}
+      {showError ? (
+        <AlertCircle size={36} color="var(--danger, #dc2626)" />
+      ) : (
+        <Loader2 size={32} color="var(--primary, #2563eb)" className="spin-icon" />
+      )}
 
-        <div style={{ fontSize: 14.5, fontWeight: 500, color: 'var(--text-primary)' }}>
-          {message}
-        </div>
-
-        {status === 'error' && (
-          <a
-            href={getMainPanelUrl(settings, '/dashboard')}
-            className="btn btn-primary"
-            style={{ marginTop: 8 }}
-          >
-            Return to Main Panel
-          </a>
-        )}
+      <div style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-primary, #111827)', maxWidth: 420 }}>
+        {message}
       </div>
 
+      {showError && (
+        <a
+          href={getMainPanelUrl(settings, '/dashboard')}
+          className="btn btn-primary"
+          style={{ marginTop: 6 }}
+        >
+          Return to Main Panel
+        </a>
+      )}
+
       <style>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
+        .spin-icon {
+          animation: spinSso 0.85s linear infinite;
+        }
+        @keyframes spinSso {
           to { transform: rotate(360deg); }
         }
-        .spin-icon {
-          animation: spin 1s linear infinite;
-        }
       `}</style>
-    </AuthLayout>
+    </div>
   );
 }

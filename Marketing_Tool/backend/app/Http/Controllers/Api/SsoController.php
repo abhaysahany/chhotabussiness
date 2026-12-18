@@ -72,7 +72,7 @@ class SsoController extends Controller
         }
 
         if ($user) {
-            $user->update([
+            $user->fill([
                 'main_panel_user_id' => $mainUserId ?? $user->main_panel_user_id,
                 'name' => $data['name'] ?? $user->name,
                 'email' => $data['email'],
@@ -80,6 +80,9 @@ class SsoController extends Controller
                 'role' => $data['role'] ?? $user->role,
                 'business_name' => $data['business_name'] ?? $user->business_name,
             ]);
+            if ($user->isDirty()) {
+                $user->save();
+            }
         } else {
             $user = User::create([
                 'main_panel_user_id' => $mainUserId,
