@@ -218,7 +218,7 @@ export default function AdminSettings() {
             >
               <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Project Logo</div>
               <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginBottom: 10 }}>
-                PNG, JPG, SVG or WEBP (max 2MB)
+                PNG, JPG, SVG or WEBP (max 4MB)
               </div>
 
               {logoPreview ? (
@@ -227,7 +227,8 @@ export default function AdminSettings() {
                     src={logoPreview}
                     alt="Project logo preview"
                     style={{
-                      width: 44,
+                      width: 'auto',
+                      maxWidth: 160,
                       height: 44,
                       objectFit: 'contain',
                       borderRadius: 6,
@@ -283,7 +284,7 @@ export default function AdminSettings() {
             >
               <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Browser Favicon</div>
               <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginBottom: 10 }}>
-                SVG, PNG, ICO or WEBP (max 1MB)
+                PNG, JPG, SVG, ICO or WEBP (max 2MB)
               </div>
 
               {faviconPreview ? (
@@ -334,7 +335,7 @@ export default function AdminSettings() {
               <label className="btn btn-outline" style={{ cursor: 'pointer', display: 'inline-flex', fontSize: 12.5 }}>
                 <Upload size={14} />
                 <span>Upload Favicon</span>
-                <input type="file" accept=".png,.svg,.ico,.webp" onChange={handleFaviconChange} hidden />
+                <input type="file" accept=".png,.jpg,.jpeg,.svg,.ico,.webp" onChange={handleFaviconChange} hidden />
               </label>
             </div>
           </div>
@@ -367,7 +368,7 @@ export default function AdminSettings() {
               <img
                 src={logoPreview}
                 alt="Header preview logo"
-                style={{ width: 28, height: 28, objectFit: 'contain', borderRadius: 6 }}
+                style={{ width: 'auto', maxWidth: 145, height: 32, objectFit: 'contain', borderRadius: 6 }}
               />
             ) : (
               <span className="header-brand-icon">

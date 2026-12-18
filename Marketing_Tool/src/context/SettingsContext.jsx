@@ -28,7 +28,14 @@ export function SettingsProvider({ children }) {
     }
     const iconLink = document.querySelector("link[rel~='icon']");
     if (iconLink) {
-      iconLink.href = next?.favicon_url || '/favicon.svg';
+      const targetFavicon = next?.favicon_url || '/favicon.svg';
+      const clean = String(targetFavicon).split('?')[0].split('#')[0].toLowerCase();
+      if (clean.endsWith('.ico')) iconLink.type = 'image/x-icon';
+      else if (clean.endsWith('.png')) iconLink.type = 'image/png';
+      else if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) iconLink.type = 'image/jpeg';
+      else if (clean.endsWith('.webp')) iconLink.type = 'image/webp';
+      else iconLink.type = 'image/svg+xml';
+      iconLink.href = targetFavicon;
     }
   }, []);
 

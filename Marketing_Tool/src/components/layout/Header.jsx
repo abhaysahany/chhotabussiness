@@ -54,8 +54,9 @@ export default function Header({ onToggleSidebar }) {
               src={settings.logo_url}
               alt={settings.project_name || 'Logo'}
               style={{
-                width: 28,
-                height: 28,
+                width: 'auto',
+                maxWidth: 145,
+                height: 32,
                 objectFit: 'contain',
                 borderRadius: 6,
               }}

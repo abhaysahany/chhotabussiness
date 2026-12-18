@@ -26,8 +26,8 @@ class SettingsController extends Controller
             'project_name' => ['required', 'string', 'max:80'],
             'project_tagline' => ['nullable', 'string', 'max:220'],
             'support_email' => ['nullable', 'email', 'max:120'],
-            'logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
-            'favicon' => ['nullable', 'file', 'mimes:png,svg,ico,webp', 'max:1024'],
+            'logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:4096'],
+            'favicon' => ['nullable', 'file', 'mimes:png,jpg,jpeg,svg,ico,webp', 'max:2048'],
             'remove_logo' => ['nullable', 'boolean'],
             'remove_favicon' => ['nullable', 'boolean'],
         ]);
@@ -63,9 +63,12 @@ class SettingsController extends Controller
 
         AppSetting::setMany($updates);
 
+        $settings = AppSetting::getAllMap();
+        $settings['main_panel_url'] = rtrim((string) config('sso.main_panel_url', 'http://localhost:5174'), '/');
+
         return response()->json([
             'message' => 'Project settings updated successfully.',
-            'settings' => AppSetting::getAllMap(),
+            'settings' => $settings,
         ]);
     }
 
