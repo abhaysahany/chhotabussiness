@@ -80,10 +80,10 @@ function AdminSidebar({
               src={isCollapsed ? (faviconUrl || logoUrl) : logoUrl}
               alt={appName}
               style={{
-                maxHeight: isCollapsed ? '34px' : '40px',
-                height: isCollapsed ? '34px' : '40px',
+                maxHeight: isCollapsed ? '38px' : '50px',
+                height: isCollapsed ? '38px' : '50px',
                 width: 'auto',
-                maxWidth: isCollapsed ? '38px' : '185px',
+                maxWidth: isCollapsed ? '42px' : '215px',
                 objectFit: 'contain',
                 filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.06))',
               }}

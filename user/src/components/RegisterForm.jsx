@@ -549,7 +549,7 @@ function RegisterForm({ onRegisterSuccess, onSwitchToLogin, onSocialClick, onOpe
             
             {/* Brand Logo Header (Logo-Only Presentation, Horizontally Centered) */}
             <div className="cb-auth-brand-header" style={{ marginBottom: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-              <BrandLogo size={54} mobileSize={44} maxWidth={220} onClick={onBackToHome} style={{ cursor: onBackToHome ? 'pointer' : 'default' }} />
+              <BrandLogo size={70} mobileSize={56} maxWidth={265} onClick={onBackToHome} style={{ cursor: onBackToHome ? 'pointer' : 'default' }} />
             </div>
 
             {/* Switch Tabs (Login vs Register) */}

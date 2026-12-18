@@ -218,9 +218,9 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
         <div className="van-sidebar-brand" onClick={() => handleNav('/dashboard')} title={`${appName} Dashboard`} style={{ cursor: 'pointer' }}>
           <BrandLogo
             logoUrl={collapsed ? faviconUrl : logoUrl}
-            size={collapsed ? 34 : 44}
-            mobileSize={36}
-            maxWidth={collapsed ? 38 : 185}
+            size={collapsed ? 38 : 54}
+            mobileSize={42}
+            maxWidth={collapsed ? 42 : 215}
             alt={`${appName} Logo`}
             className="van-sidebar-logo-img"
           />

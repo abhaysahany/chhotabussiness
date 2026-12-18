@@ -52,13 +52,13 @@
 
 .sidebar-brand-header,
 .van-sidebar-header {
-  height: var(--van-header-height, 64px);
-  min-height: 64px;
+  height: auto;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0 0.75rem;
+  padding: 0.55rem 0.85rem;
   background-color: var(--van-bg-card);
   border-bottom: 1px solid var(--van-border-subtle);
   flex-shrink: 0;
@@ -95,10 +95,10 @@
 }
 
 .van-sidebar-logo-img {
-  max-height: 44px;
-  height: 44px;
+  max-height: 54px;
+  height: 54px;
   width: auto;
-  max-width: 190px;
+  max-width: 215px;
   object-fit: contain;
   flex-shrink: 0;
   transition: transform 0.2s ease, max-width 0.2s ease;
@@ -106,7 +106,7 @@
 
 .pro-sidebar.collapsed .van-sidebar-logo-img {
   max-width: 48px;
-  max-height: 38px;
+  max-height: 42px;
 }
 
 .van-sidebar-brand:hover .van-sidebar-logo-img {

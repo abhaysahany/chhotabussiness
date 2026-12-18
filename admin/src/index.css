@@ -1198,10 +1198,10 @@ body.dark-mode::backdrop {
 }
 
 .admin-login-logo {
-  max-height: 52px;
-  height: 52px;
+  max-height: 68px;
+  height: 68px;
   width: auto;
-  max-width: 240px;
+  max-width: 270px;
   object-fit: contain;
   transition: transform 0.2s ease;
 }
@@ -1690,9 +1690,9 @@ body.dark-mode::backdrop {
   }
 
   .admin-login-logo {
-    max-height: 44px;
-    height: 44px;
-    max-width: 200px;
+    max-height: 54px;
+    height: 54px;
+    max-width: 220px;
   }
 
   .auth-title {
