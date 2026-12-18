@@ -146,4 +146,33 @@ class AuthAndSsoTest extends TestCase
             ->assertStatus(200)
             ->assertJsonPath('admin_users', 1);
     }
+
+    public function test_sync_user_webhook_registers_user_with_valid_secret_only(): void
+    {
+        $this->withHeader('X-SSO-Secret', 'wrong-secret')
+            ->postJson('/api/sso/sync-user', [
+                'main_panel_user_id' => 'VAN100055',
+                'name' => 'Synced Member',
+                'email' => 'synced@mainpanel.test',
+            ])
+            ->assertStatus(401);
+
+        $this->withHeader('X-SSO-Secret', (string) config('sso.shared_secret'))
+            ->postJson('/api/sso/sync-user', [
+                'main_panel_user_id' => 'VAN100055',
+                'name' => 'Synced Member',
+                'email' => 'synced@mainpanel.test',
+                'phone' => '9876543210',
+                'business_name' => 'Vyapar AdNET',
+            ])
+            ->assertStatus(200)
+            ->assertJsonPath('main_panel_user_id', 'VAN100055');
+
+        $this->assertDatabaseHas('mt_users', [
+            'main_panel_user_id' => 'VAN100055',
+            'email' => 'synced@mainpanel.test',
+            'role' => 'Marketer',
+            'is_admin' => 0,
+        ]);
+    }
 }

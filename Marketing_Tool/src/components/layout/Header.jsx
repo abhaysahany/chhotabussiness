@@ -5,7 +5,6 @@ import {
   Bell,
   ChevronDown,
   LayoutGrid,
-  LogOut,
   Menu,
   Plus,
   Search,
@@ -18,7 +17,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { getMainPanelUrl } from '../auth/MainPanelRedirect';
 
 export default function Header({ onToggleSidebar }) {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { settings } = useSettings();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,11 +30,10 @@ export default function Header({ onToggleSidebar }) {
     .toUpperCase();
 
   const mainPanelHomeUrl = getMainPanelUrl(settings, '/dashboard');
-  const mainPanelLoginUrl = getMainPanelUrl(settings, '/login');
 
-  const handleLogout = async () => {
-    await logout();
-    window.location.replace(mainPanelLoginUrl);
+  const handleBackToMainPanel = () => {
+    setMenuOpen(false);
+    window.location.href = mainPanelHomeUrl;
   };
 
   return (
@@ -177,11 +175,11 @@ export default function Header({ onToggleSidebar }) {
 
               <button
                 type="button"
-                className="header-dropdown-item danger"
-                onClick={handleLogout}
+                className="header-dropdown-item"
+                onClick={handleBackToMainPanel}
               >
-                <LogOut size={15} />
-                <span>Sign Out</span>
+                <ArrowLeft size={15} />
+                <span>Back to Main Panel</span>
               </button>
             </div>
           )}

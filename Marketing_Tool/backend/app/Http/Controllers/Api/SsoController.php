@@ -120,29 +120,49 @@ class SsoController extends Controller
             'email' => ['required', 'email'],
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'role' => ['nullable', 'string', 'max:80'],
             'business_name' => ['nullable', 'string', 'max:150'],
             'password' => ['nullable', 'string', 'min:6'],
         ]);
 
-        $attributes = [
-            'main_panel_user_id' => $validated['main_panel_user_id'],
-            'name' => $validated['name'],
-            'phone' => $validated['phone'] ?? null,
-            'business_name' => $validated['business_name'] ?? null,
-        ];
+        $email = strtolower(trim($validated['email']));
+        $mainUserId = trim($validated['main_panel_user_id']);
+        $role = $validated['role'] ?? (strtoupper($mainUserId) === User::ROOT_ADMIN_ID ? 'Root Admin' : 'Marketer');
 
-        if (! empty($validated['password'])) {
-            $attributes['password'] = $validated['password'];
+        $user = User::where('main_panel_user_id', $mainUserId)->first()
+            ?? User::where('email', $email)->first();
+
+        if ($user) {
+            $updateData = [
+                'main_panel_user_id' => $mainUserId,
+                'name' => $validated['name'],
+                'email' => $email,
+                'phone' => $validated['phone'] ?? $user->phone,
+                'role' => $role,
+                'business_name' => $validated['business_name'] ?? $user->business_name,
+            ];
+            if (! empty($validated['password'])) {
+                $updateData['password'] = $validated['password'];
+            }
+            $user->update($updateData);
+        } else {
+            $user = User::create([
+                'main_panel_user_id' => $mainUserId,
+                'name' => $validated['name'],
+                'email' => $email,
+                'phone' => $validated['phone'] ?? null,
+                'role' => $role,
+                'business_name' => $validated['business_name'] ?? null,
+                'password' => ! empty($validated['password']) ? $validated['password'] : Str::random(32),
+            ]);
         }
 
-        $user = User::updateOrCreate(
-            ['email' => $validated['email']],
-            $attributes
-        );
+        $user->syncRootAdminAccess();
 
         return response()->json([
             'message' => 'User synced.',
             'user_id' => $user->id,
+            'main_panel_user_id' => $user->main_panel_user_id,
         ]);
     }
 

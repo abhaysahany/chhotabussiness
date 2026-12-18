@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
@@ -1477,7 +1478,9 @@ class AuthController extends Controller
     private function persistNewMember(array $attributes, bool $includeEmailFieldError = false)
     {
         try {
-            return app(MemberIdGeneratorService::class)->createMemberWithUniqueId($attributes);
+            $user = app(MemberIdGeneratorService::class)->createMemberWithUniqueId($attributes);
+            $this->syncUserToMarketingTool($user);
+            return $user;
         } catch (QueryException $e) {
             if (($e->errorInfo[1] ?? null) == 1062 || str_contains($e->getMessage(), 'Duplicate entry')) {
                 $payload = [
@@ -1552,5 +1555,52 @@ class AuthController extends Controller
             'sso_url' => $ssoUrl,
             'expires_in' => $ttl,
         ]);
+    }
+
+    /**
+     * Immediately mirror newly registered Main Panel members into Marketing Tool
+     * so SSO launch opens straight into their workspace without first-time setup delay.
+     */
+    private function syncUserToMarketingTool(User $user): void
+    {
+        $apiUrl = rtrim((string) config('services.marketing_tool.api_url', 'http://127.0.0.1:8001'), '/');
+        $secret = (string) config('services.marketing_tool.sso_secret', '');
+
+        if ($apiUrl === '' || $secret === '') {
+            return;
+        }
+
+        $memberCode = trim((string) ($user->user_code ?? ''));
+        $memberId = $memberCode !== '' ? $memberCode : (string) $user->id;
+
+        try {
+            $response = Http::timeout(2)
+                ->withHeaders([
+                    'X-SSO-Secret' => $secret,
+                    'Accept' => 'application/json',
+                ])
+                ->post($apiUrl . '/api/sso/sync-user', [
+                    'main_panel_user_id' => $memberId,
+                    'name' => (string) ($user->name ?? 'Member'),
+                    'email' => strtolower(trim((string) $user->email)),
+                    'phone' => (string) ($user->phone ?? ''),
+                    'role' => strtoupper($memberId) === 'VAN100001' ? 'Root Admin' : 'Marketer',
+                    'business_name' => (string) ($user->location ?? $user->city ?? 'Vyapar AdNET'),
+                ]);
+
+            if (! $response->successful()) {
+                Log::warning('Marketing Tool user auto-sync returned non-2xx status.', [
+                    'user_id' => $user->id,
+                    'user_code' => $memberId,
+                    'status' => $response->status(),
+                ]);
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Marketing Tool user auto-sync skipped due to connection error.', [
+                'user_id' => $user->id,
+                'user_code' => $memberId,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 }

@@ -105,14 +105,34 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
   const handleMarketingToolLaunch = async () => {
     if (launchingMarketingTool) return;
     setLaunchingMarketingTool(true);
+
+    // Open the tab synchronously inside the click handler so browsers do not block it
+    const newTab = window.open('about:blank', '_blank');
+    if (newTab) {
+      try {
+        newTab.opener = null;
+        newTab.document.title = 'Opening Marketing Tool...';
+        newTab.document.body.innerHTML =
+          '<div style="font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#334155;font-size:15px;">Opening Marketing Tool Dashboard...</div>';
+      } catch (_) {
+        // Ignore cross-origin or DOM write errors on blank popup
+      }
+    }
+
     try {
       const data = await getMarketingToolSsoUrl();
       if (data?.sso_url) {
-        window.location.href = data.sso_url;
+        if (newTab && !newTab.closed) {
+          newTab.location.replace(data.sso_url);
+        } else {
+          window.open(data.sso_url, '_blank', 'noopener,noreferrer');
+        }
         return;
       }
+      if (newTab && !newTab.closed) newTab.close();
       alert(data?.message || 'Unable to launch Marketing Tool right now.');
     } catch (err) {
+      if (newTab && !newTab.closed) newTab.close();
       const msg = err?.response?.data?.message || 'Unable to launch Marketing Tool right now. Please try again.';
       alert(msg);
     } finally {
@@ -200,7 +220,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
             className="nav-link"
             onClick={handleMarketingToolLaunch}
             disabled={launchingMarketingTool}
-            title="Open Marketing Tool (Auto Login)"
+            title="Open Marketing Tool Dashboard in New Tab"
           >
             <span className="nav-icon van-3d-icon-purple">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">

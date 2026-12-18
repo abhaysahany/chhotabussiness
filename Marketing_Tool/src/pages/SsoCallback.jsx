@@ -32,8 +32,8 @@ export default function SsoCallback() {
     verifySso(payload, sig)
       .then(() => {
         setStatus('success');
-        setMessage('Authenticated! Redirecting to your Marketing Dashboard...');
-        setTimeout(() => navigate('/dashboard', { replace: true }), 600);
+        setMessage('Authenticated! Opening your Marketing Dashboard...');
+        navigate('/dashboard', { replace: true });
       })
       .catch((err) => {
         setStatus('error');
