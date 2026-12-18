@@ -79,11 +79,11 @@ class AuthAndSsoTest extends TestCase
 
     public function test_dev_sso_test_link_and_redirect_work_for_member_details(): void
     {
-        $response = $this->getJson('/api/sso/test-link?member_id=MEM-42&name=Ravi&email=ravi@example.com');
+        $response = $this->getJson('/api/sso/test-link?member_id=VAN100042&name=Ravi&email=ravi@example.com');
         $response->assertStatus(200)->assertJsonStructure(['sso_url', 'expires_in_seconds']);
         $this->assertStringContainsString('/sso-login?payload=', $response->json('sso_url'));
 
-        $redirect = $this->get('/sso-test-redirect?member_id=MEM-42&email=ravi@example.com');
+        $redirect = $this->get('/sso-test-redirect?member_id=VAN100042&email=ravi@example.com');
         $redirect->assertStatus(302);
         $this->assertStringContainsString('/sso-login?payload=', (string) $redirect->headers->get('Location'));
     }
@@ -97,6 +97,15 @@ class AuthAndSsoTest extends TestCase
         ]);
         $regularToken = $regular->json('token');
         $this->assertFalse($regular->json('user.is_admin'));
+        $this->assertSame('VAN100002', $regular->json('user.main_panel_user_id'));
+
+        $secondUser = $this->postJson('/api/auth/register', [
+            'name' => 'Second User',
+            'email' => 'second@example.com',
+            'password' => 'secret123',
+        ]);
+        $this->assertFalse($secondUser->json('user.is_admin'));
+        $this->assertSame('VAN100003', $secondUser->json('user.main_panel_user_id'));
 
         $this->withHeader('Authorization', "Bearer {$regularToken}")
             ->getJson('/api/admin/overview')
@@ -106,7 +115,7 @@ class AuthAndSsoTest extends TestCase
     public function test_root_id_gets_admin_permissions_and_access(): void
     {
         $payloadData = [
-            'member_id' => 'MEM-1001',
+            'member_id' => 'VAN100001',
             'name' => 'Root Admin',
             'email' => 'root@mainpanel.test',
             'nonce' => Str::random(24),

@@ -171,7 +171,7 @@ export default function NewLeads() {
           'X-API-Key': activeTestKey,
         },
         body: JSON.stringify({
-          user_id: user?.main_panel_user_id || String(user?.id || 'MEM-1001'),
+          user_id: user?.main_panel_user_id || String(user?.id || 'VAN100001'),
           name: 'Test External Lead',
           mobile: '+91 9876543210',
           email: 'lead@example.com',
@@ -194,7 +194,7 @@ export default function NewLeads() {
 
   const sampleJson = JSON.stringify(
     {
-      user_id: user?.main_panel_user_id || 'MEM-1002',
+      user_id: user?.main_panel_user_id || 'VAN100002',
       name: 'Rohit Sharma',
       mobile: '9876543210',
       email: 'rohit@company.com',

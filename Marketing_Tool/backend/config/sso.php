@@ -35,9 +35,9 @@ return [
     | Root Admin Identifiers (comma-separated in .env)
     |--------------------------------------------------------------------------
     */
-    'root_admin_ids' => array_values(array_filter(array_map('trim', explode(',', (string) env('ROOT_ADMIN_IDS', 'MEM-1001'))))),
+    'root_admin_ids' => array_values(array_filter(array_map('trim', explode(',', (string) env('ROOT_ADMIN_IDS', 'VAN100001'))))),
     'root_admin_emails' => array_values(array_filter(array_map(
         fn ($email) => strtolower(trim($email)),
-        explode(',', (string) env('ROOT_ADMIN_EMAILS', 'admin@mainpanel.test'))
+        explode(',', (string) env('ROOT_ADMIN_EMAILS', 'abhay@mainpanel.test,admin@mainpanel.test'))
     ))),
 ];

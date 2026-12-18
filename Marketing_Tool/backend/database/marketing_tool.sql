@@ -189,8 +189,6 @@ CREATE TABLE `mt_contacts` (
 
 LOCK TABLES `mt_contacts` WRITE;
 /*!40000 ALTER TABLE `mt_contacts` DISABLE KEYS */;
-INSERT INTO `mt_contacts` VALUES
-(1,2,NULL,'Abhay Sahany','+919897282660','abhaysahany1982@gmail.com','Lifeleads','abcd','2026-12-17 02:00:35','2026-12-17 01:19:52','2026-12-17 02:00:35');
 /*!40000 ALTER TABLE `mt_contacts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -242,10 +240,10 @@ INSERT INTO `mt_contents` VALUES
 (5,4,8,'text','New Lead Welcome Message','Hello {{name}},\nThank you for connecting with {{business_name}}! Let us know a convenient time for a quick discovery call.',NULL,NULL,'approved',NULL,NULL,NULL,'2026-12-16 10:24:04','2026-12-16 10:24:04'),
 (6,4,9,'text','Proposal Follow-up Reminder','Hi {{name}},\nJust following up on the proposal we shared from {{business_name}}. Happy to answer any questions or schedule a quick walkthrough!',NULL,NULL,'approved',NULL,NULL,NULL,'2026-12-16 10:24:04','2026-12-16 10:24:04'),
 (7,3,6,'text','Weekend Offer Broadcast Text','Special Weekend Offer from {{business_name}}!\nEnjoy Flat 20% OFF on all orders placed before Sunday midnight. Call {{phone}} to book now!',NULL,NULL,'approved',NULL,NULL,NULL,'2026-12-16 10:24:04','2026-12-16 10:24:04'),
-(8,2,5,'image','fghgfhfg',NULL,'/storage/mt-contents/HqeesBiezouPWx1L75WQXgdNaWx0bofCk5Y5OULZ.png','fghfghdfgh','approved',NULL,2,2,'2026-12-16 11:18:58','2026-12-16 11:18:58'),
-(9,4,8,'image','ghfgh',NULL,'/storage/mt-contents/DuALHHXMLHwkGJpvveyd9n58VIQ6R9UmSNoT5bh2.png','fghgf','approved',NULL,3,3,'2026-12-16 11:22:10','2026-12-16 11:24:51'),
-(10,2,NULL,'text','abcd','🚀 क्या आपका WhatsApp Group भी बन सकता है आपका Business Network?\r\n\r\nअब समय है अपने WhatsApp Group और Social Network को एक नए Business Opportunity में बदलने का! 💼\r\n\r\nIntroducing VYAPAR ADNET – Social Advertising Network\r\n\r\nअपने मौजूदा WhatsApp Groups और Social Media Network का उपयोग करके:\r\n\r\n✅ Real Businesses & Services का प्रचार करें\r\n✅ नए Customers और Business Enquiries तक पहुँचें\r\n✅ अपने Network के माध्यम से Business Opportunities बनाएँ\r\n✅ Eligible Business Generated पर Performance-Based Commission कमाएँ\r\n\r\n🎯 इसकी खास बातें:\r\n\r\nNo Joining Fee\r\n\r\nNo Investment Required\r\n\r\nUse Your Existing Social Network\r\n\r\nPromote Real Businesses & Services\r\n\r\n🔥 Don\'t just build a WhatsApp Group, build a Business Network!\r\n\r\n👉 अपना Advertising Network शुरू करने और अधिक जानकारी के लिए आज ही संपर्क करें:\r\n\r\n📞 9897282660\r\n🌐 www.vyaparadnet.com\r\n\r\nVYAPAR ADNET\r\nAdvertise. Connect. Earn.',NULL,NULL,'approved',NULL,2,NULL,'2026-12-17 01:57:38','2026-12-17 01:57:38'),
-(11,2,NULL,'text','sdfgds','🚀 क्या आपका WhatsApp Group भी बन सकता है आपका Business Network?\r\n\r\nअब समय है अपने WhatsApp Group और Social Network को एक नए Business Opportunity में बदलने का! 💼\r\n\r\nIntroducing VYAPAR ADNET – Social Advertising Network\r\n\r\nअपने मौजूदा WhatsApp Groups और Social Media Network का उपयोग करके:\r\n\r\n✅ Real Businesses & Services का प्रचार करें\r\n✅ नए Customers और Business Enquiries तक पहुँचें\r\n✅ अपने Network के माध्यम से Business Opportunities बनाएँ\r\n✅ Eligible Business Generated पर Performance-Based Commission कमाएँ\r\n\r\n🎯 इसकी खास बातें:\r\n\r\nNo Joining Fee\r\n\r\nNo Investment Required\r\n\r\nUse Your Existing Social Network\r\n\r\nPromote Real Businesses & Services\r\n\r\n🔥 Don\'t just build a WhatsApp Group, build a Business Network!\r\n\r\n👉 अपना Advertising Network शुरू करने और अधिक जानकारी के लिए आज ही संपर्क करें:\r\n\r\n📞 9897282660\r\n🌐 www.vyaparadnet.com\r\n\r\nVYAPAR ADNET\r\nAdvertise. Connect. Earn.',NULL,NULL,'approved',NULL,2,NULL,'2026-12-17 01:58:14','2026-12-17 01:58:14');
+(8,2,5,'image','fghgfhfg',NULL,'/storage/mt-contents/HqeesBiezouPWx1L75WQXgdNaWx0bofCk5Y5OULZ.png','fghfghdfgh','approved',NULL,NULL,NULL,'2026-12-16 11:18:58','2026-12-16 11:18:58'),
+(9,4,8,'image','ghfgh',NULL,'/storage/mt-contents/DuALHHXMLHwkGJpvveyd9n58VIQ6R9UmSNoT5bh2.png','fghgf','approved',NULL,NULL,NULL,'2026-12-16 11:22:10','2026-12-16 11:24:51'),
+(10,2,NULL,'text','abcd','🚀 क्या आपका WhatsApp Group भी बन सकता है आपका Business Network?\r\n\r\nअब समय है अपने WhatsApp Group और Social Network को एक नए Business Opportunity में बदलने का! 💼\r\n\r\nIntroducing VYAPAR ADNET – Social Advertising Network\r\n\r\nअपने मौजूदा WhatsApp Groups और Social Media Network का उपयोग करके:\r\n\r\n✅ Real Businesses & Services का प्रचार करें\r\n✅ नए Customers और Business Enquiries तक पहुँचें\r\n✅ अपने Network के माध्यम से Business Opportunities बनाएँ\r\n✅ Eligible Business Generated पर Performance-Based Commission कमाएँ\r\n\r\n🎯 इसकी खास बातें:\r\n\r\nNo Joining Fee\r\n\r\nNo Investment Required\r\n\r\nUse Your Existing Social Network\r\n\r\nPromote Real Businesses & Services\r\n\r\n🔥 Don\'t just build a WhatsApp Group, build a Business Network!\r\n\r\n👉 अपना Advertising Network शुरू करने और अधिक जानकारी के लिए आज ही संपर्क करें:\r\n\r\n📞 9897282660\r\n🌐 www.vyaparadnet.com\r\n\r\nVYAPAR ADNET\r\nAdvertise. Connect. Earn.',NULL,NULL,'approved',NULL,NULL,NULL,'2026-12-17 01:57:38','2026-12-17 01:57:38'),
+(11,2,NULL,'text','sdfgds','🚀 क्या आपका WhatsApp Group भी बन सकता है आपका Business Network?\r\n\r\nअब समय है अपने WhatsApp Group और Social Network को एक नए Business Opportunity में बदलने का! 💼\r\n\r\nIntroducing VYAPAR ADNET – Social Advertising Network\r\n\r\nअपने मौजूदा WhatsApp Groups और Social Media Network का उपयोग करके:\r\n\r\n✅ Real Businesses & Services का प्रचार करें\r\n✅ नए Customers और Business Enquiries तक पहुँचें\r\n✅ अपने Network के माध्यम से Business Opportunities बनाएँ\r\n✅ Eligible Business Generated पर Performance-Based Commission कमाएँ\r\n\r\n🎯 इसकी खास बातें:\r\n\r\nNo Joining Fee\r\n\r\nNo Investment Required\r\n\r\nUse Your Existing Social Network\r\n\r\nPromote Real Businesses & Services\r\n\r\n🔥 Don\'t just build a WhatsApp Group, build a Business Network!\r\n\r\n👉 अपना Advertising Network शुरू करने और अधिक जानकारी के लिए आज ही संपर्क करें:\r\n\r\n📞 9897282660\r\n🌐 www.vyaparadnet.com\r\n\r\nVYAPAR ADNET\r\nAdvertise. Connect. Earn.',NULL,NULL,'approved',NULL,NULL,NULL,'2026-12-17 01:58:14','2026-12-17 01:58:14');
 /*!40000 ALTER TABLE `mt_contents` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -446,8 +444,6 @@ CREATE TABLE `mt_lead_activities` (
 
 LOCK TABLES `mt_lead_activities` WRITE;
 /*!40000 ALTER TABLE `mt_lead_activities` DISABLE KEYS */;
-INSERT INTO `mt_lead_activities` VALUES
-(1,'ACT-0001',1,3,'2026-12-16','LinkedIn Connection','gdfgdf','Replied','2026-12-16','2026-12-16 08:01:10','2026-12-16 08:01:10');
 /*!40000 ALTER TABLE `mt_lead_activities` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -484,8 +480,6 @@ CREATE TABLE `mt_lead_daily_trackers` (
 
 LOCK TABLES `mt_lead_daily_trackers` WRITE;
 /*!40000 ALTER TABLE `mt_lead_daily_trackers` DISABLE KEYS */;
-INSERT INTO `mt_lead_daily_trackers` VALUES
-(1,3,'2026-12-16','Simple User',0,0,0,0,0,0,NULL,'2026-12-16 08:01:30','2026-12-16 08:01:30');
 /*!40000 ALTER TABLE `mt_lead_daily_trackers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -529,8 +523,6 @@ CREATE TABLE `mt_leads` (
 
 LOCK TABLES `mt_leads` WRITE;
 /*!40000 ALTER TABLE `mt_leads` DISABLE KEYS */;
-INSERT INTO `mt_leads` VALUES
-(1,'LL-0001',3,'2026-12-16','Lifeleads','India','Uttar Pradesh','Meerut',NULL,NULL,'Abhay Sahany','abhaysahany1982@gmail.com','+918439992660',0.00,NULL,'New','2026-12-16','2026-12-16 08:00:51','2026-12-16 08:01:10');
 /*!40000 ALTER TABLE `mt_leads` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -800,7 +792,7 @@ CREATE TABLE `mt_personal_access_tokens` (
   UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
   KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
   KEY `personal_access_tokens_expires_at_index` (`expires_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -812,7 +804,10 @@ LOCK TABLES `mt_personal_access_tokens` WRITE;
 INSERT INTO `mt_personal_access_tokens` VALUES
 (4,'App\\Models\\User',2,'marketing-tool-auth','197380d9d507b64b14292bae08ea4def8859c94689f5cec8930bf0769e9cc8bf','[\"*\"]','2026-12-16 07:45:47',NULL,'2026-12-16 07:42:32','2026-12-16 07:45:47'),
 (13,'App\\Models\\User',2,'marketing-tool-auth','b4782e9ffd57f6c0c39fb215d049431bbc1f7da07948dd5479948da453f452a2','[\"*\"]','2026-12-16 11:25:36',NULL,'2026-12-16 11:22:16','2026-12-16 11:25:36'),
-(15,'App\\Models\\User',2,'marketing-tool-auth','1edcb33e8d9d48b74b4c0762a4a8e957189c102d08e6ca7b742171046dd3e76e','[\"*\"]','2026-12-16 23:45:01',NULL,'2026-12-16 22:13:21','2026-12-16 23:45:01');
+(15,'App\\Models\\User',2,'marketing-tool-auth','1edcb33e8d9d48b74b4c0762a4a8e957189c102d08e6ca7b742171046dd3e76e','[\"*\"]','2026-12-16 23:45:01',NULL,'2026-12-16 22:13:21','2026-12-16 23:45:01'),
+(16,'App\\Models\\User',2,'marketing-tool-auth','2f11a0b0a7043b1f6e09137504a1ea3cc257b4d4fcd98ad0bfe70e37606dc4dd','[\"*\"]',NULL,NULL,'2026-12-18 01:44:57','2026-12-18 01:44:57'),
+(17,'App\\Models\\User',2,'marketing-tool-auth','aca51e3e4ecc14d90afd450c1a874157ad58c9f007dc44242c88e0f8562f3ada','[\"*\"]',NULL,NULL,'2026-12-18 01:45:23','2026-12-18 01:45:23'),
+(18,'App\\Models\\User',2,'marketing-tool-auth','165862e55ddfb5cdd4c7ef58ac1012fc8cee5a480c216537f4eac502df201f27','[\"*\"]',NULL,NULL,'2026-12-18 01:45:30','2026-12-18 01:45:30');
 /*!40000 ALTER TABLE `mt_personal_access_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -854,10 +849,6 @@ CREATE TABLE `mt_saved_contents` (
 
 LOCK TABLES `mt_saved_contents` WRITE;
 /*!40000 ALTER TABLE `mt_saved_contents` DISABLE KEYS */;
-INSERT INTO `mt_saved_contents` VALUES
-(1,2,5,4,8,'text','New Lead Welcome Message (Custom)','Hello Abhay Kumar,\nThank you for connecting with {{business_name}}! Let us know a convenient time for a quick discovery call.',NULL,NULL,'2026-12-16 10:29:16','2026-12-16 10:29:16'),
-(2,2,4,3,6,'image','Weekend Mega Sale 20% Off (Custom)',NULL,'/storage/mt-saved/ac5701cb-b222-4885-a54f-1620245e5a5b.png','{\"share_caption\":\"Weekend Mega Sale 20% Off (Custom)\\n#marketing #business #growth\"}','2026-12-16 10:39:54','2026-12-16 10:48:41'),
-(3,2,10,2,NULL,'text','abcd (Custom)','🚀 क्या आपका WhatsApp Group भी बन सकता है आपका Business Network?\n\nअब समय है अपने WhatsApp Group और Social Network को एक नए Business Opportunity में बदलने का! 💼\n\nIntroducing VYAPAR ADNET – Social Advertising Network\n\nअपने मौजूदा WhatsApp Groups और Social Media Network का उपयोग करके:\n\n✅ Real Businesses & Services का प्रचार करें\n✅ नए Customers और Business Enquiries तक पहुँचें\n✅ अपने Network के माध्यम से Business Opportunities बनाएँ\n✅ Eligible Business Generated पर Performance-Based Commission कमाएँ\n\n🎯 इसकी खास बातें:\n\nNo Joining Fee\n\nNo Investment Required\n\nUse Your Existing Social Network\n\nPromote Real Businesses & Services\n\n🔥 Don\'t just build a WhatsApp Group, build a Business Network!\n\n👉 अपना Advertising Network शुरू करने और अधिक जानकारी के लिए आज ही संपर्क करें:\n\n📞 8439992660\n🌐 www.vyaparadnet.com\n\nVYAPAR ADNET\nAdvertise. Connect. Earn.',NULL,NULL,'2026-12-17 02:00:26','2026-12-17 02:00:26');
 /*!40000 ALTER TABLE `mt_saved_contents` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -920,8 +911,6 @@ CREATE TABLE `mt_short_urls` (
 
 LOCK TABLES `mt_short_urls` WRITE;
 /*!40000 ALTER TABLE `mt_short_urls` DISABLE KEYS */;
-INSERT INTO `mt_short_urls` VALUES
-(1,3,'s4NzZq','http://localhost:5173/digital-marketing/short-links',NULL,0,1,'2026-12-16 11:37:32','2026-12-16 11:37:32');
 /*!40000 ALTER TABLE `mt_short_urls` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1029,9 +1018,7 @@ CREATE TABLE `mt_users` (
 LOCK TABLES `mt_users` WRITE;
 /*!40000 ALTER TABLE `mt_users` DISABLE KEYS */;
 INSERT INTO `mt_users` VALUES
-(1,'MEM-1001','Abhay Sahany','abhay@mainpanel.test','+91 84399 92660','Marketer','Sargi Boutique Shop',0,NULL,NULL,NULL,'$2y$12$bnYkvCjNoi5mpKchAcI4/.psJzjLHH0WjTMnW1hP/H9OPBnNrHd3K',NULL,'2026-12-16 07:10:57','2026-12-16 07:10:57'),
-(2,'MEM-1001','Root Admin','admin@mainpanel.test','+91 90000 10001','Root Admin','Main Panel HQ',1,'[\"manage_users\",\"approve_templates\",\"system_settings\",\"view_audit_logs\"]',NULL,NULL,'$2y$12$1UyS7R6Sahe7l/q09VTgPuM6nQ7OSlHeCqzc9jeWal8LiIXB4HHVC',NULL,'2026-12-16 07:31:30','2026-12-16 07:38:39'),
-(3,'MEM-2001','Simple User','user@mainpanel.test','+91 84399 92660','Marketer','Sargi Boutique Shop',0,NULL,NULL,NULL,'$2y$12$JxVqDdLMC/CAlXCFjO8nL.H7QZEN7M67H.I1T7jHnwlwbax3LnajG',NULL,'2026-12-16 07:31:30','2026-12-16 07:42:13');
+(1,'VAN100001','Abhay Sahany','abhay@mainpanel.test','+91 84399 92660','Root Admin','Sargi Boutique Shop',1,'[\"manage_users\",\"approve_templates\",\"system_settings\",\"view_audit_logs\"]',NULL,NULL,'$2y$12$1UyS7R6Sahe7l/q09VTgPuM6nQ7OSlHeCqzc9jeWal8LiIXB4HHVC',NULL,'2026-12-16 07:10:57','2026-12-16 07:10:57');
 /*!40000 ALTER TABLE `mt_users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1102,17 +1089,6 @@ CREATE TABLE `mt_whatsapp_message_logs` (
 
 LOCK TABLES `mt_whatsapp_message_logs` WRITE;
 /*!40000 ALTER TABLE `mt_whatsapp_message_logs` DISABLE KEYS */;
-INSERT INTO `mt_whatsapp_message_logs` VALUES
-(1,2,1,'+919897282660','Weekend Mega Sale 20% Off (Custom)','/storage/mt-saved/ac5701cb-b222-4885-a54f-1620245e5a5b.png','failed',NULL,'bad-request','2026-12-17 01:20:08','2026-12-17 01:20:08','2026-12-17 01:20:08'),
-(2,2,1,'+919897282660','Weekend Mega Sale 20% Off (Custom)','/storage/mt-saved/ac5701cb-b222-4885-a54f-1620245e5a5b.png','failed',NULL,'bad-request','2026-12-17 01:25:07','2026-12-17 01:25:07','2026-12-17 01:25:07'),
-(3,2,1,'919897282660','Weekend Mega Sale 20% Off (Custom)','/storage/mt-saved/ac5701cb-b222-4885-a54f-1620245e5a5b.png','sent','3EB0D8D82422185AA4B5B6',NULL,'2026-12-17 01:47:41','2026-12-17 01:47:41','2026-12-17 01:47:41'),
-(4,2,1,'919897282660','Hello Abhay Kumar,\nThank you for connecting with Lifeleads! Let us know a convenient time for a quick discovery call.',NULL,'sent','3EB01524A37449C2C25224',NULL,'2026-12-17 01:48:38','2026-12-17 01:48:38','2026-12-17 01:48:38'),
-(5,2,1,'919897282660','Weekend Mega Sale 20% Off (Custom)','/storage/mt-saved/ac5701cb-b222-4885-a54f-1620245e5a5b.png','sent','3EB0614181AB7619A5DA50',NULL,'2026-12-17 01:52:33','2026-12-17 01:52:33','2026-12-17 01:52:33'),
-(6,2,1,'919897282660','Hello Abhay Kumar,\nThank you for connecting with Lifeleads! Let us know a convenient time for a quick discovery call.',NULL,'sent','3EB03E58C05ECF833B723F',NULL,'2026-12-17 01:52:52','2026-12-17 01:52:52','2026-12-17 01:52:52'),
-(7,2,1,'919897282660','Weekend Mega Sale 20% Off (Custom)','/storage/mt-saved/ac5701cb-b222-4885-a54f-1620245e5a5b.png','sent','3EB0CE06C648E90ABE723B',NULL,'2026-12-17 01:54:07','2026-12-17 01:54:07','2026-12-17 01:54:07'),
-(8,2,1,'919897282660','Hello Abhay Kumar,\nThank you for connecting with Lifeleads! Let us know a convenient time for a quick discovery call.',NULL,'sent','3EB093028984C7DFAFB19F',NULL,'2026-12-17 01:55:12','2026-12-17 01:55:12','2026-12-17 01:55:12'),
-(9,2,1,'919897282660','Hello Abhay Kumar,\nThank you for connecting with Lifeleads! Let us know a convenient time for a quick discovery call.',NULL,'sent','3EB0280D1AD91DF823CCEA',NULL,'2026-12-17 01:56:28','2026-12-17 01:56:28','2026-12-17 01:56:28'),
-(10,2,1,'919897282660','🚀 क्या आपका WhatsApp Group भी बन सकता है आपका Business Network?\n\nअब समय है अपने WhatsApp Group और Social Network को एक नए Business Opportunity में बदलने का! 💼\n\nIntroducing VYAPAR ADNET – Social Advertising Network\n\nअपने मौजूदा WhatsApp Groups और Social Media Network का उपयोग करके:\n\n✅ Real Businesses & Services का प्रचार करें\n✅ नए Customers और Business Enquiries तक पहुँचें\n✅ अपने Network के माध्यम से Business Opportunities बनाएँ\n✅ Eligible Business Generated पर Performance-Based Commission कमाएँ\n\n🎯 इसकी खास बातें:\n\nNo Joining Fee\n\nNo Investment Required\n\nUse Your Existing Social Network\n\nPromote Real Businesses & Services\n\n🔥 Don\'t just build a WhatsApp Group, build a Business Network!\n\n👉 अपना Advertising Network शुरू करने और अधिक जानकारी के लिए आज ही संपर्क करें:\n\n📞 8439992660\n🌐 www.vyaparadnet.com\n\nVYAPAR ADNET\nAdvertise. Connect. Earn.',NULL,'sent','3EB08D5565A5FAA1FB742D',NULL,'2026-12-17 02:00:35','2026-12-17 02:00:35','2026-12-17 02:00:35');
 /*!40000 ALTER TABLE `mt_whatsapp_message_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1211,4 +1187,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-18 11:44:09
+-- Dump completed on 2026-12-18 12:59:41

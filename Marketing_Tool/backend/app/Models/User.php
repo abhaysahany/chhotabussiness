@@ -30,6 +30,10 @@ class User extends Authenticatable
 
     protected $table = 'mt_users';
 
+    public const ROOT_ADMIN_ID = 'VAN100001';
+    public const SERIES_PREFIX = 'VAN';
+    public const SERIES_BASE_NUMBER = 100001;
+
     public const DEFAULT_ADMIN_PERMISSIONS = [
         'manage_users',
         'approve_templates',
@@ -40,6 +44,38 @@ class User extends Authenticatable
     protected $attributes = [
         'is_admin' => false,
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $user): void {
+            if (empty($user->main_panel_user_id)) {
+                $user->main_panel_user_id = static::generateNextMemberId();
+            }
+        });
+    }
+
+    /**
+     * Generate the next sequential ID in the VAN000000 series after Root ID VAN100001.
+     */
+    public static function generateNextMemberId(): string
+    {
+        $maxNumber = self::SERIES_BASE_NUMBER;
+
+        $existingIds = static::query()
+            ->whereNotNull('main_panel_user_id')
+            ->pluck('main_panel_user_id');
+
+        foreach ($existingIds as $code) {
+            if (preg_match('/^VAN(\d+)$/i', trim((string) $code), $matches)) {
+                $num = (int) $matches[1];
+                if ($num > $maxNumber) {
+                    $maxNumber = $num;
+                }
+            }
+        }
+
+        return self::SERIES_PREFIX . str_pad((string) ($maxNumber + 1), 6, '0', STR_PAD_LEFT);
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -61,10 +97,10 @@ class User extends Authenticatable
      */
     public function syncRootAdminAccess(): self
     {
-        $rootIds = config('sso.root_admin_ids', []);
+        $rootIds = array_map('strtoupper', config('sso.root_admin_ids', []));
         $rootEmails = config('sso.root_admin_emails', []);
 
-        $matchesId = $this->main_panel_user_id && in_array((string) $this->main_panel_user_id, $rootIds, true);
+        $matchesId = $this->main_panel_user_id && in_array(strtoupper((string) $this->main_panel_user_id), $rootIds, true);
         $matchesEmail = $this->email && in_array(strtolower($this->email), $rootEmails, true);
 
         if ($matchesId || $matchesEmail) {

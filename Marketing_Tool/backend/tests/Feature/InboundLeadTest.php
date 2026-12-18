@@ -13,14 +13,14 @@ class InboundLeadTest extends TestCase
     public function test_external_api_requires_valid_api_key(): void
     {
         $this->postJson('/api/external/new-leads', [
-            'user_id' => 'MEM-1002',
+            'user_id' => 'VAN100002',
             'name' => 'Test Lead',
             'mobile' => '9876543210',
         ])->assertUnauthorized();
 
         $this->withHeader('X-API-Key', 'wrong-key')
             ->postJson('/api/external/new-leads', [
-                'user_id' => 'MEM-1002',
+                'user_id' => 'VAN100002',
                 'name' => 'Test Lead',
                 'mobile' => '9876543210',
             ])->assertUnauthorized();
@@ -28,15 +28,15 @@ class InboundLeadTest extends TestCase
 
     public function test_external_api_saves_lead_and_scopes_visibility_by_user_and_admin(): void
     {
-        $admin = User::factory()->create(['is_admin' => true, 'role' => 'admin', 'main_panel_user_id' => 'MEM-1001']);
-        $userA = User::factory()->create(['is_admin' => false, 'main_panel_user_id' => 'MEM-1002']);
-        $userB = User::factory()->create(['is_admin' => false, 'main_panel_user_id' => 'MEM-1003']);
+        $admin = User::factory()->create(['is_admin' => true, 'role' => 'admin', 'main_panel_user_id' => 'VAN100001']);
+        $userA = User::factory()->create(['is_admin' => false, 'main_panel_user_id' => 'VAN100002']);
+        $userB = User::factory()->create(['is_admin' => false, 'main_panel_user_id' => 'VAN100003']);
 
         $apiKey = (string) config('services.external_leads.api_key');
 
         $this->withHeader('X-API-Key', $apiKey)
             ->postJson('/api/external/new-leads', [
-                'user_id' => 'MEM-1002',
+                'user_id' => 'VAN100002',
                 'name' => 'Amit Kumar',
                 'mobile' => '9876543210',
                 'email' => 'amit@example.com',
@@ -50,7 +50,7 @@ class InboundLeadTest extends TestCase
 
         $this->withHeader('X-API-Key', $apiKey)
             ->postJson('/api/external/new-leads', [
-                'user_id' => 'MEM-1003',
+                'user_id' => 'VAN100003',
                 'name' => 'Neha Verma',
                 'mobile' => '9988776655',
                 'city' => 'Pune',

@@ -6,7 +6,7 @@ import { apiRequest } from '../services/api';
 
 export default function SsoTest() {
   const [member, setMember] = useState({
-    member_id: 'MEM-1001',
+    member_id: 'VAN100001',
     name: 'Abhay Sahany',
     email: 'abhay@mainpanel.test',
     phone: '+91 84399 92660',
@@ -62,7 +62,7 @@ export default function SsoTest() {
               id="test-member-id"
               type="text"
               className="form-input"
-              placeholder="e.g. MEM-1001"
+              placeholder="e.g. VAN100001"
               value={member.member_id}
               onChange={handleChange('member_id')}
               required

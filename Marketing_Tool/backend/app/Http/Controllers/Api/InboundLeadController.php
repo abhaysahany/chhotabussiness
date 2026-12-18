@@ -173,7 +173,7 @@ class InboundLeadController extends Controller
 
     private function findMatchingUser(string $rawUserId): ?User
     {
-        $byMainId = User::where('main_panel_user_id', $rawUserId)->first();
+        $byMainId = User::whereRaw('UPPER(main_panel_user_id) = ?', [strtoupper($rawUserId)])->first();
         if ($byMainId) {
             return $byMainId;
         }

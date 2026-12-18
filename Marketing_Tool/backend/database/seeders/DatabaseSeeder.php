@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         $rootUser = User::updateOrCreate(
             ['email' => 'admin@mainpanel.test'],
             [
-                'main_panel_user_id' => 'MEM-1001',
+                'main_panel_user_id' => 'VAN100001',
                 'name' => 'Root Admin',
                 'phone' => '+91 90000 10001',
                 'role' => 'Root Admin',
@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'user@mainpanel.test'],
             [
-                'main_panel_user_id' => 'MEM-2001',
+                'main_panel_user_id' => 'VAN100002',
                 'name' => 'Simple User',
                 'phone' => '+91 90000 20001',
                 'role' => 'Marketer',

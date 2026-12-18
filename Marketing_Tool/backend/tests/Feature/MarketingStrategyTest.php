@@ -50,7 +50,7 @@ class MarketingStrategyTest extends TestCase
     public function test_root_admin_can_create_strategy_campaign_and_tactic_and_see_in_genealogy(): void
     {
         $admin = User::create([
-            'main_panel_user_id' => 'MEM-1001',
+            'main_panel_user_id' => 'VAN100001',
             'name' => 'Root Admin',
             'email' => 'admin@mainpanel.test',
             'password' => 'root@123',

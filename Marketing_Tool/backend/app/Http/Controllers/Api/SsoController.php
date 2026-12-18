@@ -156,11 +156,11 @@ class SsoController extends Controller
         }
 
         $ssoUrl = $this->buildSignedSsoUrl([
-            'user_id' => $request->query('member_id', $request->query('user_id', 'MEM-1001')),
+            'user_id' => $request->query('member_id', $request->query('user_id', 'VAN100001')),
             'name' => $request->query('name', 'Abhay Sahany'),
             'email' => $request->query('email', 'abhay@mainpanel.test'),
             'phone' => $request->query('phone', '+91 84399 92660'),
-            'role' => $request->query('role', 'Marketer'),
+            'role' => $request->query('role', 'Root Admin'),
             'business_name' => $request->query('business_name', 'Sargi Boutique Shop'),
         ]);
 
@@ -180,11 +180,11 @@ class SsoController extends Controller
         }
 
         $ssoUrl = $this->buildSignedSsoUrl([
-            'user_id' => $request->query('member_id', $request->query('user_id', 'MEM-1001')),
+            'user_id' => $request->query('member_id', $request->query('user_id', 'VAN100001')),
             'name' => $request->query('name', 'Abhay Sahany'),
             'email' => $request->query('email', 'abhay@mainpanel.test'),
             'phone' => $request->query('phone', '+91 84399 92660'),
-            'role' => $request->query('role', 'Marketer'),
+            'role' => $request->query('role', 'Root Admin'),
             'business_name' => $request->query('business_name', 'Sargi Boutique Shop'),
         ]);
 

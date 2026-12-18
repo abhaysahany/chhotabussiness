@@ -25,8 +25,8 @@ class ExternalApiKeyTest extends TestCase
 
     public function test_admin_can_generate_use_toggle_and_revoke_api_key(): void
     {
-        $admin = User::factory()->create(['is_admin' => true, 'role' => 'admin', 'main_panel_user_id' => 'MEM-1001']);
-        $member = User::factory()->create(['is_admin' => false, 'main_panel_user_id' => 'MEM-1002']);
+        $admin = User::factory()->create(['is_admin' => true, 'role' => 'admin', 'main_panel_user_id' => 'VAN100001']);
+        $member = User::factory()->create(['is_admin' => false, 'main_panel_user_id' => 'VAN100002']);
 
         $createRes = $this->actingAs($admin, 'sanctum')
             ->postJson('/api/admin/api-keys', ['name' => 'Client Website'])
@@ -39,7 +39,7 @@ class ExternalApiKeyTest extends TestCase
         // Generated key works on external lead ingest endpoint
         $this->withHeader('X-API-Key', $plainKey)
             ->postJson('/api/external/new-leads', [
-                'user_id' => 'MEM-1002',
+                'user_id' => 'VAN100002',
                 'name' => 'API Lead',
                 'mobile' => '9876543210',
                 'requirement' => 'Website inquiry',
@@ -55,7 +55,7 @@ class ExternalApiKeyTest extends TestCase
 
         $this->withHeader('X-API-Key', $plainKey)
             ->postJson('/api/external/new-leads', [
-                'user_id' => 'MEM-1002',
+                'user_id' => 'VAN100002',
                 'name' => 'Blocked Lead',
                 'mobile' => '9876543210',
             ])

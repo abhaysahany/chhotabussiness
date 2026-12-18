@@ -7,15 +7,15 @@ import { apiRequest } from '../services/api';
 
 const TEST_ACCOUNTS = {
   root: {
-    member_id: 'MEM-1001',
-    name: 'Root Admin',
-    email: 'admin@mainpanel.test',
+    member_id: 'VAN100001',
+    name: 'Abhay Sahany',
+    email: 'abhay@mainpanel.test',
     password: 'root@123',
-    business_name: 'Main Panel HQ',
+    business_name: 'Sargi Boutique Shop',
     role: 'Root Admin',
   },
   simple: {
-    member_id: 'MEM-2001',
+    member_id: 'VAN100002',
     name: 'Simple User',
     email: 'user@mainpanel.test',
     password: 'user@123',
