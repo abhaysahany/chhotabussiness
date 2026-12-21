@@ -157,13 +157,13 @@ function BaseCommission({ user }) {
 
       {/* Hero Stats */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
-        <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #16a34a' }}>
+        <div style={{ background: '#ffffff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #16a34a' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>TOTAL BASE COMMISSION</div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#16a34a', margin: '0.3rem 0' }}>{formatINR(totalReferralEarned)}</div>
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>100% Credited to Wallet</div>
         </div>
 
-        <div style={{ background: '#ffffff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #2563eb' }}>
+        <div style={{ background: '#ffffff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #2563eb' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>ACTIVE DIRECT SPONSORS</div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>{directs.length} Direct Partners</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Level 1 MySQL Records</div>

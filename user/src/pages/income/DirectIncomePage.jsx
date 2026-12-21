@@ -287,7 +287,7 @@ function DirectIncomePage({ user, onNavigate }) {
         style={{
           background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
           color: '#FFFFFF',
-          borderRadius: '18px',
+          borderRadius: '10px',
           padding: '1.25rem 1.65rem',
           marginBottom: '1.75rem',
           display: 'flex',
@@ -306,7 +306,7 @@ function DirectIncomePage({ user, onNavigate }) {
             style={{
               width: '52px',
               height: '52px',
-              borderRadius: '15px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)',
               color: '#FFFFFF',
               display: 'flex',
@@ -386,7 +386,7 @@ function DirectIncomePage({ user, onNavigate }) {
             background: '#FEF2F2',
             border: '1.5px solid #FEE2E2',
             color: '#B91C1C',
-            borderRadius: '14px',
+            borderRadius: '8px',
             padding: '1.15rem 1.45rem',
             marginBottom: '1.75rem',
             fontSize: '0.88rem',
@@ -571,7 +571,7 @@ function DirectIncomePage({ user, onNavigate }) {
       <div
         style={{
           background: '#FFFFFF',
-          borderRadius: '16px',
+          borderRadius: '8px',
           border: '1.5px solid #E2E8F0',
           padding: '1.15rem 1.6rem',
           marginBottom: '1.75rem',
@@ -785,7 +785,7 @@ function DirectIncomePage({ user, onNavigate }) {
                 key={n}
                 style={{
                   background: '#FFFFFF',
-                  borderRadius: '20px',
+                  borderRadius: '10px',
                   border: '1.5px solid #E2E8F0',
                   padding: '3rem 1.5rem',
                   textAlign: 'center',
@@ -813,7 +813,7 @@ function DirectIncomePage({ user, onNavigate }) {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: '20px',
+              borderRadius: '10px',
               border: '1.5px solid #E2E8F0',
               padding: '4rem 1.5rem',
               textAlign: 'center',
@@ -824,7 +824,7 @@ function DirectIncomePage({ user, onNavigate }) {
               style={{
                 width: '64px',
                 height: '64px',
-                borderRadius: '20px',
+                borderRadius: '10px',
                 background: '#EFF6FF',
                 color: '#2563EB',
                 display: 'flex',
@@ -881,7 +881,7 @@ function DirectIncomePage({ user, onNavigate }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '16px',
+            borderRadius: '8px',
             border: '1.5px solid #E2E8F0',
             padding: '1rem 1.45rem',
             marginBottom: '1.75rem',
@@ -966,7 +966,7 @@ function DirectIncomePage({ user, onNavigate }) {
         style={{
           background: '#F8FAFC',
           border: '1.5px solid #E2E8F0',
-          borderRadius: '16px',
+          borderRadius: '8px',
           padding: '1.25rem 1.5rem',
           fontSize: '0.82rem',
           color: '#64748B',

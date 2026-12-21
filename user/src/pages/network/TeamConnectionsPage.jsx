@@ -257,7 +257,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             color: '#FFFFFF',
             padding: '0.85rem 1.35rem',
-            borderRadius: '14px',
+            borderRadius: '8px',
             zIndex: 99999,
             boxShadow: '0 20px 35px -5px rgba(15, 23, 42, 0.35)',
             fontSize: '0.86rem',
@@ -340,7 +340,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
               gap: '0.65rem',
               fontSize: '0.88rem',
               fontWeight: 800,
-              borderRadius: '14px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               borderBottom: '3px solid #1E40AF',
               color: '#FFFFFF',
@@ -379,7 +379,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 cursor: 'pointer',
                 background: isActive ? 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)' : '#FFFFFF',
                 border: isActive ? '1.5px solid #2563EB' : '1px solid #E2E8F0',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 padding: '0.75rem 1.15rem',
                 minWidth: '135px',
                 display: 'flex',
@@ -561,7 +561,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
           gap: '1.25rem',
           flexWrap: 'wrap',
           background: '#FFFFFF',
-          borderRadius: '16px',
+          borderRadius: '8px',
           padding: '1rem 1.4rem',
           border: '1px solid #E2E8F0',
           boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.05)',
@@ -651,7 +651,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '20px',
+            borderRadius: '10px',
             border: '1px solid #E2E8F0',
             padding: '4rem 2rem',
             textAlign: 'center',
@@ -680,7 +680,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '20px',
+            borderRadius: '10px',
             border: '1px solid #E2E8F0',
             padding: '4.5rem 2rem',
             textAlign: 'center',
@@ -694,7 +694,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
             style={{
               width: '68px',
               height: '68px',
-              borderRadius: '22px',
+              borderRadius: '10px',
               margin: '0 auto 1.5rem auto',
               boxShadow: '0 12px 30px -4px rgba(37, 99, 235, 0.42), inset 0 2px 2px rgba(255, 255, 255, 0.65)',
             }}
@@ -721,7 +721,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 gap: '0.55rem',
                 fontSize: '0.88rem',
                 fontWeight: 800,
-                borderRadius: '14px',
+                borderRadius: '8px',
                 background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
                 borderBottom: '3px solid #1E40AF',
                 color: '#FFFFFF',

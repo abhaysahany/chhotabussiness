@@ -615,7 +615,7 @@ function KycVerification({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.25rem',
               textAlign: 'center',
               minWidth: 'min(100%, 220px)',
@@ -716,7 +716,7 @@ function KycVerification({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
             border: '1.5px solid #fde68a',
-            borderRadius: '18px',
+            borderRadius: '10px',
             padding: '1.4rem 1.75rem',
             marginTop: '1.5rem',
             marginBottom: '1.75rem',
@@ -733,7 +733,7 @@ function KycVerification({ user, onNavigate }) {
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 background: '#fef3c7',
                 border: '1px solid #fde68a',
                 color: '#d97706',
@@ -790,7 +790,7 @@ function KycVerification({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
             border: '1.5px solid #bbf7d0',
-            borderRadius: '18px',
+            borderRadius: '10px',
             padding: '1.4rem 1.75rem',
             marginTop: '1.5rem',
             marginBottom: '1.75rem',
@@ -807,7 +807,7 @@ function KycVerification({ user, onNavigate }) {
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 background: '#dcfce7',
                 border: '1px solid #bbf7d0',
                 color: '#16a34a',
@@ -865,7 +865,7 @@ function KycVerification({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #fff1f2 0%, #fee2e2 100%)',
             border: '1.5px solid #fecdd3',
-            borderRadius: '18px',
+            borderRadius: '10px',
             padding: '1.4rem 1.75rem',
             marginTop: '1.5rem',
             marginBottom: '1.75rem',
@@ -882,7 +882,7 @@ function KycVerification({ user, onNavigate }) {
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 background: '#fee2e2',
                 border: '1px solid #fecdd3',
                 color: '#e11d48',
@@ -1350,7 +1350,7 @@ function KycVerification({ user, onNavigate }) {
                 style={{
                   background: 'linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%)',
                   padding: '1.15rem 1.35rem',
-                  borderRadius: '16px',
+                  borderRadius: '8px',
                   border: '1.5px solid #dbeafe',
                   display: 'flex',
                   alignItems: 'flex-start',
@@ -1379,7 +1379,7 @@ function KycVerification({ user, onNavigate }) {
                 className="van-kyc-section-box"
                 style={{
                   border: errors.pan_number || errors.pan_card_image ? '1.5px solid #fca5a5' : '1.5px solid #e2e8f0',
-                  borderRadius: '18px',
+                  borderRadius: '10px',
                   padding: '1.65rem 1.65rem',
                   background: errors.pan_number || errors.pan_card_image ? '#fff5f5' : '#ffffff',
                   boxShadow: '0 4px 16px rgba(15, 23, 42, 0.03)',
@@ -1454,7 +1454,7 @@ function KycVerification({ user, onNavigate }) {
                       <span style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '0.25rem' }}>Supports JPG, PNG, WEBP • Max 5MB (Auto-compressed)</span>
                     </label>
                   ) : (
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '14px', padding: '0.9rem 1.15rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '0.9rem 1.15rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0 }}>
                         <img
                           src={panPreview}
@@ -1502,7 +1502,7 @@ function KycVerification({ user, onNavigate }) {
                 className="van-kyc-section-box"
                 style={{
                   border: errors.aadhaar_number || errors.aadhaar_front_image || errors.aadhaar_back_image ? '1.5px solid #fca5a5' : '1.5px solid #e2e8f0',
-                  borderRadius: '18px',
+                  borderRadius: '10px',
                   padding: '1.65rem 1.65rem',
                   background: errors.aadhaar_number || errors.aadhaar_front_image || errors.aadhaar_back_image ? '#fff5f5' : '#ffffff',
                   boxShadow: '0 4px 16px rgba(15, 23, 42, 0.03)',
@@ -1708,7 +1708,7 @@ function KycVerification({ user, onNavigate }) {
                 style={{
                   width: '100%',
                   padding: '1.05rem 1.75rem',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   border: 'none',
                   background: submitting ? '#94a3b8' : 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%)',
                   color: '#ffffff',
@@ -1768,7 +1768,7 @@ function KycVerification({ user, onNavigate }) {
                   <div className="van-3d-kpi-icon van-3d-icon-blue van-3d-pod-float" style={{ width: '44px', height: '44px', borderRadius: '50%', flexShrink: 0, fontSize: '0.9rem', fontWeight: 900 }}>
                     1
                   </div>
-                  <div className="van-kyc-step-pod" style={{ background: '#f8fafc', padding: '1rem 1.2rem', borderRadius: '14px', border: '1.5px solid #e2e8f0', flex: 1, minWidth: 0, boxShadow: '0 2px 8px rgba(15, 23, 42, 0.02)' }}>
+                  <div className="van-kyc-step-pod" style={{ background: '#f8fafc', padding: '1rem 1.2rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', flex: 1, minWidth: 0, boxShadow: '0 2px 8px rgba(15, 23, 42, 0.02)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.3rem' }}>
                       <strong style={{ color: '#1d4ed8', fontSize: '0.92rem', fontWeight: 800, lineHeight: 1.3 }}>
                         Submit PAN & Aadhaar Records
@@ -1788,7 +1788,7 @@ function KycVerification({ user, onNavigate }) {
                   <div className="van-3d-kpi-icon van-3d-icon-amber van-3d-pod-float" style={{ width: '44px', height: '44px', borderRadius: '50%', flexShrink: 0, fontSize: '0.9rem', fontWeight: 900 }}>
                     2
                   </div>
-                  <div className="van-kyc-step-pod" style={{ background: '#fffdf5', padding: '1rem 1.2rem', borderRadius: '14px', border: '1.5px solid #fef3c7', flex: 1, minWidth: 0, boxShadow: '0 2px 8px rgba(245, 158, 11, 0.03)' }}>
+                  <div className="van-kyc-step-pod" style={{ background: '#fffdf5', padding: '1rem 1.2rem', borderRadius: '8px', border: '1.5px solid #fef3c7', flex: 1, minWidth: 0, boxShadow: '0 2px 8px rgba(245, 158, 11, 0.03)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.3rem' }}>
                       <strong style={{ color: '#b45309', fontSize: '0.92rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.35rem', lineHeight: 1.3 }}>
                         Status: Under Process <Clock size={14} color="#d97706" style={{ flexShrink: 0 }} />
@@ -1808,7 +1808,7 @@ function KycVerification({ user, onNavigate }) {
                   <div className="van-3d-kpi-icon van-3d-icon-emerald van-3d-pod-float" style={{ width: '44px', height: '44px', borderRadius: '50%', flexShrink: 0, fontSize: '0.9rem', fontWeight: 900 }}>
                     3
                   </div>
-                  <div className="van-kyc-step-pod" style={{ background: '#f0fdf4', padding: '1rem 1.2rem', borderRadius: '14px', border: '1.5px solid #bbf7d0', flex: 1, minWidth: 0, boxShadow: '0 2px 8px rgba(16, 185, 129, 0.03)' }}>
+                  <div className="van-kyc-step-pod" style={{ background: '#f0fdf4', padding: '1rem 1.2rem', borderRadius: '8px', border: '1.5px solid #bbf7d0', flex: 1, minWidth: 0, boxShadow: '0 2px 8px rgba(16, 185, 129, 0.03)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.3rem' }}>
                       <strong style={{ color: '#15803d', fontSize: '0.92rem', fontWeight: 800, lineHeight: 1.3 }}>
                         Admin Verifies & Unlocks Vault
@@ -1889,7 +1889,7 @@ function KycVerification({ user, onNavigate }) {
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#ffffff',
-              borderRadius: '20px',
+              borderRadius: '10px',
               padding: '1.75rem',
               maxWidth: '560px',
               width: '100%',
@@ -1912,7 +1912,7 @@ function KycVerification({ user, onNavigate }) {
               </button>
             </div>
 
-            <div style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '14px', border: '1px solid #e2e8f0', margin: '0.5rem 0' }}>
+            <div style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0', margin: '0.5rem 0' }}>
               <img src={modalImage.src} alt="Document Proof" style={{ width: '100%', maxHeight: '420px', objectFit: 'contain', borderRadius: '8px', display: 'block' }} />
             </div>
 

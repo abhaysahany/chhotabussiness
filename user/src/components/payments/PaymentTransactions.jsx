@@ -207,7 +207,7 @@ function PaymentTransactions({ user }) {
             color: '#334155',
             border: '1px solid #e2e8f0',
             padding: '0.25rem 0.65rem',
-            borderRadius: '20px',
+            borderRadius: '10px',
             fontSize: '0.75rem',
             fontWeight: 700,
             display: 'inline-flex',
@@ -245,7 +245,7 @@ function PaymentTransactions({ user }) {
               alignItems: 'center',
               gap: '0.35rem',
               padding: '0.24rem 0.7rem',
-              borderRadius: '20px',
+              borderRadius: '10px',
               fontSize: '0.74rem',
               fontWeight: 800,
               textTransform: 'uppercase',
@@ -374,7 +374,7 @@ function PaymentTransactions({ user }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -674,7 +674,7 @@ function PaymentTransactions({ user }) {
       <div
         style={{
           background: '#ffffff',
-          borderRadius: '20px',
+          borderRadius: '10px',
           border: '1.5px solid #e2e8f0',
           overflow: 'hidden',
           boxShadow: '0 8px 30px rgba(15, 23, 42, 0.04)',
@@ -715,7 +715,7 @@ function PaymentTransactions({ user }) {
           <div
             style={{
               background: '#ffffff',
-              borderRadius: '24px',
+              borderRadius: '10px',
               maxWidth: '680px',
               width: '100%',
               maxHeight: '90vh',
@@ -793,7 +793,7 @@ function PaymentTransactions({ user }) {
                 gap: '1.5rem',
                 background: '#f8fafc',
                 padding: '1.25rem 1.4rem',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 border: '1.5px solid #e2e8f0',
                 marginBottom: '1.5rem',
                 fontSize: '0.85rem',
@@ -828,7 +828,7 @@ function PaymentTransactions({ user }) {
             <div
               style={{
                 border: '1.5px solid #e2e8f0',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 overflow: 'hidden',
                 marginBottom: '1.5rem',
               }}

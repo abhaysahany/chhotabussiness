@@ -170,7 +170,7 @@ function MyIncomePage({ user, onNavigate }) {
         style={{
           background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
           color: '#FFFFFF',
-          borderRadius: '16px',
+          borderRadius: '8px',
           padding: '1.25rem 1.65rem',
           marginBottom: '1.75rem',
           display: 'flex',
@@ -490,7 +490,7 @@ function MyIncomePage({ user, onNavigate }) {
       <div
         style={{
           background: '#ffffff',
-          borderRadius: '16px',
+          borderRadius: '8px',
           border: '1px solid #e2e8f0',
           padding: '0.75rem 1rem',
           marginBottom: '1.75rem',
@@ -625,7 +625,7 @@ function MyIncomePage({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '16px',
+            borderRadius: '8px',
             border: '1px solid #e2e8f0',
             overflow: 'hidden',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',
@@ -853,7 +853,7 @@ function MyIncomePage({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '16px',
+            borderRadius: '8px',
             border: '1px solid #e2e8f0',
             overflow: 'hidden',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',

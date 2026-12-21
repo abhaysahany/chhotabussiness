@@ -52,7 +52,7 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
       onClick={() => onViewDetails && onViewDetails(orderId || recordId)}
       style={{
         background: '#ffffff',
-        borderRadius: '14px',
+        borderRadius: '8px',
         border: '1px solid #e2e8f0',
         boxShadow: '0 2px 5px rgba(0, 0, 0, 0.04)',
         overflow: 'hidden',

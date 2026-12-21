@@ -155,7 +155,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             color: '#FFFFFF',
             padding: '0.85rem 1.35rem',
-            borderRadius: '14px',
+            borderRadius: '8px',
             zIndex: 99999,
             boxShadow: '0 20px 35px -5px rgba(15, 23, 42, 0.35)',
             fontSize: '0.86rem',
@@ -302,7 +302,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
               key={i}
               style={{
                 background: '#FFFFFF',
-                borderRadius: '20px',
+                borderRadius: '10px',
                 border: '1px solid #E2E8F0',
                 height: '420px',
                 animation: 'pulse 1.5s infinite ease-in-out',
@@ -328,7 +328,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '20px',
+            borderRadius: '10px',
             border: '1px solid #E2E8F0',
             padding: '4rem 2rem',
             textAlign: 'center',
@@ -340,7 +340,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
             style={{
               width: '64px',
               height: '64px',
-              borderRadius: '20px',
+              borderRadius: '10px',
               background: '#EFF6FF',
               color: '#2563EB',
               display: 'flex',
@@ -540,7 +540,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: '22px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '540px',
               padding: '2.25rem',
@@ -556,7 +556,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
                   style={{
                     width: '48px',
                     height: '48px',
-                    borderRadius: '16px',
+                    borderRadius: '8px',
                     background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
                     color: '#FFFFFF',
                     display: 'flex',
@@ -603,7 +603,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
               style={{
                 background: 'linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%)',
                 border: '1px solid #DBEAFE',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 padding: '0.9rem 1.15rem',
                 marginBottom: '1.5rem',
                 display: 'flex',
@@ -808,7 +808,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: '22px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '560px',
               padding: '2.25rem',
@@ -823,7 +823,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
                   style={{
                     width: '44px',
                     height: '44px',
-                    borderRadius: '14px',
+                    borderRadius: '8px',
                     background: selectedItemForDetails.type === 'product' ? 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)' : 'linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%)',
                     color: '#FFFFFF',
                     display: 'flex',
@@ -885,7 +885,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
             </div>
 
             {/* Key Inclusions */}
-            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '14px', padding: '1.15rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '1.15rem', marginBottom: '1.5rem' }}>
               <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                 <ShieldCheck size={16} color="#2563EB" />
                 <span>Verified Scope & Key Inclusions:</span>

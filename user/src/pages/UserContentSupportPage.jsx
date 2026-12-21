@@ -121,7 +121,7 @@ function UserContentSupportPage({ user, onNavigate }) {
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             color: '#FFFFFF',
             padding: '0.85rem 1.35rem',
-            borderRadius: '14px',
+            borderRadius: '8px',
             zIndex: 99999,
             boxShadow: '0 20px 35px -5px rgba(15, 23, 42, 0.35)',
             fontSize: '0.86rem',
@@ -281,7 +281,7 @@ function UserContentSupportPage({ user, onNavigate }) {
               key={i}
               style={{
                 background: '#FFFFFF',
-                borderRadius: '22px',
+                borderRadius: '10px',
                 border: '1px solid #E2E8F0',
                 height: '390px',
                 animation: 'pulse 1.5s infinite ease-in-out',
@@ -307,7 +307,7 @@ function UserContentSupportPage({ user, onNavigate }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '22px',
+            borderRadius: '10px',
             border: '1px solid #E2E8F0',
             padding: '4rem 2rem',
             textAlign: 'center',
@@ -319,7 +319,7 @@ function UserContentSupportPage({ user, onNavigate }) {
             style={{
               width: '64px',
               height: '64px',
-              borderRadius: '20px',
+              borderRadius: '10px',
               background: '#EFF6FF',
               color: '#2563EB',
               display: 'flex',
@@ -550,7 +550,7 @@ function UserContentSupportPage({ user, onNavigate }) {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: '22px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '740px',
               overflow: 'hidden',
@@ -607,7 +607,7 @@ function UserContentSupportPage({ user, onNavigate }) {
                     position: 'relative',
                     paddingBottom: '56.25%',
                     height: 0,
-                    borderRadius: '14px',
+                    borderRadius: '8px',
                     overflow: 'hidden',
                     marginBottom: '1.5rem',
                     backgroundColor: '#0F172A',
@@ -639,7 +639,7 @@ function UserContentSupportPage({ user, onNavigate }) {
                   whiteSpace: 'pre-wrap',
                   background: '#F8FAFC',
                   padding: '1.35rem',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   border: '1px solid #E2E8F0',
                   marginBottom: '1.5rem',
                 }}
@@ -653,7 +653,7 @@ function UserContentSupportPage({ user, onNavigate }) {
                   style={{
                     background: 'linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%)',
                     border: '1px solid #DBEAFE',
-                    borderRadius: '14px',
+                    borderRadius: '8px',
                     padding: '1.15rem 1.35rem',
                   }}
                 >

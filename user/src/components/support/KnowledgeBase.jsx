@@ -222,7 +222,7 @@ function KnowledgeBase({ onNavigate }) {
             </div>
           ) : filteredFaqs.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '3.5rem 1rem', color: '#64748B' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '8px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                 <LifeBuoy size={28} strokeWidth={2.2} />
               </div>
               <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A' }}>No Matching Articles</h3>

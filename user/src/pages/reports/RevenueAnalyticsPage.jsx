@@ -174,7 +174,7 @@ function RevenueAnalyticsPage({ user }) {
               gap: '0.65rem',
               fontSize: '0.88rem',
               fontWeight: 800,
-              borderRadius: '14px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               borderBottom: '3px solid #1E40AF',
               color: '#FFFFFF',
@@ -433,7 +433,7 @@ function RevenueAnalyticsPage({ user }) {
             textAlign: 'center',
             padding: '4rem 2rem',
             background: '#FFFFFF',
-            borderRadius: '20px',
+            borderRadius: '10px',
             border: '1.5px solid #E2E8F0',
             boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.04)',
           }}
@@ -442,7 +442,7 @@ function RevenueAnalyticsPage({ user }) {
             style={{
               width: '64px',
               height: '64px',
-              borderRadius: '20px',
+              borderRadius: '10px',
               background: '#EFF6FF',
               display: 'flex',
               alignItems: 'center',

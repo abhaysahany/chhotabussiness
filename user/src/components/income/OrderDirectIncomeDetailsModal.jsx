@@ -167,7 +167,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
       <div
         style={{
           background: '#ffffff',
-          borderRadius: '16px',
+          borderRadius: '8px',
           width: '100%',
           maxWidth: '960px',
           maxHeight: '90vh',

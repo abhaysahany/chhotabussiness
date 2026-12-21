@@ -223,7 +223,7 @@ function RewardsClaimed({ user, onNavigate }) {
             color: '#7c3aed',
             border: '1px solid #ddd6fe',
             padding: '0.25rem 0.7rem',
-            borderRadius: '20px',
+            borderRadius: '10px',
             fontSize: '0.8rem',
             fontWeight: 800,
             display: 'inline-flex',
@@ -276,7 +276,7 @@ function RewardsClaimed({ user, onNavigate }) {
                 alignItems: 'center',
                 gap: '0.35rem',
                 padding: '0.24rem 0.7rem',
-                borderRadius: '20px',
+                borderRadius: '10px',
                 fontSize: '0.74rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
@@ -413,7 +413,7 @@ function RewardsClaimed({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -722,7 +722,7 @@ function RewardsClaimed({ user, onNavigate }) {
       <div
         style={{
           background: '#ffffff',
-          borderRadius: '20px',
+          borderRadius: '10px',
           border: '1.5px solid #e2e8f0',
           overflow: 'hidden',
           boxShadow: '0 8px 30px rgba(15, 23, 42, 0.04)',
@@ -763,7 +763,7 @@ function RewardsClaimed({ user, onNavigate }) {
           <div
             style={{
               background: '#ffffff',
-              borderRadius: '24px',
+              borderRadius: '10px',
               maxWidth: '720px',
               width: '100%',
               maxHeight: '90vh',
@@ -838,7 +838,7 @@ function RewardsClaimed({ user, onNavigate }) {
             <div
               style={{
                 background: '#f8fafc',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 border: '1px solid #e2e8f0',
                 padding: '1.25rem 1.5rem',
                 marginBottom: '1.5rem',
@@ -942,7 +942,7 @@ function RewardsClaimed({ user, onNavigate }) {
                 gap: '1.25rem',
                 background: '#f8fafc',
                 padding: '1.25rem 1.4rem',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 border: '1.5px solid #e2e8f0',
                 marginBottom: '1.5rem',
                 alignItems: 'center',
@@ -958,7 +958,7 @@ function RewardsClaimed({ user, onNavigate }) {
                 style={{
                   width: '84px',
                   height: '84px',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   objectFit: 'cover',
                   border: '1.5px solid #cbd5e1',
                   flexShrink: 0,
@@ -1038,7 +1038,7 @@ function RewardsClaimed({ user, onNavigate }) {
             <div
               style={{
                 background: '#f8fafc',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 padding: '1.35rem',
                 border: '1.5px solid #e2e8f0',
                 marginBottom: '1.35rem',
@@ -1107,7 +1107,7 @@ function RewardsClaimed({ user, onNavigate }) {
             <div
               style={{
                 background: '#f8fafc',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 padding: '1.35rem',
                 border: '1.5px solid #e2e8f0',
                 marginBottom: '1.75rem',

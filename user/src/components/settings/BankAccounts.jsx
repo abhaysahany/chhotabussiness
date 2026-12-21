@@ -587,7 +587,7 @@ function BankAccounts({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -686,7 +686,7 @@ function BankAccounts({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '24px',
+            borderRadius: '10px',
             border: isPendingKyc ? '1.5px solid #fde68a' : '1.5px solid #fecdd3',
             boxShadow: '0 20px 45px -10px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(0, 0, 0, 0.02)',
             overflow: 'hidden',
@@ -710,7 +710,7 @@ function BankAccounts({ user, onNavigate }) {
               style={{
                 width: '76px',
                 height: '76px',
-                borderRadius: '24px',
+                borderRadius: '10px',
                 background: isPendingKyc
                   ? 'linear-gradient(135deg, #fef3c7 0%, #f59e0b 100%)'
                   : 'linear-gradient(135deg, #ffe4e6 0%, #e11d48 100%)',
@@ -797,7 +797,7 @@ function BankAccounts({ user, onNavigate }) {
                 style={{
                   background: '#f8fafc',
                   border: '1.5px solid #e2e8f0',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   padding: '1.15rem',
                   display: 'flex',
                   gap: '0.85rem',
@@ -833,7 +833,7 @@ function BankAccounts({ user, onNavigate }) {
                 style={{
                   background: '#f8fafc',
                   border: '1.5px solid #e2e8f0',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   padding: '1.15rem',
                   display: 'flex',
                   gap: '0.85rem',
@@ -869,7 +869,7 @@ function BankAccounts({ user, onNavigate }) {
                 style={{
                   background: '#f8fafc',
                   border: '1.5px solid #e2e8f0',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   padding: '1.15rem',
                   display: 'flex',
                   gap: '0.85rem',
@@ -913,7 +913,7 @@ function BankAccounts({ user, onNavigate }) {
                 color: '#ffffff',
                 border: 'none',
                 padding: '0.9rem 2.25rem',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 fontWeight: 800,
                 fontSize: 'var(--van-fs-btn)',
                 cursor: 'pointer',
@@ -1130,7 +1130,7 @@ function BankAccounts({ user, onNavigate }) {
                 style={{
                   background: '#ffffff',
                   border: '2px dashed #cbd5e1',
-                  borderRadius: '18px',
+                  borderRadius: '10px',
                   padding: '3rem 2rem',
                   textAlign: 'center',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.02)',
@@ -1140,7 +1140,7 @@ function BankAccounts({ user, onNavigate }) {
                   style={{
                     width: '60px',
                     height: '60px',
-                    borderRadius: '18px',
+                    borderRadius: '10px',
                     background: '#eff6ff',
                     color: '#2563eb',
                     display: 'flex',
@@ -1186,7 +1186,7 @@ function BankAccounts({ user, onNavigate }) {
                     key={b.id}
                     style={{
                       background: '#ffffff',
-                      borderRadius: '18px',
+                      borderRadius: '10px',
                       padding: '1.45rem 1.6rem',
                       border: b.is_primary ? '2px solid #2563eb' : '1px solid #e2e8f0',
                       boxShadow: b.is_primary
@@ -1403,7 +1403,7 @@ function BankAccounts({ user, onNavigate }) {
                 style={{
                   background: '#ffffff',
                   border: '2px dashed #cbd5e1',
-                  borderRadius: '18px',
+                  borderRadius: '10px',
                   padding: '3rem 2rem',
                   textAlign: 'center',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.02)',
@@ -1413,7 +1413,7 @@ function BankAccounts({ user, onNavigate }) {
                   style={{
                     width: '60px',
                     height: '60px',
-                    borderRadius: '18px',
+                    borderRadius: '10px',
                     background: '#f0f9ff',
                     color: '#0284c7',
                     display: 'flex',
@@ -1459,7 +1459,7 @@ function BankAccounts({ user, onNavigate }) {
                     key={u.id}
                     style={{
                       background: '#ffffff',
-                      borderRadius: '18px',
+                      borderRadius: '10px',
                       padding: '1.45rem 1.6rem',
                       border: u.is_primary ? '2px solid #0284c7' : '1px solid #e2e8f0',
                       boxShadow: u.is_primary
@@ -1670,7 +1670,7 @@ function BankAccounts({ user, onNavigate }) {
             padding: '1rem',
           }}
         >
-          <div style={{ background: '#ffffff', borderRadius: '16px', width: '100%', maxWidth: '520px', padding: '2rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+          <div style={{ background: '#ffffff', borderRadius: '8px', width: '100%', maxWidth: '520px', padding: '2rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.25rem' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Payout Channel</span>
@@ -1825,7 +1825,7 @@ function BankAccounts({ user, onNavigate }) {
           <div
             style={{
               background: '#ffffff',
-              borderRadius: '20px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '520px',
               padding: '2rem 2.25rem',
@@ -2044,7 +2044,7 @@ function BankAccounts({ user, onNavigate }) {
             padding: '1rem',
           }}
         >
-          <div style={{ background: '#ffffff', borderRadius: '16px', width: '100%', maxWidth: '440px', padding: '2rem', textAlign: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+          <div style={{ background: '#ffffff', borderRadius: '8px', width: '100%', maxWidth: '440px', padding: '2rem', textAlign: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
             <div style={{ fontSize: 'var(--van-fs-emoji)', marginBottom: '0.5rem' }}>🔐</div>
             <h3 style={{ margin: '0 0 0.4rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
               Email Security Verification
@@ -2136,7 +2136,7 @@ function BankAccounts({ user, onNavigate }) {
             style={{
               background: '#ffffff',
               padding: '1.75rem',
-              borderRadius: '20px',
+              borderRadius: '10px',
               textAlign: 'center',
               maxWidth: '400px',
               width: '100%',

@@ -258,7 +258,7 @@ function AvailableRewards({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.9rem 1.4rem',
               textAlign: 'center',
               minWidth: 'min(100%, 200px)',
@@ -598,7 +598,7 @@ function AvailableRewards({ user, onNavigate }) {
             textAlign: 'center',
             color: '#64748b',
             background: '#ffffff',
-            borderRadius: '20px',
+            borderRadius: '10px',
             border: '1.5px solid #e2e8f0',
             boxShadow: '0 8px 30px rgba(15, 23, 42, 0.04)',
           }}
@@ -630,7 +630,7 @@ function AvailableRewards({ user, onNavigate }) {
             textAlign: 'center',
             color: '#64748b',
             background: '#ffffff',
-            borderRadius: '20px',
+            borderRadius: '10px',
             border: '1.5px solid #e2e8f0',
             boxShadow: '0 8px 30px rgba(15, 23, 42, 0.04)',
           }}
@@ -960,7 +960,7 @@ function AvailableRewards({ user, onNavigate }) {
               style={{
                 padding: '1.15rem 1.5rem',
                 border: '1.5px solid #e2e8f0',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
