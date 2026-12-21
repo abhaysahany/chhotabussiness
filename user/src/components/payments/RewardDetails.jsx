@@ -180,7 +180,7 @@ function RewardDetails({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '1rem 1.5rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -273,7 +273,7 @@ function RewardDetails({ user, onNavigate }) {
         style={{
           background: '#ffffff',
           border: '1px solid #e2e8f0',
-          borderRadius: '16px',
+          borderRadius: '8px',
           padding: '1.75rem',
           marginBottom: '2rem',
           boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',
@@ -510,7 +510,7 @@ function RewardDetails({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '14px',
+            borderRadius: '8px',
             border: '1px solid #e2e8f0',
             overflow: 'hidden',
           }}
@@ -749,7 +749,7 @@ function RewardDetails({ user, onNavigate }) {
       <section
         style={{
           background: '#ffffff',
-          borderRadius: '20px',
+          borderRadius: '10px',
           border: '1px solid #e2e8f0',
           padding: '2.25rem 2.5rem',
           boxShadow: '0 8px 30px -4px rgba(15, 23, 42, 0.06)',
@@ -774,7 +774,7 @@ function RewardDetails({ user, onNavigate }) {
               style={{
                 width: '52px',
                 height: '52px',
-                borderRadius: '15px',
+                borderRadius: '8px',
                 background: 'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)',
                 color: '#ffffff',
                 display: 'flex',
@@ -1072,7 +1072,7 @@ function RewardDetails({ user, onNavigate }) {
                   onClick={() => handleNavigateToReward(r.id)}
                   style={{
                     background: '#ffffff',
-                    borderRadius: '14px',
+                    borderRadius: '8px',
                     border: ready ? '1.5px solid #86efac' : '1px solid #e2e8f0',
                     padding: '1rem 1.15rem',
                     display: 'flex',

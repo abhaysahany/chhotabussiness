@@ -98,7 +98,7 @@ function ReferralLinkPage({ user }) {
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             color: '#FFFFFF',
             padding: '0.85rem 1.35rem',
-            borderRadius: '14px',
+            borderRadius: '8px',
             zIndex: 99999,
             boxShadow: '0 20px 35px -5px rgba(15, 23, 42, 0.35)',
             fontSize: '0.86rem',
@@ -196,7 +196,7 @@ function ReferralLinkPage({ user }) {
               gap: '0.65rem',
               fontSize: '0.88rem',
               fontWeight: 800,
-              borderRadius: '14px',
+              borderRadius: '8px',
               background: copied
                 ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)'
                 : 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
@@ -474,7 +474,7 @@ function ReferralLinkPage({ user }) {
             style={{
               background: 'linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%)',
               border: '1px solid #BFDBFE',
-              borderRadius: '14px',
+              borderRadius: '8px',
               padding: '0.95rem 1.25rem',
               display: 'flex',
               alignItems: 'center',

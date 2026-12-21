@@ -299,7 +299,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
               gap: '0.65rem',
               fontSize: '0.88rem',
               fontWeight: 800,
-              borderRadius: '14px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               borderBottom: '3px solid #1E40AF',
               color: '#FFFFFF',
@@ -709,14 +709,14 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
           <p style={{ color: '#64748B', fontWeight: '700' }}>Loading entity directory reports...</p>
         </div>
       ) : error ? (
-        <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', padding: '1.25rem', borderRadius: '14px', textAlign: 'center' }}>
+        <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', padding: '1.25rem', borderRadius: '8px', textAlign: 'center' }}>
           <p style={{ margin: 0, fontWeight: '700' }}>{error}</p>
         </div>
       ) : sortedEntities.length === 0 ? (
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '20px',
+            borderRadius: '10px',
             padding: '4.5rem 2rem',
             textAlign: 'center',
             border: '1px solid #E2E8F0',
@@ -727,7 +727,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
             style={{
               width: '64px',
               height: '64px',
-              borderRadius: '20px',
+              borderRadius: '10px',
               background: '#EFF6FF',
               color: '#2563EB',
               display: 'flex',
@@ -968,7 +968,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '18px',
+            borderRadius: '10px',
             border: '1px solid #E2E8F0',
             boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.04)',
             padding: '1.25rem',
@@ -1135,7 +1135,7 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
             style={{
               position: 'relative',
               background: '#FFFFFF',
-              borderRadius: '22px',
+              borderRadius: '10px',
               boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.35)',
               border: '1px solid #E2E8F0',
               width: 'min(900px, 100%)',
@@ -1251,21 +1251,21 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
             >
               {/* Category & Status Badges */}
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
-                <span style={{ background: `${selectedReportEntity.category?.badge_color || '#2563EB'}18`, color: selectedReportEntity.category?.badge_color || '#2563EB', padding: '0.3rem 0.75rem', borderRadius: '16px', fontWeight: 750, fontSize: '0.8rem' }}>
+                <span style={{ background: `${selectedReportEntity.category?.badge_color || '#2563EB'}18`, color: selectedReportEntity.category?.badge_color || '#2563EB', padding: '0.3rem 0.75rem', borderRadius: '8px', fontWeight: 750, fontSize: '0.8rem' }}>
                   📁 Domain: {selectedReportEntity.category?.name || 'General Domain'}
                 </span>
-                <span style={{ background: '#F1F5F9', color: '#475569', padding: '0.3rem 0.75rem', borderRadius: '16px', fontWeight: 750, fontSize: '0.8rem' }}>
+                <span style={{ background: '#F1F5F9', color: '#475569', padding: '0.3rem 0.75rem', borderRadius: '8px', fontWeight: 750, fontSize: '0.8rem' }}>
                   🏷️ Entity Type: {selectedReportEntity.entity_type.toUpperCase()}
                 </span>
                 {selectedReportEntity.featured && (
-                  <span style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', padding: '0.3rem 0.75rem', borderRadius: '16px', fontWeight: 750, fontSize: '0.8rem' }}>
+                  <span style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', padding: '0.3rem 0.75rem', borderRadius: '8px', fontWeight: 750, fontSize: '0.8rem' }}>
                     🌟 Featured Advertisement
                   </span>
                 )}
               </div>
 
               {/* Bio / Description */}
-              <div style={{ background: '#F8FAFC', padding: '1.15rem 1.35rem', borderRadius: '14px', border: '1px solid #E2E8F0', marginBottom: '1.5rem' }}>
+              <div style={{ background: '#F8FAFC', padding: '1.15rem 1.35rem', borderRadius: '8px', border: '1px solid #E2E8F0', marginBottom: '1.5rem' }}>
                 <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.45rem 0', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Overview & Bio</h4>
                 <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0, lineHeight: 1.55 }}>
                   {selectedReportEntity.description || selectedReportEntity.bio || 'Verified business/freelancer entity operating within platform guidelines.'}

@@ -82,7 +82,7 @@ function CampaignUserResolver({ currentUser, onNavigate, campaign, Component }) 
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '20px',
+            borderRadius: '10px',
             padding: '2.25rem 2rem',
             textAlign: 'center',
             boxShadow: '0 20px 45px -10px rgba(15, 76, 129, 0.1)',
@@ -97,7 +97,7 @@ function CampaignUserResolver({ currentUser, onNavigate, campaign, Component }) 
             style={{
               width: '48px',
               height: '48px',
-              borderRadius: '14px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, #0F4C81 0%, #1E40AF 100%)',
               color: '#ffffff',
               display: 'flex',

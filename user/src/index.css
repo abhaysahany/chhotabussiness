@@ -955,7 +955,7 @@ body {
 
 .pro-page-content.pro-curved-canvas {
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 10px;
   margin: 0.25rem 1.25rem 0.5rem 0.25rem;
   padding: 1.5rem 1.75rem;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
@@ -1065,7 +1065,7 @@ body {
 .pro-card {
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.85);
-  border-radius: 1.15rem;
+  border-radius: 0.625rem;
   box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -1298,7 +1298,7 @@ body {
   background: #ffffff;
   width: 100%;
   max-width: 440px;
-  border-radius: 1.25rem;
+  border-radius: 0.625rem;
   padding: 2.25rem 2rem;
   box-shadow: 0 10px 25px -5px rgba(15, 76, 129, 0.08), 0 8px 10px -6px rgba(15, 76, 129, 0.04);
   border: 1px solid #E2E8F0;
@@ -1588,7 +1588,7 @@ body {
   background: #ffffff;
   width: 100%;
   max-width: 440px;
-  border-radius: 1.25rem;
+  border-radius: 0.625rem;
   padding: 2rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   border: 1px solid #e2e8f0;
@@ -2661,7 +2661,7 @@ body {
   background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
   color: #ffffff;
   padding: 1.75rem 2rem;
-  border-radius: 1.15rem;
+  border-radius: 0.625rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3058,7 +3058,7 @@ body {
 
 .virtual-card {
   background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
-  border-radius: 1.15rem;
+  border-radius: 0.625rem;
   padding: 1.5rem 1.75rem;
   color: #ffffff;
   box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.4);
@@ -3498,7 +3498,7 @@ body {
   width: 100%;
   max-width: 580px;
   background: #ffffff;
-  border-radius: 1.15rem;
+  border-radius: 0.625rem;
   overflow: hidden;
 }
 
@@ -4714,7 +4714,7 @@ div[style*="fixed"]:has(#primaryUpiCheck) > div {
   margin: auto !important;
   padding: 1.75rem 2rem !important;
   background: #ffffff !important;
-  border-radius: 16px !important;
+  border-radius: 8px !important;
   box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35) !important;
   box-sizing: border-box !important;
   overflow-y: auto !important;
@@ -5021,7 +5021,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
     max-width: calc(100vw - 1rem) !important;
     max-height: calc(100vh - 1.5rem) !important;
     padding: 1.25rem 1rem !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
   }
 
   /* Modal 1: Stack 2-column fields (Bank Name + IFSC, Account No + Confirm No) */
@@ -5272,7 +5272,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
     max-height: 480px !important;
   }
 
@@ -5281,7 +5281,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
     min-height: 240px !important;
     max-height: none !important;
     display: flex !important;
@@ -5313,7 +5313,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
   /* Selected Ticket Thread on Mobile */
   .support-tickets-thread-card > div:first-child {
     padding: 1rem !important;
-    border-radius: 14px 14px 0 0 !important;
+    border-radius: 8px 8px 0 0 !important;
   }
 
   .support-tickets-thread-card > div:first-child h2 {
@@ -5359,7 +5359,7 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
     max-width: calc(100vw - 1rem) !important;
     max-height: calc(100vh - 1.5rem) !important;
     padding: 1.25rem 1rem !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
   }
 
   .support-ticket-modal-card h3 {

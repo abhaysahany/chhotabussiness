@@ -396,7 +396,7 @@ function SalesReportPage({ user }) {
               gap: '0.65rem',
               fontSize: '0.88rem',
               fontWeight: 800,
-              borderRadius: '14px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               borderBottom: '3px solid #1E40AF',
               color: '#FFFFFF',
@@ -698,7 +698,7 @@ function SalesReportPage({ user }) {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: '22px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '600px',
               maxHeight: 'calc(100vh - 5rem)',
@@ -780,7 +780,7 @@ function SalesReportPage({ user }) {
                 style={{
                   background: '#F8FAFC',
                   padding: '1.15rem 1.25rem',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   border: '1.5px solid #E2E8F0',
                   gap: '1rem',
                 }}
@@ -832,7 +832,7 @@ function SalesReportPage({ user }) {
 
               {/* Progress Bar for Advance Realization */}
               {selectedOrder.amount > 0 && (
-                <div style={{ background: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '14px', border: '1.5px solid #E2E8F0' }}>
+                <div style={{ background: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '8px', border: '1.5px solid #E2E8F0' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', fontSize: '0.8rem', fontWeight: 750 }}>
                     <span style={{ color: '#047857', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                       <CheckCircle2 size={13} />
@@ -859,7 +859,7 @@ function SalesReportPage({ user }) {
               <div
                 style={{
                   border: '1.5px solid #E2E8F0',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   padding: '1.15rem 1.25rem',
                   display: 'flex',
                   flexDirection: 'column',

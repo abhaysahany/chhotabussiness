@@ -79,7 +79,7 @@ Vyapar AdNET reserves the right to suspend or terminate accounts that violate th
       <div className="van-legal-hero" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', padding: '0.25rem 0.75rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', padding: '0.25rem 0.75rem', borderRadius: '10px', fontSize: '0.78rem', fontWeight: '700', marginBottom: '0.75rem' }}>
               <span>📜 Legal & Governance Documentation</span>
             </div>
             <h1 style={{ fontSize: 'var(--van-fs-hero)', fontWeight: '800', margin: '0 0 0.5rem 0' }}>
@@ -138,7 +138,7 @@ Vyapar AdNET reserves the right to suspend or terminate accounts that violate th
               <div
                 key={sec.id}
                 id={sec.id}
-                style={{ background: '#ffffff', borderRadius: '14px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}
+                style={{ background: '#ffffff', borderRadius: '8px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}
               >
                 <h3 style={{ fontSize: 'var(--van-fs-h3)', fontWeight: '800', color: '#0f172a', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   {sec.title}
@@ -151,7 +151,7 @@ Vyapar AdNET reserves the right to suspend or terminate accounts that violate th
           )}
 
           {/* User Acceptance Callout */}
-          <div style={{ background: '#f8fafc', borderRadius: '14px', padding: '1.5rem', border: '2px dashed #cbd5e1', marginTop: '1rem' }}>
+          <div style={{ background: '#f8fafc', borderRadius: '8px', padding: '1.5rem', border: '2px dashed #cbd5e1', marginTop: '1rem' }}>
             <h4 style={{ fontSize: '1rem', fontWeight: '700', color: '#0f172a', margin: '0 0 0.5rem 0' }}>
               ✓ Registration Acknowledgment
             </h4>

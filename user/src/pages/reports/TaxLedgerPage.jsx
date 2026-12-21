@@ -62,7 +62,7 @@ function TaxLedgerPage({ user }) {
   return (
     <div className="page-container">
       {/* Hero Banner */}
-      <div style={{ background: 'linear-gradient(135deg, #059669 0%, #064e3b 50%, #0f172a 100%)', borderRadius: '16px', padding: '2rem 2.25rem', color: '#fff', marginBottom: '2rem', boxShadow: '0 10px 30px -5px rgba(5, 150, 105, 0.3)' }}>
+      <div style={{ background: 'linear-gradient(135deg, #059669 0%, #064e3b 50%, #0f172a 100%)', borderRadius: '8px', padding: '2rem 2.25rem', color: '#fff', marginBottom: '2rem', boxShadow: '0 10px 30px -5px rgba(5, 150, 105, 0.3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem' }}>
           <div>
             <span style={{ background: 'rgba(255,255,255,0.12)', padding: '0.25rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '700', color: '#a7f3d0', display: 'inline-block', marginBottom: '0.75rem' }}>
@@ -79,17 +79,17 @@ function TaxLedgerPage({ user }) {
 
       {/* Metric Counters */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
-        <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #059669' }}>
+        <div style={{ background: '#fff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #059669' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Gross Earnings</div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>₹{totalGrossSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700' }}>Pre-tax Income</div>
         </div>
-        <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #dc2626' }}>
+        <div style={{ background: '#fff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #dc2626' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Total TDS Deducted</div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#dc2626', margin: '0.3rem 0' }}>-₹{totalTdsSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#dc2626', fontWeight: '700' }}>5% u/s 194H</div>
         </div>
-        <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #0284c7' }}>
+        <div style={{ background: '#fff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #0284c7' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>Net Credit Received</div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: '800', color: '#0f172a', margin: '0.3rem 0' }}>₹{totalNetSum.toLocaleString()}</div>
           <div style={{ fontSize: '0.78rem', color: '#0284c7', fontWeight: '700' }}>Credited to Bank Account</div>
@@ -97,7 +97,7 @@ function TaxLedgerPage({ user }) {
       </div>
 
       {/* Filter Bar */}
-      <div style={{ background: '#fff', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', marginBottom: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <div style={{ background: '#fff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', marginBottom: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'space-between' }}>
         <input
           type="text"
           placeholder="Search voucher or reference ID..."
@@ -113,7 +113,7 @@ function TaxLedgerPage({ user }) {
       </div>
 
       {/* Tax Table */}
-      <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '1.25rem', overflowX: 'auto' }}>
+      <div style={{ background: '#fff', borderRadius: '8px', border: '1px solid #e2e8f0', padding: '1.25rem', overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: '0.835rem' }}>
           <thead>
             <tr style={{ background: '#f8fafc', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: '800', color: '#475569' }}>

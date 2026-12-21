@@ -333,7 +333,7 @@ function RequestWithdrawal({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -430,7 +430,7 @@ function RequestWithdrawal({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)',
             border: '1.5px solid #fecdd3',
-            borderRadius: '18px',
+            borderRadius: '10px',
             padding: '1.45rem 1.75rem',
             marginBottom: '2rem',
             display: 'flex',
@@ -485,7 +485,7 @@ function RequestWithdrawal({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
             border: '1.5px solid #fde68a',
-            borderRadius: '18px',
+            borderRadius: '10px',
             padding: '1.45rem 1.75rem',
             marginBottom: '2rem',
             display: 'flex',
@@ -543,7 +543,7 @@ function RequestWithdrawal({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
             border: '1.5px solid #bbf7d0',
-            borderRadius: '18px',
+            borderRadius: '10px',
             padding: '1.5rem 1.75rem',
             marginBottom: '2rem',
             boxShadow: '0 8px 24px rgba(22, 163, 74, 0.12)',
@@ -610,7 +610,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                 style={{
                   background: 'linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%)',
                   padding: '1.25rem 1.45rem',
-                  borderRadius: '16px',
+                  borderRadius: '8px',
                   border: '1.5px solid #d1fae5',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -773,7 +773,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                       style={{
                         border: isSelected ? '2px solid #2563eb' : '1.5px solid #e2e8f0',
                         background: isSelected ? '#eff6ff' : '#f8fafc',
-                        borderRadius: '14px',
+                        borderRadius: '8px',
                         padding: '1rem 1.25rem',
                         cursor: 'pointer',
                         display: 'flex',
@@ -831,7 +831,7 @@ function RequestWithdrawal({ user, onNavigate }) {
                       style={{
                         border: isSelected ? '2px solid #0284c7' : '1.5px solid #e2e8f0',
                         background: isSelected ? '#f0f9ff' : '#f8fafc',
-                        borderRadius: '14px',
+                        borderRadius: '8px',
                         padding: '1rem 1.25rem',
                         cursor: 'pointer',
                         display: 'flex',
@@ -912,7 +912,7 @@ function RequestWithdrawal({ user, onNavigate }) {
               style={{
                 width: '100%',
                 padding: '1.05rem 1.75rem',
-                borderRadius: '14px',
+                borderRadius: '8px',
                 border: 'none',
                 background: !isKycVerified || !hasPayoutDestinations || !isAmountValid
                   ? '#94a3b8'

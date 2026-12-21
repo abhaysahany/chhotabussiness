@@ -401,7 +401,7 @@ function SupportTickets({ user }) {
               </div>
             ) : tickets.length === 0 ? (
               <div style={{ padding: '3rem 1.5rem', textAlign: 'center', color: '#64748B' }}>
-                <div style={{ width: '52px', height: '52px', borderRadius: '16px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
+                <div style={{ width: '52px', height: '52px', borderRadius: '8px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                   <LifeBuoy size={26} strokeWidth={2.2} />
                 </div>
                 <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1rem', fontWeight: 800, color: '#0F172A' }}>No Tickets Found</h4>
@@ -593,7 +593,7 @@ function SupportTickets({ user }) {
             </>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, color: '#64748B', flexDirection: 'column', padding: '3rem' }}>
-              <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+              <div style={{ width: '64px', height: '64px', borderRadius: '10px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                 <MessageSquare size={32} strokeWidth={2.2} />
               </div>
               <h3 style={{ margin: '0 0 0.35rem 0', fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0F172A' }}>Select a Ticket</h3>
@@ -626,7 +626,7 @@ function SupportTickets({ user }) {
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: '20px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '560px',
               padding: '2rem 2.25rem',

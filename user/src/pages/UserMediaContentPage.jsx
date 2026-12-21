@@ -246,7 +246,7 @@ function UserMediaContentPage({ user }) {
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             color: '#FFFFFF',
             padding: '0.85rem 1.35rem',
-            borderRadius: '14px',
+            borderRadius: '8px',
             zIndex: 99999,
             boxShadow: '0 20px 35px -5px rgba(15, 23, 42, 0.35)',
             fontSize: '0.86rem',
@@ -423,7 +423,7 @@ function UserMediaContentPage({ user }) {
               key={i}
               style={{
                 background: '#FFFFFF',
-                borderRadius: '22px',
+                borderRadius: '10px',
                 border: '1px solid #E2E8F0',
                 height: '380px',
                 animation: 'pulse 1.5s infinite ease-in-out',
@@ -449,7 +449,7 @@ function UserMediaContentPage({ user }) {
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '22px',
+            borderRadius: '10px',
             border: '1px solid #E2E8F0',
             padding: '4rem 2rem',
             textAlign: 'center',
@@ -461,7 +461,7 @@ function UserMediaContentPage({ user }) {
             style={{
               width: '64px',
               height: '64px',
-              borderRadius: '20px',
+              borderRadius: '10px',
               background: '#EFF6FF',
               color: '#2563EB',
               display: 'flex',
@@ -804,7 +804,7 @@ function UserMediaContentPage({ user }) {
           <div
             style={{
               backgroundColor: '#FFFFFF',
-              borderRadius: '22px',
+              borderRadius: '10px',
               maxWidth: '680px',
               width: '100%',
               overflow: 'hidden',
@@ -858,7 +858,7 @@ function UserMediaContentPage({ user }) {
                 <img
                   src={previewingAsset.file_url}
                   alt={previewingAsset.title}
-                  style={{ maxWidth: '100%', maxHeight: '380px', borderRadius: '14px', objectFit: 'contain', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
+                  style={{ maxWidth: '100%', maxHeight: '380px', borderRadius: '8px', objectFit: 'contain', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = '/logo.png';
@@ -869,7 +869,7 @@ function UserMediaContentPage({ user }) {
                   src={previewingAsset.file_url}
                   controls
                   autoPlay
-                  style={{ maxWidth: '100%', maxHeight: '380px', borderRadius: '14px', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}
+                  style={{ maxWidth: '100%', maxHeight: '380px', borderRadius: '8px', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}
                 />
               ) : previewingAsset.type === 'audio' ? (
                 <div style={{ padding: '2rem 1rem' }}>

@@ -472,7 +472,7 @@ function TdsTaxSummary({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -775,7 +775,7 @@ function TdsTaxSummary({ user, onNavigate }) {
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#ffffff',
-              borderRadius: '22px',
+              borderRadius: '10px',
               width: '100%',
               maxWidth: '560px',
               padding: '2.25rem',

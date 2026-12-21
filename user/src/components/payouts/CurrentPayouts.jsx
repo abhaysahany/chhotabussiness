@@ -258,7 +258,7 @@ function CurrentPayouts({ user, onNavigate }) {
               alignItems: 'center',
               gap: '0.35rem',
               padding: '0.24rem 0.7rem',
-              borderRadius: '20px',
+              borderRadius: '10px',
               fontSize: '0.74rem',
               fontWeight: 800,
               textTransform: 'uppercase',
@@ -494,7 +494,7 @@ function CurrentPayouts({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -591,7 +591,7 @@ function CurrentPayouts({ user, onNavigate }) {
           style={{
             background: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
             border: '1.5px solid #FDE68A',
-            borderRadius: '16px',
+            borderRadius: '8px',
             padding: '1.15rem 1.45rem',
             marginBottom: '1.75rem',
             display: 'flex',
@@ -872,7 +872,7 @@ function CurrentPayouts({ user, onNavigate }) {
                 }}
                 style={{
                   padding: '0.35rem 0.75rem',
-                  borderRadius: '20px',
+                  borderRadius: '10px',
                   border: datePreset === dp.id ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
                   background: datePreset === dp.id ? '#eff6ff' : '#ffffff',
                   color: datePreset === dp.id ? '#1d4ed8' : '#475569',
@@ -954,7 +954,7 @@ function CurrentPayouts({ user, onNavigate }) {
       <div
         style={{
           background: '#ffffff',
-          borderRadius: '20px',
+          borderRadius: '10px',
           border: '1.5px solid #e2e8f0',
           overflow: 'hidden',
           boxShadow: '0 8px 30px rgba(15, 23, 42, 0.04)',
@@ -995,7 +995,7 @@ function CurrentPayouts({ user, onNavigate }) {
           <div
             style={{
               background: '#ffffff',
-              borderRadius: '24px',
+              borderRadius: '10px',
               maxWidth: '560px',
               width: '100%',
               maxHeight: '90vh',
@@ -1070,7 +1070,7 @@ function CurrentPayouts({ user, onNavigate }) {
             <div
               style={{
                 background: '#f8fafc',
-                borderRadius: '16px',
+                borderRadius: '8px',
                 border: '1.5px solid #e2e8f0',
                 padding: '1.25rem 1.4rem',
                 marginBottom: '1.5rem',

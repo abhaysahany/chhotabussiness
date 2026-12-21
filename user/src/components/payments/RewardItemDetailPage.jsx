@@ -252,7 +252,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
               background: 'rgba(255, 255, 255, 0.12)',
               backdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '0.85rem 1.4rem',
               textAlign: 'center',
               minWidth: '220px',
@@ -324,7 +324,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '20px',
+            borderRadius: '10px',
             padding: '5rem 2rem',
             textAlign: 'center',
             border: '1.5px solid #e2e8f0',
@@ -357,7 +357,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '20px',
+            borderRadius: '10px',
             padding: '4rem 2rem',
             textAlign: 'center',
             border: '1.5px solid #fecaca',
@@ -413,7 +413,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
         <div
           style={{
             background: '#ffffff',
-            borderRadius: '24px',
+            borderRadius: '10px',
             border: '2px solid #22c55e',
             padding: '3rem 2.5rem',
             boxShadow: '0 20px 45px -10px rgba(34, 197, 94, 0.2)',
@@ -445,7 +445,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
               color: '#065f46',
               border: '1px solid #a7f3d0',
               padding: '0.3rem 0.95rem',
-              borderRadius: '20px',
+              borderRadius: '10px',
               fontSize: '0.78rem',
               fontWeight: 800,
               textTransform: 'uppercase',
@@ -467,7 +467,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
             style={{
               background: '#f8fafc',
               border: '1.5px solid #e2e8f0',
-              borderRadius: '16px',
+              borderRadius: '8px',
               padding: '1.5rem',
               textAlign: 'left',
               fontSize: '0.875rem',
@@ -548,7 +548,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
           <div
             style={{
               background: '#ffffff',
-              borderRadius: '20px',
+              borderRadius: '10px',
               border: '1.5px solid #e2e8f0',
               overflow: 'hidden',
               boxShadow: '0 8px 30px rgba(15, 23, 42, 0.05)',
@@ -820,7 +820,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
             <div
               style={{
                 background: '#ffffff',
-                borderRadius: '20px',
+                borderRadius: '10px',
                 border: '1.5px solid #e2e8f0',
                 padding: '1.75rem 2rem',
                 boxShadow: '0 8px 30px rgba(15, 23, 42, 0.05)',
@@ -857,7 +857,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
                     background: '#f0f9ff',
                     border: '1px solid #bae6fd',
                     padding: '0.25rem 0.7rem',
-                    borderRadius: '20px',
+                    borderRadius: '10px',
                     fontWeight: 800,
                   }}
                 >
@@ -869,7 +869,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
               <div
                 style={{
                   background: 'linear-gradient(135deg, #0B192C 0%, #1E40AF 100%)',
-                  borderRadius: '16px',
+                  borderRadius: '8px',
                   padding: '1.35rem 1.6rem',
                   color: '#ffffff',
                   marginBottom: '1.35rem',
@@ -911,7 +911,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
               <div
                 style={{
                   background: '#f8fafc',
-                  borderRadius: '14px',
+                  borderRadius: '8px',
                   border: '1.5px solid #e2e8f0',
                   padding: '1.15rem 1.35rem',
                   marginBottom: '1.35rem',
@@ -1028,7 +1028,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
             <div
               style={{
                 background: '#ffffff',
-                borderRadius: '20px',
+                borderRadius: '10px',
                 border: '1.5px solid #e2e8f0',
                 padding: '1.75rem 2rem',
                 boxShadow: '0 8px 30px rgba(15, 23, 42, 0.05)',
@@ -1260,7 +1260,7 @@ function RewardItemDetailPage({ user, onNavigate }) {
                       style={{
                         background: '#f0fdf4',
                         border: '2px solid #86efac',
-                        borderRadius: '14px',
+                        borderRadius: '8px',
                         padding: '1.35rem',
                         textAlign: 'center',
                       }}

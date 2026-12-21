@@ -1081,7 +1081,7 @@ function DashboardOverview({ user, onNavigate }) {
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             {recentTransactions.length === 0 ? (
               <div style={{ padding: '3.2rem 1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
-                <div className="van-3d-empty-icon-badge van-3d-icon-blue" style={{ width: '56px', height: '56px', borderRadius: '16px', marginBottom: '1rem' }}>
+                <div className="van-3d-empty-icon-badge van-3d-icon-blue" style={{ width: '56px', height: '56px', borderRadius: '8px', marginBottom: '1rem' }}>
                   <Wallet size={26} strokeWidth={2.2} />
                 </div>
                 <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>
@@ -1177,7 +1177,7 @@ function DashboardOverview({ user, onNavigate }) {
           <div style={{ padding: '1.25rem 1.4rem', flex: 1, display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
             {activityFeed.length === 0 ? (
               <div style={{ padding: '2.5rem 1rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
-                <div className="van-3d-empty-icon-badge van-3d-icon-amber" style={{ width: '56px', height: '56px', borderRadius: '16px', marginBottom: '1rem' }}>
+                <div className="van-3d-empty-icon-badge van-3d-icon-amber" style={{ width: '56px', height: '56px', borderRadius: '8px', marginBottom: '1rem' }}>
                   <Bell size={26} strokeWidth={2.2} />
                 </div>
                 <div style={{ fontWeight: 800, fontSize: 'var(--van-fs-h4)', color: 'var(--van-brand-navy)', marginBottom: '0.25rem' }}>

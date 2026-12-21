@@ -297,7 +297,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
         style={{
           background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
           color: '#ffffff',
-          borderRadius: '16px',
+          borderRadius: '8px',
           padding: '1.25rem 1.65rem',
           marginBottom: '1.75rem',
           display: 'flex',
@@ -704,7 +704,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
       <div
         style={{
           background: '#ffffff',
-          borderRadius: '16px',
+          borderRadius: '8px',
           border: '1px solid #e2e8f0',
           overflow: 'hidden',
           boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',

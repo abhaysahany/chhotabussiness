@@ -330,7 +330,7 @@
 .business-details-modal {
   position: relative;
   background-color: var(--van-bg-card);
-  border-radius: 16px;
+  border-radius: 10px;
   box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
   border: 1px solid var(--van-border-subtle);
   width: min(900px, 100%);
@@ -469,7 +469,7 @@
 
 .reward-product-card {
   background: #ffffff;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid #e2e8f0;
   overflow: hidden;
   display: flex;
@@ -576,7 +576,7 @@
    ========================================================================== */
 .van-kyc-card {
   background: #FFFFFF;
-  border-radius: 22px;
+  border-radius: 10px;
   border: 1.5px solid #E2E8F0;
   box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.03), inset 0 1px 0 #FFFFFF;
   position: relative;
@@ -614,7 +614,7 @@
   justify-content: center;
   padding: 1.85rem 1.25rem;
   border: 2px dashed #93C5FD;
-  border-radius: 16px;
+  border-radius: 8px;
   background: #F8FAFC;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -699,7 +699,7 @@
 
 .van-stat-card-premium {
   background: #FFFFFF;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid rgba(226, 232, 240, 0.85);
   padding: 1.35rem 1.45rem;
   display: flex;
@@ -1302,7 +1302,7 @@
 .van-executive-banner {
   background: linear-gradient(135deg, #FFFFFF 0%, #FAFCFF 45%, #F8FAFC 100%);
   border: 1px solid rgba(226, 232, 240, 0.95);
-  border-radius: 22px;
+  border-radius: 10px;
   padding: 2rem 2.25rem;
   position: relative;
   overflow: hidden;
@@ -1316,7 +1316,7 @@
 @media (max-width: 768px) {
   .van-executive-banner {
     padding: 1.35rem 1.15rem;
-    border-radius: 18px;
+    border-radius: 8px;
   }
 }
 
@@ -1508,7 +1508,7 @@
   padding: 1rem 1.4rem;
   background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
   border: 1px solid #E2E8F0;
-  border-radius: 16px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1523,7 +1523,7 @@
   margin-top: 1.75rem;
   background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
   border: 1px solid #E2E8F0;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1rem 1.35rem;
   display: flex;
   justify-content: space-between;
@@ -1538,7 +1538,7 @@
 .van-sponsor-url-container {
   background: #FFFFFF;
   border: 1px solid #CBD5E1;
-  border-radius: 10px;
+  border-radius: 7px;
   padding: 0.5rem 1rem;
   display: flex;
   align-items: center;
@@ -1713,7 +1713,7 @@
 .van-chart-card-3d {
   background: linear-gradient(135deg, #FFFFFF 0%, #FAFCFF 45%, #F8FAFC 100%);
   border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 18px;
+  border-radius: 10px;
   box-shadow: 
     0 10px 25px -4px rgba(15, 23, 42, 0.06),
     0 4px 8px -2px rgba(15, 23, 42, 0.03),
@@ -1922,7 +1922,7 @@
   background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 60%, #F8FAFC 100%);
   border: 1px solid #E2E8F0;
   border-bottom: 3.5px solid #CBD5E1;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.15rem 1.25rem;
   display: flex;
   align-items: center;
@@ -1975,7 +1975,7 @@
 .van-fast-icon-hero {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2166,7 +2166,7 @@
   padding: 0.75rem 0.85rem;
   background: #FFFFFF;
   border: 1px solid #F1F5F9;
-  border-radius: 12px;
+  border-radius: 8px;
   transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   transform: translateZ(0);
 }
@@ -2189,7 +2189,7 @@
     radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.25) 0%, transparent 52%),
     linear-gradient(135deg, #0B1727 0%, #1E3A8A 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 22px;
+  border-radius: 10px;
   padding: 1.85rem 2.25rem;
   margin-bottom: 2rem;
   box-shadow: 
@@ -2290,7 +2290,7 @@
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(12px);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 0.85rem 1.15rem;
   text-align: center;
   min-width: min(100%, 104px);
@@ -2325,7 +2325,7 @@
 .van-catalog-filter-bar {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-radius: 18px;
+  border-radius: 10px;
   padding: 1rem 1.25rem;
   margin-bottom: 2rem;
   box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.03);
@@ -2470,7 +2470,7 @@
 /* Catalog Card 3D — Ultra Premium SaaS Layout */
 .van-product-card-3d {
   background: #FFFFFF;
-  border-radius: 22px;
+  border-radius: 10px;
   border: 1px solid rgba(226, 232, 240, 0.9);
   overflow: hidden;
   box-shadow: 
@@ -2658,7 +2658,7 @@
 .van-product-earnings-box {
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1rem 1.15rem;
   margin-bottom: 1.25rem;
   display: flex;
@@ -2898,7 +2898,7 @@
   background: rgba(15, 23, 42, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(10px);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 0.38rem 0.45rem 0.38rem 1.15rem;
   box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
   gap: 0.75rem 0.95rem;
@@ -2967,7 +2967,7 @@
   .van-library-toolbar-3d {
     padding: 0.85rem;
     gap: 0.75rem;
-    border-radius: 16px;
+    border-radius: 8px;
   }
   .van-catalog-search-input {
     font-size: 0.82rem;
@@ -3075,7 +3075,7 @@
 .van-library-toolbar-3d {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-radius: 20px;
+  border-radius: 10px;
   padding: 1.15rem 1.4rem;
   margin-bottom: 2rem;
   box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
@@ -3293,7 +3293,7 @@
 .van-directory-card-3d {
   background: #FFFFFF;
   border: 1.5px solid #E2E8F0;
-  border-radius: 20px;
+  border-radius: 10px;
   padding: 1.5rem 1.4rem 1.35rem;
   display: flex;
   flex-direction: column;
@@ -3323,7 +3323,7 @@
 .van-directory-card-avatar {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: 8px;
   object-fit: cover;
   border: 1.5px solid #E2E8F0;
   flex-shrink: 0;
@@ -3387,7 +3387,7 @@
 .van-sector-card-3d {
   background: #FFFFFF;
   border: 1.5px solid #E2E8F0;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.05rem 0.95rem 0.9rem;
   display: flex;
   flex-direction: column;
@@ -3470,7 +3470,7 @@
    ========================================================================== */
 .van-dir-toolbar-3d {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid #E2E8F0;
   box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.02);
   padding: 1.25rem 1.45rem;
@@ -3734,7 +3734,7 @@
   .van-dir-toolbar-3d {
     padding: 1rem !important;
     margin-bottom: 1.35rem !important;
-    border-radius: 16px;
+    border-radius: 8px;
   }
   .van-dir-toolbar-3d[style*="display: flex"] {
     flex-direction: column !important;
@@ -3817,7 +3817,7 @@
 
 .van-revenue-domain-card {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid #E2E8F0;
   padding: 1.6rem 1.65rem;
   box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
@@ -3844,7 +3844,7 @@
   gap: 0.35rem;
   background: #F1F5F9;
   padding: 0.35rem;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1.5px solid #E2E8F0;
   margin-bottom: 1.75rem;
   flex-wrap: wrap;
@@ -3885,7 +3885,7 @@
 
 .van-mlm-reward-card {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid #E2E8F0;
   overflow: hidden;
   box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
@@ -3917,7 +3917,7 @@
 /* Luxury Showcase Hero Card */
 .van-profile-hero-card {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.95);
   box-shadow: 
     0 10px 30px -5px rgba(15, 23, 42, 0.06),
@@ -4163,7 +4163,7 @@
 .van-profile-cred-card {
   background: #F8FAFC;
   border: 1.5px solid #E2E8F0;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
@@ -4466,7 +4466,7 @@
 
 .van-profile-kpi-card {
   background: #FFFFFF;
-  border-radius: 16px;
+  border-radius: 8px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   padding: 1.35rem 1.45rem;
   display: flex;
@@ -4577,7 +4577,7 @@
 
 .van-profile-info-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.92);
   overflow: hidden;
   box-shadow: 
@@ -4638,7 +4638,7 @@
 .van-profile-field-pod {
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1.5px solid rgba(226, 232, 240, 0.85);
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0.9rem 1.1rem;
   display: flex;
   flex-direction: column;
@@ -4734,7 +4734,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.95rem 1.15rem;
-  border-radius: 14px;
+  border-radius: 8px;
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1.5px solid rgba(226, 232, 240, 0.85);
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -4895,7 +4895,7 @@
 /* Edit Tab Form Styles */
 .van-profile-edit-studio {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.95);
   box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
   overflow: hidden;
@@ -4921,7 +4921,7 @@
 .van-avatar-studio-box {
   background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
   border: 1.5px dashed #BFDBFE;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.5rem;
   display: flex;
   align-items: center;
@@ -4969,7 +4969,7 @@
 /* Callout bottom bar */
 .van-profile-callout-bar {
   background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #172554 100%) !important;
-  border-radius: 20px !important;
+  border-radius: 10px !important;
   padding: 1.5rem 1.85rem !important;
   display: flex !important;
   align-items: center !important;
@@ -5072,7 +5072,7 @@
 .van-security-hero-card {
   position: relative;
   background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(59, 130, 246, 0.28);
   padding: 1.75rem 2rem;
   overflow: hidden;
@@ -5185,7 +5185,7 @@
 .van-security-stat-pod {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0.75rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -5229,7 +5229,7 @@
 /* Security Cards */
 .van-security-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   overflow: hidden;
   box-shadow: 
@@ -5400,7 +5400,7 @@
 .van-social-notice-box {
   background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
   border: 1px solid #86EFAC;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 1rem 1.15rem;
   display: flex;
   align-items: flex-start;
@@ -5532,7 +5532,7 @@
   justify-content: space-between;
   gap: 0.9rem;
   padding: 0.9rem 1.15rem;
-  border-radius: 14px;
+  border-radius: 8px;
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1.5px solid rgba(226, 232, 240, 0.85);
   transition: all 0.2s ease;
@@ -5602,7 +5602,7 @@
 .van-safeguard-card {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 1rem 1.15rem;
   display: flex;
   align-items: center;
@@ -5667,7 +5667,7 @@
 
 .van-kyc-review-card {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.92);
   overflow: hidden;
   box-shadow: 
@@ -5703,7 +5703,7 @@
 .van-kyc-field-pod {
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1.5px solid rgba(226, 232, 240, 0.85);
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0.85rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -5727,7 +5727,7 @@
 .van-kyc-doc-pod {
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1.5px solid rgba(226, 232, 240, 0.85);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -5839,7 +5839,7 @@
 .van-notify-hero-card {
   position: relative;
   background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(59, 130, 246, 0.28);
   padding: 1.75rem 2.25rem;
   overflow: hidden;
@@ -5985,7 +5985,7 @@
 /* Filter & Search Bar */
 .van-notify-control-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   padding: 1.15rem 1.35rem;
   box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
@@ -6135,7 +6135,7 @@
 
 .van-notify-item-card {
   background: #FFFFFF;
-  border-radius: 16px;
+  border-radius: 8px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   padding: 1.25rem 1.45rem;
   display: flex;
@@ -6279,7 +6279,7 @@
 /* Luxury Empty State */
 .van-notify-empty-box {
   background: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   padding: 3.5rem 2rem;
   text-align: center;
@@ -6348,7 +6348,7 @@
 .van-support-hero-card {
   position: relative;
   background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(59, 130, 246, 0.28);
   padding: 1.75rem 2.25rem;
   overflow: hidden;
@@ -6461,7 +6461,7 @@
 /* Control & Filter Bar */
 .van-support-filter-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   padding: 1.15rem 1.35rem;
   box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
@@ -6552,7 +6552,7 @@
 /* Ticket List Column */
 .van-support-list-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   overflow: hidden;
   box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
@@ -6583,7 +6583,7 @@
 
 .van-ticket-item-pod {
   padding: 1rem 1.15rem;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   background: #FFFFFF;
   cursor: pointer;
@@ -6633,7 +6633,7 @@
 /* Thread Column */
 .van-support-thread-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   overflow: hidden;
   box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
@@ -6667,7 +6667,7 @@
 .van-thread-bubble {
   max-width: 82%;
   padding: 1rem 1.25rem;
-  border-radius: 16px;
+  border-radius: 8px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   display: flex;
   flex-direction: column;
@@ -6711,7 +6711,7 @@
 .van-kb-hero-card {
   position: relative;
   background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(59, 130, 246, 0.28);
   padding: 1.75rem 2.25rem;
   overflow: hidden;
@@ -6824,7 +6824,7 @@
 /* Spotlight Search Card */
 .van-kb-search-spotlight {
   background: linear-gradient(135deg, #1E1B4B 0%, #2E1065 50%, #1E293B 100%);
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1.5px solid rgba(139, 92, 246, 0.25);
   padding: 2.25rem 2rem;
   text-align: center;
@@ -6963,7 +6963,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.1rem;
-  border-radius: 14px;
+  border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 750;
   cursor: pointer;
@@ -6991,7 +6991,7 @@
 /* Accordion FAQs Card */
 .van-kb-faq-card {
   background: #FFFFFF;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   overflow: hidden;
   box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
@@ -7015,7 +7015,7 @@
 
 .van-kb-accordion-row {
   border: 1.5px solid rgba(226, 232, 240, 0.85);
-  border-radius: 14px;
+  border-radius: 8px;
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
@@ -7089,7 +7089,7 @@
 /* Callout Bar at Bottom */
 .van-kb-support-bar {
   background: linear-gradient(135deg, #090E1E 0%, #0F172A 50%, #1E3A8A 100%);
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1.5px solid rgba(59, 130, 246, 0.28);
   padding: 1.5rem 1.85rem;
   display: flex;
@@ -7131,7 +7131,7 @@
   gap: 0.65rem;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0.85rem;
   margin-bottom: 1.25rem;
   text-align: center;
@@ -7175,7 +7175,7 @@
 }
 
 .van-legal-hero {
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.75rem;
   margin-bottom: 1.75rem;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
@@ -7193,7 +7193,7 @@
   position: sticky;
   top: 1rem;
   background: #ffffff;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 1.5rem;
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
@@ -7224,13 +7224,13 @@
   .van-kb-search-spotlight,
   .van-kb-support-bar {
     padding: 1.25rem 1rem;
-    border-radius: 16px;
+    border-radius: 8px;
     gap: 1.15rem;
   }
 
   .van-catalog-hero-3d {
     padding: 1.25rem 1rem;
-    border-radius: 16px;
+    border-radius: 8px;
     gap: 1.15rem;
   }
 
@@ -7257,18 +7257,18 @@
 
   .van-kyc-card-pad {
     padding: 1.15rem 0.9rem !important;
-    border-radius: 16px !important;
+    border-radius: 8px !important;
   }
 
   .van-kyc-name-banner {
     padding: 0.9rem !important;
     gap: 0.75rem !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
   }
 
   .van-kyc-section-box {
     padding: 1rem 0.9rem !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
   }
 
   .van-kyc-section-header {
