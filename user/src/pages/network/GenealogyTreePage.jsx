@@ -434,175 +434,125 @@ function GenealogyTreePage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* Control Bar: Depth, Search, Zoom (Upgraded to 3D Toolbar) */}
-      <div
-        className="van-library-toolbar-3d"
-        style={{
-          marginBottom: '1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1.25rem',
-          flexWrap: 'wrap',
-          background: '#FFFFFF',
-          borderRadius: '8px',
-          padding: '0.9rem 1.4rem',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.05)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-          {/* Depth Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '0.45rem 0.95rem' }}>
-            <Layers size={15} color="#2563EB" />
-            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#475569' }}>View Depth:</span>
-            <select
-              value={treeDepth}
-              onChange={(e) => setTreeDepth(Math.min(2, Math.max(1, parseInt(e.target.value, 10) || 2)))}
-              style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 700, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
-              aria-label="Tree Depth"
-            >
-              <option value={1}>1 Level (Direct Only)</option>
-              <option value={2}>2 Levels (Full Tree)</option>
-            </select>
+      {/* Control Bar: Depth, Search, Zoom (matching Business Reports strip) */}
+      <div className="van-dir-toolbar-3d" style={{ marginBottom: '1.5rem' }}>
+        <div className="van-dir-toolbar-bottom">
+          {/* Left: Depth & Search Cluster */}
+          <div className="van-dir-filters-cluster" style={{ flex: 1 }}>
+            {/* Depth Selector */}
+            <div className={`van-dir-filter-capsule ${treeDepth !== 2 ? 'active' : ''}`}>
+              <Layers size={15} color="#2563EB" strokeWidth={2.2} />
+              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569', whiteSpace: 'nowrap' }}>View Depth:</span>
+              <select
+                value={treeDepth}
+                onChange={(e) => setTreeDepth(Math.min(2, Math.max(1, parseInt(e.target.value, 10) || 2)))}
+                aria-label="Tree Depth"
+              >
+                <option value={1}>1 Level (Direct Only)</option>
+                <option value={2}>2 Levels (Full Tree)</option>
+              </select>
+            </div>
+
+            {/* Search Node */}
+            <div className="van-dir-search-wrap" style={{ minWidth: 'min(100%, 240px)', maxWidth: '380px', flex: '1 1 220px' }}>
+              <div className="van-dir-search-icon-pod">
+                <Search size={15} color="#2563EB" strokeWidth={2.4} />
+              </div>
+              <input
+                type="text"
+                className="van-dir-search-input"
+                placeholder="Search Member in 2-Level Tree..."
+                value={searchNodeQuery}
+                onChange={(e) => setSearchNodeQuery(e.target.value)}
+              />
+              {searchNodeQuery && (
+                <button
+                  type="button"
+                  className="van-dir-search-clear"
+                  onClick={() => setSearchNodeQuery('')}
+                  title="Clear search"
+                >
+                  <X size={14} strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* Search Node */}
-          <div
-            style={{
-              position: 'relative',
-              display: 'flex',
-              alignItems: 'center',
-              background: '#F8FAFC',
-              border: '1.5px solid #E2E8F0',
-              borderRadius: '12px',
-              padding: '0.45rem 0.85rem',
-              minWidth: 'min(100%, 240px)',
-              flex: '1 1 220px',
-            }}
-          >
-            <Search size={15} color="#94A3B8" style={{ marginRight: '0.5rem', flexShrink: 0 }} />
-            <input
-              type="text"
-              placeholder="Search Member in 2-Level Tree..."
-              value={searchNodeQuery}
-              onChange={(e) => setSearchNodeQuery(e.target.value)}
+          {/* Right: Zoom Controls */}
+          <div className="van-dir-actions-cluster">
+            <div
               style={{
-                border: 'none',
-                background: 'transparent',
-                fontSize: '0.84rem',
-                fontWeight: 600,
-                color: '#1E293B',
-                outline: 'none',
-                width: '100%',
+                display: 'inline-flex',
+                alignItems: 'center',
+                background: '#F8FAFC',
+                border: '1.5px solid #E2E8F0',
+                borderRadius: '12px',
+                padding: '0.25rem 0.5rem',
+                gap: '0.4rem',
               }}
-            />
-            {searchNodeQuery && (
+            >
               <button
                 type="button"
-                onClick={() => setSearchNodeQuery('')}
+                disabled={zoomLevel <= 60}
+                onClick={() => setZoomLevel((z) => Math.max(60, z - 10))}
+                title="Zoom Out"
                 style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#94A3B8',
-                  cursor: 'pointer',
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '8px',
+                  border: '1px solid #E2E8F0',
+                  background: '#FFFFFF',
+                  color: '#334155',
+                  fontWeight: 800,
+                  fontSize: '1rem',
+                  cursor: zoomLevel <= 60 ? 'not-allowed' : 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  padding: '2px',
+                  justifyContent: 'center',
+                  opacity: zoomLevel <= 60 ? 0.5 : 1,
                 }}
               >
-                <X size={14} />
+                -
+              </button>
+              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#1E293B', minWidth: '45px', textAlign: 'center' }}>
+                {zoomLevel}%
+              </span>
+              <button
+                type="button"
+                disabled={zoomLevel >= 130}
+                onClick={() => setZoomLevel((z) => Math.min(130, z + 10))}
+                title="Zoom In"
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '8px',
+                  border: '1px solid #E2E8F0',
+                  background: '#FFFFFF',
+                  color: '#334155',
+                  fontWeight: 800,
+                  fontSize: '1rem',
+                  cursor: zoomLevel >= 130 ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  opacity: zoomLevel >= 130 ? 0.5 : 1,
+                }}
+              >
+                +
+              </button>
+            </div>
+
+            {zoomLevel !== 100 && (
+              <button
+                type="button"
+                className="van-dir-reset-btn"
+                onClick={() => setZoomLevel(100)}
+              >
+                <RotateCcw size={13} strokeWidth={2.4} />
+                <span>Reset</span>
               </button>
             )}
           </div>
-        </div>
-
-        {/* Zoom Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              background: '#F8FAFC',
-              border: '1.5px solid #E2E8F0',
-              borderRadius: '12px',
-              padding: '0.25rem 0.5rem',
-              gap: '0.4rem',
-            }}
-          >
-            <button
-              type="button"
-              disabled={zoomLevel <= 60}
-              onClick={() => setZoomLevel((z) => Math.max(60, z - 10))}
-              title="Zoom Out"
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '8px',
-                border: '1px solid #E2E8F0',
-                background: '#FFFFFF',
-                color: '#334155',
-                fontWeight: 800,
-                fontSize: '1rem',
-                cursor: zoomLevel <= 60 ? 'not-allowed' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: zoomLevel <= 60 ? 0.5 : 1,
-              }}
-            >
-              -
-            </button>
-            <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#1E293B', minWidth: '45px', textAlign: 'center' }}>
-              {zoomLevel}%
-            </span>
-            <button
-              type="button"
-              disabled={zoomLevel >= 130}
-              onClick={() => setZoomLevel((z) => Math.min(130, z + 10))}
-              title="Zoom In"
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '8px',
-                border: '1px solid #E2E8F0',
-                background: '#FFFFFF',
-                color: '#334155',
-                fontWeight: 800,
-                fontSize: '1rem',
-                cursor: zoomLevel >= 130 ? 'not-allowed' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: zoomLevel >= 130 ? 0.5 : 1,
-              }}
-            >
-              +
-            </button>
-          </div>
-
-          {zoomLevel !== 100 && (
-            <button
-              type="button"
-              onClick={() => setZoomLevel(100)}
-              style={{
-                padding: '0.45rem 0.75rem',
-                borderRadius: '10px',
-                background: '#F1F5F9',
-                border: '1px solid #E2E8F0',
-                color: '#475569',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-              }}
-            >
-              <RotateCcw size={12} />
-              <span>Reset</span>
-            </button>
-          )}
         </div>
       </div>
 

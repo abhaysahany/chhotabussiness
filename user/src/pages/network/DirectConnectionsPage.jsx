@@ -541,84 +541,80 @@ function DirectConnectionsPage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* Modern Filter Toolbar */}
-      <div
-        className="van-library-toolbar-3d"
-        style={{
-          marginBottom: '1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1.25rem',
-          flexWrap: 'wrap',
-          background: '#FFFFFF',
-          borderRadius: '8px',
-          padding: '1rem 1.4rem',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.05)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-          {/* Rank Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '0.5rem 0.95rem' }}>
-            <Award size={15} color="#6366F1" />
-            <select
-              value={rankFilter}
-              onChange={(e) => setRankFilter(e.target.value)}
-              style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 600, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
-            >
-              <option value="all">All Achievement Ranks</option>
-              <option value="diamond">Diamond Director</option>
-              <option value="platinum">Platinum Pro</option>
-              <option value="gold">Gold Executive</option>
-              <option value="silver">Silver Leader</option>
-              <option value="bronze">Bronze Starter</option>
-            </select>
-          </div>
-
-          {/* Status Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '0.5rem 0.95rem' }}>
-            <CheckCircle2 size={15} color="#10B981" />
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 600, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
-            >
-              <option value="all">All Statuses</option>
-              <option value="active">Active Only</option>
-              <option value="inactive">Inactive Only</option>
-            </select>
-          </div>
-
-          {/* Reset Filters button */}
-          {(rankFilter !== 'all' || statusFilter !== 'all') && (
-            <button
-              type="button"
-              onClick={() => { setRankFilter('all'); setStatusFilter('all'); }}
+      {/* Filter Command Strip (matching Business Reports design) */}
+      <div className="van-dir-toolbar-3d" style={{ marginBottom: '1.5rem' }}>
+        <div className="van-dir-toolbar-bottom">
+          {/* Left: Filter Capsules Cluster */}
+          <div className="van-dir-filters-cluster">
+            <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.5rem 0.95rem',
-                borderRadius: '10px',
-                background: '#FEE2E2',
-                border: '1px solid #FECACA',
-                color: '#DC2626',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                cursor: 'pointer',
+                gap: '0.45rem',
+                fontSize: '0.78rem',
+                fontWeight: 850,
+                color: '#64748B',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+                marginRight: '0.2rem',
               }}
             >
-              <RotateCcw size={13} />
-              <span>Reset Filters</span>
-            </button>
-          )}
-        </div>
+              <Filter size={14} color="#2563EB" strokeWidth={2.5} />
+              <span>Filters</span>
+            </div>
 
-        {/* Counter Pill */}
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#F1F5F9', padding: '0.5rem 1.1rem', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 700, color: '#475569', border: '1px solid #E2E8F0' }}>
-          <Users size={15} color="#2563EB" />
-          <span>Showing {filteredMembers.length} of {directMembers.length} Direct Partners</span>
+            {/* Rank Filter */}
+            <div className={`van-dir-filter-capsule ${rankFilter !== 'all' ? 'active' : ''}`}>
+              <Award size={15} color="#6366F1" strokeWidth={2.2} />
+              <select
+                value={rankFilter}
+                onChange={(e) => setRankFilter(e.target.value)}
+                aria-label="Filter by Achievement Rank"
+              >
+                <option value="all">All Achievement Ranks</option>
+                <option value="diamond">Diamond Director</option>
+                <option value="platinum">Platinum Pro</option>
+                <option value="gold">Gold Executive</option>
+                <option value="silver">Silver Leader</option>
+                <option value="bronze">Bronze Starter</option>
+              </select>
+            </div>
+
+            {/* Status Filter */}
+            <div className={`van-dir-filter-capsule ${statusFilter !== 'all' ? 'active' : ''}`}>
+              <CheckCircle2 size={15} color="#10B981" strokeWidth={2.2} />
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                aria-label="Filter by Status"
+              >
+                <option value="all">All Statuses</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Right: Actions Cluster (Reset & Count) */}
+          <div className="van-dir-actions-cluster">
+            {(rankFilter !== 'all' || statusFilter !== 'all') && (
+              <button
+                type="button"
+                className="van-dir-reset-btn"
+                onClick={() => { setRankFilter('all'); setStatusFilter('all'); }}
+                title="Reset all active filters"
+              >
+                <RotateCcw size={13} strokeWidth={2.4} />
+                <span>Reset Filters</span>
+              </button>
+            )}
+
+            <div className="van-dir-count-pill">
+              <Users size={14} color="#2563EB" strokeWidth={2.3} />
+              <span style={{ color: '#0F172A', fontWeight: 800 }}>{filteredMembers.length}</span>
+              <span>of {directMembers.length} Direct Partners</span>
+            </div>
+          </div>
         </div>
       </div>
 
