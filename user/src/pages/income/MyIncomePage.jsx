@@ -712,6 +712,7 @@ function MyIncomePage({ user, onNavigate }) {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
               <thead>
                 <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                  <th style={{ padding: '0.95rem 1.15rem', width: '60px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>S.No</th>
                   <th style={{ padding: '0.95rem 1.15rem', width: '75px', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>ID</th>
                   <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>User Code / Member ID</th>
                   <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Sponsor ID</th>
@@ -727,7 +728,7 @@ function MyIncomePage({ user, onNavigate }) {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="10" style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
+                    <td colSpan="11" style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
                       <div
                         style={{
                           display: 'inline-block',
@@ -744,7 +745,7 @@ function MyIncomePage({ user, onNavigate }) {
                   </tr>
                 ) : directRecords.length === 0 ? (
                   <tr>
-                    <td colSpan="10" style={{ padding: '3.5rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
+                    <td colSpan="11" style={{ padding: '3.5rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
                       <div
                         style={{
                           width: '56px',
@@ -769,7 +770,7 @@ function MyIncomePage({ user, onNavigate }) {
                     </td>
                   </tr>
                 ) : (
-                  directRecords.map((rec) => (
+                  directRecords.map((rec, idx) => (
                     <tr
                       key={rec.id}
                       style={{
@@ -779,6 +780,9 @@ function MyIncomePage({ user, onNavigate }) {
                       onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; }}
                     >
+                      <td style={{ padding: '0.95rem 1.15rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                        {idx + 1}
+                      </td>
                       <td style={{ padding: '0.95rem 1.15rem', fontWeight: 800, color: '#0f172a' }}>
                         <span style={{ fontFamily: 'monospace' }}>#{rec.id}</span>
                       </td>
@@ -940,6 +944,7 @@ function MyIncomePage({ user, onNavigate }) {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
               <thead>
                 <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                  <th style={{ padding: '0.95rem 1.15rem', width: '60px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>S.No</th>
                   <th style={{ padding: '0.95rem 1.15rem', width: '75px', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>ID</th>
                   <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>User Code / Member ID</th>
                   <th style={{ padding: '0.95rem 1.15rem', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Level</th>
@@ -956,7 +961,7 @@ function MyIncomePage({ user, onNavigate }) {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="11" style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
+                    <td colSpan="12" style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
                       <div
                         style={{
                           display: 'inline-block',
@@ -973,7 +978,7 @@ function MyIncomePage({ user, onNavigate }) {
                   </tr>
                 ) : levelRecords.length === 0 ? (
                   <tr>
-                    <td colSpan="11" style={{ padding: '3.5rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
+                    <td colSpan="12" style={{ padding: '3.5rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
                       <div
                         style={{
                           width: '56px',
@@ -998,7 +1003,7 @@ function MyIncomePage({ user, onNavigate }) {
                     </td>
                   </tr>
                 ) : (
-                  levelRecords.map((rec) => {
+                  levelRecords.map((rec, idx) => {
                     const badge = getLevelBadgeStyle(rec.level);
                     return (
                       <tr
@@ -1010,6 +1015,9 @@ function MyIncomePage({ user, onNavigate }) {
                         onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; }}
                         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; }}
                       >
+                        <td style={{ padding: '0.95rem 1.15rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                          {idx + 1}
+                        </td>
                         <td style={{ padding: '0.95rem 1.15rem', fontWeight: 800, color: '#0f172a' }}>
                           <span style={{ fontFamily: 'monospace' }}>#{rec.id}</span>
                         </td>

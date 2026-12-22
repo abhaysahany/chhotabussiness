@@ -235,17 +235,17 @@ function DirectIncomePage({ user, onNavigate }) {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-end',
-            gap: '0.85rem',
+            gap: '1.15rem',
             flexShrink: 0,
           }}
         >
           {/* Top: Quick Stats Chips */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <div className="van-catalog-stat-chip">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'nowrap' }}>
+            <div className="van-catalog-stat-chip" style={{ whiteSpace: 'nowrap' }}>
               <div className="van-catalog-stat-chip-val">{formatNumberIN(totalOrders)}</div>
               <div className="van-catalog-stat-chip-lbl">Eligible Orders</div>
             </div>
-            <div className="van-catalog-stat-chip">
+            <div className="van-catalog-stat-chip" style={{ whiteSpace: 'nowrap' }}>
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
                 {completionPercentage}%
               </div>
@@ -254,31 +254,33 @@ function DirectIncomePage({ user, onNavigate }) {
           </div>
 
           {/* Bottom: Back to My Income Overview */}
-          <button
-            type="button"
-            onClick={handleBackToOverview}
-            style={{
-              padding: '0.58rem 1.15rem',
-              background: 'rgba(255, 255, 255, 0.12)',
-              color: '#FFFFFF',
-              border: '1px solid rgba(255, 255, 255, 0.28)',
-              borderRadius: '10px',
-              fontSize: '0.82rem',
-              fontWeight: 800,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-              transition: 'all 0.2s ease',
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.22)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)'; }}
-          >
-            <ArrowLeft size={15} />
-            <span>My Income Overview</span>
-          </button>
+          <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={handleBackToOverview}
+              className="van-btn-share-3d"
+              style={{
+                padding: '0.72rem 1.5rem',
+                height: 'auto',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                fontSize: '0.86rem',
+                fontWeight: 800,
+                borderRadius: '12px',
+                background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+                borderBottom: '3px solid #1E40AF',
+                color: '#FFFFFF',
+                boxShadow: '0 8px 24px -3px rgba(37, 99, 235, 0.45)',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
+            >
+              <ArrowLeft size={15} strokeWidth={2.4} />
+              <span>My Income Overview</span>
+            </button>
+          </div>
         </div>
       </div>
 

@@ -276,6 +276,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
             <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: '0.835rem' }}>
               <thead>
                 <tr style={{ background: '#f8fafc', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: '800', color: '#475569', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'center', width: '60px' }}>S.No</th>
                   <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Order ID</th>
                   <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Customer Entity</th>
                   <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Business Service</th>
@@ -287,8 +288,11 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
                 </tr>
               </thead>
               <tbody>
-                {filteredTransactions.map((tx) => (
+                {filteredTransactions.map((tx, idx) => (
                   <tr key={tx.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <td style={{ padding: '0.85rem 1rem', textAlign: 'center', fontWeight: '700', color: '#64748b' }}>
+                      {idx + 1}
+                    </td>
                     <td style={{ padding: '0.85rem 1rem' }}>
                       <code style={{ background: '#f8fafc', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontWeight: '700', color: '#0284c7' }}>
                         {tx.id}
@@ -351,6 +355,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
           <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: '0.835rem' }}>
             <thead>
               <tr style={{ background: '#f8fafc', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: '800', color: '#475569', letterSpacing: '0.05em' }}>
+                <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'center', width: '60px' }}>S.No</th>
                 <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Rank</th>
                 <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Team Leader</th>
                 <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Achievement Level</th>
@@ -361,8 +366,9 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
               </tr>
             </thead>
             <tbody>
-              {teamPerformance.map((member) => (
+              {teamPerformance.map((member, idx) => (
                 <tr key={member.rank} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <td style={{ padding: '0.85rem 1rem', textAlign: 'center', fontWeight: '700', color: '#64748b' }}>{idx + 1}</td>
                   <td style={{ padding: '0.85rem 1rem', fontWeight: '800', color: '#0284c7' }}>#{member.rank}</td>
                   <td style={{ padding: '0.85rem 1rem', fontWeight: '800', color: '#0f172a' }}>{member.name}</td>
                   <td style={{ padding: '0.85rem 1rem' }}>
@@ -397,6 +403,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
           <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: '0.835rem' }}>
             <thead>
               <tr style={{ background: '#f8fafc', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: '800', color: '#475569', letterSpacing: '0.05em' }}>
+                <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'center', width: '60px' }}>S.No</th>
                 <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Voucher Ref</th>
                 <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Tax Quarter</th>
                 <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Gross Payout</th>
@@ -412,6 +419,7 @@ function BusinessSalesReportPage({ user, initialTab = 'reports-sales' }) {
                 { ref: 'TDS-2026-Q2-001', quarter: 'Q2 FY 2026-27', gross: 58000, tds: 2900, net: 55100, status: 'Audited & Filed' },
               ].map((row, idx) => (
                 <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <td style={{ padding: '0.85rem 1rem', textAlign: 'center', fontWeight: '700', color: '#64748b' }}>{idx + 1}</td>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <code style={{ background: '#f8fafc', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontWeight: '700', color: '#6366f1' }}>
                       {row.ref}

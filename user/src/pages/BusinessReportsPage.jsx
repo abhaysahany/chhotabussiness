@@ -978,7 +978,8 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
           <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ background: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.74rem', fontWeight: 800, color: '#475569', letterSpacing: '0.05em' }}>
-                <th style={{ padding: '0.85rem 1rem', borderBottom: '2px solid #E2E8F0', textAlign: 'left', borderRadius: '8px 0 0 8px' }}>Entity & Type</th>
+                <th style={{ padding: '0.85rem 1rem', borderBottom: '2px solid #E2E8F0', textAlign: 'center', width: '60px', borderRadius: '8px 0 0 8px' }}>S.No</th>
+                <th style={{ padding: '0.85rem 1rem', borderBottom: '2px solid #E2E8F0', textAlign: 'left' }}>Entity & Type</th>
                 <th style={{ padding: '0.85rem 1rem', borderBottom: '2px solid #E2E8F0', textAlign: 'left' }}>Category</th>
                 <th style={{ padding: '0.85rem 1rem', borderBottom: '2px solid #E2E8F0', textAlign: 'left' }}>Owner / Title</th>
                 <th style={{ padding: '0.85rem 1rem', borderBottom: '2px solid #E2E8F0', textAlign: 'left' }}>Registration / Rate</th>
@@ -988,8 +989,11 @@ function BusinessReportsPage({ user, initialTypeFilter = 'all' }) {
               </tr>
             </thead>
             <tbody>
-              {sortedEntities.map((item) => (
+              {sortedEntities.map((item, idx) => (
                 <tr key={`${item.entity_type}-${item.id}`} style={{ borderBottom: '1px solid #F1F5F9' }}>
+                  <td style={{ padding: '0.95rem 1rem', textAlign: 'center', fontWeight: 700, color: '#64748B' }}>
+                    {idx + 1}
+                  </td>
                   <td style={{ padding: '0.95rem 1rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                       {item.display_image ? (

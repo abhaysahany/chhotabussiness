@@ -4,7 +4,7 @@ import { useBranding } from '../utils/branding';
 import BrandLogo from '../components/common/BrandLogo';
 import { getMarketingToolSsoUrl } from '../api/userService';
 
-function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLogout }) {
+function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSidebar, user, onLogout }) {
   const { appName, logoUrl, faviconUrl } = useBranding();
   const location = useLocation();
   const navigate = useNavigate();
@@ -12,84 +12,48 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
   const ssoCacheRef = useRef({ url: '', fetchedAt: 0, promise: null });
   const currentPath = location.pathname;
 
-  const [openMenus, setOpenMenus] = useState(() => ({
-    connections: Boolean(currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network'),
+  const getActiveMenuState = (path, page) => ({
+    connections: Boolean(path?.startsWith('/network') || page?.startsWith('connections-') || page?.startsWith('network-') || page === 'network'),
     socialNetworks: Boolean(
-      currentPath?.startsWith('/social-networks') ||
-      currentPath === '/whatsapp-group' ||
-      currentPath === '/business-group' ||
-      currentPath === '/business-links' ||
-      currentPath === '/social-platform' ||
-      currentPath === '/social-platforms' ||
-      activePage?.startsWith('social-networks') ||
-      activePage === 'whatsapp-group' ||
-      activePage === 'business-group' ||
-      activePage === 'business-links' ||
-      activePage === 'social-platform' ||
-      activePage === 'social-platforms'
+      path?.startsWith('/social-networks') ||
+      path === '/whatsapp-group' ||
+      path === '/business-group' ||
+      path === '/business-links' ||
+      path === '/social-platform' ||
+      path === '/social-platforms' ||
+      page?.startsWith('social-networks') ||
+      page === 'whatsapp-group' ||
+      page === 'business-group' ||
+      page === 'business-links' ||
+      page === 'social-platform' ||
+      page === 'social-platforms'
     ),
-    businessEntities: Boolean(currentPath?.startsWith('/business') || activePage?.startsWith('business-entities') || activePage === 'business-reports' || activePage?.startsWith('business-reports-')),
-    businessReports: Boolean(currentPath?.startsWith('/reports') || activePage?.startsWith('reports-')),
-    income: Boolean(currentPath?.includes('income') || activePage?.startsWith('income-') || activePage?.startsWith('user-income-') || activePage === 'my-income'),
-    rewards: Boolean(currentPath?.startsWith('/payments/reward') || activePage?.startsWith('reward') || activePage === 'rewards' || activePage === 'reward-details' || activePage === 'rewards-claimed'),
-    payments: Boolean(currentPath?.startsWith('/payments/transaction') || currentPath === '/payments' || activePage?.startsWith('payment-transaction') || activePage === 'payment-transactions'),
-    payouts: Boolean(currentPath?.startsWith('/payouts') || activePage?.startsWith('payout') || activePage === 'current-payouts'),
-    settings: Boolean(currentPath?.startsWith('/profile') || activePage?.startsWith('profile')),
-    support: Boolean(currentPath?.startsWith('/support') || currentPath === '/notifications' || activePage?.startsWith('support')),
-  }));
+    businessEntities: Boolean(path?.startsWith('/business') || page?.startsWith('business-entities') || page === 'business-reports' || page?.startsWith('business-reports-')),
+    businessReports: Boolean(path?.startsWith('/reports') || page?.startsWith('reports-')),
+    income: Boolean(path?.includes('income') || page?.startsWith('income-') || page?.startsWith('user-income-') || page === 'my-income'),
+    rewards: Boolean(path?.startsWith('/payments/reward') || path?.startsWith('/available-rewards') || page?.startsWith('reward') || page === 'rewards' || page === 'reward-details' || page === 'rewards-claimed' || page === 'available-rewards'),
+    payments: Boolean(path?.startsWith('/payments/transaction') || path === '/payments' || page?.startsWith('payment-transaction') || page === 'payment-transactions'),
+    payouts: Boolean(path?.startsWith('/payouts') || page?.startsWith('payout') || page === 'current-payouts'),
+    settings: Boolean(path?.startsWith('/profile') || page?.startsWith('profile')),
+    support: Boolean(path?.startsWith('/support') || path === '/notifications' || page?.startsWith('support')),
+  });
 
-  // Auto-expand menu categories when route changes
+  const [openMenus, setOpenMenus] = useState(() => getActiveMenuState(currentPath, activePage));
+
+  // Keep only the active route's menu category expanded when route changes
   useEffect(() => {
-    if (currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network') {
-      setOpenMenus((prev) => ({ ...prev, connections: true }));
-    }
-    if (
-      currentPath?.startsWith('/social-networks') ||
-      currentPath === '/whatsapp-group' ||
-      currentPath === '/business-group' ||
-      currentPath === '/business-links' ||
-      currentPath === '/social-platform' ||
-      currentPath === '/social-platforms' ||
-      activePage?.startsWith('social-networks') ||
-      activePage === 'whatsapp-group' ||
-      activePage === 'business-group' ||
-      activePage === 'business-links' ||
-      activePage === 'social-platform' ||
-      activePage === 'social-platforms'
-    ) {
-      setOpenMenus((prev) => ({ ...prev, socialNetworks: true }));
-    }
-    if (currentPath?.startsWith('/business') || activePage?.startsWith('business-entities') || activePage === 'business-reports' || activePage?.startsWith('business-reports-')) {
-      setOpenMenus((prev) => ({ ...prev, businessEntities: true }));
-    }
-    if (currentPath?.startsWith('/reports') || activePage?.startsWith('reports-')) {
-      setOpenMenus((prev) => ({ ...prev, businessReports: true }));
-    }
-    if (currentPath?.includes('income') || activePage?.startsWith('income-') || activePage?.startsWith('user-income-') || activePage === 'my-income') {
-      setOpenMenus((prev) => ({ ...prev, income: true }));
-    }
-    if (currentPath?.startsWith('/payments/reward') || currentPath?.startsWith('/available-rewards') || activePage?.startsWith('reward') || activePage === 'rewards' || activePage === 'reward-details' || activePage === 'rewards-claimed' || activePage === 'available-rewards') {
-      setOpenMenus((prev) => ({ ...prev, rewards: true }));
-    }
-    if (currentPath?.startsWith('/payments/transaction') || currentPath === '/payments' || activePage?.startsWith('payment-transaction') || activePage === 'payment-transactions') {
-      setOpenMenus((prev) => ({ ...prev, payments: true }));
-    }
-    if (currentPath?.startsWith('/payouts') || activePage?.startsWith('payout') || activePage === 'current-payouts') {
-      setOpenMenus((prev) => ({ ...prev, payouts: true }));
-    }
-    if (currentPath?.startsWith('/profile') || activePage?.startsWith('profile')) {
-      setOpenMenus((prev) => ({ ...prev, settings: true }));
-    }
-    if (currentPath?.startsWith('/support') || currentPath === '/notifications' || activePage?.startsWith('support')) {
-      setOpenMenus((prev) => ({ ...prev, support: true }));
-    }
+    setOpenMenus(getActiveMenuState(currentPath, activePage));
   }, [currentPath, activePage]);
 
   const toggleMenu = (menuKey) => {
-    setOpenMenus((prev) => ({
-      ...prev,
-      [menuKey]: !prev[menuKey],
-    }));
+    if (collapsed) {
+      if (onExpandSidebar) {
+        onExpandSidebar();
+      }
+      setOpenMenus({ [menuKey]: true });
+      return;
+    }
+    setOpenMenus((prev) => (prev[menuKey] ? {} : { [menuKey]: true }));
   };
 
   const handleNav = (targetPath) => {

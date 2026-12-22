@@ -49,6 +49,7 @@ function Layout({ children, activePage, onNavigate, user, onLogout }) {
         activePage={activePage || location?.pathname}
         onNavigate={onNavigate}
         onCloseDrawer={() => setSidebarCollapsed(true)}
+        onExpandSidebar={() => setSidebarCollapsed(false)}
         user={user}
         onLogout={onLogout}
       />

@@ -751,6 +751,9 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                <th style={{ padding: '0.95rem 1.15rem', width: '60px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  S.No
+                </th>
                 <th style={{ padding: '0.95rem 1.15rem', width: '85px', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Entry ID
                 </th>
@@ -780,7 +783,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="8" style={{ padding: '4rem 1rem', textAlign: 'center', color: '#64748b' }}>
+                  <td colSpan="9" style={{ padding: '4rem 1rem', textAlign: 'center', color: '#64748b' }}>
                     <div
                       style={{
                         display: 'inline-block',
@@ -799,7 +802,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                 </tr>
               ) : paginatedRecords.length === 0 ? (
                 <tr>
-                  <td colSpan="8" style={{ padding: '4rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
+                  <td colSpan="9" style={{ padding: '4rem 1.5rem', textAlign: 'center', color: '#64748b' }}>
                     <div
                       style={{
                         width: '64px',
@@ -845,7 +848,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                   </td>
                 </tr>
               ) : (
-                paginatedRecords.map((rec) => {
+                paginatedRecords.map((rec, idx) => {
                   const badge = getLevelBadge(rec.level || rec.level_number);
                   const amountVal = Number(rec.amount ?? rec.total_amount ?? 0);
                   const paidVal = Number(rec.paid_amount ?? amountVal);
@@ -862,6 +865,11 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                       onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; }}
                     >
+                      {/* S.No */}
+                      <td style={{ padding: '0.95rem 1.15rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                        {(currentPage - 1) * perPage + idx + 1}
+                      </td>
+
                       {/* Entry ID */}
                       <td style={{ padding: '0.95rem 1.15rem', fontWeight: 800, color: '#0f172a' }}>
                         <span style={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>#{rec.id}</span>
