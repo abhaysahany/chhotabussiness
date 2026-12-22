@@ -13,7 +13,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
   const currentPath = location.pathname;
 
   const [openMenus, setOpenMenus] = useState(() => ({
-    contents: Boolean(currentPath?.startsWith('/content') || activePage?.startsWith('content-')),
     connections: Boolean(currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network'),
     socialNetworks: Boolean(
       currentPath?.startsWith('/social-networks') ||
@@ -41,9 +40,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
 
   // Auto-expand menu categories when route changes
   useEffect(() => {
-    if (currentPath?.startsWith('/content') || activePage?.startsWith('content-')) {
-      setOpenMenus((prev) => ({ ...prev, contents: true }));
-    }
     if (currentPath?.startsWith('/network') || activePage?.startsWith('connections-') || activePage?.startsWith('network-') || activePage === 'network') {
       setOpenMenus((prev) => ({ ...prev, connections: true }));
     }
@@ -299,54 +295,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, user, onLog
               </span>
             )}
           </button>
-        </div>
-
-        {/* MEDIA & CONTENT GROUP */}
-        <div className="nav-group-title">{!collapsed && 'CONTENT MANAGEMENT'}</div>
-
-        {/* 2. Contents Tab */}
-        <div className="nav-item">
-          <button
-            className={`nav-link ${openMenus.contents || currentPath.startsWith('/content') ? 'active-parent-pill' : ''}`}
-            onClick={() => toggleMenu('contents')}
-            title="Content Management"
-            aria-label="Content Management"
-          >
-            <span className="nav-icon van-3d-icon-purple">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-              </svg>
-            </span>
-            {!collapsed && <span className="nav-text">Content Management</span>}
-            {!collapsed && <span className="nav-arrow">{openMenus.contents ? <ChevronDown /> : <ChevronRight />}</span>}
-          </button>
-
-          {!collapsed && openMenus.contents && (
-            <div className="sub-nav-list">
-              <button
-                className={`sub-nav-link ${isPathActive('/content/products-services', ['products-services', 'content-products-services']) ? 'active' : ''}`}
-                onClick={() => handleNav('/content/products-services')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Products & Services</span>
-              </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/content/library', ['content-library', 'content-media', 'content-banners', 'content-posts']) ? 'active' : ''}`}
-                onClick={() => handleNav('/content/library')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Content Library</span>
-              </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/content/support', ['content-support', 'content-faq']) ? 'active' : ''}`}
-                onClick={() => handleNav('/content/support')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Content Support</span>
-              </button>
-            </div>
-          )}
         </div>
 
         {/* NETWORK GROUP */}
