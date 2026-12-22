@@ -12,7 +12,8 @@ import {
   Network, 
   Layers, 
   GitFork,
-  ArrowRight
+  ArrowRight,
+  Filter
 } from 'lucide-react';
 import { getTeamConnections } from '../../api/userNetworkService';
 import { formatINR, formatNumberIN, formatBV } from '../../utils/formatters';
@@ -357,19 +358,18 @@ function TeamConnectionsPage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* Level 1 & Level 2 Summary Pills Strip */}
+      {/* Level 1 & Level 2 Summary Cards (Full-Width 2-Column Grid) */}
       <div
         style={{
-          display: 'flex',
-          gap: '0.75rem',
-          overflowX: 'auto',
-          paddingBottom: '0.75rem',
-          marginBottom: '1.25rem',
-          scrollbarWidth: 'thin',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+          gap: '1rem',
+          marginBottom: '1.5rem',
         }}
       >
         {levelBreakdown.map((item) => {
           const isActive = selectedLevel === String(item.level);
+          const isLevel1 = Number(item.level) === 1;
           return (
             <button
               key={item.level}
@@ -377,32 +377,77 @@ function TeamConnectionsPage({ user, onNavigate }) {
               onClick={() => setSelectedLevel(isActive ? 'all' : String(item.level))}
               style={{
                 cursor: 'pointer',
-                background: isActive ? 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)' : '#FFFFFF',
+                position: 'relative',
+                overflow: 'hidden',
+                background: isActive
+                  ? 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)'
+                  : '#FFFFFF',
                 border: isActive ? '1.5px solid #2563EB' : '1px solid #E2E8F0',
-                borderRadius: '8px',
-                padding: '0.75rem 1.15rem',
-                minWidth: '135px',
+                borderRadius: '12px',
+                padding: '1rem 1.35rem',
                 display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '0.35rem',
-                boxShadow: isActive ? '0 4px 12px rgba(37, 99, 235, 0.2)' : '0 2px 6px rgba(0, 0, 0, 0.02)',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem',
+                boxShadow: isActive
+                  ? '0 6px 18px rgba(37, 99, 235, 0.16)'
+                  : '0 4px 12px rgba(15, 23, 42, 0.04)',
                 transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
-                flexShrink: 0,
                 textAlign: 'left',
                 outline: 'none',
+                width: '100%',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '0.5rem' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 800, color: isActive ? '#1D4ED8' : '#334155', textTransform: 'uppercase' }}>
-                  Level {item.level}
-                </span>
-                <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#2563EB', background: 'rgba(37, 99, 235, 0.1)', padding: '0.12rem 0.45rem', borderRadius: '6px' }}>
-                  {item.rate}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: '3px',
+                  background: isLevel1
+                    ? 'linear-gradient(90deg, #2563EB, #38BDF8)'
+                    : 'linear-gradient(90deg, #7C3AED, #6366F1)',
+                }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <span
+                    style={{
+                      fontSize: '0.82rem',
+                      fontWeight: 800,
+                      color: isActive ? '#1D4ED8' : '#334155',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.03em',
+                    }}
+                  >
+                    Level {item.level}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      color: isLevel1 ? '#2563EB' : '#7C3AED',
+                      background: isLevel1 ? 'rgba(37, 99, 235, 0.1)' : 'rgba(124, 58, 237, 0.1)',
+                      padding: '0.15rem 0.5rem',
+                      borderRadius: '6px',
+                    }}
+                  >
+                    {item.rate}
+                  </span>
+                </div>
+                <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
+                  {isLevel1 ? 'Direct Referral Tier • Click to filter' : 'Indirect Team Tier • Click to filter'}
                 </span>
               </div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0F172A' }}>
-                {item.count} Partners
+
+              <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                <div style={{ fontSize: '1.35rem', fontWeight: 850, color: '#0F172A', lineHeight: 1.15 }}>
+                  {item.count}
+                </div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Partners
+                </div>
               </div>
             </button>
           );
@@ -550,99 +595,94 @@ function TeamConnectionsPage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* Modern Filter Toolbar */}
-      <div
-        className="van-library-toolbar-3d"
-        style={{
-          marginBottom: '1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1.25rem',
-          flexWrap: 'wrap',
-          background: '#FFFFFF',
-          borderRadius: '8px',
-          padding: '1rem 1.4rem',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.05)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-          {/* Generation Level Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '0.5rem 0.95rem' }}>
-            <Layers size={15} color="#2563EB" />
-            <select
-              value={selectedLevel}
-              onChange={(e) => setSelectedLevel(e.target.value)}
-              style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 600, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
-              aria-label="Filter by level"
-            >
-              <option value="all">All Levels (1 &amp; 2)</option>
-              <option value="1">Level 1 (Direct Income)</option>
-              <option value="2">Level 2 (Level Income)</option>
-            </select>
-          </div>
-
-          {/* Rank Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '0.5rem 0.95rem' }}>
-            <Award size={15} color="#6366F1" />
-            <select
-              value={rankFilter}
-              onChange={(e) => setRankFilter(e.target.value)}
-              style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 600, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
-            >
-              <option value="all">All Ranks</option>
-              <option value="diamond">Diamond Director</option>
-              <option value="platinum">Platinum Pro</option>
-              <option value="gold">Gold Executive</option>
-              <option value="silver">Silver Leader</option>
-              <option value="bronze">Bronze Starter</option>
-            </select>
-          </div>
-
-          {/* Status Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '0.5rem 0.95rem' }}>
-            <CheckCircle2 size={15} color="#10B981" />
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              style={{ border: 'none', background: 'transparent', fontSize: '0.84rem', fontWeight: 600, color: '#1E293B', outline: 'none', cursor: 'pointer' }}
-            >
-              <option value="all">All Statuses</option>
-              <option value="active">Active Only</option>
-              <option value="inactive">Inactive Only</option>
-            </select>
-          </div>
-
-          {/* Reset Filters button */}
-          {(selectedLevel !== 'all' || rankFilter !== 'all' || statusFilter !== 'all') && (
-            <button
-              type="button"
-              onClick={() => { setSelectedLevel('all'); setRankFilter('all'); setStatusFilter('all'); }}
+      {/* Filter Command Strip (matching Business Reports design) */}
+      <div className="van-dir-toolbar-3d" style={{ marginBottom: '1.5rem' }}>
+        <div className="van-dir-toolbar-bottom">
+          {/* Left: Filter Capsules Cluster */}
+          <div className="van-dir-filters-cluster">
+            <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.5rem 0.95rem',
-                borderRadius: '10px',
-                background: '#FEE2E2',
-                border: '1px solid #FECACA',
-                color: '#DC2626',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                cursor: 'pointer',
+                gap: '0.45rem',
+                fontSize: '0.78rem',
+                fontWeight: 850,
+                color: '#64748B',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+                marginRight: '0.2rem',
               }}
             >
-              <RotateCcw size={13} />
-              <span>Reset Filters</span>
-            </button>
-          )}
-        </div>
+              <Filter size={14} color="#2563EB" strokeWidth={2.5} />
+              <span>Filters</span>
+            </div>
 
-        {/* Counter Pill */}
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#F1F5F9', padding: '0.5rem 1.1rem', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 700, color: '#475569', border: '1px solid #E2E8F0' }}>
-          <Users size={15} color="#2563EB" />
-          <span>Showing {filteredTeam.length} of {totalTeamSize} Team Members</span>
+            {/* Generation Level Filter */}
+            <div className={`van-dir-filter-capsule ${selectedLevel !== 'all' ? 'active' : ''}`}>
+              <Layers size={15} color="#2563EB" strokeWidth={2.2} />
+              <select
+                value={selectedLevel}
+                onChange={(e) => setSelectedLevel(e.target.value)}
+                aria-label="Filter by level"
+              >
+                <option value="all">All Levels (1 &amp; 2)</option>
+                <option value="1">Level 1 (Direct Income)</option>
+                <option value="2">Level 2 (Level Income)</option>
+              </select>
+            </div>
+
+            {/* Rank Filter */}
+            <div className={`van-dir-filter-capsule ${rankFilter !== 'all' ? 'active' : ''}`}>
+              <Award size={15} color="#6366F1" strokeWidth={2.2} />
+              <select
+                value={rankFilter}
+                onChange={(e) => setRankFilter(e.target.value)}
+                aria-label="Filter by Rank"
+              >
+                <option value="all">All Ranks</option>
+                <option value="diamond">Diamond Director</option>
+                <option value="platinum">Platinum Pro</option>
+                <option value="gold">Gold Executive</option>
+                <option value="silver">Silver Leader</option>
+                <option value="bronze">Bronze Starter</option>
+              </select>
+            </div>
+
+            {/* Status Filter */}
+            <div className={`van-dir-filter-capsule ${statusFilter !== 'all' ? 'active' : ''}`}>
+              <CheckCircle2 size={15} color="#10B981" strokeWidth={2.2} />
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                aria-label="Filter by Status"
+              >
+                <option value="all">All Statuses</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Right: Actions Cluster (Reset & Count) */}
+          <div className="van-dir-actions-cluster">
+            {(selectedLevel !== 'all' || rankFilter !== 'all' || statusFilter !== 'all') && (
+              <button
+                type="button"
+                className="van-dir-reset-btn"
+                onClick={() => { setSelectedLevel('all'); setRankFilter('all'); setStatusFilter('all'); }}
+                title="Reset all active filters"
+              >
+                <RotateCcw size={13} strokeWidth={2.4} />
+                <span>Reset Filters</span>
+              </button>
+            )}
+
+            <div className="van-dir-count-pill">
+              <Users size={14} color="#2563EB" strokeWidth={2.3} />
+              <span style={{ color: '#0F172A', fontWeight: 800 }}>{filteredTeam.length}</span>
+              <span>of {totalTeamSize} Team Members</span>
+            </div>
+          </div>
         </div>
       </div>
 
