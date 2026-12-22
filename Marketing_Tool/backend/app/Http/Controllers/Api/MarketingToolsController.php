@@ -114,7 +114,7 @@ class MarketingToolsController extends Controller
             'title' => ['required', 'string', 'max:180'],
             'text_body' => ['required_if:content_type,text', 'nullable', 'string'],
             'default_caption' => ['nullable', 'string', 'max:255'],
-            'image' => ['required_if:content_type,image', 'nullable', 'image', 'max:4096'],
+            'image' => ['required_if:content_type,image', 'nullable', 'image', 'max:20480'],
             'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:51200'],
             'video_url' => ['nullable', 'url', 'max:500'],
         ]);
@@ -178,7 +178,7 @@ class MarketingToolsController extends Controller
             'title' => ['required', 'string', 'max:180'],
             'text_body' => ['required_if:content_type,text', 'nullable', 'string'],
             'default_caption' => ['nullable', 'string', 'max:255'],
-            'image' => ['required_if:content_type,image', 'nullable', 'image', 'max:4096'],
+            'image' => ['required_if:content_type,image', 'nullable', 'image', 'max:20480'],
             'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:51200'],
             'video_url' => ['nullable', 'url', 'max:500'],
         ]);
