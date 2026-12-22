@@ -117,6 +117,7 @@ function TaxLedgerPage({ user }) {
         <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: '0.835rem' }}>
           <thead>
             <tr style={{ background: '#f8fafc', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: '800', color: '#475569' }}>
+              <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'center', width: '60px' }}>S.No</th>
               <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Ref ID</th>
               <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Tax Quarter</th>
               <th style={{ padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>Gross Income</th>
@@ -129,13 +130,14 @@ function TaxLedgerPage({ user }) {
           <tbody>
             {filteredTax.length === 0 ? (
               <tr>
-                <td colSpan="7" style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
+                <td colSpan="8" style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
                   No tax ledger or TDS deductions recorded for the selected period.
                 </td>
               </tr>
             ) : (
               filteredTax.map((row, idx) => (
               <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                <td style={{ padding: '0.85rem 1rem', textAlign: 'center', fontWeight: '700', color: '#64748b' }}>{idx + 1}</td>
                 <td style={{ padding: '0.85rem 1rem' }}><code style={{ background: '#f8fafc', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontWeight: '700', color: '#059669' }}>{row.ref}</code></td>
                 <td style={{ padding: '0.85rem 1rem', fontWeight: '700', color: '#0f172a' }}>{row.quarter}</td>
                 <td style={{ padding: '0.85rem 1rem', fontWeight: '700', color: '#334155' }}>₹{row.gross.toLocaleString()}</td>

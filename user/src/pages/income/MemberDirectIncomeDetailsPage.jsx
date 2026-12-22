@@ -692,19 +692,20 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left', minWidth: '700px' }}>
                 <thead>
                   <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#64748b' }}>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '6%', textAlign: 'center' }}>S.No</th>
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '10%' }}>Receipt #</th>
-                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '22%' }}>Installment</th>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '20%' }}>Installment</th>
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '16%' }}>Payment Date</th>
-                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', width: '15%' }}>Amount Paid</th>
-                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', color: '#059669', width: '17%' }}>Your Direct Income</th>
-                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'center', width: '10%' }}>Status</th>
-                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'center', width: '10%' }}>Details</th>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', width: '14%' }}>Amount Paid</th>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', color: '#059669', width: '16%' }}>Your Direct Income</th>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'center', width: '9%' }}>Status</th>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'center', width: '9%' }}>Details</th>
                   </tr>
                 </thead>
                 <tbody>
                   {distributions.length === 0 ? (
                     <tr>
-                      <td colSpan={7} style={{ padding: '2rem 1rem', textAlign: 'center', color: '#94a3b8' }}>
+                      <td colSpan={8} style={{ padding: '2rem 1rem', textAlign: 'center', color: '#94a3b8' }}>
                         No installment payouts recorded for this order yet.
                       </td>
                     </tr>
@@ -725,6 +726,9 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                             onMouseEnter={(e) => { if (!isExpanded) e.currentTarget.style.backgroundColor = '#fafbfc'; }}
                             onMouseLeave={(e) => { if (!isExpanded) e.currentTarget.style.backgroundColor = 'transparent'; }}
                           >
+                            <td style={{ padding: '0.75rem 1rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                              {idx + 1}
+                            </td>
                             <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#0f172a', whiteSpace: 'nowrap' }}>
                               #{item.payment_id || item.installment_number || idx + 1}
                             </td>
@@ -910,6 +914,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                   <thead>
                     <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#64748b' }}>
+                      <th style={{ padding: '0.65rem 1rem', fontWeight: 600, textAlign: 'center', width: '60px' }}>S.No</th>
                       <th style={{ padding: '0.65rem 1rem', fontWeight: 600 }}>Adjustment Date</th>
                       <th style={{ padding: '0.65rem 1rem', fontWeight: 600 }}>Reason</th>
                       <th style={{ padding: '0.65rem 1rem', fontWeight: 600, textAlign: 'right' }}>Order Amount Adjusted</th>
@@ -919,6 +924,9 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                   <tbody>
                     {dumpRecords.map((dump, idx) => (
                       <tr key={dump.dump_id || dump.id || idx} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <td style={{ padding: '0.65rem 1rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                          {idx + 1}
+                        </td>
                         <td style={{ padding: '0.65rem 1rem', color: '#475569' }}>
                           {formatDate(dump.approved_at)}
                         </td>

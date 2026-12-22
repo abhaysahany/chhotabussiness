@@ -574,6 +574,7 @@ function RewardDetails({ user, onNavigate }) {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                    <th style={{ padding: '0.85rem 1rem', width: '60px', textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>S.No</th>
                     <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Source</th>
                     <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Reward Level</th>
                     <th style={{ padding: '0.85rem 1rem', textAlign: 'right', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Reward Amount</th>
@@ -583,7 +584,7 @@ function RewardDetails({ user, onNavigate }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {diamondTransactions.map((tx) => {
+                  {diamondTransactions.map((tx, idx) => {
                     const isDump = tx.is_dump || tx.transaction_type === 'dump';
                     const isReversal = !isDump && (tx.transaction_type === 'reversal' || tx.transaction_type === 'debit' || Number(tx.diamond_quantity) < 0);
                     const rowBg = isDump ? '#faf5ff' : '#ffffff';
@@ -600,6 +601,9 @@ function RewardDetails({ user, onNavigate }) {
                         onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = rowHoverBg; }}
                         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = rowBg; }}
                       >
+                        <td style={{ padding: '0.85rem 1rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                          {idx + 1}
+                        </td>
                         <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#0f172a' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                             <span>{tx.source || tx.source_reference}</span>

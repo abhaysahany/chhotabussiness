@@ -15,11 +15,32 @@ function DataTable({
   actions = null,
   emptyMessage = 'No records found matching your criteria.',
   loading = false,
+  showSerialNumber = true,
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(defaultPageSize);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+
+  const effectiveColumns = useMemo(() => {
+    if (!showSerialNumber) return columns;
+    const hasSerial = columns.some(
+      (c) => typeof c.header === 'string' && /^(s\.?\s*no\.?|sr\.?\s*no\.?|#)$/i.test(c.header.trim())
+    );
+    if (hasSerial) return columns;
+    return [
+      {
+        header: 'S.No',
+        width: '60px',
+        align: 'center',
+        sortable: false,
+        render: (_, __, globalIdx) => (
+          <span style={{ fontWeight: 700, color: '#64748b' }}>{globalIdx + 1}</span>
+        ),
+      },
+      ...columns,
+    ];
+  }, [columns, showSerialNumber]);
 
   // Value getter helper
   const getCellValue = (row, col) => {
@@ -226,7 +247,7 @@ function DataTable({
         <table className="van-table">
           <thead>
             <tr>
-              {columns.map((col, idx) => {
+              {effectiveColumns.map((col, idx) => {
                 const isSortable = col.sortable !== false;
                 const colKey = typeof col.accessor === 'string' ? col.accessor : col.header;
                 const isSorted = sortConfig.key === colKey;
@@ -266,20 +287,20 @@ function DataTable({
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={columns.length} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--van-brand-blue)', fontWeight: '600' }}>
+                <td colSpan={effectiveColumns.length} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--van-brand-blue)', fontWeight: '600' }}>
                   Loading records...
                 </td>
               </tr>
             ) : paginatedData.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--van-text-muted)' }}>
+                <td colSpan={effectiveColumns.length} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--van-text-muted)' }}>
                   {emptyMessage}
                 </td>
               </tr>
             ) : (
               paginatedData.map((row, rowIdx) => (
                 <tr key={row.id || rowIdx}>
-                  {columns.map((col, colIdx) => {
+                  {effectiveColumns.map((col, colIdx) => {
                     const rawVal = getCellValue(row, col);
                     const renderedVal = col.render ? col.render(rawVal, row, (safeCurrentPage - 1) * pageSize + rowIdx) : rawVal;
 

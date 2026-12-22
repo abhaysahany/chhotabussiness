@@ -508,7 +508,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
                     <thead>
                       <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
-                        <th style={{ padding: '0.75rem 0.9rem', width: '50px' }}>#</th>
+                        <th style={{ padding: '0.75rem 0.9rem', width: '60px', textAlign: 'center' }}>S.No</th>
                         <th style={{ padding: '0.75rem 0.9rem' }}>Installment</th>
                         <th style={{ padding: '0.75rem 0.9rem' }}>Reference / UTR</th>
                         <th style={{ padding: '0.75rem 0.9rem' }}>Payment Date</th>
@@ -539,8 +539,8 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                               background: index % 2 === 0 ? '#ffffff' : '#fafbfc',
                             }}
                           >
-                            <td style={{ padding: '0.75rem 0.9rem', fontWeight: 700, color: '#64748b' }}>
-                              #{index + 1}
+                            <td style={{ padding: '0.75rem 0.9rem', textAlign: 'center', fontWeight: 700, color: '#64748b' }}>
+                              {index + 1}
                             </td>
                             <td style={{ padding: '0.75rem 0.9rem' }}>
                               <div style={{ fontWeight: 700, color: '#0f172a' }}>
@@ -627,6 +627,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
                       <thead>
                         <tr style={{ background: '#fef3c7', color: '#92400e', textAlign: 'left' }}>
+                          <th style={{ padding: '0.65rem 0.85rem', width: '60px', textAlign: 'center' }}>S.No</th>
                           <th style={{ padding: '0.65rem 0.85rem' }}>Receipt ID</th>
                           <th style={{ padding: '0.65rem 0.85rem' }}>Reference / UTR</th>
                           <th style={{ padding: '0.65rem 0.85rem' }}>Payment Date</th>
@@ -636,8 +637,11 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                         </tr>
                       </thead>
                       <tbody>
-                        {pendingInstallments.map((p) => (
-                          <tr key={p.id || p.payment_id} style={{ borderBottom: '1px solid #fef9c3' }}>
+                        {pendingInstallments.map((p, idx) => (
+                          <tr key={p.id || p.payment_id || idx} style={{ borderBottom: '1px solid #fef9c3' }}>
+                            <td style={{ padding: '0.65rem 0.85rem', textAlign: 'center', fontWeight: 700, color: '#92400e' }}>
+                              {idx + 1}
+                            </td>
                             <td style={{ padding: '0.65rem 0.85rem', fontWeight: 700, color: '#78350f' }}>
                               #{p.id || p.payment_id}
                             </td>
@@ -696,6 +700,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
                       <thead>
                         <tr style={{ background: '#f3e8ff', color: '#6b21a8', textAlign: 'left' }}>
+                          <th style={{ padding: '0.65rem 0.85rem', width: '60px', textAlign: 'center' }}>S.No</th>
                           <th style={{ padding: '0.65rem 0.85rem' }}>Dump ID</th>
                           <th style={{ padding: '0.65rem 0.85rem' }}>Reason</th>
                           <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right' }}>Write-off Amount</th>
@@ -705,8 +710,11 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                         </tr>
                       </thead>
                       <tbody>
-                        {dumpRecords.map((d) => (
-                          <tr key={d.id || d.dump_id} style={{ borderBottom: '1px solid #f5d0fe' }}>
+                        {dumpRecords.map((d, idx) => (
+                          <tr key={d.id || d.dump_id || idx} style={{ borderBottom: '1px solid #f5d0fe' }}>
+                            <td style={{ padding: '0.65rem 0.85rem', textAlign: 'center', fontWeight: 700, color: '#6b21a8' }}>
+                              {idx + 1}
+                            </td>
                             <td style={{ padding: '0.65rem 0.85rem', fontWeight: 700, color: '#581c87' }}>
                               #{d.id || d.dump_id}
                             </td>

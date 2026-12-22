@@ -314,6 +314,7 @@ function GenAiDashboard() {
               <table className="perf-table">
                 <thead>
                   <tr>
+                    <th>S.No</th>
                     <th>Model</th>
                     <th>Accuracy (%)</th>
                     <th>F1 Score (%)</th>
@@ -321,16 +322,19 @@ function GenAiDashboard() {
                 </thead>
                 <tbody>
                   <tr>
+                    <td>1</td>
                     <td className="model-name">VisionPro AI</td>
                     <td>25</td>
                     <td>89</td>
                   </tr>
                   <tr>
+                    <td>2</td>
                     <td className="model-name">SpeechGen 2.0</td>
                     <td>78</td>
                     <td>62</td>
                   </tr>
                   <tr>
+                    <td>3</td>
                     <td className="model-name">EcoAI Analyzer</td>
                     <td>65</td>
                     <td>45</td>

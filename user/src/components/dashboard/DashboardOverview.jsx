@@ -1105,6 +1105,7 @@ function DashboardOverview({ user, onNavigate }) {
                 <table className="van-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
                   <thead>
                     <tr>
+                      <th className="van-table-center" style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', padding: '0.75rem 1rem', width: '60px' }}>S.No</th>
                       <th style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', padding: '0.75rem 1rem' }}>Transaction / ID</th>
                       <th style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', padding: '0.75rem 1rem' }}>Mode</th>
                       <th className="van-table-num" style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', padding: '0.75rem 1rem' }}>Gross</th>
@@ -1116,6 +1117,9 @@ function DashboardOverview({ user, onNavigate }) {
                   <tbody>
                     {recentTransactions.map((txn, idx) => (
                       <tr key={txn.id || idx}>
+                        <td className="van-table-center" style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#64748b' }}>
+                          {idx + 1}
+                        </td>
                         <td style={{ padding: '0.85rem 1rem' }}>
                           <div className="van-table-cell-bold">{txn.type}</div>
                           <div className="van-text-xs van-text-muted" style={{ fontFamily: 'monospace' }}>
