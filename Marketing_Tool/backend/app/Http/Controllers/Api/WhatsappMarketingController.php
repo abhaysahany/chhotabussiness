@@ -114,7 +114,7 @@ class WhatsappMarketingController extends Controller
             'subcategory_id' => ['nullable', 'exists:mt_whatsapp_subcategories,id'],
             'title' => ['required', 'string', 'max:160'],
             'default_additional_text' => ['nullable', 'string', 'max:255'],
-            'image' => ['required_without:image_url', 'nullable', 'image', 'max:4096'],
+            'image' => ['required_without:image_url', 'nullable', 'image', 'max:20480'],
             'image_url' => ['required_without:image', 'nullable', 'string', 'max:500'],
         ]);
 

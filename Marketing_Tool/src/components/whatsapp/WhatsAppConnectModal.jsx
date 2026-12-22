@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  AlertTriangle,
   CheckCircle2,
+  Clock,
   LogOut,
   MessageCircle,
   QrCode,
@@ -10,6 +10,9 @@ import {
   X,
 } from 'lucide-react';
 import { apiRequest } from '../../services/api';
+
+// Set to false later when the live WhatsApp QR gateway is ready to be enabled.
+const WHATSAPP_QR_COMING_SOON = true;
 
 export default function WhatsAppConnectModal({ open, onClose, onConnected }) {
   const [status, setStatus] = useState('loading'); // loading | disconnected | qr_ready | connected | gateway_offline
@@ -59,7 +62,7 @@ export default function WhatsAppConnectModal({ open, onClose, onConnected }) {
   }, [onConnected]);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || WHATSAPP_QR_COMING_SOON) return undefined;
 
     let active = true;
     (async () => {
@@ -130,13 +133,58 @@ export default function WhatsAppConnectModal({ open, onClose, onConnected }) {
         </div>
 
         <div className="modal-body" style={{ textAlign: 'center', padding: '18px 22px' }}>
-          {error && (
-            <div className="alert-error" style={{ marginBottom: 14, textAlign: 'left' }}>
-              {error}
+          {WHATSAPP_QR_COMING_SOON ? (
+            <div style={{ padding: '14px 4px 8px' }}>
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: '50%',
+                  background: '#eef2ff',
+                  color: '#4f46e5',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: 12,
+                }}
+              >
+                <Clock size={26} />
+              </div>
+              <div
+                style={{
+                  display: 'inline-block',
+                  padding: '3px 10px',
+                  borderRadius: 999,
+                  background: '#fef3c7',
+                  color: '#92400e',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  marginBottom: 10,
+                }}
+              >
+                Coming Soon
+              </div>
+              <h4 style={{ margin: '0 0 8px', fontSize: 16.5, fontWeight: 700, color: '#0f172a' }}>
+                WhatsApp QR Connect is Coming Soon
+              </h4>
+              <p style={{ margin: '0 0 18px', fontSize: 13, color: '#475569', lineHeight: 1.55 }}>
+                We are currently upgrading direct WhatsApp QR scanning and automated messaging. This feature will be available soon — meanwhile, you can continue using <strong>Send WhatsApp</strong> directly on your contacts.
+              </p>
+              <button type="button" className="btn btn-primary" onClick={onClose} style={{ minWidth: 120 }}>
+                Got It
+              </button>
             </div>
-          )}
+          ) : (
+            <>
+              {error && (
+                <div className="alert-error" style={{ marginBottom: 14, textAlign: 'left' }}>
+                  {error}
+                </div>
+              )}
 
-          {status === 'connected' ? (
+              {status === 'connected' ? (
             <div style={{ padding: '10px 0' }}>
               <div
                 style={{
@@ -179,33 +227,30 @@ export default function WhatsAppConnectModal({ open, onClose, onConnected }) {
               </div>
             </div>
           ) : status === 'gateway_offline' ? (
-            <div style={{ padding: '10px 0', textAlign: 'left' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#b45309', fontWeight: 600, marginBottom: 8 }}>
-                <AlertTriangle size={18} />
-                <span>WhatsApp Gateway Offline</span>
-              </div>
-              <p style={{ margin: '0 0 12px', fontSize: 13, color: '#475569', lineHeight: 1.5 }}>
-                To scan a QR code and send messages directly from the website, start the Node.js gateway service:
-              </p>
-              <pre
+            <div style={{ padding: '12px 4px 8px', textAlign: 'center' }}>
+              <div
                 style={{
-                  background: '#0f172a',
-                  color: '#e2e8f0',
-                  padding: '10px 12px',
-                  borderRadius: 8,
-                  fontSize: 12,
-                  overflowX: 'auto',
-                  marginBottom: 14,
+                  width: 52,
+                  height: 52,
+                  borderRadius: '50%',
+                  background: '#fef3c7',
+                  color: '#b45309',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: 10,
                 }}
               >
-                cd whatsapp-gateway && npm start
-              </pre>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                <Clock size={24} />
+              </div>
+              <h4 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: '#0f172a' }}>
+                Coming Soon
+              </h4>
+              <p style={{ margin: '0 0 16px', fontSize: 13, color: '#475569', lineHeight: 1.55 }}>
+                Direct WhatsApp QR connection is currently unavailable and will be launched soon.
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
                 <button type="button" className="btn btn-outline" onClick={onClose}>Close</button>
-                <button type="button" className="btn btn-primary" onClick={startQrSession} disabled={busy}>
-                  <RefreshCw size={14} />
-                  <span>Retry Connection</span>
-                </button>
               </div>
             </div>
           ) : (
@@ -281,6 +326,8 @@ export default function WhatsAppConnectModal({ open, onClose, onConnected }) {
                 </button>
               </div>
             </div>
+          )}
+            </>
           )}
         </div>
       </div>

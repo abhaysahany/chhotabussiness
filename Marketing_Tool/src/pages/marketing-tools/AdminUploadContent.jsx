@@ -7,6 +7,7 @@ import { apiRequest, getStoredToken } from '../../services/api';
 import '../StrategyManagement.css';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024;
 const MAX_VIDEO_SIZE_BYTES = 50 * 1024 * 1024;
 
 function formatMb(bytes) {
@@ -70,6 +71,9 @@ export default function AdminUploadContent() {
         formData.append('text_body', textBody);
       } else if (uploadType === 'image') {
         if (!imageFile) throw new Error('Please choose an image file.');
+        if (imageFile.size > MAX_IMAGE_SIZE_BYTES) {
+          throw new Error(`Image size is ${formatMb(imageFile.size)}. Maximum allowed size is 20 MB.`);
+        }
         formData.append('image', imageFile);
         if (defaultCaption.trim()) formData.append('default_caption', defaultCaption.trim());
       } else if (uploadType === 'video') {
@@ -265,14 +269,24 @@ export default function AdminUploadContent() {
           ) : uploadType === 'image' ? (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
               <div className="form-group">
-                <label className="form-label">Upload Image Template *</label>
+                <label className="form-label">Upload Image Template * (PNG/JPG/WebP · Max 20 MB)</label>
                 <input
                   type="file"
                   accept="image/*"
                   className="form-input"
                   style={{ paddingTop: 7 }}
                   placeholder="Choose template image file"
-                  onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] || null;
+                    if (file && file.size > MAX_IMAGE_SIZE_BYTES) {
+                      setError(`Selected image is ${formatMb(file.size)}. Maximum allowed size is 20 MB.`);
+                      e.target.value = '';
+                      setImageFile(null);
+                      return;
+                    }
+                    setError('');
+                    setImageFile(file);
+                  }}
                   required
                 />
               </div>
