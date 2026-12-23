@@ -23,7 +23,6 @@ import ContactSupport from './components/support/ContactSupport';
 import CurrentPayouts from './components/payouts/CurrentPayouts';
 import PayoutHistory from './components/payouts/PayoutHistory';
 import RequestWithdrawal from './components/payouts/RequestWithdrawal';
-import TdsTaxSummary from './components/payouts/TdsTaxSummary';
 import RewardDetails from './components/payments/RewardDetails';
 import AvailableRewards from './components/payments/AvailableRewards';
 import RewardItemDetailPage from './components/payments/RewardItemDetailPage';
@@ -53,6 +52,7 @@ import LevelIncomeDetailsPage from './pages/income/LevelIncomeDetailsPage';
 import MyIncomePage from './pages/income/MyIncomePage';
 import SponsorOnboardingPage from './pages/SponsorOnboardingPage';
 import PublicUserProfilePage from './pages/PublicUserProfilePage';
+import AdvertiserRequestPage from './pages/AdvertiserRequestPage';
 import NotFoundPage from './pages/NotFoundPage';
 import CampaignUserResolver from './components/common/CampaignUserResolver';
 import { CAMPAIGNS } from './config/campaigns';
@@ -83,6 +83,7 @@ export const pageToRouteMap = {
   'sponsor-onboarding': '/onboarding/sponsor',
   dashboard: '/dashboard',
   sales: '/dashboard',
+  'advertiser-request': '/advertiser-request',
 
   // Income
   'my-income': '/my-income',
@@ -150,8 +151,6 @@ export const pageToRouteMap = {
   'payout-history': '/payouts/history',
   'payouts/withdraw': '/payouts/withdraw',
   'payout-withdraw': '/payouts/withdraw',
-  'payouts/tds': '/payouts/tds',
-  'payout-tds': '/payouts/tds',
 
   // Payments & Rewards
   'payments/rewards': '/payments/rewards',
@@ -722,6 +721,7 @@ function AppContent() {
           {/* 1. Dashboard Overview */}
           <Route path="/dashboard" element={<DashboardOverview user={user} onNavigate={handleNavigate} />} />
           <Route path="/sales" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/advertiser-request" element={<AdvertiserRequestPage user={user} onUpdateUser={setUser} />} />
 
           {/* 2. My Income Suite */}
           <Route path="/my-income" element={<MyIncomePage user={user} onNavigate={handleNavigate} />} />
@@ -804,9 +804,6 @@ function AppContent() {
 
           <Route path="/payouts/withdraw" element={<RequestWithdrawal user={user} onNavigate={handleNavigate} />} />
           <Route path="/payout-withdraw" element={<Navigate to="/payouts/withdraw" replace />} />
-
-          <Route path="/payouts/tds" element={<TdsTaxSummary user={user} onNavigate={handleNavigate} />} />
-          <Route path="/payout-tds" element={<Navigate to="/payouts/tds" replace />} />
 
           {/* 6. Payments & Earnings */}
           <Route path="/payments/rewards" element={<RewardDetails user={user} onNavigate={handleNavigate} />} />

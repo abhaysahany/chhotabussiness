@@ -416,6 +416,15 @@ Route::get('/admin/kyc-requests', [UserBankKycController::class, 'adminIndexKyc'
 Route::post('/admin/kyc/{id}/approve', [UserBankKycController::class, 'adminApproveKyc']);
 Route::post('/admin/kyc/{id}/reject', [UserBankKycController::class, 'adminRejectKyc']);
 
+// Advertiser Request System (User Submit -> Admin Review & Approve)
+use App\Http\Controllers\AdvertiserRequestController;
+
+Route::get('/user/advertiser-request', [AdvertiserRequestController::class, 'getMyStatus']);
+Route::post('/user/advertiser-request', [AdvertiserRequestController::class, 'storeRequest']);
+Route::get('/admin/advertiser-requests', [AdvertiserRequestController::class, 'adminIndex']);
+Route::post('/admin/advertiser-requests/{id}/approve', [AdvertiserRequestController::class, 'adminApprove']);
+Route::post('/admin/advertiser-requests/{id}/reject', [AdvertiserRequestController::class, 'adminReject']);
+
 use App\Http\Controllers\SupportTicketController;
 
 // Support Tickets (Database Backed)

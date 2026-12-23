@@ -6,15 +6,10 @@ import {
   KeyRound,
   Eye,
   EyeOff,
-  Smartphone,
-  Laptop,
   CheckCircle2,
   AlertTriangle,
-  LogOut,
   Sparkles,
   Check,
-  Fingerprint,
-  Zap,
 } from 'lucide-react';
 import { updateUserPassword } from '../../api/userService';
 
@@ -34,17 +29,6 @@ function SecurityPassword({ user }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [toastMessage, setToastMessage] = useState('');
-  const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
-  const [activeSessions, setActiveSessions] = useState([
-    {
-      id: 'session-current',
-      device: typeof navigator !== 'undefined' ? (navigator.platform || 'Current Browser Session') : 'Current Browser Session',
-      type: 'desktop',
-      location: 'Authenticated Session',
-      time: 'Active Now',
-      isCurrent: true,
-    },
-  ]);
 
   // Real-time password strength calculation
   const getPasswordStrength = (pwd) => {
@@ -103,7 +87,7 @@ function SecurityPassword({ user }) {
 
       await updateUserPassword(payload);
       setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
-      setToastMessage('Account password updated successfully! Your credentials are now securely stored with AES-256 encryption.');
+      setToastMessage('Account password updated successfully!');
       setTimeout(() => setToastMessage(''), 6000);
     } catch (err) {
       console.error('Password update error:', err);
@@ -113,12 +97,6 @@ function SecurityPassword({ user }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleLogoutOthers = () => {
-    setActiveSessions((prev) => prev.filter((s) => s.isCurrent));
-    setToastMessage('All other remote device sessions have been securely terminated.');
-    setTimeout(() => setToastMessage(''), 5000);
   };
 
   return (
@@ -141,19 +119,15 @@ function SecurityPassword({ user }) {
             <div className="van-security-badge-row">
               <span className="van-security-glass-badge green">
                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#34D399', boxShadow: '0 0 6px #34D399' }}></span>
-                256-Bit SSL Protection
-              </span>
-              <span className="van-security-glass-badge">
-                <Fingerprint size={12} />
-                Zero Trust Architecture
+                Account Security
               </span>
               <span className="van-security-glass-badge">
                 Settings » Security & Password
               </span>
             </div>
-            <h1 className="van-security-hero-h1">Security & Authentication Vault</h1>
+            <h1 className="van-security-hero-h1">Security & Password</h1>
             <p className="van-security-hero-p">
-              Manage account authentication credentials, update encrypted passwords, configure 2FA protection, and monitor active device sessions.
+              Manage your account sign-in credentials and update your password anytime.
             </p>
           </div>
         </div>
@@ -166,22 +140,16 @@ function SecurityPassword({ user }) {
             </span>
           </div>
           <div className="van-security-stat-pod">
-            <span className="van-security-stat-lbl">2FA Status</span>
-            <span className="van-security-stat-val" style={{ color: twoFactorEnabled ? '#34D399' : '#FBBF24' }}>
-              {twoFactorEnabled ? 'Protected ✓' : 'Disabled ⚠️'}
-            </span>
-          </div>
-          <div className="van-security-stat-pod">
-            <span className="van-security-stat-lbl">Active Sessions</span>
+            <span className="van-security-stat-lbl">Sign-In Method</span>
             <span className="van-security-stat-val" style={{ color: '#60A5FA' }}>
-              <Laptop size={16} /> {activeSessions.length} Device{activeSessions.length > 1 ? 's' : ''}
+              {isSocialUser ? 'Google / Social' : 'Email & Password'}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Main 2-Column Grid */}
-      <div className="van-security-main-grid">
+      {/* Main Password Card (col-6 / col-7 width on desktop, full width on mobile) */}
+      <div style={{ width: '100%', maxWidth: '680px' }}>
         {/* Left Column: Change / Set Password */}
         <div className="van-security-card">
           <div className="van-security-card-stripe blue"></div>
@@ -385,175 +353,6 @@ function SecurityPassword({ user }) {
                 )}
               </button>
             </form>
-          </div>
-        </div>
-
-        {/* Right Column: 2FA & Active Sessions */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
-          {/* Card 1: Two-Factor Authentication (2FA) */}
-          <div className="van-security-card">
-            <div className="van-security-card-stripe emerald"></div>
-            <div className="van-security-card-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div className="van-3d-kpi-icon van-3d-icon-emerald" style={{ width: '38px', height: '38px', borderRadius: '10px' }}>
-                  <ShieldCheck size={18} strokeWidth={2.4} />
-                </div>
-                <div>
-                  <h2 className="van-security-card-h2">Two-Factor Authentication (2FA)</h2>
-                  <span style={{ fontSize: '0.74rem', color: '#64748B' }}>Secondary verification gate</span>
-                </div>
-              </div>
-              <span className={`van-card-badge-pill ${twoFactorEnabled ? 'green' : 'amber'}`}>
-                {twoFactorEnabled ? 'Protected ✓' : 'Disabled'}
-              </span>
-            </div>
-
-            <div className="van-security-card-body">
-              <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: '1.5', margin: 0 }}>
-                Protect your account against unauthorized access using Google Authenticator (TOTP) or SMS verification. When enabled, signing in requires a secure 6-digit one-time code.
-              </p>
-
-              <div className="van-2fa-benefit-list">
-                <div className="van-2fa-benefit-item">
-                  <CheckCircle2 size={16} />
-                  <span>Protects commission earnings & withdrawal requests</span>
-                </div>
-                <div className="van-2fa-benefit-item">
-                  <CheckCircle2 size={16} />
-                  <span>Compatible with Google Authenticator & Authy</span>
-                </div>
-                <div className="van-2fa-benefit-item">
-                  <CheckCircle2 size={16} />
-                  <span>Instant login alert sent to registered email</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className={`van-2fa-toggle-btn ${twoFactorEnabled ? 'disable' : 'enable'}`}
-                onClick={() => {
-                  const nextState = !twoFactorEnabled;
-                  setTwoFactorEnabled(nextState);
-                  setToastMessage(nextState ? '2FA Multi-Factor Protection enabled successfully!' : '2FA Protection disabled.');
-                  setTimeout(() => setToastMessage(''), 4500);
-                }}
-              >
-                {twoFactorEnabled ? (
-                  <>
-                    <Shield size={16} />
-                    <span>Disable 2FA Protection</span>
-                  </>
-                ) : (
-                  <>
-                    <Zap size={16} />
-                    <span>Enable 2FA Protection</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Active Login Sessions */}
-          <div className="van-security-card">
-            <div className="van-security-card-stripe amber"></div>
-            <div className="van-security-card-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div className="van-3d-kpi-icon van-3d-icon-cyan" style={{ width: '38px', height: '38px', borderRadius: '10px' }}>
-                  <Laptop size={18} strokeWidth={2.4} />
-                </div>
-                <div>
-                  <h2 className="van-security-card-h2">Active Login Sessions</h2>
-                  <span style={{ fontSize: '0.74rem', color: '#64748B' }}>Currently authenticated devices</span>
-                </div>
-              </div>
-
-              {activeSessions.length > 1 && (
-                <button
-                  type="button"
-                  className="van-vault-action-btn"
-                  onClick={handleLogoutOthers}
-                  title="Terminate all other sessions"
-                >
-                  <LogOut size={13} strokeWidth={2.4} />
-                  <span>Log Out All Others</span>
-                </button>
-              )}
-            </div>
-
-            <div className="van-security-card-body">
-              <div className="van-session-list">
-                {activeSessions.map((session) => (
-                  <div key={session.id} className="van-session-tile">
-                    <div className="van-session-left">
-                      <div className={`van-session-icon-pod ${session.type === 'mobile' ? 'mobile' : ''}`}>
-                        {session.type === 'mobile' ? (
-                          <Smartphone size={20} strokeWidth={2.2} />
-                        ) : (
-                          <Laptop size={20} strokeWidth={2.2} />
-                        )}
-                      </div>
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                          <h4 className="van-session-title">{session.device}</h4>
-                          {session.isCurrent && (
-                            <span className="van-card-badge-pill blue" style={{ fontSize: '0.64rem', padding: '0.1rem 0.45rem' }}>
-                              Current Device
-                            </span>
-                          )}
-                        </div>
-                        <p className="van-session-meta">{session.location}</p>
-                      </div>
-                    </div>
-
-                    <div>
-                      {session.isCurrent ? (
-                        <span className="van-security-status-badge verified" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#16A34A' }}></span>
-                          Active Now
-                        </span>
-                      ) : (
-                        <span className="van-security-status-badge protected">
-                          {session.time}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Security Safeguards Bottom Row */}
-      <div className="van-security-safeguard-bar">
-        <div className="van-safeguard-card">
-          <div className="van-safeguard-icon blue">
-            <Shield size={20} strokeWidth={2.4} />
-          </div>
-          <div>
-            <h4 className="van-safeguard-title">256-Bit TLS Encryption</h4>
-            <p className="van-safeguard-desc">All API traffic and authentication handshakes are heavily encrypted.</p>
-          </div>
-        </div>
-
-        <div className="van-safeguard-card">
-          <div className="van-safeguard-icon emerald">
-            <Lock size={20} strokeWidth={2.4} />
-          </div>
-          <div>
-            <h4 className="van-safeguard-title">Zero-Knowledge Salted Hash</h4>
-            <p className="van-safeguard-desc">Passwords are hashed using industry standard Bcrypt with salted keys.</p>
-          </div>
-        </div>
-
-        <div className="van-safeguard-card">
-          <div className="van-safeguard-icon amber">
-            <LogOut size={20} strokeWidth={2.4} />
-          </div>
-          <div>
-            <h4 className="van-safeguard-title">Instant Session Revocation</h4>
-            <p className="van-safeguard-desc">You can revoke rogue devices and sign out everywhere with 1 click.</p>
           </div>
         </div>
       </div>

@@ -59,7 +59,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
       if (res && res.status === 'success') {
         setData(res);
       } else {
-        setError(res?.message || 'Failed to load Level Income records.');
+        setError(res?.message || 'Failed to load Level Commission records.');
       }
     } catch (err) {
       console.error('Error fetching level income records:', err);
@@ -228,10 +228,10 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                 style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }}
               />
               <Sparkles size={13} />
-              <span>My Income • Team Level Details Ledger</span>
+              <span>My Commission • Team Level Details Ledger</span>
             </div>
             <h1 className="van-catalog-hero-title">
-              Level Income Full Details
+              Level Commission Full Details
             </h1>
             <p className="van-catalog-hero-desc">
               Detailed transaction records for your Level 2 (40% Level Pool) allocations.
@@ -287,7 +287,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
             }}
           >
             <ArrowLeft size={16} />
-            <span>Back to Level Income</span>
+            <span>Back to Level Commission</span>
           </button>
         </div>
       </div>
@@ -368,7 +368,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
             }}
           >
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#818cf8' }} />
-            Team Level Income (40% Pool)
+            Team Level Commission (40% Pool)
           </span>
         </div>
       </div>
@@ -417,7 +417,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
       {/* Executive 4-Card 3D KPI Grid */}
       <div className="van-business-kpi-grid" style={{ marginBottom: '1.75rem' }}>
         
-        {/* KPI Card 1: Total Level Income */}
+        {/* KPI Card 1: Total Level Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #6366F1, #4F46E5)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -430,7 +430,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total Level Income
+              Total Level Commission
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-indigo"
@@ -700,7 +700,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
 
       </div>
 
-      {/* Proper Level Income Records Table */}
+      {/* Proper Level Commission Records Table */}
       <div
         style={{
           background: '#ffffff',
@@ -725,7 +725,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
         >
           <div>
             <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
-              Level Income Distribution Records
+              Level Commission Distribution Records
             </h3>
             <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
               Real-time records from <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>
@@ -770,7 +770,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                   Payment Type
                 </th>
                 <th style={{ padding: '0.95rem 1.15rem', textAlign: 'right', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Level Income Amount
+                  Level Commission Amount
                 </th>
                 <th style={{ padding: '0.95rem 1.15rem', textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Distribution Status
@@ -796,7 +796,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                       }}
                     />
                     <div style={{ marginTop: '0.75rem', fontSize: '0.86rem', fontWeight: 600 }}>
-                      Loading Level Income ledger...
+                      Loading Level Commission ledger...
                     </div>
                   </td>
                 </tr>
@@ -819,12 +819,12 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
                       <Package size={30} />
                     </div>
                     <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem', fontSize: 'var(--van-fs-h3)' }}>
-                      No Level Income Records Found
+                      No Level Commission Records Found
                     </div>
                     <div style={{ fontSize: '0.85rem', color: '#64748b', maxWidth: '500px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
                       {hasActiveFilters
                         ? 'No records matched your search or filter criteria. Try resetting filters to view all entries.'
-                        : 'There are currently no Level Income distributions recorded for your account. When downline members at Level 2 make eligible purchases, your level income will appear here.'}
+                        : 'There are currently no Level Commission distributions recorded for your account. When downline members at Level 2 make eligible purchases, your level income will appear here.'}
                     </div>
                     {hasActiveFilters && (
                       <button
@@ -1095,7 +1095,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           <Info size={18} />
         </div>
         <div>
-          <strong style={{ color: '#1e293b' }}>Accounting Note:</strong> Level Income entries represent indirect team allocations distributed from the 40% Level Pool to Level 2 uplines. Level 1 members receive Direct Income and are excluded from Level Income pools. All rows reflect verified records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.
+          <strong style={{ color: '#1e293b' }}>Accounting Note:</strong> Level Commission entries represent indirect team allocations distributed from the 40% Level Pool to Level 2 uplines. Level 1 members receive Direct Commission and are excluded from Level Commission pools. All rows reflect verified records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.
         </div>
       </div>
     </div>

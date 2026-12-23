@@ -57,7 +57,7 @@ function LiveHelpdesk({ user }) {
       } else if (lower.includes('human') || lower.includes('agent') || lower.includes('speak')) {
         botReplyText = "To speak with a support specialist or track an issue, please submit an official Support Ticket via the Support Tickets menu. Our team responds during active business hours.";
       } else if (lower.includes('binary') || lower.includes('matching') || lower.includes('commission')) {
-        botReplyText = "Commission rates are configured by Admin in real time. Please check Direct Income and Level Income pages for your database-calculated commission statements.";
+        botReplyText = "Commission rates are configured by Admin in real time. Please check Direct Commission and Level Commission pages for your database-calculated commission statements.";
       }
 
       setMessages((prev) => [

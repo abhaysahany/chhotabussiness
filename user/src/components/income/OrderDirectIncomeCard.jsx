@@ -245,7 +245,7 @@ function OrderDirectIncomeCard({ order, onViewDetails }) {
       <div style={{ background: '#f8fafc', padding: '0.65rem 1.35rem', borderBottom: '1px solid #f1f5f9' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', fontSize: '0.74rem' }}>
           <span style={{ color: '#475569', fontWeight: 600 }}>
-            Direct Income Distribution Progress:
+            Direct Commission Distribution Progress:
           </span>
           <span style={{ fontWeight: 800, color: progressPercent >= 100 ? '#15803d' : '#1d4ed8' }}>
             {progressPercent}% Received ({formatINR(receivedDirect)} / {formatINR(expectedDirect)})

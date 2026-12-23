@@ -90,7 +90,7 @@ function GenealogyTreePage({ user, onNavigate }) {
             <span className={`gen-level-badge level-${node.level}`}>
               {Number(node.level) === 1
                 ? 'L1 • Direct'
-                : `L${node.level}${node.overridePct && node.overridePct !== '0%' ? ` (${node.overridePct})` : ' • Level Income'}`}
+                : `L${node.level}${node.overridePct && node.overridePct !== '0%' ? ` (${node.overridePct})` : ' • Level Commission'}`}
             </span>
           )}
 
@@ -394,7 +394,7 @@ function GenealogyTreePage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* Card 3: Active Level Income Structure */}
+        {/* Card 3: Active Level Commission Structure */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #3B82F6, #6366F1)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -412,7 +412,7 @@ function GenealogyTreePage({ user, onNavigate }) {
             <div
               className="van-3d-kpi-icon van-3d-icon-blue"
               style={{ animationDelay: '0.8s' }}
-              title="Level 1 Direct Income & Level 2 Level Income"
+              title="Level 1 Direct Commission & Level 2 Level Commission"
             >
               <TrendingUp size={22} strokeWidth={2.4} />
             </div>
@@ -425,7 +425,7 @@ function GenealogyTreePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.78rem', color: '#2563EB', fontWeight: 700 }}>
-              L1 Direct • L2 Level Income
+              L1 Direct • L2 Level Commission
             </span>
             <span className="van-card-badge-pill blue">
               2-Level Plan
@@ -726,8 +726,8 @@ function GenealogyTreePage({ user, onNavigate }) {
                     {activeNodeModal.level > 0 && activeNodeModal.level <= 2 && (
                       <span className={`gen-level-badge level-${activeNodeModal.level}`}>
                         {Number(activeNodeModal.level) === 1
-                          ? 'Level 1 (Direct Income)'
-                          : `Level ${activeNodeModal.level}${activeNodeModal.overridePct && activeNodeModal.overridePct !== '0%' ? ` (${activeNodeModal.overridePct})` : ' (Level Income)'}`}
+                          ? 'Level 1 (Direct Commission)'
+                          : `Level ${activeNodeModal.level}${activeNodeModal.overridePct && activeNodeModal.overridePct !== '0%' ? ` (${activeNodeModal.overridePct})` : ' (Level Commission)'}`}
                       </span>
                     )}
                     <span className={`rank-pill ${activeNodeModal.rankClass || 'rank-bronze'}`}>
@@ -767,8 +767,8 @@ function GenealogyTreePage({ user, onNavigate }) {
                     {activeNodeModal.level === 0
                       ? 'Root Account'
                       : Number(activeNodeModal.level) === 1
-                      ? 'Level 1 • Direct Income'
-                      : `Level ${activeNodeModal.level} • Level Income${activeNodeModal.overridePct && activeNodeModal.overridePct !== '0%' ? ` (${activeNodeModal.overridePct})` : ''}`}
+                      ? 'Level 1 • Direct Commission'
+                      : `Level ${activeNodeModal.level} • Level Commission${activeNodeModal.overridePct && activeNodeModal.overridePct !== '0%' ? ` (${activeNodeModal.overridePct})` : ''}`}
                   </span>
                 </div>
               </div>

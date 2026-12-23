@@ -8,6 +8,7 @@ use App\Models\UserBankAccount;
 use App\Models\UserUpiAccount;
 use App\Models\EmailOtp;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 
@@ -29,6 +30,20 @@ class UserBankKycController extends Controller
 
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'User not found. Please log in again.'], 404);
+        }
+
+        $currentStatus = strtolower((string) ($user->kyc_status ?? 'unverified'));
+        if (in_array($currentStatus, ['pending', 'under_process'], true)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Your KYC verification request is currently under admin review and cannot be edited.',
+            ], 403);
+        }
+        if (in_array($currentStatus, ['verified', 'approved'], true)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Your KYC is already approved and verified. Details cannot be edited.',
+            ], 403);
         }
 
         // 1. Extract and sanitize inputs
@@ -56,10 +71,12 @@ class UserBankKycController extends Controller
         $documentErrors = [];
 
         // 3. Validate Document Proofs (File upload or Base64 Image)
+        // If previous KYC was rejected, force fresh document uploads instead of reusing old scans
+        $reuseExisting = $currentStatus !== 'rejected';
         [$panImage, $panError] = $this->extractAndValidateDocument(
             $request,
             'pan_card_image',
-            $user->pan_card_image,
+            $reuseExisting ? $user->pan_card_image : null,
             'PAN Card'
         );
         if ($panError) {
@@ -69,7 +86,7 @@ class UserBankKycController extends Controller
         [$aadhaarFrontImage, $aadhaarFrontError] = $this->extractAndValidateDocument(
             $request,
             'aadhaar_front_image',
-            $user->aadhaar_front_image,
+            $reuseExisting ? $user->aadhaar_front_image : null,
             'Aadhaar Front Side'
         );
         if ($aadhaarFrontError) {
@@ -79,7 +96,7 @@ class UserBankKycController extends Controller
         [$aadhaarBackImage, $aadhaarBackError] = $this->extractAndValidateDocument(
             $request,
             'aadhaar_back_image',
-            $user->aadhaar_back_image,
+            $reuseExisting ? $user->aadhaar_back_image : null,
             'Aadhaar Back Side'
         );
         if ($aadhaarBackError) {
@@ -116,6 +133,9 @@ class UserBankKycController extends Controller
         }
 
         $user->kyc_status = 'pending'; // 'pending' / 'under_process' until Admin verifies
+        if (Schema::hasColumn('users', 'kyc_rejection_reason')) {
+            $user->kyc_rejection_reason = null;
+        }
         $user->kyc_submitted_at = now();
         $user->save();
 
@@ -230,16 +250,30 @@ class UserBankKycController extends Controller
      */
     public function adminIndexKyc(Request $request)
     {
-        $query = User::whereNotNull('pan_number')
-            ->orWhereNotNull('aadhaar_number')
-            ->orWhereNotNull('kyc_submitted_at')
-            ->orWhereIn('kyc_status', ['pending', 'under_process', 'verified', 'approved', 'rejected']);
+        $applySubmittedScope = function ($q) {
+            $q->whereNotNull('pan_number')
+              ->orWhereNotNull('aadhaar_number')
+              ->orWhereNotNull('kyc_submitted_at')
+              ->orWhereIn('kyc_status', ['pending', 'under_process', 'verified', 'approved', 'rejected']);
+        };
+
+        $pendingCount = User::where($applySubmittedScope)
+            ->whereIn('kyc_status', ['pending', 'under_process'])
+            ->count();
+        $verifiedCount = User::where($applySubmittedScope)
+            ->whereIn('kyc_status', ['verified', 'approved'])
+            ->count();
+        $rejectedCount = User::where($applySubmittedScope)
+            ->where('kyc_status', 'rejected')
+            ->count();
+
+        $query = User::where($applySubmittedScope);
 
         if ($request->filled('status') && $request->input('status') !== 'all') {
             $status = strtolower($request->input('status'));
-            if ($status === 'pending') {
-                $query->whereIn('kyc_status', ['pending', 'under_process', 'unverified']);
-            } elseif ($status === 'verified') {
+            if ($status === 'pending' || $status === 'new') {
+                $query->whereIn('kyc_status', ['pending', 'under_process']);
+            } elseif ($status === 'verified' || $status === 'approved') {
                 $query->whereIn('kyc_status', ['verified', 'approved']);
             } else {
                 $query->where('kyc_status', $status);
@@ -262,6 +296,12 @@ class UserBankKycController extends Controller
         return response()->json([
             'status' => 'success',
             'kyc_requests' => $users,
+            'counts' => [
+                'pending' => $pendingCount,
+                'verified' => $verifiedCount,
+                'rejected' => $rejectedCount,
+                'all' => $pendingCount + $verifiedCount + $rejectedCount,
+            ],
         ]);
     }
 
@@ -276,6 +316,9 @@ class UserBankKycController extends Controller
         }
 
         $user->kyc_status = 'verified';
+        if (Schema::hasColumn('users', 'kyc_rejection_reason')) {
+            $user->kyc_rejection_reason = null;
+        }
         $user->kyc_verified_at = now();
         $user->save();
 
@@ -312,7 +355,9 @@ class UserBankKycController extends Controller
         }
 
         $user->kyc_status = 'rejected';
-        $user->kyc_rejection_reason = trim($request->input('reason'));
+        if (Schema::hasColumn('users', 'kyc_rejection_reason')) {
+            $user->kyc_rejection_reason = trim($request->input('reason'));
+        }
         $user->save();
 
         return response()->json([
@@ -487,15 +532,6 @@ class UserBankKycController extends Controller
             ], 422);
         }
 
-        // 2. Mandatory Email OTP Verification
-        $otp = $request->input('otp');
-        if (!$this->verifyEmailOtp($user->email, $otp, 'add_bank')) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Invalid or expired Email OTP. Please request a new OTP and enter the 6-digit code.',
-            ], 422);
-        }
-
         $bankName = trim($request->input('bank_name') ?: '');
         $accNumber = trim($request->input('account_number') ?: '');
         $ifsc = strtoupper(trim($request->input('ifsc_code') ?: ''));
@@ -552,7 +588,7 @@ class UserBankKycController extends Controller
     }
 
     /**
-     * Delete a Bank Account (Requires Email OTP)
+     * Delete a Bank Account
      */
     public function deleteBankAccount(Request $request, $id)
     {
@@ -563,15 +599,6 @@ class UserBankKycController extends Controller
 
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'User not found.'], 404);
-        }
-
-        // Verify Email OTP
-        $otp = $request->input('otp');
-        if (!$this->verifyEmailOtp($user->email, $otp, 'delete_bank')) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Invalid or expired Email OTP. Please enter the valid OTP sent to your email to delete this bank account.',
-            ], 422);
         }
 
         $bank = UserBankAccount::where('id', $id)->where(function ($q) use ($user) {
@@ -667,15 +694,6 @@ class UserBankKycController extends Controller
             ], 422);
         }
 
-        // 2. Mandatory Email OTP Verification
-        $otp = $request->input('otp');
-        if (!$this->verifyEmailOtp($user->email, $otp, 'add_upi')) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Invalid or expired Email OTP. Please request a new OTP and enter the 6-digit code.',
-            ], 422);
-        }
-
         $upiId = strtolower(trim($request->input('upi_id') ?: ''));
         if (empty($upiId)) {
             return response()->json(['status' => 'error', 'message' => 'Valid UPI ID (e.g. mobile@upi) is required.'], 422);
@@ -717,7 +735,7 @@ class UserBankKycController extends Controller
     }
 
     /**
-     * Delete UPI Account (Requires Email OTP)
+     * Delete UPI Account
      */
     public function deleteUpiAccount(Request $request, $id)
     {
@@ -728,14 +746,6 @@ class UserBankKycController extends Controller
 
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'User not found.'], 404);
-        }
-
-        $otp = $request->input('otp');
-        if (!$this->verifyEmailOtp($user->email, $otp, 'delete_upi')) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Invalid or expired Email OTP. Please enter valid OTP to delete this UPI ID.',
-            ], 422);
         }
 
         $upi = UserUpiAccount::where('id', $id)->where(function ($q) use ($user) {

@@ -65,7 +65,7 @@ function DirectIncomePage({ user, onNavigate }) {
       if (res && res.status === 'success') {
         setData(res);
       } else {
-        setError(res?.message || 'Failed to load Direct Income order summaries.');
+        setError(res?.message || 'Failed to load Direct Commission order summaries.');
       }
     } catch (err) {
       console.error('Error loading direct income order summaries:', err);
@@ -94,7 +94,7 @@ function DirectIncomePage({ user, onNavigate }) {
             setData(res);
             setError(null);
           } else {
-            setError(res?.message || 'Failed to load Direct Income order summaries.');
+            setError(res?.message || 'Failed to load Direct Commission order summaries.');
           }
           setLoading(false);
         }
@@ -217,13 +217,13 @@ function DirectIncomePage({ user, onNavigate }) {
                 style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }}
               />
               <Sparkles size={13} />
-              <span>My Income • Direct Referrals Dossier</span>
+              <span>My Commission • Direct Referrals Dossier</span>
             </div>
             <h1 className="van-catalog-hero-title">
-              Direct Income
+              Direct Commission
             </h1>
             <p className="van-catalog-hero-desc">
-              Track your Direct Income received from customer orders, direct referral accounts (40% cut), and installment-wise distributions.
+              Track your Direct Commission received from customer orders, direct referral accounts (40% cut), and installment-wise distributions.
             </p>
           </div>
         </div>
@@ -253,7 +253,7 @@ function DirectIncomePage({ user, onNavigate }) {
             </div>
           </div>
 
-          {/* Bottom: Back to My Income Overview */}
+          {/* Bottom: Back to My Commission Overview */}
           <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <button
               type="button"
@@ -278,7 +278,7 @@ function DirectIncomePage({ user, onNavigate }) {
               }}
             >
               <ArrowLeft size={15} strokeWidth={2.4} />
-              <span>My Income Overview</span>
+              <span>My Commission Overview</span>
             </button>
           </div>
         </div>
@@ -424,7 +424,7 @@ function DirectIncomePage({ user, onNavigate }) {
 
       {/* 4 Signature 3D KPI Cards Grid (4 in a row Desktop, 2x2 Tablet, 1 col Mobile) */}
       <div className="van-business-kpi-grid">
-        {/* Card 1: Total Expected Direct Income */}
+        {/* Card 1: Total Expected Direct Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #3B82F6, #1D4ED8)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -437,7 +437,7 @@ function DirectIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total Expected Direct Income
+              Total Expected Direct Commission
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-blue"
@@ -460,7 +460,7 @@ function DirectIncomePage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* Card 2: Total Received Direct Income */}
+        {/* Card 2: Total Received Direct Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #10B981, #059669)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -473,7 +473,7 @@ function DirectIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total Received Direct Income
+              Total Received Direct Commission
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-emerald"
@@ -496,7 +496,7 @@ function DirectIncomePage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* Card 3: Pending Direct Income */}
+        {/* Card 3: Pending Direct Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #F59E0B, #D97706)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -509,7 +509,7 @@ function DirectIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Pending Direct Income
+              Pending Direct Commission
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-amber"
@@ -532,7 +532,7 @@ function DirectIncomePage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* Card 4: Approved Dump Direct Income */}
+        {/* Card 4: Approved Dump Direct Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #8B5CF6, #6D28D9)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -545,7 +545,7 @@ function DirectIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Approved Dump Direct Income
+              Approved Dump Direct Commission
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-purple"
@@ -805,7 +805,7 @@ function DirectIncomePage({ user, onNavigate }) {
                   }}
                 />
                 <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#64748B' }}>
-                  Loading Direct Income Order Cards...
+                  Loading Direct Commission Order Cards...
                 </div>
               </div>
             ))}
@@ -839,12 +839,12 @@ function DirectIncomePage({ user, onNavigate }) {
               <Package size={30} />
             </div>
             <h3 style={{ margin: '0 0 0.45rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A' }}>
-              No Direct Income Orders Found
+              No Direct Commission Orders Found
             </h3>
             <p style={{ margin: '0 auto 1.35rem auto', fontSize: '0.88rem', color: '#64748B', maxWidth: '480px' }}>
               {search || statusFilter !== 'all'
                 ? 'No orders matched your current search or filter criteria. Try clearing filters to see all eligible orders.'
-                : 'Your Direct Income details will appear here automatically when an eligible Order distribution is processed.'}
+                : 'Your Direct Commission details will appear here automatically when an eligible Order distribution is processed.'}
             </p>
             {hasActiveFilters && (
               <button
@@ -977,13 +977,13 @@ function DirectIncomePage({ user, onNavigate }) {
       >
         <div style={{ fontWeight: 850, color: '#0F172A', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.88rem' }}>
           <Info size={16} color="#2563EB" />
-          <span>Vyapar Adnet Direct Income Order-Wise Accounting System</span>
+          <span>Vyapar Adnet Direct Commission Order-Wise Accounting System</span>
         </div>
         <div>
           • <strong>Order Consolidation:</strong> Each confirmed customer order appears as strictly one consolidated Order Card, regardless of how many installment payments are made.
         </div>
         <div>
-          • <strong>Direct Referral Formula:</strong> Direct Income is calculated as exactly 40% of the verified Admin Commission Cut on every collected installment payment.
+          • <strong>Direct Referral Formula:</strong> Direct Commission is calculated as exactly 40% of the verified Admin Commission Cut on every collected installment payment.
         </div>
         <div>
           • <strong>Dump Write-Offs:</strong> Approved dump write-offs represent bad debt adjustments or canceled balances. They reduce pending entitlements and do not generate cash wallet credits.

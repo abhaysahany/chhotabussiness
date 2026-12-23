@@ -106,14 +106,14 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
   const remainingBalance = Number(order.balance_due ?? order.balanceDue ?? 0);
   const adminCommissionRate = Number(order.admin_commission_percent ?? order.adminCommissionPercent ?? 15);
 
-  // 2. Direct Income Entitlement Metrics
+  // 2. Direct Commission Entitlement Metrics
   const expectedDirect = Number(order.expected_direct_income ?? order.expectedDirectIncome ?? 0);
   const receivedDirect = Number(order.received_direct_income ?? order.receivedDirectIncome ?? 0);
   const pendingDirect = Number(order.pending_direct_income ?? order.pendingDirectIncome ?? 0);
   const approvedAdjustments = Number(order.dump_direct_income ?? order.dumpDirectIncome ?? 0);
   const distributionStatus = (order.distribution_status || order.distributionStatus || 'pending').toLowerCase();
 
-  // Dynamic Direct Income rate from actual API distributions or fallback default
+  // Dynamic Direct Commission rate from actual API distributions or fallback default
   const directRate = distributions.length > 0 && distributions[0].direct_income_percent
     ? distributions[0].direct_income_percent
     : 40;
@@ -182,7 +182,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
           onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; }}
         >
           <ArrowLeft size={15} />
-          <span>Back to Direct Income</span>
+          <span>Back to Direct Commission</span>
         </button>
 
         <span
@@ -196,7 +196,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
             border: '1px solid #e2e8f0',
           }}
         >
-          Member Direct Income
+          Member Direct Commission
         </span>
       </div>
 
@@ -227,7 +227,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
             Loading Order Details...
           </h3>
           <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748b' }}>
-            Fetching verified Direct Income payout details for Order #{orderId}
+            Fetching verified Direct Commission payout details for Order #{orderId}
           </p>
         </div>
       )}
@@ -300,7 +300,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 cursor: 'pointer',
               }}
             >
-              Back to Direct Income
+              Back to Direct Commission
             </button>
           </div>
         </div>
@@ -501,7 +501,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
           {/* SECTION 3 — YOUR DIRECT INCOME SUMMARY */}
           <div>
             <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.03em', marginBottom: '0.5rem' }}>
-              Your Direct Income Summary
+              Your Direct Commission Summary
             </div>
             <div
               style={{
@@ -510,7 +510,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 gap: '0.75rem',
               }}
             >
-              {/* 1. Expected Direct Income */}
+              {/* 1. Expected Direct Commission */}
               <div
                 style={{
                   background: '#ffffff',
@@ -520,16 +520,16 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                   boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
                 }}
               >
-                <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Expected Direct Income</div>
+                <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Expected Direct Commission</div>
                 <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
                   {formatINR(expectedDirect)}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.15rem' }}>
-                  Total Direct Income entitlement
+                  Total Direct Commission entitlement
                 </div>
               </div>
 
-              {/* 2. Received Direct Income */}
+              {/* 2. Received Direct Commission */}
               <div
                 style={{
                   background: '#ecfdf5',
@@ -539,7 +539,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                   boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
                 }}
               >
-                <div style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>Received Direct Income</div>
+                <div style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>Received Direct Commission</div>
                 <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#059669', marginTop: '0.2rem' }}>
                   {formatINR(receivedDirect)}
                 </div>
@@ -548,7 +548,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                 </div>
               </div>
 
-              {/* 3. Pending Direct Income */}
+              {/* 3. Pending Direct Commission */}
               <div
                 style={{
                   background: '#fffbeb',
@@ -558,7 +558,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                   boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
                 }}
               >
-                <div style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 600 }}>Pending Direct Income</div>
+                <div style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 600 }}>Pending Direct Commission</div>
                 <div
                   style={{
                     fontSize: 'var(--van-fs-kpi)',
@@ -619,7 +619,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1 1 300px' }}>
               <Info size={16} color="#2563eb" style={{ flexShrink: 0 }} />
               <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.4 }}>
-                Your Direct Income is calculated on the Admin Commission collected from each approved installment. Your Direct Income rate for this order is{' '}
+                Your Direct Commission is calculated on the Admin Commission collected from each approved installment. Your Direct Commission rate for this order is{' '}
                 <strong style={{ color: '#2563eb' }}>{directRate}%</strong>.
               </div>
             </div>
@@ -697,7 +697,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '20%' }}>Installment</th>
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, width: '16%' }}>Payment Date</th>
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', width: '14%' }}>Amount Paid</th>
-                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', color: '#059669', width: '16%' }}>Your Direct Income</th>
+                    <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'right', color: '#059669', width: '16%' }}>Your Direct Commission</th>
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'center', width: '9%' }}>Status</th>
                     <th style={{ padding: '0.75rem 1rem', fontWeight: 600, textAlign: 'center', width: '9%' }}>Details</th>
                   </tr>
@@ -824,14 +824,14 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                                   </div>
 
                                   <div>
-                                    <span style={{ color: '#64748b', fontSize: '0.7rem', display: 'block' }}>Direct Income Rate</span>
+                                    <span style={{ color: '#64748b', fontSize: '0.7rem', display: 'block' }}>Direct Commission Rate</span>
                                     <strong style={{ color: '#2563eb' }}>
                                       {item.direct_income_percent || directRate}%
                                     </strong>
                                   </div>
 
                                   <div>
-                                    <span style={{ color: '#64748b', fontSize: '0.7rem', display: 'block' }}>Direct Income Credited</span>
+                                    <span style={{ color: '#64748b', fontSize: '0.7rem', display: 'block' }}>Direct Commission Credited</span>
                                     <strong style={{ color: '#059669' }}>
                                       {formatINR(item.direct_income_amount)}
                                     </strong>
@@ -918,7 +918,7 @@ function MemberDirectIncomeDetailsPage({ onNavigate }) {
                       <th style={{ padding: '0.65rem 1rem', fontWeight: 600 }}>Adjustment Date</th>
                       <th style={{ padding: '0.65rem 1rem', fontWeight: 600 }}>Reason</th>
                       <th style={{ padding: '0.65rem 1rem', fontWeight: 600, textAlign: 'right' }}>Order Amount Adjusted</th>
-                      <th style={{ padding: '0.65rem 1rem', fontWeight: 600, textAlign: 'right', color: '#475569' }}>Direct Income Adjustment</th>
+                      <th style={{ padding: '0.65rem 1rem', fontWeight: 600, textAlign: 'right', color: '#475569' }}>Direct Commission Adjustment</th>
                     </tr>
                   </thead>
                   <tbody>

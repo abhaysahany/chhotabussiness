@@ -164,3 +164,16 @@ export const getMarketingToolSsoUrl = async () => {
   const response = await api.post('/user/marketing-tool-sso');
   return response.data;
 };
+
+/**
+ * Advertiser Request System (User Panel)
+ */
+export const getAdvertiserRequestStatus = async () => {
+  const response = await api.get('/user/advertiser-request');
+  return response.data;
+};
+
+export const submitAdvertiserRequest = async (payload) => {
+  const response = await api.post('/user/advertiser-request', payload);
+  return response.data;
+};

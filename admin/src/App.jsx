@@ -47,6 +47,7 @@ import AdminLevelIncomeDetailsPage from './components/sales/AdminLevelIncomeDeta
 // Import User Management Suite Pages
 import AdminUserDetailsPage from './components/users/AdminUserDetailsPage';
 import AdminUserKycPage from './components/users/AdminUserKycPage';
+import AdminAdvertiserRequestsPage from './components/users/AdminAdvertiserRequestsPage';
 import AdminPayoutRequestsPage from './components/users/AdminPayoutRequestsPage';
 import AdminPayoutHistoryPage from './components/users/AdminPayoutHistoryPage';
 import AdminPayoutReportsPage from './components/users/AdminPayoutReportsPage';
@@ -158,7 +159,11 @@ function App() {
       'income-level-orders': '/income/level-orders',
       'level-income': '/income/level-orders',
       'users-details': '/users',
-      'users-kyc': '/users/kyc',
+      'users-kyc': '/users/kyc/new',
+      'users-kyc-new': '/users/kyc/new',
+      'users-kyc-rejected': '/users/kyc/rejected',
+      'users-kyc-approved': '/users/kyc/approved',
+      'users-advertiser-requests': '/users/advertiser-requests',
       'users-payout-requests': '/payouts/requests',
       'users-payout-history': '/payouts/history',
       'users-payout-reports': '/payouts/reports',
@@ -340,7 +345,23 @@ function App() {
       />
       <Route
         path="/users/kyc"
-        element={wrapProtected(<AdminUserKycPage />)}
+        element={<Navigate to="/users/kyc/new" replace />}
+      />
+      <Route
+        path="/users/kyc/new"
+        element={wrapProtected(<AdminUserKycPage sectionStatus="pending" />)}
+      />
+      <Route
+        path="/users/kyc/rejected"
+        element={wrapProtected(<AdminUserKycPage sectionStatus="rejected" />)}
+      />
+      <Route
+        path="/users/kyc/approved"
+        element={wrapProtected(<AdminUserKycPage sectionStatus="verified" />)}
+      />
+      <Route
+        path="/users/advertiser-requests"
+        element={wrapProtected(<AdminAdvertiserRequestsPage />)}
       />
       <Route
         path="/payouts/requests"

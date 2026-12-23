@@ -124,8 +124,8 @@ function TeamConnectionsPage({ user, onNavigate }) {
           </span>
           <span className="rate-subtext">
             {Number(val) === 1
-              ? 'Direct Income'
-              : `Level Income${row.levelCommissionPct && row.levelCommissionPct !== '0%' ? ` (${row.levelCommissionPct})` : ''}`}
+              ? 'Direct Commission'
+              : `Level Commission${row.levelCommissionPct && row.levelCommissionPct !== '0%' ? ` (${row.levelCommissionPct})` : ''}`}
           </span>
         </div>
       ),
@@ -287,13 +287,13 @@ function TeamConnectionsPage({ user, onNavigate }) {
             <div className="van-catalog-hero-badge">
               <span className="van-live-pulse-dot" style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }} />
               <Sparkles size={13} />
-              <span>2 Levels Structure • L1 Direct &amp; L2 Level Income</span>
+              <span>2 Levels Structure • L1 Direct &amp; L2 Level Commission</span>
             </div>
             <h1 className="van-catalog-hero-title">
               Team Connections &amp; Downlines
             </h1>
             <p className="van-catalog-hero-desc">
-              Complete network directory across Level 1 (Direct) and Level 2 (Level Income). Filter by level, track personal/group volume, and inspect member dossiers.
+              Complete network directory across Level 1 (Direct) and Level 2 (Level Commission). Filter by level, track personal/group volume, and inspect member dossiers.
             </p>
           </div>
         </div>
@@ -544,7 +544,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
             <div
               className="van-3d-kpi-icon van-3d-icon-amber"
               style={{ animationDelay: '1.0s' }}
-              title="Level 1 Direct Income & Level 2 Level Income"
+              title="Level 1 Direct Commission & Level 2 Level Commission"
             >
               <Award size={22} strokeWidth={2.4} />
             </div>
@@ -553,7 +553,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
             L1 &amp; L2
           </div>
           <div className="van-stat-card-bottom">
-            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>L1 Direct • L2 Level Income</span>
+            <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>L1 Direct • L2 Level Commission</span>
             <span className="van-card-badge-pill" style={{ background: '#FFFBEB', color: '#B45309', border: '1px solid #FDE68A' }}>
               Max Level 2
             </span>
@@ -626,8 +626,8 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 aria-label="Filter by level"
               >
                 <option value="all">All Levels (1 &amp; 2)</option>
-                <option value="1">Level 1 (Direct Income)</option>
-                <option value="2">Level 2 (Level Income)</option>
+                <option value="1">Level 1 (Direct Commission)</option>
+                <option value="2">Level 2 (Level Commission)</option>
               </select>
             </div>
 
@@ -850,8 +850,8 @@ function TeamConnectionsPage({ user, onNavigate }) {
                   <div className="modal-pills-row">
                     <span className={`gen-level-badge level-${selectedMember.level}`}>
                       {Number(selectedMember.level) === 1
-                        ? 'Level 1 (Direct Income)'
-                        : `Level ${selectedMember.level} (${selectedMember.levelCommissionPct && selectedMember.levelCommissionPct !== '0%' ? `${selectedMember.levelCommissionPct} Level Income` : 'Level Income'})`}
+                        ? 'Level 1 (Direct Commission)'
+                        : `Level ${selectedMember.level} (${selectedMember.levelCommissionPct && selectedMember.levelCommissionPct !== '0%' ? `${selectedMember.levelCommissionPct} Level Commission` : 'Level Commission'})`}
                     </span>
                     <span className={`rank-pill ${selectedMember.rankBadgeClass || 'rank-bronze'}`}>
                       {selectedMember.rank}
@@ -891,7 +891,7 @@ function TeamConnectionsPage({ user, onNavigate }) {
                 <div className="spec-item">
                   <span className="spec-label">Network Level</span>
                   <span className="spec-val text-blue">
-                    Level {selectedMember.level} ({Number(selectedMember.level) === 1 ? 'Direct Income' : 'Level Income'})
+                    Level {selectedMember.level} ({Number(selectedMember.level) === 1 ? 'Direct Commission' : 'Level Commission'})
                   </span>
                 </div>
                 <div className="spec-item">

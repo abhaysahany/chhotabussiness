@@ -103,7 +103,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
   const balanceDue = Number(order.balance_due ?? order.balanceDue ?? 0);
   const adminCommissionRate = Number(order.admin_commission_percent ?? order.adminCommissionPercent ?? 0);
 
-  // Direct Income Metrics
+  // Direct Commission Metrics
   const expectedDirect = Number(order.expected_direct_income ?? order.expectedDirectIncome ?? 0);
   const receivedDirect = Number(order.received_direct_income ?? order.receivedDirectIncome ?? 0);
   const pendingDirect = Number(order.pending_direct_income ?? order.pendingDirectIncome ?? 0);
@@ -330,7 +330,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
             </div>
           ) : (
             <>
-              {/* Financial Summary Cards: Order Level vs Direct Income Level */}
+              {/* Financial Summary Cards: Order Level vs Direct Commission Level */}
               <div
                 style={{
                   display: 'grid',
@@ -395,7 +395,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                   </div>
 
                   <div style={{ marginTop: '0.75rem', paddingTop: '0.65rem', borderTop: '1px solid #e2e8f0', fontSize: '0.7rem', color: '#94a3b8' }}>
-                    ℹ️ Project value is the total customer contract. Direct Income is calculated exclusively from the verified Admin Cut.
+                    ℹ️ Project value is the total customer contract. Direct Commission is calculated exclusively from the verified Admin Cut.
                   </div>
                 </div>
 
@@ -428,7 +428,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
 
                   <div className="van-modal-split-grid" style={{ gap: '0.75rem' }}>
                     <div>
-                      <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Expected Direct Income</div>
+                      <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Expected Direct Commission</div>
                       <div style={{ fontSize: 'var(--van-fs-stat)', fontWeight: 800, color: '#0f172a' }}>
                         {formatINR(expectedDirect)}
                       </div>
@@ -458,7 +458,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                   </div>
 
                   <div style={{ marginTop: '0.75rem', paddingTop: '0.65rem', borderTop: '1px solid #eff6ff', fontSize: '0.7rem', color: '#64748b' }}>
-                    ✓ 40% Direct Income formula: Expected ({formatINR(expectedDirect)}) = Received ({formatINR(receivedDirect)}) + Pending ({formatINR(pendingDirect)}) + Dump ({formatINR(dumpDirect)})
+                    ✓ 40% Direct Commission formula: Expected ({formatINR(expectedDirect)}) = Received ({formatINR(receivedDirect)}) + Pending ({formatINR(pendingDirect)}) + Dump ({formatINR(dumpDirect)})
                   </div>
                 </div>
               </div>
@@ -480,7 +480,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                       Installment Distribution History
                     </h3>
                     <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.75rem', color: '#64748b' }}>
-                      Individual payment receipts credited to your Direct Income balance
+                      Individual payment receipts credited to your Direct Commission balance
                     </p>
                   </div>
                   <span
@@ -514,7 +514,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                         <th style={{ padding: '0.75rem 0.9rem' }}>Payment Date</th>
                         <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Collected Amount</th>
                         <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Admin Cut</th>
-                        <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Direct Income (40%)</th>
+                        <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Direct Commission (40%)</th>
                         <th style={{ padding: '0.75rem 0.9rem', textAlign: 'center' }}>Status</th>
                         <th style={{ padding: '0.75rem 0.9rem' }}>Distributed At</th>
                       </tr>
@@ -705,7 +705,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                           <th style={{ padding: '0.65rem 0.85rem' }}>Reason</th>
                           <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right' }}>Write-off Amount</th>
                           <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right' }}>Admin Cut Portion</th>
-                          <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right' }}>Direct Income Written-Off</th>
+                          <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right' }}>Direct Commission Written-Off</th>
                           <th style={{ padding: '0.65rem 0.85rem' }}>Approval Date</th>
                         </tr>
                       </thead>
@@ -761,7 +761,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
           }}
         >
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-            Direct Income reflects 40% Admin Cut allocation per approved payment receipt.
+            Direct Commission reflects 40% Admin Cut allocation per approved payment receipt.
           </div>
           <button
             type="button"

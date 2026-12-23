@@ -11,6 +11,7 @@ import {
   Layers,
   Users,
   ShieldCheck,
+  Megaphone,
   Wallet,
   Award,
   Image,
@@ -56,6 +57,7 @@ function AdminSidebar({
   const [paymentsOpen, setPaymentsOpen] = useState(() => currentPath.startsWith('/payments'));
   const [supportOpen, setSupportOpen] = useState(() => currentPath.startsWith('/support'));
   const [userPayoutsOpen, setUserPayoutsOpen] = useState(() => currentPath.startsWith('/payouts'));
+  const [userKycOpen, setUserKycOpen] = useState(() => currentPath.startsWith('/users/kyc'));
   const [userRewardsOpen, setUserRewardsOpen] = useState(() => currentPath.startsWith('/rewards'));
   const [contentOpen, setContentOpen] = useState(() => currentPath.startsWith('/content'));
 
@@ -66,6 +68,7 @@ function AdminSidebar({
     if (currentPath.startsWith('/payments')) setPaymentsOpen(true);
     if (currentPath.startsWith('/support')) setSupportOpen(true);
     if (currentPath.startsWith('/payouts')) setUserPayoutsOpen(true);
+    if (currentPath.startsWith('/users/kyc')) setUserKycOpen(true);
     if (currentPath.startsWith('/rewards')) setUserRewardsOpen(true);
     if (currentPath.startsWith('/content')) setContentOpen(true);
   }, [currentPath]);
@@ -445,17 +448,69 @@ function AdminSidebar({
             {!isCollapsed && <span className="menu-item-label">User Details</span>}
           </NavLink>
 
-          {/* User KYC System */}
-          <NavLink
-            to="/users/kyc"
-            onClick={handleMobileNavClick}
-            className={({ isActive }) => `menu-item ${isActive ? 'active' : ''}`}
-            style={{ textDecoration: 'none' }}
+          {/* User KYC Section Dropdown Tab */}
+          <button
+            type="button"
+            className={`menu-item ${currentPath.startsWith('/users/kyc') ? 'active' : ''}`}
+            onClick={() => setUserKycOpen(!userKycOpen)}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-emerald">
               <ShieldCheck size={16} strokeWidth={2.4} />
             </div>
-            {!isCollapsed && <span className="menu-item-label">User KYC System</span>}
+            {!isCollapsed && <span className="menu-item-label">User KYC Section</span>}
+            {!isCollapsed && (
+              <ChevronDown
+                size={14}
+                strokeWidth={2.4}
+                className="menu-arrow"
+                style={{
+                  transform: userKycOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.25s ease',
+                }}
+              />
+            )}
+          </button>
+
+          {!isCollapsed && userKycOpen && (
+            <div className="submenu-list">
+              <NavLink
+                to="/users/kyc/new"
+                onClick={handleMobileNavClick}
+                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
+                style={{ textDecoration: 'none' }}
+              >
+                New KYC
+              </NavLink>
+              <NavLink
+                to="/users/kyc/rejected"
+                onClick={handleMobileNavClick}
+                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
+                style={{ textDecoration: 'none' }}
+              >
+                Rejected KYC
+              </NavLink>
+              <NavLink
+                to="/users/kyc/approved"
+                onClick={handleMobileNavClick}
+                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
+                style={{ textDecoration: 'none' }}
+              >
+                Approved KYC
+              </NavLink>
+            </div>
+          )}
+
+          {/* Advertiser Requests */}
+          <NavLink
+            to="/users/advertiser-requests"
+            onClick={handleMobileNavClick}
+            className={({ isActive }) => `menu-item ${isActive ? 'active' : ''}`}
+            style={{ textDecoration: 'none' }}
+          >
+            <div className="adm-nav-pod-3d adm-nav-pod-cyan">
+              <Megaphone size={16} strokeWidth={2.4} />
+            </div>
+            {!isCollapsed && <span className="menu-item-label">Advertiser Requests</span>}
           </NavLink>
 
           {/* User Payout Dropdown Tab */}
