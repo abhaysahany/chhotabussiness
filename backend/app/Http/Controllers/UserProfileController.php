@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DirectIncome;
+use App\Models\LevelIncome;
 use App\Models\User;
+use App\Models\UserBankAccount;
+use App\Models\UserPayout;
+use App\Models\UserUpiAccount;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
@@ -12,7 +17,7 @@ use Illuminate\Support\Str;
 class UserProfileController extends Controller
 {
     /**
-     * Retrieve authenticated user profile
+     * Retrieve authenticated user profile with live database stats
      */
     public function getProfile(Request $request)
     {
@@ -25,9 +30,71 @@ class UserProfileController extends Controller
             ], 401);
         }
 
+        $userCode = $user->user_code ?: '';
+
+        $directDownlinesCount = User::where(function ($q) use ($user, $userCode) {
+            if ($userCode !== '') {
+                $q->where('sponsor_id', $userCode);
+            }
+            if (!empty($user->email)) {
+                $q->orWhere('sponsor_id', $user->email);
+            }
+            $q->orWhere('sponsor_id', (string) $user->id);
+        })->count();
+
+        $directIncome = $userCode !== ''
+            ? (float) DirectIncome::where('user_code', $userCode)->sum('total_amount')
+            : 0.0;
+        $levelIncome = $userCode !== ''
+            ? (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->sum('amount')
+            : 0.0;
+        $totalIncome = round($directIncome + $levelIncome, 2);
+
+        $paidPayouts = (float) UserPayout::where(function ($q) use ($user, $userCode) {
+            $q->where('user_id', $user->id);
+            if ($userCode !== '') {
+                $q->orWhere('user_code', $userCode);
+            }
+        })->whereIn('status', ['completed', 'paid'])->sum('net_payable_amount');
+
+        $bankCount = UserBankAccount::where(function ($q) use ($user, $userCode) {
+            $q->where('user_id', $user->id);
+            if ($userCode !== '') {
+                $q->orWhere('user_code', $userCode);
+            }
+        })->count();
+        if ($bankCount === 0 && !empty($user->account_number) && !empty($user->bank_name)) {
+            $bankCount = 1;
+        }
+
+        $upiCount = UserUpiAccount::where(function ($q) use ($user, $userCode) {
+            $q->where('user_id', $user->id);
+            if ($userCode !== '') {
+                $q->orWhere('user_code', $userCode);
+            }
+        })->count();
+        if ($upiCount === 0 && !empty($user->upi_id)) {
+            $upiCount = 1;
+        }
+
         return response()->json([
             'status' => 'success',
             'user' => $user,
+            'profile_stats' => [
+                'direct_downlines_count' => $directDownlinesCount,
+                'direct_income' => $directIncome,
+                'level_income' => $levelIncome,
+                'total_income' => $totalIncome,
+                'total_earnings' => round($paidPayouts + (float) ($user->commission_balance ?? 0), 2),
+                'wallet_balance' => round((float) ($user->commission_balance ?? 0), 2),
+                'team_volume_bv' => (int) ($user->group_pv ?: 0),
+                'rank' => $user->rank ?: 'Member',
+                'kyc_status' => strtolower($user->kyc_status ?: 'unverified'),
+                'account_status' => strtolower($user->status ?: 'active'),
+                'bank_accounts_count' => $bankCount,
+                'upi_accounts_count' => $upiCount,
+                'member_since' => $user->created_at ? $user->created_at->format('M Y') : null,
+            ],
         ]);
     }
 

@@ -34,7 +34,7 @@ function MyIncomePage({ user, onNavigate }) {
       if (res && res.status === 'success') {
         setData(res);
       } else {
-        setError(res?.message || 'Failed to load My Income summary.');
+        setError(res?.message || 'Failed to load My Commission summary.');
       }
     } catch (err) {
       setError(err?.message || 'Error communicating with server.');
@@ -101,10 +101,10 @@ function MyIncomePage({ user, onNavigate }) {
               <span>Finance • Income Management Dossier</span>
             </div>
             <h1 className="van-catalog-hero-title">
-              My Income Hub
+              My Commission Hub
             </h1>
             <p className="van-catalog-hero-desc">
-              Unified real-time ledger for your Direct Income (40%) and Level Income (40% Pool at Level 2) allocations calculated dynamically from verified database records.
+              Unified real-time ledger for your Direct Commission (40%) and Level Commission (40% Pool at Level 2) allocations calculated dynamically from verified database records.
             </p>
           </div>
         </div>
@@ -404,7 +404,7 @@ function MyIncomePage({ user, onNavigate }) {
         </div>
       </div>
 
-      {/* Row 2: Stream Allocations - Direct & Level Income (Full Width 2-Column Row) */}
+      {/* Row 2: Stream Allocations - Direct & Level Commission (Full Width 2-Column Row) */}
       <div
         style={{
           display: 'grid',
@@ -413,7 +413,7 @@ function MyIncomePage({ user, onNavigate }) {
           marginBottom: '1.75rem',
         }}
       >
-        {/* KPI Card 4: Direct Income */}
+        {/* KPI Card 4: Direct Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #0284C7, #0369A1)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -426,7 +426,7 @@ function MyIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Direct Income (40%)
+              Direct Commission (40%)
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-cyan"
@@ -449,7 +449,7 @@ function MyIncomePage({ user, onNavigate }) {
           </div>
         </div>
 
-        {/* KPI Card 5: Level Income */}
+        {/* KPI Card 5: Level Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #8B5CF6, #6D28D9)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -462,7 +462,7 @@ function MyIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Level Income (L2)
+              Level Commission (L2)
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-purple"
@@ -547,7 +547,7 @@ function MyIncomePage({ user, onNavigate }) {
             }}
           >
             <Coins size={15} />
-            <span>Direct Income Ledger ({directRecords.length})</span>
+            <span>Direct Commission Ledger ({directRecords.length})</span>
           </button>
 
           <button
@@ -570,7 +570,7 @@ function MyIncomePage({ user, onNavigate }) {
             }}
           >
             <Layers size={15} />
-            <span>Level Income Ledger ({levelRecords.length})</span>
+            <span>Level Commission Ledger ({levelRecords.length})</span>
           </button>
         </div>
 
@@ -593,7 +593,7 @@ function MyIncomePage({ user, onNavigate }) {
               gap: '0.35rem',
             }}
           >
-            <span>Direct Income Page</span>
+            <span>Direct Commission Page</span>
             <ExternalLink size={13} />
           </button>
 
@@ -614,7 +614,7 @@ function MyIncomePage({ user, onNavigate }) {
               gap: '0.35rem',
             }}
           >
-            <span>Level Income Page</span>
+            <span>Level Commission Page</span>
             <ExternalLink size={13} />
           </button>
         </div>
@@ -661,7 +661,7 @@ function MyIncomePage({ user, onNavigate }) {
               </div>
               <div>
                 <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
-                  Direct Income Ledger Records
+                  Direct Commission Ledger Records
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>
                   Database source: <code>direct_incomes</code> table for Member <strong>{memberCode}</strong>
@@ -740,7 +740,7 @@ function MyIncomePage({ user, onNavigate }) {
                           animation: 'spin 1s linear infinite',
                         }}
                       />
-                      <div style={{ marginTop: '0.5rem', fontSize: '0.84rem' }}>Loading Direct Income table...</div>
+                      <div style={{ marginTop: '0.5rem', fontSize: '0.84rem' }}>Loading Direct Commission table...</div>
                     </td>
                   </tr>
                 ) : directRecords.length === 0 ? (
@@ -762,10 +762,10 @@ function MyIncomePage({ user, onNavigate }) {
                         <Coins size={26} />
                       </div>
                       <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: 'var(--van-fs-h3)' }}>
-                        No Direct Income Records
+                        No Direct Commission Records
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: '440px', margin: '0 auto' }}>
-                        Your Direct Income will appear here once direct referral activations are completed.
+                        Your Direct Commission will appear here once direct referral activations are completed.
                       </div>
                     </td>
                   </tr>
@@ -893,7 +893,7 @@ function MyIncomePage({ user, onNavigate }) {
               </div>
               <div>
                 <h3 style={{ margin: 0, fontSize: 'var(--van-fs-h3)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
-                  Level Income Ledger Records (Level 2)
+                  Level Commission Ledger Records (Level 2)
                 </h3>
                 <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.76rem', color: '#64748b' }}>
                   Database source: <code>level_incomes</code> table for Member <strong>{memberCode}</strong>
@@ -973,7 +973,7 @@ function MyIncomePage({ user, onNavigate }) {
                           animation: 'spin 1s linear infinite',
                         }}
                       />
-                      <div style={{ marginTop: '0.5rem', fontSize: '0.84rem' }}>Loading Level Income table...</div>
+                      <div style={{ marginTop: '0.5rem', fontSize: '0.84rem' }}>Loading Level Commission table...</div>
                     </td>
                   </tr>
                 ) : levelRecords.length === 0 ? (
@@ -995,10 +995,10 @@ function MyIncomePage({ user, onNavigate }) {
                         <Layers size={26} />
                       </div>
                       <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem', fontSize: 'var(--van-fs-h3)' }}>
-                        No Level Income Records
+                        No Level Commission Records
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: '440px', margin: '0 auto' }}>
-                        Your Level Income at Level 2 will appear here once downstream team members activate orders.
+                        Your Level Commission at Level 2 will appear here once downstream team members activate orders.
                       </div>
                     </td>
                   </tr>
@@ -1125,7 +1125,7 @@ function MyIncomePage({ user, onNavigate }) {
           <Info size={18} />
         </div>
         <div>
-          <strong style={{ color: '#1e293b' }}>Accounting Compliance Note:</strong> Direct Income (40% Admin Cut) and Level Income (40% pool distributed to Level 2) are calculated dynamically from verified database records. All records belong strictly to authenticated member <strong>{memberCode}</strong>.
+          <strong style={{ color: '#1e293b' }}>Accounting Compliance Note:</strong> Direct Commission (40% Admin Cut) and Level Commission (40% pool distributed to Level 2) are calculated dynamically from verified database records. All records belong strictly to authenticated member <strong>{memberCode}</strong>.
         </div>
       </div>
     </div>

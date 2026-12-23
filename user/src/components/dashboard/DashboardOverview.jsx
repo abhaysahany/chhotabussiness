@@ -422,6 +422,21 @@ function DashboardOverview({ user, onNavigate }) {
                   <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: kycStatus === 'verified' ? '#10B981' : '#F59E0B' }} />
                   <span>KYC {kycStatus}</span>
                 </span>
+                {user?.advertiser_status === 'approved' && (
+                  <span
+                    className="van-badge-3d"
+                    style={{
+                      fontSize: '0.74rem',
+                      padding: '0.28rem 0.75rem',
+                      background: '#ecfdf5',
+                      color: '#047857',
+                      border: '1px solid #a7f3d0',
+                    }}
+                  >
+                    <span>📢</span>
+                    <span>Verified Advertiser</span>
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -531,9 +546,9 @@ function DashboardOverview({ user, onNavigate }) {
             type="button"
             className="van-btn-sync-3d"
             onClick={() => onNavigate && onNavigate('direct-income')}
-            title="Open comprehensive direct income report"
+            title="Open comprehensive direct commission report"
           >
-            <span>View Direct Income →</span>
+            <span>View Direct Commission →</span>
           </button>
         </div>
 
@@ -590,10 +605,10 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
           </div>
 
-          {/* Income Card 3: Direct Income */}
+          {/* Income Card 3: Direct Commission */}
           <div className="van-stat-card-premium" style={{ borderTop: '3.5px solid #0284c7' }}>
             <div className="van-stat-card-top">
-              <span className="van-stat-card-title" style={{ color: '#0284c7' }}>Direct Income</span>
+              <span className="van-stat-card-title" style={{ color: '#0284c7' }}>Direct Commission</span>
               <div className="van-3d-kpi-icon van-3d-icon-cyan">
                 <Users size={22} strokeWidth={2.4} />
               </div>
@@ -616,10 +631,10 @@ function DashboardOverview({ user, onNavigate }) {
             </div>
           </div>
 
-          {/* Income Card 4: Level Income */}
+          {/* Income Card 4: Level Commission */}
           <div className="van-stat-card-premium" style={{ borderTop: '3.5px solid #7c3aed' }}>
             <div className="van-stat-card-top">
-              <span className="van-stat-card-title" style={{ color: '#7c3aed' }}>Level Income</span>
+              <span className="van-stat-card-title" style={{ color: '#7c3aed' }}>Level Commission</span>
               <div className="van-3d-kpi-icon van-3d-icon-purple">
                 <BarChart3 size={22} strokeWidth={2.4} />
               </div>

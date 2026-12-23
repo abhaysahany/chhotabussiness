@@ -31,7 +31,6 @@ import {
 } from 'lucide-react';
 import {
   getUserPayoutAccounts,
-  sendBankOtp,
   addBankAccount,
   deleteBankAccount,
   setPrimaryBankAccount,
@@ -79,18 +78,8 @@ function BankAccounts({ user, onNavigate }) {
   const [bankFieldErrors, setBankFieldErrors] = useState({});
   const [upiFieldErrors, setUpiFieldErrors] = useState({});
   const [showQrPreviewModal, setShowQrPreviewModal] = useState(null);
-
-  // OTP Verification Modal State
-  const [otpModal, setOtpModal] = useState({
-    isOpen: false,
-    action: '', // 'add_bank' | 'delete_bank' | 'add_upi' | 'delete_upi'
-    targetId: null,
-    payload: null,
-    otpValue: '',
-    maskedEmail: '',
-    demoOtp: '',
-    submitting: false,
-  });
+  const [submittingBank, setSubmittingBank] = useState(false);
+  const [submittingUpi, setSubmittingUpi] = useState(false);
 
   // Add Bank Form State
   const [newBank, setNewBank] = useState({
@@ -154,39 +143,8 @@ function BankAccounts({ user, onNavigate }) {
 
   const registeredHolderName = currentUser?.name || user?.name || 'Registered Member';
 
-  // Trigger Email OTP for Bank or UPI actions
-  const triggerOtpForAction = async (action, targetId = null, payload = null) => {
-    try {
-      showToast('⏳ Sending security verification OTP to your registered email...');
-      const res = await sendBankOtp({
-        user_code: userCode,
-        email: currentUser?.email || user?.email,
-        action,
-      });
-
-      if (res && res.status === 'success') {
-        setOtpModal({
-          isOpen: true,
-          action,
-          targetId,
-          payload,
-          otpValue: '',
-          maskedEmail: res.masked_email || 'your registered email',
-          demoOtp: res.demo_otp || '',
-          submitting: false,
-        });
-        showToast(res.message || 'Verification OTP sent to your registered email!');
-      } else {
-        showToast(res.message || 'Failed to dispatch email OTP.');
-      }
-    } catch (err) {
-      console.error('Error dispatching OTP:', err);
-      showToast('❌ Failed to send email verification OTP.');
-    }
-  };
-
-  // Submit Add Bank (Step 1: Validate -> Send OTP)
-  const handleInitiateAddBank = (e) => {
+  // Submit Add Bank directly to database (no OTP required)
+  const handleInitiateAddBank = async (e) => {
     e.preventDefault();
     const errors = {};
 
@@ -226,19 +184,34 @@ function BankAccounts({ user, onNavigate }) {
     }
 
     setBankFieldErrors({});
-    // Trigger OTP with payload
-    triggerOtpForAction('add_bank', null, {
-      user_code: userCode,
-      bank_name: newBank.bankName.trim(),
-      account_number: newBank.accountNumber.trim(),
-      ifsc_code: newBank.ifscCode.trim().toUpperCase(),
-      branch: newBank.branch.trim() || 'Main Branch',
-      is_primary: newBank.isPrimary,
-    });
+    setSubmittingBank(true);
+    try {
+      const res = await addBankAccount({
+        user_code: userCode,
+        bank_name: trimmedBank,
+        account_number: trimmedAcc,
+        ifsc_code: trimmedIfsc,
+        branch: newBank.branch.trim() || 'Main Branch',
+        is_primary: newBank.isPrimary,
+      });
+      if (res && res.status === 'success') {
+        setShowAddBankModal(false);
+        setNewBank({ bankName: '', accountNumber: '', confirmAccountNumber: '', ifscCode: '', branch: '', isPrimary: false });
+        showToast(res.message || '✓ Bank account added to database!');
+        loadPayoutAccounts();
+      } else {
+        showToast(res?.message || 'Failed to save bank account.');
+      }
+    } catch (err) {
+      const msg = err.response?.data?.message || 'Failed to save bank account.';
+      showToast(`❌ ${msg}`);
+    } finally {
+      setSubmittingBank(false);
+    }
   };
 
-  // Submit Add UPI (Step 1: Validate -> Send OTP)
-  const handleInitiateAddUpi = (e) => {
+  // Submit Add UPI directly to database (no OTP required)
+  const handleInitiateAddUpi = async (e) => {
     e.preventDefault();
     const errors = {};
     const trimmedUpi = (newUpi.upiId || '').trim();
@@ -257,73 +230,55 @@ function BankAccounts({ user, onNavigate }) {
     }
 
     setUpiFieldErrors({});
-    triggerOtpForAction('add_upi', null, {
-      user_code: userCode,
-      upi_id: newUpi.upiId.trim(),
-      qr_code_image: newUpi.qrCodeImage || null,
-      is_primary: newUpi.isPrimary,
-    });
+    setSubmittingUpi(true);
+    try {
+      const res = await addUpiAccount({
+        user_code: userCode,
+        upi_id: trimmedUpi,
+        qr_code_image: newUpi.qrCodeImage || null,
+        is_primary: newUpi.isPrimary,
+      });
+      if (res && res.status === 'success') {
+        setShowAddUpiModal(false);
+        setNewUpi({ upiId: '', qrCodeImage: '', isPrimary: false });
+        showToast(res.message || '✓ UPI ID added to database!');
+        loadPayoutAccounts();
+      } else {
+        showToast(res?.message || 'Failed to save UPI account.');
+      }
+    } catch (err) {
+      const msg = err.response?.data?.message || 'Failed to save UPI account.';
+      showToast(`❌ ${msg}`);
+    } finally {
+      setSubmittingUpi(false);
+    }
   };
 
-  // Final OTP Submission Handler (Step 2: Confirm OTP & Save to DB)
-  const handleVerifyOtpAndProceed = async (e) => {
-    e.preventDefault();
-    if (!otpModal.otpValue || otpModal.otpValue.length < 4) {
-      showToast('❌ Please enter the valid 6-digit OTP.');
-      return;
-    }
-
-    setOtpModal((prev) => ({ ...prev, submitting: true }));
-
+  const handleDeleteBank = async (id) => {
+    if (!window.confirm('Are you sure you want to remove this bank account?')) return;
     try {
-      let res;
-      if (otpModal.action === 'add_bank') {
-        res = await addBankAccount({
-          ...otpModal.payload,
-          otp: otpModal.otpValue.trim(),
-        });
-        if (res && res.status === 'success') {
-          setShowAddBankModal(false);
-          setNewBank({ bankName: '', accountNumber: '', confirmAccountNumber: '', ifscCode: '', branch: '', isPrimary: false });
-          showToast(res.message || '✓ Bank account added to database!');
-          loadPayoutAccounts();
-        }
-      } else if (otpModal.action === 'delete_bank') {
-        res = await deleteBankAccount(otpModal.targetId, {
-          user_code: userCode,
-          otp: otpModal.otpValue.trim(),
-        });
-        if (res && res.status === 'success') {
-          showToast(res.message || '✓ Bank account deleted.');
-          loadPayoutAccounts();
-        }
-      } else if (otpModal.action === 'add_upi') {
-        res = await addUpiAccount({
-          ...otpModal.payload,
-          otp: otpModal.otpValue.trim(),
-        });
-        if (res && res.status === 'success') {
-          setShowAddUpiModal(false);
-          setNewUpi({ upiId: '', qrCodeImage: '', isPrimary: false });
-          showToast(res.message || '✓ UPI ID added to database!');
-          loadPayoutAccounts();
-        }
-      } else if (otpModal.action === 'delete_upi') {
-        res = await deleteUpiAccount(otpModal.targetId, {
-          user_code: userCode,
-          otp: otpModal.otpValue.trim(),
-        });
-        if (res && res.status === 'success') {
-          showToast(res.message || '✓ UPI ID deleted.');
-          loadPayoutAccounts();
-        }
+      const res = await deleteBankAccount(id, { user_code: userCode });
+      if (res && res.status === 'success') {
+        showToast(res.message || '✓ Bank account deleted.');
+        loadPayoutAccounts();
       }
-
-      setOtpModal({ isOpen: false, action: '', targetId: null, payload: null, otpValue: '', maskedEmail: '', demoOtp: '', submitting: false });
     } catch (err) {
-      const msg = err.response?.data?.message || 'Invalid or expired OTP. Please try again.';
+      const msg = err.response?.data?.message || 'Failed to delete bank account.';
       showToast(`❌ ${msg}`);
-      setOtpModal((prev) => ({ ...prev, submitting: false }));
+    }
+  };
+
+  const handleDeleteUpi = async (id) => {
+    if (!window.confirm('Are you sure you want to remove this UPI ID?')) return;
+    try {
+      const res = await deleteUpiAccount(id, { user_code: userCode });
+      if (res && res.status === 'success') {
+        showToast(res.message || '✓ UPI ID deleted.');
+        loadPayoutAccounts();
+      }
+    } catch (err) {
+      const msg = err.response?.data?.message || 'Failed to delete UPI ID.';
+      showToast(`❌ ${msg}`);
     }
   };
 
@@ -453,7 +408,7 @@ function BankAccounts({ user, onNavigate }) {
                 }}
               >
                 <ShieldCheck size={13} color="#38bdf8" />
-                <span>Email OTP Protected</span>
+                <span>Direct Payout Vault</span>
               </div>
 
               {isKycVerified ? (
@@ -967,8 +922,8 @@ function BankAccounts({ user, onNavigate }) {
                 <ShieldCheck size={20} />
               </div>
               <div>
-                <strong style={{ fontSize: '0.85rem', color: '#0f172a', display: 'block' }}>Email OTP Guard</strong>
-                <span style={{ fontSize: '0.74rem', color: '#64748b' }}>2FA security on every change</span>
+                <strong style={{ fontSize: '0.85rem', color: '#0f172a', display: 'block' }}>Instant Payout Sync</strong>
+                <span style={{ fontSize: '0.74rem', color: '#64748b' }}>Direct save to payout vault</span>
               </div>
             </div>
           </div>
@@ -1044,12 +999,12 @@ function BankAccounts({ user, onNavigate }) {
                   </div>
                 </div>
                 <div className="van-stat-card-value" style={{ color: '#6D28D9', fontSize: 'var(--van-fs-stat)' }}>
-                  <span>Email OTP</span>
+                  <span>KYC Verified</span>
                 </div>
               </div>
               <div className="van-stat-card-bottom">
                 <span style={{ fontSize: '0.76rem', color: '#059669', fontWeight: 700 }}>
-                  ● 2FA Active
+                  ● Active
                 </span>
                 <span className="van-card-badge-pill" style={{ background: '#FAF5FF', color: '#6B21A8', border: '1px solid #E9D5FF' }}>
                   Protected
@@ -1121,7 +1076,7 @@ function BankAccounts({ user, onNavigate }) {
                 }}
               >
                 <Plus size={16} />
-                <span>Add Bank Account (Email OTP)</span>
+                <span>Add Bank Account</span>
               </button>
             </div>
 
@@ -1332,7 +1287,7 @@ function BankAccounts({ user, onNavigate }) {
                     <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid #f1f5f9', paddingTop: '0.75rem' }}>
                       <button
                         type="button"
-                        onClick={() => triggerOtpForAction('delete_bank', b.id)}
+                        onClick={() => handleDeleteBank(b.id)}
                         style={{
                           background: 'none',
                           border: 'none',
@@ -1348,7 +1303,7 @@ function BankAccounts({ user, onNavigate }) {
                         }}
                       >
                         <Trash2 size={13} />
-                        <span>Delete Bank (Email OTP)</span>
+                        <span>Delete Bank</span>
                       </button>
                     </div>
                   </div>
@@ -1394,7 +1349,7 @@ function BankAccounts({ user, onNavigate }) {
                 }}
               >
                 <Plus size={16} />
-                <span>Add UPI ID & QR Code (Email OTP)</span>
+                <span>Add UPI ID & QR Code</span>
               </button>
             </div>
 
@@ -1625,7 +1580,7 @@ function BankAccounts({ user, onNavigate }) {
                     <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid #f1f5f9', paddingTop: '0.75rem' }}>
                       <button
                         type="button"
-                        onClick={() => triggerOtpForAction('delete_upi', u.id)}
+                        onClick={() => handleDeleteUpi(u.id)}
                         style={{
                           background: 'none',
                           border: 'none',
@@ -1641,7 +1596,7 @@ function BankAccounts({ user, onNavigate }) {
                         }}
                       >
                         <Trash2 size={13} />
-                        <span>Delete UPI (Email OTP)</span>
+                        <span>Delete UPI</span>
                       </button>
                     </div>
                   </div>
@@ -1794,9 +1749,10 @@ function BankAccounts({ user, onNavigate }) {
                 </button>
                 <button
                   type="submit"
-                  style={{ flex: 1, padding: '0.75rem', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
+                  disabled={submittingBank}
+                  style={{ flex: 1, padding: '0.75rem', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: submittingBank ? 'not-allowed' : 'pointer', opacity: submittingBank ? 0.7 : 1 }}
                 >
-                  Send Email OTP →
+                  {submittingBank ? 'Saving...' : 'Save Bank Account'}
                 </button>
               </div>
             </form>
@@ -2005,6 +1961,7 @@ function BankAccounts({ user, onNavigate }) {
                 </button>
                 <button
                   type="submit"
+                  disabled={submittingUpi}
                   style={{
                     flex: 1.2,
                     padding: '0.8rem',
@@ -2014,97 +1971,12 @@ function BankAccounts({ user, onNavigate }) {
                     borderRadius: '10px',
                     fontWeight: 800,
                     fontSize: '0.88rem',
-                    cursor: 'pointer',
+                    cursor: submittingUpi ? 'not-allowed' : 'pointer',
+                    opacity: submittingUpi ? 0.7 : 1,
                     boxShadow: '0 4px 14px rgba(2, 132, 199, 0.3)',
                   }}
                 >
-                  Send Email OTP →
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL 3: EMAIL OTP VERIFICATION MODAL */}
-      {otpModal.isOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.8)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 999999,
-            padding: '1rem',
-          }}
-        >
-          <div style={{ background: '#ffffff', borderRadius: '8px', width: '100%', maxWidth: '440px', padding: '2rem', textAlign: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <div style={{ fontSize: 'var(--van-fs-emoji)', marginBottom: '0.5rem' }}>🔐</div>
-            <h3 style={{ margin: '0 0 0.4rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 800, color: '#0f172a' }}>
-              Email Security Verification
-            </h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0 0 1.25rem 0' }}>
-              Enter the 6-digit OTP sent to <strong>{otpModal.maskedEmail}</strong> to authorize this payout modification.
-            </p>
-
-            {otpModal.demoOtp && (
-              <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.5rem', marginBottom: '1rem', fontSize: '0.8rem', color: '#1d4ed8' }}>
-                🔑 <strong>Security Token:</strong> <span style={{ fontFamily: 'monospace', fontWeight: 800 }}>{otpModal.demoOtp}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleVerifyOtpAndProceed}>
-              <input
-                type="text"
-                maxLength="6"
-                autoFocus
-                required
-                value={otpModal.otpValue}
-                onChange={(e) => setOtpModal((prev) => ({ ...prev, otpValue: e.target.value.replace(/\D/g, '') }))}
-                placeholder="• • • • • •"
-                style={{
-                  width: '200px',
-                  padding: '0.75rem',
-                  fontSize: 'var(--van-fs-stat)',
-                  fontWeight: 800,
-                  textAlign: 'center',
-                  letterSpacing: '6px',
-                  borderRadius: '10px',
-                  border: '2px solid #2563eb',
-                  outline: 'none',
-                  marginBottom: '1.25rem',
-                }}
-              />
-
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setOtpModal({ isOpen: false, action: '', targetId: null, payload: null, otpValue: '', maskedEmail: '', demoOtp: '', submitting: false })}
-                  style={{ flex: 1, padding: '0.75rem', background: '#f1f5f9', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={otpModal.submitting}
-                  style={{
-                    flex: 1,
-                    padding: '0.75rem',
-                    background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '8px',
-                    fontWeight: 800,
-                    cursor: otpModal.submitting ? 'not-allowed' : 'pointer',
-                  }}
-                >
-                  {otpModal.submitting ? 'Verifying...' : 'Verify & Save'}
+                  {submittingUpi ? 'Saving...' : 'Save UPI Account'}
                 </button>
               </div>
             </form>

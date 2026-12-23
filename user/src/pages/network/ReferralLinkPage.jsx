@@ -497,7 +497,7 @@ function ReferralLinkPage({ user }) {
               <Sparkles size={16} />
             </div>
             <p style={{ margin: 0, fontSize: '0.82rem', color: '#1E3A8A', lineHeight: 1.45, fontWeight: 600 }}>
-              <strong>Promoter Advantage:</strong> Direct referrals join your Level 1 Direct network for Direct Income, while their referred partners form your Level 2 team for Level Income.
+              <strong>Promoter Advantage:</strong> Direct referrals join your Level 1 Direct network for Direct Commission, while their referred partners form your Level 2 team for Level Commission.
             </p>
           </div>
         </div>

@@ -47,7 +47,7 @@ function LevelIncomePage({ user, onNavigate }) {
       if (res && res.status === 'success') {
         setData(res);
       } else {
-        setError(res?.message || 'Failed to load Level Income summary.');
+        setError(res?.message || 'Failed to load Level Commission summary.');
       }
     } catch (err) {
       console.error('Error loading level income:', err);
@@ -209,13 +209,13 @@ function LevelIncomePage({ user, onNavigate }) {
                 style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }}
               />
               <Sparkles size={13} />
-              <span>My Income • Team Level 2 Dossier</span>
+              <span>My Commission • Team Level 2 Dossier</span>
             </div>
             <h1 className="van-catalog-hero-title">
-              Level Income
+              Level Commission
             </h1>
             <p className="van-catalog-hero-desc">
-              Track your indirect Level Income received at Level 2 (40% Level Pool).
+              Track your indirect Level Commission received at Level 2 (40% Level Pool).
             </p>
           </div>
         </div>
@@ -415,7 +415,7 @@ function LevelIncomePage({ user, onNavigate }) {
 
       {/* 4 Signature 3D KPI Cards Grid (4 in a row Desktop, 2x2 Tablet, 1 col Mobile) */}
       <div className="van-business-kpi-grid">
-        {/* Card 1: Total Level Income */}
+        {/* Card 1: Total Level Commission */}
         <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #4F46E5, #3730A3)' }} />
           <div className="van-stat-card-top" style={{ alignItems: 'flex-start' }}>
@@ -428,7 +428,7 @@ function LevelIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Total Level Income
+              Total Level Commission
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-indigo"
@@ -807,7 +807,7 @@ function LevelIncomePage({ user, onNavigate }) {
                   }}
                 />
                 <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#64748B' }}>
-                  Loading Level Income Cards...
+                  Loading Level Commission Cards...
                 </div>
               </div>
             ))}
@@ -841,12 +841,12 @@ function LevelIncomePage({ user, onNavigate }) {
               <Package size={30} />
             </div>
             <h3 style={{ margin: '0 0 0.45rem 0', fontSize: 'var(--van-fs-h2)', fontWeight: 850, color: '#0F172A' }}>
-              No Level Income Records Found
+              No Level Commission Records Found
             </h3>
             <p style={{ margin: '0 auto 1.35rem auto', fontSize: '0.88rem', color: '#64748B', maxWidth: '480px' }}>
               {search || levelFilter !== 'all' || statusFilter !== 'all'
                 ? 'No level income records matched your current search or filter criteria. Try clearing filters to see all entries.'
-                : 'Your Level Income details will appear here automatically when eligible purchases from downline members at Level 2 are processed.'}
+                : 'Your Level Commission details will appear here automatically when eligible purchases from downline members at Level 2 are processed.'}
             </p>
             {hasActiveFilters && (
               <button
@@ -869,7 +869,7 @@ function LevelIncomePage({ user, onNavigate }) {
             )}
           </div>
         ) : (
-          // Render Level Income Cards using OrderLevelIncomeCard
+          // Render Level Commission Cards using OrderLevelIncomeCard
           paginatedRecords.map((record) => (
             <OrderLevelIncomeCard
               key={record.id}
@@ -979,13 +979,13 @@ function LevelIncomePage({ user, onNavigate }) {
       >
         <div style={{ fontWeight: 850, color: '#0F172A', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.88rem' }}>
           <Info size={16} color="#2563EB" />
-          <span>Vyapar Adnet Level Income Accounting System</span>
+          <span>Vyapar Adnet Level Commission Accounting System</span>
         </div>
         <div>
-          • <strong>System Allocation:</strong> Level Income represents the 40% Admin Cut pool distributed to Level 2 team uplines.
+          • <strong>System Allocation:</strong> Level Commission represents the 40% Admin Cut pool distributed to Level 2 team uplines.
         </div>
         <div>
-          • <strong>Direct Sponsor Exclusion:</strong> Direct sponsors receive Direct Income (Level 1 excluded from the level pool).
+          • <strong>Direct Sponsor Exclusion:</strong> Direct sponsors receive Direct Commission (Level 1 excluded from the level pool).
         </div>
         <div>
           • <strong>Real-Time Verification:</strong> All figures reflect verified real-time records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.

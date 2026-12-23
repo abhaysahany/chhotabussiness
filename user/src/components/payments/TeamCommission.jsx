@@ -53,9 +53,9 @@ function TeamCommission({ user }) {
       return {
         id: `LVL-${lvl}`,
         level: lvl,
-        tierName: lvl === 1 ? 'Level 1 (Direct Team)' : 'Level 2 (Level Income Team)',
+        tierName: lvl === 1 ? 'Level 1 (Direct Team)' : 'Level 2 (Level Commission Team)',
         membersCount: membersInLevel.length,
-        rate: lvl === 1 ? 'Direct Income' : `${rate}%`,
+        rate: lvl === 1 ? 'Direct Commission' : `${rate}%`,
         volume: volume,
         earned: earned,
         status: membersInLevel.length > 0 ? 'Credited' : 'Active',
@@ -148,7 +148,7 @@ function TeamCommission({ user }) {
           Team Commission (Level 1 &amp; Level 2)
         </h1>
         <p style={{ color: '#64748b', fontSize: '0.9rem', margin: 0 }}>
-          Team commission overview calculated live from MySQL database across Level 1 (Direct) and Level 2 (Level Income).
+          Team commission overview calculated live from MySQL database across Level 1 (Direct) and Level 2 (Level Commission).
         </p>
       </div>
 
@@ -169,7 +169,7 @@ function TeamCommission({ user }) {
         <div style={{ background: '#ffffff', borderRadius: '8px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', borderTop: '4px solid #8b5cf6' }}>
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>LEVEL 2 COMMISSION RATE</div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#7c3aed', margin: '0.3rem 0' }}>{level2CommissionRate || '—'}</div>
-          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>L1 Direct Income • L2 Level Income</div>
+          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>L1 Direct Commission • L2 Level Commission</div>
         </div>
       </div>
 
@@ -193,8 +193,8 @@ function TeamCommission({ user }) {
                 {l === 1
                   ? 'Level 1 (Direct Team)'
                   : level2CommissionRate
-                  ? `Level 2 (${level2CommissionRate} Level Income)`
-                  : 'Level 2 (Level Income)'}
+                  ? `Level 2 (${level2CommissionRate} Level Commission)`
+                  : 'Level 2 (Level Commission)'}
               </option>
             ))}
           </select>

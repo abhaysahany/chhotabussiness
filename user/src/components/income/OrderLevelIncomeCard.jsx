@@ -271,7 +271,7 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
           }}
         >
           <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
-            Total Level Income
+            Total Level Commission
           </div>
           <div style={{ fontSize: 'var(--van-fs-kpi)', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>
             {formatINR(totalAmount)}

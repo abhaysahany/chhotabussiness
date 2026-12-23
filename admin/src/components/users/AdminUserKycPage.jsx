@@ -1,14 +1,35 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import api, { API_BASE_URL } from '../../api/axios';
-import { isRequired, extractBackendErrors, FieldError, getInputErrorStyle } from '../../utils/validation';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../../api/axios';
+import { extractBackendErrors, FieldError, getInputErrorStyle } from '../../utils/validation';
 
-// API_BASE_URL is imported from axios.js
+const SECTION_CONFIG = {
+  pending: {
+    badge: '🛡️ New KYC Verification Queue',
+    title: 'New KYC Requests',
+    subtitle: 'Review newly submitted PAN & Aadhaar identity proofs and approve or reject verification.',
+    emptyText: 'No pending KYC requests awaiting review.',
+  },
+  rejected: {
+    badge: '⚠️ Rejected KYC Submissions',
+    title: 'Rejected KYC',
+    subtitle: 'KYC requests rejected with reason. Users must submit fresh KYC details again.',
+    emptyText: 'No rejected KYC records found.',
+  },
+  verified: {
+    badge: '✅ Verified & Approved KYC Registry',
+    title: 'Approved KYC',
+    subtitle: 'Verified member identity records with bank and UPI payout additions unlocked.',
+    emptyText: 'No approved KYC records found.',
+  },
+};
 
-function AdminUserKycPage() {
+function AdminUserKycPage({ sectionStatus = 'pending' }) {
+  const navigate = useNavigate();
   const [kycRequests, setKycRequests] = useState([]);
+  const [counts, setCounts] = useState({ pending: 0, verified: 0, rejected: 0 });
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
 
   // Inspection Modal State
   const [selectedKyc, setSelectedKyc] = useState(null);
@@ -23,6 +44,8 @@ function AdminUserKycPage() {
   // Document Lightbox Modal State
   const [viewingDoc, setViewingDoc] = useState(null);
 
+  const sectionMeta = SECTION_CONFIG[sectionStatus] || SECTION_CONFIG.pending;
+
   const showToast = (msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(''), 4000);
@@ -33,13 +56,16 @@ function AdminUserKycPage() {
       setLoading(true);
       const res = await api.get('/admin/kyc-requests', {
         params: {
-          status: statusFilter,
+          status: sectionStatus,
           search: searchTerm || undefined,
         },
       });
 
       if (res.data && res.data.status === 'success') {
         setKycRequests(res.data.kyc_requests || []);
+        if (res.data.counts) {
+          setCounts(res.data.counts);
+        }
       }
     } catch (err) {
       console.error('Error loading KYC requests from database:', err);
@@ -47,7 +73,7 @@ function AdminUserKycPage() {
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, searchTerm]);
+  }, [sectionStatus, searchTerm]);
 
   useEffect(() => {
     fetchKycRequests();
@@ -128,17 +154,9 @@ function AdminUserKycPage() {
     }
   };
 
-  const pendingCount = useMemo(() => {
-    return kycRequests.filter((k) => (k.kyc_status || 'unverified').toLowerCase() === 'pending' || (k.kyc_status || '').toLowerCase() === 'under_process').length;
-  }, [kycRequests]);
-
-  const verifiedCount = useMemo(() => {
-    return kycRequests.filter((k) => (k.kyc_status || '').toLowerCase() === 'verified' || (k.kyc_status || '').toLowerCase() === 'approved').length;
-  }, [kycRequests]);
-
-  const rejectedCount = useMemo(() => {
-    return kycRequests.filter((k) => (k.kyc_status || '').toLowerCase() === 'rejected').length;
-  }, [kycRequests]);
+  const pendingCount = counts.pending ?? 0;
+  const verifiedCount = counts.verified ?? 0;
+  const rejectedCount = counts.rejected ?? 0;
 
   const formatAadhaar = (val) => {
     const digits = (val || '').replace(/\D/g, '');
@@ -175,13 +193,13 @@ function AdminUserKycPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.12)', padding: '0.25rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, color: '#c7d2fe', marginBottom: '0.75rem' }}>
-              <span>🛡️ Statutory Identity & Tax Compliance Audit</span>
+              <span>{sectionMeta.badge}</span>
             </div>
             <h1 style={{ fontWeight: 800, margin: '0 0 0.4rem 0', color: '#ffffff' }}>
-              User KYC Verification & Compliance
+              {sectionMeta.title}
             </h1>
             <p style={{ color: '#cbd5e1', maxWidth: '720px', margin: 0 }}>
-              Verify identity documents (PAN & Aadhaar Card only). Approving KYC unlocks bank and UPI payout additions for the member.
+              {sectionMeta.subtitle}
             </p>
           </div>
 
@@ -205,34 +223,58 @@ function AdminUserKycPage() {
         </div>
       </div>
 
-      {/* KPI Stats Cards */}
+      {/* KPI Stats Cards (Clickable section switchers) */}
       <div className="pro-users-kpi-grid">
-        <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #f59e0b' }}>
-          <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Under Process / Review</div>
+        <div
+          className="pro-users-kpi-card"
+          onClick={() => navigate('/users/kyc/new')}
+          style={{
+            borderLeft: '4px solid #f59e0b',
+            cursor: 'pointer',
+            outline: sectionStatus === 'pending' ? '2px solid #f59e0b' : 'none',
+          }}
+        >
+          <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>New KYC (Under Review)</div>
           <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: pendingCount > 0 ? '#d97706' : '#64748b', marginTop: '0.35rem' }}>
             {pendingCount} Pending
           </div>
           <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Awaiting Admin Decision</div>
         </div>
 
-        <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #16a34a' }}>
-          <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Verified & Approved</div>
-          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#15803d', marginTop: '0.35rem' }}>
-            {verifiedCount} Verified
-          </div>
-          <div style={{ fontSize: '0.72rem', color: '#16a34a' }}>Payouts Unlocked</div>
-        </div>
-
-        <div className="pro-users-kpi-card" style={{ borderLeft: '4px solid #dc2626' }}>
-          <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Rejected Submissions</div>
+        <div
+          className="pro-users-kpi-card"
+          onClick={() => navigate('/users/kyc/rejected')}
+          style={{
+            borderLeft: '4px solid #dc2626',
+            cursor: 'pointer',
+            outline: sectionStatus === 'rejected' ? '2px solid #dc2626' : 'none',
+          }}
+        >
+          <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Rejected KYC</div>
           <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#dc2626', marginTop: '0.35rem' }}>
             {rejectedCount} Rejected
           </div>
-          <div style={{ fontSize: '0.72rem', color: '#dc2626' }}>Requires Resubmission</div>
+          <div style={{ fontSize: '0.72rem', color: '#dc2626' }}>Requires Fresh Resubmission</div>
+        </div>
+
+        <div
+          className="pro-users-kpi-card"
+          onClick={() => navigate('/users/kyc/approved')}
+          style={{
+            borderLeft: '4px solid #16a34a',
+            cursor: 'pointer',
+            outline: sectionStatus === 'verified' ? '2px solid #16a34a' : 'none',
+          }}
+        >
+          <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Approved KYC</div>
+          <div style={{ fontSize: 'var(--adm-fs-kpi)', fontWeight: 800, color: '#15803d', marginTop: '0.35rem' }}>
+            {verifiedCount} Approved
+          </div>
+          <div style={{ fontSize: '0.72rem', color: '#16a34a' }}>Payouts Unlocked</div>
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
+      {/* Search Bar */}
       <div className="pro-users-filter-bar">
         <div style={{ flex: 1, minWidth: '220px' }}>
           <input
@@ -243,17 +285,6 @@ function AdminUserKycPage() {
             style={{ width: '100%', padding: '0.6rem 0.9rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
           />
         </div>
-
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          style={{ padding: '0.6rem 0.9rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem', background: '#ffffff', fontWeight: 600 }}
-        >
-          <option value="all">All Verification Statuses</option>
-          <option value="pending">Under Process / Pending</option>
-          <option value="verified">Verified & Approved</option>
-          <option value="rejected">Rejected</option>
-        </select>
       </div>
 
       {/* KYC Table */}
@@ -267,14 +298,17 @@ function AdminUserKycPage() {
                 <th style={{ padding: '0.85rem 1rem' }}>Aadhaar Number</th>
                 <th style={{ padding: '0.85rem 1rem' }}>Proofs Attached</th>
                 <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>KYC Status</th>
+                {sectionStatus === 'rejected' && (
+                  <th style={{ padding: '0.85rem 1rem' }}>Rejection Reason</th>
+                )}
                 <th style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>Audit Action</th>
               </tr>
             </thead>
             <tbody>
               {kycRequests.length === 0 ? (
                 <tr>
-                  <td colSpan="6" style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b' }}>
-                    No KYC submissions found matching your filters.
+                  <td colSpan={sectionStatus === 'rejected' ? 7 : 6} style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b' }}>
+                    {sectionMeta.emptyText}
                   </td>
                 </tr>
               ) : (
@@ -336,9 +370,16 @@ function AdminUserKycPage() {
                             color: isVerifiedUser ? '#15803d' : isPendingUser ? '#b45309' : '#b91c1c',
                           }}
                         >
-                          ● {isVerifiedUser ? 'Verified' : isPendingUser ? 'Under Process' : s}
+                          ● {isVerifiedUser ? 'Approved' : isPendingUser ? 'New / Pending' : 'Rejected'}
                         </span>
                       </td>
+                      {sectionStatus === 'rejected' && (
+                        <td style={{ padding: '0.85rem 1rem', maxWidth: '240px' }}>
+                          <span style={{ fontSize: '0.8rem', color: '#9f1239', fontWeight: 600, display: 'block', wordBreak: 'break-word' }}>
+                            {u.kyc_rejection_reason || '—'}
+                          </span>
+                        </td>
+                      )}
                       <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
                         <button
                           type="button"

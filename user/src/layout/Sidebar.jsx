@@ -261,10 +261,68 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
           </button>
         </div>
 
+        {/* 2b. Advertiser Request */}
+        <div className="nav-item">
+          <button
+            className={`nav-link ${isPathActive('/advertiser-request', ['advertiser-request']) ? 'active' : ''}`}
+            onClick={() => handleNav('/advertiser-request')}
+            title="Advertiser Request"
+          >
+            <span className="nav-icon van-3d-icon-amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </span>
+            {!collapsed && <span className="nav-text">Advertiser Request</span>}
+          </button>
+        </div>
+
         {/* NETWORK GROUP */}
         <div className="nav-group-title">{!collapsed && 'NETWORK'}</div>
 
-        {/* 3. Connections Tab */}
+        {/* 3. Social Networks Tab */}
+        <div className="nav-item">
+          <button
+            className={`nav-link ${openMenus.socialNetworks || currentPath.startsWith('/social-networks') || currentPath === '/whatsapp-group' || currentPath === '/business-group' || currentPath === '/business-links' || currentPath === '/social-platform' || currentPath === '/social-platforms' ? 'active-parent-pill' : ''}`}
+            onClick={() => toggleMenu('socialNetworks')}
+            title="Social Networks"
+            aria-label="Social Networks"
+          >
+            <span className="nav-icon van-3d-icon-sky">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </span>
+            {!collapsed && <span className="nav-text">Social Networks</span>}
+            {!collapsed && <span className="nav-arrow">{openMenus.socialNetworks ? <ChevronDown /> : <ChevronRight />}</span>}
+          </button>
+
+          {!collapsed && openMenus.socialNetworks && (
+            <div className="sub-nav-list">
+              <button
+                className={`sub-nav-link ${isPathActive('/social-networks/whatsapp-group', ['social-networks-whatsapp-group', 'whatsapp-group', 'social-networks/business-group', 'social-networks-business-group', 'business-group']) ? 'active' : ''}`}
+                onClick={() => handleNav('/social-networks/whatsapp-group')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">WhatsApp Group</span>
+              </button>
+              <button
+                className={`sub-nav-link ${isPathActive('/social-networks/social-platform', ['social-networks-social-platform', 'social-platform', 'social-platforms', 'content-social-platforms', 'content/social-platforms']) ? 'active' : ''}`}
+                onClick={() => handleNav('/social-networks/social-platform')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Social Platform</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* 3b. Connections Tab */}
         <div className="nav-item">
           <button
             className={`nav-link ${openMenus.connections || currentPath.startsWith('/network') ? 'active-parent-pill' : ''}`}
@@ -313,47 +371,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
               >
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Referral Link</span>
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* 3b. Social Networks Tab */}
-        <div className="nav-item">
-          <button
-            className={`nav-link ${openMenus.socialNetworks || currentPath.startsWith('/social-networks') || currentPath === '/whatsapp-group' || currentPath === '/business-group' || currentPath === '/business-links' || currentPath === '/social-platform' || currentPath === '/social-platforms' ? 'active-parent-pill' : ''}`}
-            onClick={() => toggleMenu('socialNetworks')}
-            title="Social Networks"
-            aria-label="Social Networks"
-          >
-            <span className="nav-icon van-3d-icon-sky">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="18" cy="5" r="3"></circle>
-                <circle cx="6" cy="12" r="3"></circle>
-                <circle cx="18" cy="19" r="3"></circle>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-              </svg>
-            </span>
-            {!collapsed && <span className="nav-text">Social Networks</span>}
-            {!collapsed && <span className="nav-arrow">{openMenus.socialNetworks ? <ChevronDown /> : <ChevronRight />}</span>}
-          </button>
-
-          {!collapsed && openMenus.socialNetworks && (
-            <div className="sub-nav-list">
-              <button
-                className={`sub-nav-link ${isPathActive('/social-networks/whatsapp-group', ['social-networks-whatsapp-group', 'whatsapp-group', 'social-networks/business-group', 'social-networks-business-group', 'business-group']) ? 'active' : ''}`}
-                onClick={() => handleNav('/social-networks/whatsapp-group')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">WhatsApp Group</span>
-              </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/social-networks/social-platform', ['social-networks-social-platform', 'social-platform', 'social-platforms', 'content-social-platforms', 'content/social-platforms']) ? 'active' : ''}`}
-                onClick={() => handleNav('/social-networks/social-platform')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Social Platform</span>
               </button>
             </div>
           )}
@@ -450,13 +467,13 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
         {/* FINANCE GROUP */}
         <div className="nav-group-title">{!collapsed && 'FINANCE'}</div>
 
-        {/* 6. My Income Tab */}
+        {/* 6. My Commission Tab */}
         <div className="nav-item">
           <button
             className={`nav-link ${openMenus.income || currentPath.includes('income') ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('income')}
-            title="My Income"
-            aria-label="My Income"
+            title="My Commission"
+            aria-label="My Commission"
           >
             <span className="nav-icon van-3d-icon-emerald">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -464,7 +481,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
               </svg>
             </span>
-            {!collapsed && <span className="nav-text">My Income</span>}
+            {!collapsed && <span className="nav-text">My Commission</span>}
             {!collapsed && <span className="nav-arrow">{openMenus.income ? <ChevronDown /> : <ChevronRight />}</span>}
           </button>
 
@@ -475,14 +492,14 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
                 onClick={() => handleNav('/direct-income')}
               >
                 <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Direct Income</span>
+                <span className="sub-text">Direct Commission</span>
               </button>
               <button
                 className={`sub-nav-link ${isPathActive('/level-income', ['income-levels', '/user/income/levels', 'level-income']) ? 'active' : ''}`}
                 onClick={() => handleNav('/level-income')}
               >
                 <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Level Income</span>
+                <span className="sub-text">Level Commission</span>
               </button>
             </div>
           )}
@@ -587,6 +604,10 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
 
           {!collapsed && openMenus.payouts && (
             <div className="sub-nav-list">
+              <button className={`sub-nav-link ${isPathActive('/payouts/withdraw', ['payout-withdraw', 'withdraw']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/withdraw')}>
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Request Withdrawal</span>
+              </button>
               <button className={`sub-nav-link ${isPathActive('/payouts/current', ['current-payouts', 'payouts']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/current')}>
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Current Payouts</span>
@@ -594,14 +615,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
               <button className={`sub-nav-link ${isPathActive('/payouts/history', ['payout-history']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/history')}>
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Payout History</span>
-              </button>
-              <button className={`sub-nav-link ${isPathActive('/payouts/withdraw', ['payout-withdraw', 'withdraw']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/withdraw')}>
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Request Withdrawal</span>
-              </button>
-              <button className={`sub-nav-link ${isPathActive('/payouts/tds', ['payout-tds', 'tds']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/tds')}>
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">TDS & Tax Summary</span>
               </button>
             </div>
           )}

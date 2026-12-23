@@ -17,6 +17,7 @@ import {
   ChevronRight,
   X,
   Lock,
+  Unlock,
   Building2,
   Zap,
   Check,
@@ -156,11 +157,26 @@ function KycVerification({ user, onNavigate }) {
       const fresh = await getUserFreshProfile();
       if (fresh) {
         setCurrentUser(fresh);
-        setPanNumber(fresh.pan_number || '');
-        setAadhaarNumber(fresh.aadhaar_number || '');
-        if (fresh.pan_card_image) setPanPreview(fresh.pan_card_image);
-        if (fresh.aadhaar_front_image) setAadhaarFrontPreview(fresh.aadhaar_front_image);
-        if (fresh.aadhaar_back_image) setAadhaarBackPreview(fresh.aadhaar_back_image);
+        const freshStatus = (fresh.kyc_status || 'unverified').toLowerCase();
+        if (freshStatus === 'rejected') {
+          // Force fresh entry on rejection: clear old details & scans
+          setPanNumber('');
+          setAadhaarNumber('');
+          setPanPreview('');
+          setAadhaarFrontPreview('');
+          setAadhaarBackPreview('');
+          setPanFile(null);
+          setAadhaarFrontFile(null);
+          setAadhaarBackFile(null);
+          setErrors({});
+          setTouched({});
+        } else {
+          setPanNumber(fresh.pan_number || '');
+          setAadhaarNumber(fresh.aadhaar_number || '');
+          setPanPreview(fresh.pan_card_image || '');
+          setAadhaarFrontPreview(fresh.aadhaar_front_image || '');
+          setAadhaarBackPreview(fresh.aadhaar_back_image || '');
+        }
       }
     } catch (err) {
       console.error('Error loading KYC profile from database:', err);
@@ -177,6 +193,8 @@ function KycVerification({ user, onNavigate }) {
   const isPending = kycStatus === 'pending' || kycStatus === 'under_process';
   const isVerified = kycStatus === 'verified' || kycStatus === 'approved';
   const isRejected = kycStatus === 'rejected';
+  const rejectionReason = currentUser?.kyc_rejection_reason || user?.kyc_rejection_reason || '';
+  const showReadOnlyView = isPending || isVerified;
 
   // --- Input Handlers with Real-Time Sanitization & Live Validation ---
   const handlePanChange = (e) => {
@@ -710,7 +728,7 @@ function KycVerification({ user, onNavigate }) {
       </div>
 
       {/* STATUS BANNER 1: UNDER PROCESS / PENDING */}
-      {isPending && !isEditing && (
+      {isPending && (
         <div
           className="van-kyc-section-box"
           style={{
@@ -755,36 +773,15 @@ function KycVerification({ user, onNavigate }) {
                 </span>
               </div>
               <p style={{ color: '#b45309', fontSize: '0.865rem', margin: 0, maxWidth: '720px', lineHeight: 1.5 }}>
-                Your PAN and Aadhaar identity documents are undergoing admin compliance verification. Once approved, your status will become <strong style={{ color: '#92400e' }}>Verified ✓</strong> and Bank/UPI payout accounts will be unlocked automatically.
+                Your PAN and Aadhaar identity documents have been submitted and locked for admin compliance review. Once approved, your status will become <strong style={{ color: '#92400e' }}>Verified ✓</strong> and Bank/UPI payout accounts will be unlocked automatically.
               </p>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setIsEditing(true)}
-            style={{
-              background: '#ffffff',
-              color: '#92400e',
-              border: '1px solid #fcd34d',
-              padding: '0.6rem 1.25rem',
-              borderRadius: '10px',
-              fontWeight: 800,
-              fontSize: '0.825rem',
-              cursor: 'pointer',
-              boxShadow: '0 2px 8px rgba(245, 158, 11, 0.15)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-            }}
-          >
-            <span>✏️ Edit / Resubmit Proofs</span>
-          </button>
         </div>
       )}
 
       {/* STATUS BANNER 2: VERIFIED */}
-      {isVerified && !isEditing && (
+      {isVerified && (
         <div
           className="van-kyc-section-box"
           style={{
@@ -858,215 +855,55 @@ function KycVerification({ user, onNavigate }) {
         </div>
       )}
 
-      {/* STATUS BANNER 3: REJECTED */}
-      {isRejected && !isEditing && (
+      {/* STATUS BANNER 3: REJECTED (Compact Alert Card) */}
+      {isRejected && (
         <div
-          className="van-kyc-section-box"
+          role="alert"
           style={{
-            background: 'linear-gradient(135deg, #fff1f2 0%, #fee2e2 100%)',
-            border: '1.5px solid #fecdd3',
-            borderRadius: '10px',
-            padding: '1.4rem 1.75rem',
-            marginTop: '1.5rem',
-            marginBottom: '1.75rem',
+            background: '#fff1f2',
+            border: '1px solid #fecdd3',
+            borderLeft: '4px solid #e11d48',
+            borderRadius: '8px',
+            padding: '0.85rem 1.15rem',
+            marginTop: '1.25rem',
+            marginBottom: '1.25rem',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: '1rem',
-            boxShadow: '0 8px 24px -4px rgba(225, 29, 72, 0.15)',
+            gap: '0.75rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', minWidth: 0, flex: '1 1 240px' }}>
-            <div
-              style={{
-                width: '48px',
-                height: '48px',
-                borderRadius: '8px',
-                background: '#fee2e2',
-                border: '1px solid #fecdd3',
-                color: '#e11d48',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <AlertTriangle size={26} strokeWidth={2.4} />
-            </div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.25rem' }}>
-                <strong style={{ color: '#9f1239', fontSize: 'var(--van-fs-h3)', fontWeight: 800 }}>
-                  KYC Verification Rejected
-                </strong>
-                <span style={{ background: '#e11d48', color: '#ffffff', fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.55rem', borderRadius: '12px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
-                  Action Required
-                </span>
-              </div>
-              <p style={{ color: '#be123c', fontSize: '0.865rem', margin: 0, maxWidth: '720px' }}>
-                Your submitted documents could not be approved by Admin. Please ensure legal name matches your registered profile, check document image clarity, and resubmit below.
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsEditing(true)}
-            style={{
-              background: 'linear-gradient(135deg, #e11d48 0%, #be123c 100%)',
-              color: '#ffffff',
-              border: 'none',
-              padding: '0.65rem 1.45rem',
-              borderRadius: '10px',
-              fontWeight: 800,
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(225, 29, 72, 0.3)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-            }}
-          >
-            <span>Resubmit KYC Details</span>
-            <ChevronRight size={16} />
-          </button>
-        </div>
-      )}
-
-      {/* 4 CORE KYC SUMMARY STAT CARDS IN 1 ROW (Active when documents exist & not editing) */}
-      {(isPending || isVerified || isRejected) && !isEditing && (
-        <div className="van-rewards-kpi-row" style={{ marginTop: '1.5rem', marginBottom: '2rem' }}>
-          {/* Card 1: KYC Status */}
-          <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: '3.5px',
-                background: isVerified
-                  ? 'linear-gradient(90deg, #10B981, #059669)'
-                  : isPending
-                  ? 'linear-gradient(90deg, #F59E0B, #D97706)'
-                  : 'linear-gradient(90deg, #E11D48, #BE123C)',
-              }}
-            />
-            <div>
-              <div className="van-stat-card-top">
-                <span className="van-stat-card-title" style={{ color: isVerified ? '#059669' : isPending ? '#D97706' : '#E11D48' }}>
-                  KYC Verification
-                </span>
-                <div
-                  className={`van-3d-kpi-icon ${isVerified ? 'van-3d-icon-emerald' : isPending ? 'van-3d-icon-amber' : 'van-3d-icon-red'}`}
-                  title="Compliance Status"
-                >
-                  {isVerified ? <CheckCircle2 size={20} strokeWidth={2.4} /> : isPending ? <Clock size={20} strokeWidth={2.4} /> : <AlertTriangle size={20} strokeWidth={2.4} />}
-                </div>
-              </div>
-              <div className="van-stat-card-value" style={{ color: isVerified ? '#059669' : isPending ? '#B45309' : '#BE123C', fontSize: 'var(--van-fs-kpi)' }}>
-                <span>{isVerified ? 'Approved' : isPending ? 'In Review' : 'Rejected'}</span>
-              </div>
-            </div>
-            <div className="van-stat-card-bottom">
-              <span style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>
-                {isVerified ? 'Statutory Active' : isPending ? 'Under Admin Review' : 'Correction Needed'}
-              </span>
-              <span
-                className="van-card-badge-pill"
-                style={{
-                  background: isVerified ? '#ECFDF5' : isPending ? '#FEF3C7' : '#FEE2E2',
-                  color: isVerified ? '#047857' : isPending ? '#B45309' : '#B91C1C',
-                  border: isVerified ? '1px solid #A7F3D0' : isPending ? '1px solid #FDE68A' : '1px solid #FECDD3',
-                }}
-              >
-                {isVerified ? 'Verified ✓' : isPending ? 'Pending ⏳' : 'Action ⚠️'}
-              </span>
-            </div>
-          </div>
-
-          {/* Card 2: PAN Card */}
-          <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #3B82F6, #1D4ED8)' }} />
-            <div>
-              <div className="van-stat-card-top">
-                <span className="van-stat-card-title" style={{ color: '#2563EB' }}>
-                  PAN Card (194H)
-                </span>
-                <div className="van-3d-kpi-icon van-3d-icon-blue" title="PAN Number">
-                  <FileText size={20} strokeWidth={2.4} />
-                </div>
-              </div>
-              <div className="van-stat-card-value" style={{ color: '#1D4ED8', fontFamily: 'monospace', fontSize: 'var(--van-fs-stat)' }}>
-                <span>{currentUser?.pan_number || 'N/A'}</span>
-              </div>
-            </div>
-            <div className="van-stat-card-bottom">
-              <span style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>
-                {panPreview ? 'Document Proof Attached' : 'Number on Record'}
-              </span>
-              <span className="van-card-badge-pill" style={{ background: '#EFF6FF', color: '#1E40AF', border: '1px solid #BFDBFE' }}>
-                TDS 5%
-              </span>
-            </div>
-          </div>
-
-          {/* Card 3: Aadhaar UID */}
-          <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #06B6D4, #0284C7)' }} />
-            <div>
-              <div className="van-stat-card-top">
-                <span className="van-stat-card-title" style={{ color: '#0284C7' }}>
-                  Aadhaar UID
-                </span>
-                <div className="van-3d-kpi-icon van-3d-icon-cyan" title="Aadhaar UIDAI">
-                  <CreditCard size={20} strokeWidth={2.4} />
-                </div>
-              </div>
-              <div className="van-stat-card-value" style={{ color: '#0369A1', fontFamily: 'monospace', fontSize: 'var(--van-fs-stat)' }}>
-                <span>{formatAadhaarDisplay(currentUser?.aadhaar_number)}</span>
-              </div>
-            </div>
-            <div className="van-stat-card-bottom">
-              <span style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>
-                {aadhaarFrontPreview && aadhaarBackPreview ? 'Front & Back Scans' : '12-Digit UID'}
-              </span>
-              <span className="van-card-badge-pill" style={{ background: '#F0F9FF', color: '#0369A1', border: '1px solid #BAE6FD' }}>
-                UIDAI
-              </span>
-            </div>
-          </div>
-
-          {/* Card 4: Payout Vault Status */}
-          <div className="van-stat-card-premium" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3.5px', background: 'linear-gradient(90deg, #A855F7, #7C3AED)' }} />
-            <div>
-              <div className="van-stat-card-top">
-                <span className="van-stat-card-title" style={{ color: '#7C3AED' }}>
-                  Payout Vault
-                </span>
-                <div className="van-3d-kpi-icon van-3d-icon-purple" title="Payout Access">
-                  {isVerified ? <Unlock size={20} strokeWidth={2.4} /> : <Lock size={20} strokeWidth={2.4} />}
-                </div>
-              </div>
-              <div className="van-stat-card-value" style={{ color: isVerified ? '#059669' : '#6D28D9', fontSize: 'var(--van-fs-kpi)' }}>
-                <span>{isVerified ? 'Unlocked' : 'Locked'}</span>
-              </div>
-            </div>
-            <div className="van-stat-card-bottom">
-              <span style={{ fontSize: '0.76rem', color: isVerified ? '#059669' : '#64748b', fontWeight: 600 }}>
-                {isVerified ? 'Bank & UPI Active' : 'Unlocks upon approval'}
-              </span>
-              <span className="van-card-badge-pill" style={{ background: '#FAF5FF', color: '#6B21A8', border: '1px solid #E9D5FF' }}>
-                {isVerified ? 'Enabled' : 'Restricted'}
-              </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 240px' }}>
+            <AlertTriangle size={20} strokeWidth={2.3} style={{ color: '#e11d48', flexShrink: 0 }} />
+            <div style={{ minWidth: 0, fontSize: '0.86rem', lineHeight: 1.45, color: '#9f1239' }}>
+              <strong style={{ fontWeight: 800 }}>KYC Verification Rejected</strong>
+              {rejectionReason ? (
+                <>
+                  <span style={{ margin: '0 0.45rem', color: '#fda4af' }}>•</span>
+                  <span style={{ color: '#881337' }}>
+                    <strong>Reason:</strong> {rejectionReason}
+                  </span>
+                  <span style={{ margin: '0 0.45rem', color: '#fda4af' }}>•</span>
+                  <span style={{ color: '#be123c' }}>
+                    Please fill and submit fresh KYC details below.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span style={{ margin: '0 0.45rem', color: '#fda4af' }}>•</span>
+                  <span style={{ color: '#881337' }}>
+                    Please fill and submit fresh KYC details below.
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
       )}
 
-      {/* UPLOADED DATA VIEW (Active when documents exist & not in edit mode) */}
-      {(isPending || isVerified || isRejected) && !isEditing ? (
+      {/* UPLOADED DATA VIEW (Active only when Pending or Approved) */}
+      {showReadOnlyView ? (
         <div className="van-kyc-review-grid">
           {/* Card 1: Identification Summary */}
           <div className="van-kyc-review-card">
@@ -1131,16 +968,6 @@ function KycVerification({ user, onNavigate }) {
                 </div>
               </div>
 
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setIsEditing(true)}
-                  className="van-kyc-edit-btn"
-                >
-                  <FileText size={16} strokeWidth={2.3} />
-                  <span>Edit / Resubmit PAN & Aadhaar Proofs</span>
-                </button>
-              </div>
             </div>
           </div>
 
@@ -1315,32 +1142,13 @@ function KycVerification({ user, onNavigate }) {
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <h2 style={{ fontSize: 'var(--van-fs-h2)', fontWeight: 900, color: '#0f172a', margin: 0, letterSpacing: '-0.02em', lineHeight: 1.25 }}>
-                    {isEditing ? 'Resubmit / Edit KYC Identification' : 'Submit KYC Identification'}
+                    {isRejected ? 'Submit Fresh KYC Identification' : 'Submit KYC Identification'}
                   </h2>
                   <span style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.2rem', display: 'block', lineHeight: 1.4 }}>
                     Government proof for statutory tax deduction and commission payouts
                   </span>
                 </div>
               </div>
-              {isEditing && (
-                <button
-                  type="button"
-                  onClick={() => setIsEditing(false)}
-                  style={{
-                    background: '#f1f5f9',
-                    border: '1px solid #cbd5e1',
-                    color: '#475569',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    padding: '0.45rem 0.95rem',
-                    borderRadius: '10px',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  Cancel
-                </button>
-              )}
             </div>
 
             <form onSubmit={handleKycSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.45rem' }}>
