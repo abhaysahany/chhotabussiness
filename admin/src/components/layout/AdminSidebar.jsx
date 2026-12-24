@@ -24,6 +24,7 @@ import {
   ChevronRight,
   ChevronLeft,
   X,
+  UserPlus,
 } from 'lucide-react';
 import { useBranding } from '../../utils/branding';
 
@@ -51,27 +52,44 @@ function AdminSidebar({
     setLogoFailed(false);
   }, [logoUrl, faviconUrl, isCollapsed]);
 
-  const [entitiesOpen, setEntitiesOpen] = useState(() => currentPath.startsWith('/entities'));
-  const [productsOpen, setProductsOpen] = useState(() => currentPath.startsWith('/products'));
-  const [salesOpen, setSalesOpen] = useState(() => currentPath.startsWith('/orders'));
-  const [paymentsOpen, setPaymentsOpen] = useState(() => currentPath.startsWith('/payments'));
-  const [supportOpen, setSupportOpen] = useState(() => currentPath.startsWith('/support'));
-  const [userPayoutsOpen, setUserPayoutsOpen] = useState(() => currentPath.startsWith('/payouts'));
-  const [userKycOpen, setUserKycOpen] = useState(() => currentPath.startsWith('/users/kyc'));
-  const [userRewardsOpen, setUserRewardsOpen] = useState(() => currentPath.startsWith('/rewards'));
-  const [contentOpen, setContentOpen] = useState(() => currentPath.startsWith('/content'));
+  const getActiveSection = (path) => {
+    if (path.startsWith('/staff')) return 'staff';
+    if (path.startsWith('/entities') && !path.includes('/categories')) return 'entities';
+    if (path.startsWith('/products')) return 'products';
+    if (path.startsWith('/orders')) return 'sales';
+    if (path.startsWith('/payments')) return 'payments';
+    if (path.startsWith('/users/kyc')) return 'userKyc';
+    if (path.startsWith('/payouts')) return 'userPayouts';
+    if (path.startsWith('/rewards')) return 'userRewards';
+    if (path.startsWith('/support')) return 'support';
+    if (path.startsWith('/content')) return 'content';
+    return null;
+  };
+
+  const [openSection, setOpenSection] = useState(() => getActiveSection(currentPath));
 
   useEffect(() => {
-    if (currentPath.startsWith('/entities')) setEntitiesOpen(true);
-    if (currentPath.startsWith('/products')) setProductsOpen(true);
-    if (currentPath.startsWith('/orders')) setSalesOpen(true);
-    if (currentPath.startsWith('/payments')) setPaymentsOpen(true);
-    if (currentPath.startsWith('/support')) setSupportOpen(true);
-    if (currentPath.startsWith('/payouts')) setUserPayoutsOpen(true);
-    if (currentPath.startsWith('/users/kyc')) setUserKycOpen(true);
-    if (currentPath.startsWith('/rewards')) setUserRewardsOpen(true);
-    if (currentPath.startsWith('/content')) setContentOpen(true);
+    setOpenSection(getActiveSection(currentPath));
   }, [currentPath]);
+
+  const toggleSection = (sectionKey) => {
+    if (isCollapsed && setCollapsed && !mobileSidebarOpen) {
+      setCollapsed(false);
+      setOpenSection(sectionKey);
+      return;
+    }
+    setOpenSection((prev) => (prev === sectionKey ? null : sectionKey));
+  };
+
+  const staffOpen = openSection === 'staff';
+  const entitiesOpen = openSection === 'entities';
+  const productsOpen = openSection === 'products';
+  const salesOpen = openSection === 'sales';
+  const paymentsOpen = openSection === 'payments';
+  const userKycOpen = openSection === 'userKyc';
+  const userPayoutsOpen = openSection === 'userPayouts';
+  const userRewardsOpen = openSection === 'userRewards';
+  const supportOpen = openSection === 'support';
 
   return (
     <aside className={`sidebar-container ${isCollapsed ? 'collapsed' : ''} ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
@@ -174,6 +192,53 @@ function AdminSidebar({
             </div>
             {!isCollapsed && <span className="menu-item-label">Dashboard</span>}
           </NavLink>
+
+          {/* Staff Registration Collapsible Section */}
+          <button
+            type="button"
+            className={`menu-item ${currentPath.startsWith('/staff') ? 'active' : ''}`}
+            onClick={(e) => {
+              e.preventDefault();
+              toggleSection('staff');
+            }}
+          >
+            <div className="adm-nav-pod-3d adm-nav-pod-purple">
+              <UserPlus size={16} strokeWidth={2.4} />
+            </div>
+            {!isCollapsed && <span className="menu-item-label">Staff Registration</span>}
+            {!isCollapsed && (
+              <ChevronDown
+                size={14}
+                strokeWidth={2.4}
+                className="menu-arrow"
+                style={{
+                  transform: staffOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.25s ease',
+                }}
+              />
+            )}
+          </button>
+
+          {!isCollapsed && staffOpen && (
+            <div className="submenu-list">
+              <NavLink
+                to="/staff/registration"
+                onClick={handleMobileNavClick}
+                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
+                style={{ textDecoration: 'none' }}
+              >
+                Staff Registration
+              </NavLink>
+              <NavLink
+                to="/staff/details"
+                onClick={handleMobileNavClick}
+                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
+                style={{ textDecoration: 'none' }}
+              >
+                Staff Details
+              </NavLink>
+            </div>
+          )}
         </div>
 
         {/* BUSINESS GROUP */}
@@ -197,7 +262,7 @@ function AdminSidebar({
             className={`menu-item ${currentPath.startsWith('/entities') && !currentPath.includes('/categories') ? 'active' : ''}`}
             onClick={(e) => {
               e.preventDefault();
-              setEntitiesOpen((prev) => !prev);
+              toggleSection('entities');
             }}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-purple">
@@ -245,7 +310,7 @@ function AdminSidebar({
             className={`menu-item ${currentPath.startsWith('/products') ? 'active' : ''}`}
             onClick={(e) => {
               e.preventDefault();
-              setProductsOpen((prev) => !prev);
+              toggleSection('products');
             }}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-amber">
@@ -311,7 +376,7 @@ function AdminSidebar({
           <button
             type="button"
             className={`menu-item ${currentPath.startsWith('/orders') ? 'active' : ''}`}
-            onClick={() => setSalesOpen(!salesOpen)}
+            onClick={() => toggleSection('sales')}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-indigo">
               <ShoppingCart size={16} strokeWidth={2.4} />
@@ -365,7 +430,7 @@ function AdminSidebar({
           <button
             type="button"
             className={`menu-item ${currentPath.startsWith('/payments') ? 'active' : ''}`}
-            onClick={() => setPaymentsOpen(!paymentsOpen)}
+            onClick={() => toggleSection('payments')}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-teal">
               <CreditCard size={16} strokeWidth={2.4} />
@@ -452,7 +517,7 @@ function AdminSidebar({
           <button
             type="button"
             className={`menu-item ${currentPath.startsWith('/users/kyc') ? 'active' : ''}`}
-            onClick={() => setUserKycOpen(!userKycOpen)}
+            onClick={() => toggleSection('userKyc')}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-emerald">
               <ShieldCheck size={16} strokeWidth={2.4} />
@@ -517,7 +582,7 @@ function AdminSidebar({
           <button
             type="button"
             className={`menu-item ${currentPath.startsWith('/payouts') ? 'active' : ''}`}
-            onClick={() => setUserPayoutsOpen(!userPayoutsOpen)}
+            onClick={() => toggleSection('userPayouts')}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-amber">
               <Wallet size={16} strokeWidth={2.4} />
@@ -570,7 +635,7 @@ function AdminSidebar({
           <button
             type="button"
             className={`menu-item ${currentPath.startsWith('/rewards') ? 'active' : ''}`}
-            onClick={() => setUserRewardsOpen(!userRewardsOpen)}
+            onClick={() => toggleSection('userRewards')}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-gold">
               <Award size={16} strokeWidth={2.4} />
@@ -674,7 +739,7 @@ function AdminSidebar({
           <button
             type="button"
             className={`menu-item ${currentPath.startsWith('/support') ? 'active' : ''}`}
-            onClick={() => setSupportOpen(!supportOpen)}
+            onClick={() => toggleSection('support')}
           >
             <div className="adm-nav-pod-3d adm-nav-pod-teal">
               <LifeBuoy size={16} strokeWidth={2.4} />

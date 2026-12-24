@@ -61,6 +61,8 @@ import AdminWhatsAppGroupsPage from './components/content/AdminWhatsAppGroupsPag
 import AdminSettingsPage from './components/settings/AdminSettingsPage';
 import AdminProfilePage from './components/profile/AdminProfilePage';
 import AdminDashboardOverview from './components/dashboard/AdminDashboardOverview';
+import AdminStaffRegistrationPage from './components/staff/AdminStaffRegistrationPage';
+import AdminStaffDetailsPage from './components/staff/AdminStaffDetailsPage';
 import { useBranding } from './utils/branding';
 
 function App() {
@@ -133,6 +135,8 @@ function App() {
   const handleNavigate = (target) => {
     const routeMap = {
       dashboard: '/dashboard',
+      'staff-registration': '/staff/registration',
+      'staff-details': '/staff/details',
       'entities-categories': '/entities/categories',
       'entities-businesses': '/entities/businesses',
       businesses: '/entities/businesses',
@@ -268,6 +272,16 @@ function App() {
       <Route
         path="/dashboard"
         element={wrapProtected(<AdminDashboardOverview currentAdmin={currentAdmin} onNavigate={handleNavigate} />)}
+      />
+
+      {/* Staff Registration Suite */}
+      <Route
+        path="/staff/registration"
+        element={wrapProtected(<AdminStaffRegistrationPage />)}
+      />
+      <Route
+        path="/staff/details"
+        element={wrapProtected(<AdminStaffDetailsPage />)}
       />
 
       {/* Business Entities Suite */}

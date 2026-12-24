@@ -34,6 +34,10 @@ class AdminUserController extends Controller
             $query->where('status', strtolower($request->status));
         }
 
+        if ($request->has('staff_status') && $request->staff_status !== '' && $request->staff_status !== 'all') {
+            $query->where('staff_status', (int) $request->staff_status);
+        }
+
         $users = $query->get()->map(function ($u) {
             return [
                 'id' => $u->user_code ?: ('USR-' . $u->id),

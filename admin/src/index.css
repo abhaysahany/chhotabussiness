@@ -250,6 +250,30 @@ body.dark-mode::backdrop {
   width: var(--sidebar-collapsed-width);
 }
 
+.sidebar-container.collapsed .sidebar-header {
+  padding: 0 0.5rem;
+  justify-content: center;
+}
+
+.sidebar-container.collapsed .sidebar-menu {
+  padding: 1rem 0.45rem;
+  scrollbar-width: none;
+}
+
+.sidebar-container.collapsed .sidebar-menu::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-container.collapsed .menu-item {
+  padding: 0.45rem;
+  justify-content: center;
+  gap: 0;
+}
+
+.sidebar-container.collapsed .menu-item:hover {
+  transform: none;
+}
+
 .sidebar-header {
   height: var(--header-height);
   padding: 0 1.25rem;
