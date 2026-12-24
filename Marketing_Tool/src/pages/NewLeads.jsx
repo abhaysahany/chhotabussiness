@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  ArrowRightCircle,
+  CheckCircle2,
   ChevronRight,
   Eye,
   Home,
   Inbox,
   RefreshCw,
   Search,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
@@ -14,6 +17,7 @@ import AppLayout from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../services/api';
 import './StrategyManagement.css';
+import './LeadGenerationPremium.css';
 
 const STATUS_OPTIONS = ['New', 'Contacted', 'Qualified', 'Converted', 'Closed'];
 
@@ -38,6 +42,42 @@ export default function NewLeads() {
   const [statusFilter, setStatusFilter] = useState('');
   const [userFilter, setUserFilter] = useState('');
   const [selectedLead, setSelectedLead] = useState(null);
+  const [movingId, setMovingId] = useState(null);
+  const [toast, setToast] = useState('');
+
+  const handleMoveToPipeline = async (lead) => {
+    setMovingId(lead.id);
+    setError('');
+    try {
+      await apiRequest('/leads', {
+        method: 'POST',
+        body: JSON.stringify({
+          company_name: lead.name || 'Inbound Lead',
+          contact_name: lead.name || '',
+          mobile_whatsapp: lead.mobile || '',
+          email: lead.email || '',
+          city: lead.city || '',
+          state: lead.state || '',
+          country: lead.country || '',
+          source_type: 'Inbound Lead',
+          lead_status: 'New',
+          estimated_deal_value: 0,
+        }),
+      });
+      await apiRequest(`/new-leads/${lead.id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: 'Qualified' }),
+      });
+      setLeads((prev) => prev.map((l) => (l.id === lead.id ? { ...l, status: 'Qualified' } : l)));
+      setSelectedLead(null);
+      setToast(`${lead.name} moved to Leads Pipeline! Check Leads Register.`);
+      setTimeout(() => setToast(''), 4500);
+    } catch (err) {
+      setError(err.message || 'Could not move lead to pipeline.');
+    } finally {
+      setMovingId(null);
+    }
+  };
 
   const loadLeads = useCallback(async () => {
     setLoading(true);
@@ -92,31 +132,25 @@ export default function NewLeads() {
           <span>Home</span>
         </button>
         <ChevronRight size={12} />
+        <span>Workspace</span>
+        <ChevronRight size={12} />
         <span>Lead Generation</span>
         <ChevronRight size={12} />
         <span className="breadcrumb-current">New Leads</span>
       </div>
 
-      <div className="page-header">
-        <div className="page-header-left">
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              backgroundColor: 'var(--primary-soft)',
-              border: '1px solid #c7d2fe',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--primary)',
-            }}
-          >
-            <Inbox size={18} />
+      <div className="lg-hero-card">
+        <div className="lg-hero-left">
+          <div className="lg-hero-icon" style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)' }}>
+            <Inbox size={22} />
           </div>
           <div>
-            <h1 className="page-title">New Leads ({leads.length})</h1>
-            <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-muted)' }}>
+            <span className="lg-hero-badge">
+              <Sparkles size={11} />
+              Inbound Website Leads
+            </span>
+            <h1 className="lg-hero-title">New Leads ({leads.length})</h1>
+            <p className="lg-hero-sub">
               {isAdmin
                 ? 'All inbound leads received from external websites (matched by User ID).'
                 : 'Inbound leads assigned to your User ID from connected websites.'}
@@ -124,27 +158,62 @@ export default function NewLeads() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-outline" onClick={loadLeads}>
-            <RefreshCw size={14} />
+        <div className="lg-hero-actions">
+          <button type="button" className="btn btn-outline" onClick={() => navigate('/lead-generation/dashboard')}>
+            Back to Dashboard
+          </button>
+          <button type="button" className="btn btn-primary" onClick={loadLeads}>
+            <RefreshCw size={14} className={loading ? 'spin' : ''} />
             <span>Refresh</span>
           </button>
         </div>
       </div>
 
       {error && <div className="alert-error" style={{ marginBottom: 14 }}>{error}</div>}
+      {toast && (
+        <div
+          style={{
+            marginBottom: 14,
+            padding: '10px 16px',
+            borderRadius: 11,
+            background: '#ecfdf5',
+            border: '1px solid #a7f3d0',
+            color: '#047857',
+            fontSize: 13.5,
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+            flexWrap: 'wrap',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <CheckCircle2 size={16} />
+            {toast}
+          </span>
+          <button
+            type="button"
+            className="btn btn-outline"
+            style={{ height: 28, padding: '0 10px', fontSize: 12 }}
+            onClick={() => navigate('/lead-generation/leads')}
+          >
+            Open Leads Register →
+          </button>
+        </div>
+      )}
 
-      <div className="surface-card">
-        <div style={{ display: 'flex', gap: 10, padding: '14px 18px', borderBottom: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
+      <div className="lg-tabs-shell">
+        <div style={{ display: 'flex', gap: 10, padding: '14px 18px', borderBottom: '1px solid #e6ecf5', background: '#f8fafd', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative' }}>
             <Search size={14} style={{ position: 'absolute', left: 10, top: 12, color: 'var(--text-muted)' }} />
             <input
               type="text"
               className="form-input"
-              placeholder="Search name, mobile, email, city, requirement..."
+              placeholder="Search name, mobile, email, city..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{ paddingLeft: 32, width: 280, height: 38 }}
+              style={{ paddingLeft: 32, width: 310, height: 38 }}
             />
           </div>
 
@@ -264,9 +333,21 @@ export default function NewLeads() {
                       <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
                         <button
                           type="button"
+                          className="btn btn-primary"
+                          style={{ height: 28, padding: '0 10px', fontSize: 11.5 }}
+                          title="Move to Sales Pipeline (Leads Register)"
+                          disabled={movingId === lead.id}
+                          onClick={() => handleMoveToPipeline(lead)}
+                        >
+                          <ArrowRightCircle size={13} />
+                          <span>{movingId === lead.id ? 'Moving...' : 'To Pipeline'}</span>
+                        </button>
+                        <button
+                          type="button"
                           className="btn btn-ghost"
                           style={{ height: 28, padding: '0 8px' }}
                           title="View Details"
+                          aria-label="View Details"
                           onClick={() => setSelectedLead(lead)}
                         >
                           <Eye size={14} />
@@ -275,6 +356,7 @@ export default function NewLeads() {
                           type="button"
                           className="btn btn-ghost"
                           title="Delete Lead"
+                          aria-label="Delete Lead"
                           style={{ height: 28, padding: '0 8px', color: 'var(--danger, #dc2626)' }}
                           onClick={() => handleDelete(lead)}
                         >
@@ -313,7 +395,16 @@ export default function NewLeads() {
               </div>
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-primary" onClick={() => setSelectedLead(null)}>Close</button>
+              <button type="button" className="btn btn-outline" onClick={() => setSelectedLead(null)}>Close</button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={movingId === selectedLead.id}
+                onClick={() => handleMoveToPipeline(selectedLead)}
+              >
+                <ArrowRightCircle size={14} />
+                <span>{movingId === selectedLead.id ? 'Moving...' : 'Move to Pipeline'}</span>
+              </button>
             </div>
           </div>
         </div>

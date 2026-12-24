@@ -29,7 +29,7 @@ return [
     | Marketing Tool Frontend URL
     |--------------------------------------------------------------------------
     */
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5175'),
+    'frontend_url' => env('FRONTEND_URL', 'http://127.0.0.1:5176'),
 
     /*
     |--------------------------------------------------------------------------

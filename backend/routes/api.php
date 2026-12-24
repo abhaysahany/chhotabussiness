@@ -517,6 +517,27 @@ Route::middleware('auth:sanctum')->group(function () {
     // Admin Social WhatsApp Group Management
     Route::get('/admin/whatsapp-groups', [SocialNetworkController::class, 'getAdminBusinessGroups']);
     Route::put('/admin/whatsapp-groups/{id}', [SocialNetworkController::class, 'updateAdminBusinessGroup']);
+
+    // Centralized Lead Management System (Admin Verification, Workflow, Follow-Ups & Analytics)
+    Route::prefix('admin/central-leads')->group(function () {
+        Route::get('/analytics', [\App\Http\Controllers\Admin\CentralLeadController::class, 'analytics']);
+        Route::get('/', [\App\Http\Controllers\Admin\CentralLeadController::class, 'index']);
+        Route::get('/{id}', [\App\Http\Controllers\Admin\CentralLeadController::class, 'show']);
+        Route::post('/{id}/approve', [\App\Http\Controllers\Admin\CentralLeadController::class, 'approve']);
+        Route::post('/{id}/reject', [\App\Http\Controllers\Admin\CentralLeadController::class, 'reject']);
+        Route::patch('/{id}/status', [\App\Http\Controllers\Admin\CentralLeadController::class, 'updateStatus']);
+        Route::patch('/{id}/financials', [\App\Http\Controllers\Admin\CentralLeadController::class, 'updateFinancials']);
+        Route::post('/{id}/follow-ups', [\App\Http\Controllers\Admin\CentralLeadController::class, 'storeFollowUp']);
+        Route::patch('/{id}/notes', [\App\Http\Controllers\Admin\CentralLeadController::class, 'updateNotes']);
+        Route::delete('/{id}', [\App\Http\Controllers\Admin\CentralLeadController::class, 'destroy']);
+    });
+});
+
+// Internal Server-to-Server Bridge for Marketing Tool Central Leads (Protected by X-Internal-Secret)
+Route::prefix('internal/central-leads')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Admin\CentralLeadController::class, 'internalMarketingIndex']);
+    Route::post('/', [\App\Http\Controllers\Admin\CentralLeadController::class, 'internalStore']);
+    Route::get('/{id}', [\App\Http\Controllers\Admin\CentralLeadController::class, 'internalMarketingShow']);
 });
 
 

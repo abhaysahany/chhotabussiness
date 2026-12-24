@@ -61,6 +61,7 @@ import AdminWhatsAppGroupsPage from './components/content/AdminWhatsAppGroupsPag
 import AdminSettingsPage from './components/settings/AdminSettingsPage';
 import AdminProfilePage from './components/profile/AdminProfilePage';
 import AdminDashboardOverview from './components/dashboard/AdminDashboardOverview';
+import AdminCentralLeadsPage from './components/leads/AdminCentralLeadsPage';
 import { useBranding } from './utils/branding';
 
 function App() {
@@ -268,6 +269,10 @@ function App() {
       <Route
         path="/dashboard"
         element={wrapProtected(<AdminDashboardOverview currentAdmin={currentAdmin} onNavigate={handleNavigate} />)}
+      />
+      <Route
+        path="/leads"
+        element={wrapProtected(<AdminCentralLeadsPage />)}
       />
 
       {/* Business Entities Suite */}

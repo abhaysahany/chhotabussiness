@@ -8,6 +8,7 @@ import AdminOverview from './pages/AdminOverview';
 import AdminSettings from './pages/AdminSettings';
 import Dashboard from './pages/Dashboard';
 import LeadGeneration from './pages/LeadGeneration';
+import CentralLeadsPage from './pages/CentralLeadsPage';
 import MainPanelRedirect from './components/auth/MainPanelRedirect';
 import MarketingPlanner from './pages/MarketingPlanner';
 import ModulePlaceholder from './pages/ModulePlaceholder';
@@ -190,6 +191,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <LeadGeneration initialTab="tracker" />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/lead-generation/submit"
+            element={
+              <ProtectedRoute>
+                <CentralLeadsPage />
               </ProtectedRoute>
             }
           />

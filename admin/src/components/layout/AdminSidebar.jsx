@@ -174,6 +174,18 @@ function AdminSidebar({
             </div>
             {!isCollapsed && <span className="menu-item-label">Dashboard</span>}
           </NavLink>
+
+          <NavLink
+            to="/leads"
+            onClick={handleMobileNavClick}
+            className={({ isActive }) => `menu-item ${isActive ? 'active' : ''}`}
+            style={{ textDecoration: 'none' }}
+          >
+            <div className="adm-nav-pod-3d adm-nav-pod-indigo">
+              <ShieldCheck size={16} strokeWidth={2.4} />
+            </div>
+            {!isCollapsed && <span className="menu-item-label">Lead Management</span>}
+          </NavLink>
         </div>
 
         {/* BUSINESS GROUP */}

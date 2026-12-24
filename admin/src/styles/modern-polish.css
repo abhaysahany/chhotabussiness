@@ -1,0 +1,262 @@
+/* ==========================================================================
+   VYAPAR AdNET — SUBTLE MODERN ENTERPRISE POLISH
+   Calm, clean, Stripe/Linear-inspired refinement on top of the existing UI.
+   Preserves the original light layout, sidebar identity & all functionality.
+   ========================================================================== */
+
+:root {
+  --mp-bg: #F6F8FC;
+  --mp-surface: #FFFFFF;
+  --mp-surface-subtle: #F8FAFC;
+  --mp-border: #E6ECF5;
+  --mp-border-hover: #CBD5E1;
+  --mp-text: #0F172A;
+  --mp-text-secondary: #64748B;
+  --mp-primary: #2563EB;
+  --mp-primary-hover: #1D4ED8;
+  --mp-ring: rgba(37, 99, 235, 0.14);
+  --mp-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mp-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --mp-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.04), 0 10px 24px rgba(15, 23, 42, 0.07);
+}
+
+/* 1. Soft airy canvas so white cards have crisp separation */
+body:not(.dark-mode),
+.light-mode .admin-app-layout,
+.light-mode .admin-main-wrapper,
+.light-mode .admin-page-body {
+  background-color: var(--mp-bg) !important;
+}
+
+/* 2. Tabular numbers on every financial metric and table cell */
+.adm-kpi-val,
+.price-cell,
+.grid-price,
+.summary-line strong,
+table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Refined slim scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.42);
+}
+
+.sidebar-menu {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
+}
+
+/* 4. Subtle sidebar refinement (keeps original white theme & icons) */
+.light-mode .sidebar-container {
+  border-right: 1px solid var(--mp-border) !important;
+  box-shadow: 2px 0 12px rgba(15, 23, 42, 0.025);
+}
+
+.sidebar-container .menu-item {
+  border-radius: 10px !important;
+  transform: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.sidebar-container .menu-item:hover {
+  transform: none !important;
+}
+
+.light-mode .sidebar-container .menu-item.active {
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  border-color: rgba(37, 99, 235, 0.16) !important;
+  box-shadow: none !important;
+}
+
+.sidebar-container .adm-nav-pod-3d {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: opacity 0.16s ease !important;
+}
+
+/* 5. Clean frosted topbar */
+.light-mode .topbar-header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mp-border) !important;
+  box-shadow: var(--mp-shadow-xs) !important;
+}
+
+.light-mode .topbar-header .search-box {
+  background: var(--mp-surface-subtle) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.light-mode .topbar-header .search-box:focus-within {
+  background: #FFFFFF !important;
+  border-color: var(--mp-primary) !important;
+  box-shadow: 0 0 0 3px var(--mp-ring) !important;
+}
+
+/* 6. Whisper-soft elevated cards & hero banner (no harsh shadows / bouncy scales) */
+.light-mode .adm-hero-banner,
+.light-mode .adm-kpi-card,
+.light-mode .adm-chart-card,
+.light-mode .adm-toolbar-card,
+.light-mode .adm-entity-card,
+.light-mode .adm-service-card-3d,
+.light-mode .pro-sales-card,
+.light-mode .pro-orders-kpi-card,
+.light-mode .pro-orders-table-wrapper,
+.light-mode .pro-orders-filter-bar,
+.light-mode .pro-users-kpi-card,
+.light-mode .pro-users-filter-bar,
+.light-mode .pro-users-table-card,
+.light-mode .pro-support-composer-card,
+.light-mode .pro-support-table-card,
+.light-mode .admin-settings-card,
+.light-mode .admin-content-filters,
+.light-mode .admin-content-table-wrap {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--mp-shadow-sm) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+/* Subtle top border accent only on hover for calm elegance */
+.light-mode .adm-kpi-card:hover,
+.light-mode .pro-orders-kpi-card:hover,
+.light-mode .pro-users-kpi-card:hover,
+.light-mode .adm-entity-card:hover,
+.light-mode .adm-service-card-3d:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--mp-border-hover) !important;
+  box-shadow: var(--mp-shadow-hover) !important;
+}
+
+.light-mode .adm-hero-banner:hover,
+.light-mode .adm-chart-card:hover {
+  transform: none !important;
+  border-color: #D5DFEE !important;
+}
+
+/* Tone down chunky 3D shadow on icon pods while keeping their clean colors */
+.adm-3d-pod {
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.adm-kpi-card:hover .adm-3d-pod,
+.adm-chart-card:hover .adm-3d-pod {
+  transform: none !important;
+}
+
+/* Crisp Sentinel Banner */
+.light-mode .adm-sentinel-banner {
+  background: #FFFDF7 !important;
+  border: 1px solid #FDE68A !important;
+  border-radius: 14px !important;
+  box-shadow: var(--mp-shadow-xs) !important;
+}
+
+/* 7. Clean enterprise tables */
+table thead th,
+.pro-orders-table thead th,
+.data-table thead th {
+  background: var(--mp-surface-subtle) !important;
+  color: #475569 !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.045em !important;
+  border-bottom: 1px solid var(--mp-border) !important;
+  padding: 0.72rem 0.85rem !important;
+  white-space: nowrap;
+}
+
+table tbody td,
+.pro-orders-table tbody td,
+.data-table tbody td {
+  border-bottom: 1px solid #F1F5F9 !important;
+  padding: 0.72rem 0.85rem !important;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.light-mode table tbody tr:hover,
+.light-mode .adm-table-row:hover {
+  background-color: #F8FAFF !important;
+  transform: none !important;
+}
+
+/* 8. Consistent clean buttons & focus states */
+.adm-hero-btn-primary,
+.btn-add-primary,
+.btn-submit-primary {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
+  transform: none !important;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.adm-hero-btn-primary:hover,
+.btn-add-primary:hover,
+.btn-submit-primary:hover {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  transform: none !important;
+}
+
+.adm-hero-btn-sync,
+.btn-export-csv,
+.btn-cancel {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--mp-primary) !important;
+  box-shadow: 0 0 0 3px var(--mp-ring) !important;
+}
+
+.light-mode .admin-app-footer {
+  background: var(--mp-surface) !important;
+  border-top: 1px solid var(--mp-border) !important;
+  color: var(--mp-text-secondary) !important;
+}
+
+/* 9. Subtle breathing space on inner page containers */
+.admin-page-body {
+  padding: 1.5rem 1.75rem !important;
+}
+
+@media (max-width: 1023px) {
+  .admin-page-body {
+    padding: 1rem !important;
+  }
+}
+
+/* Clean focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--mp-primary);
+  outline-offset: 2px;
+}

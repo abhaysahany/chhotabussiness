@@ -43,7 +43,7 @@ return [
     ],
 
     'marketing_tool' => [
-        'url' => rtrim((string) env('MARKETING_TOOL_URL', 'http://localhost:5175'), '/'),
+        'url' => rtrim((string) env('MARKETING_TOOL_URL', 'http://127.0.0.1:5176'), '/'),
         'api_url' => rtrim((string) env('MARKETING_TOOL_API_URL', 'http://127.0.0.1:8001'), '/'),
         'sso_secret' => env('MARKETING_TOOL_SSO_SECRET', 'marketing-tool-dev-sso-secret-key-2026'),
         'sso_ttl' => (int) env('MARKETING_TOOL_SSO_TTL', 60),

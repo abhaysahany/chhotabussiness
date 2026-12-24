@@ -44,11 +44,9 @@ const NAV_GROUPS = [
         label: 'Lead Generation',
         icon: Filter,
         children: [
+          { label: 'Submit & Track Leads', path: '/lead-generation/submit' },
           { label: 'Leads Dashboard', path: '/lead-generation/dashboard' },
           { label: 'New Leads', path: '/lead-generation/new-leads' },
-          { label: 'Leads Register', path: '/lead-generation/leads' },
-          { label: 'Activities', path: '/lead-generation/activities' },
-          { label: 'Daily Tracker', path: '/lead-generation/tracker' },
         ],
       },
       {

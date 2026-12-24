@@ -1066,7 +1066,7 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                   CATALOG DIVERSITY
                 </div>
                 <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', marginTop: '0.1rem' }}>
-                  {kpis.totalCatalogOfferings || 4} Offerings
+                  {kpis.totalCatalogOfferings} Offerings
                 </div>
               </div>
 
@@ -1248,10 +1248,10 @@ function AdminDashboardOverview({ currentAdmin, onNavigate }) {
                 NETWORK AUDIT RATIO
               </div>
               <div style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a', marginTop: '0.1rem' }}>
-                {((kpis.activeUsers || 20) / Math.max(1, kpis.totalUsers || 20) * 100).toFixed(0)}% Compliance
+                {kpis.totalUsers > 0 ? ((kpis.activeUsers / kpis.totalUsers) * 100).toFixed(0) : 0}% Compliance
               </div>
               <div style={{ fontSize: '0.65rem', color: '#0d9488', fontWeight: 700, marginTop: '0.1rem' }}>
-                ● {kpis.totalUsers || 20} Active Affiliates
+                ● {kpis.activeUsers} Active Affiliates
               </div>
             </div>
 

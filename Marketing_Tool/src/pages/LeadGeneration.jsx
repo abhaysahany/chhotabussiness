@@ -1,14 +1,35 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BarChart3,
+  Building2,
+  CalendarClock,
+  Check,
   CheckCircle2,
   ChevronRight,
+  Clock,
+  Columns3,
+  DollarSign,
+  Download,
   Edit2,
   Filter,
+  Globe,
   Home,
+  LayoutDashboard,
+  List,
   MessageSquarePlus,
   Plus,
+  RefreshCw,
   Search,
+  Sparkles,
+  Target,
   Trash2,
+  TrendingUp,
+  UserCheck,
+  Users,
   X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -16,6 +37,20 @@ import AppLayout from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../services/api';
 import './StrategyManagement.css';
+import './LeadGenerationPremium.css';
+
+function getStatusColor(label) {
+  const s = String(label || '').toLowerCase();
+  if (s.includes('won') || s.includes('interested') || s.includes('meeting')) return '#10b981';
+  if (s.includes('lost') || s.includes('not interested')) return '#ef4444';
+  if (s.includes('follow') || s.includes('due')) return '#f59e0b';
+  if (s.includes('proposal') || s.includes('negotiation')) return '#7c3aed';
+  if (s.includes('qualified') || s.includes('responded')) return '#0ea5e9';
+  if (s.includes('contacted')) return '#6366f1';
+  return '#2563eb';
+}
+
+const SOURCE_COLORS = ['#2563eb', '#10b981', '#7c3aed', '#f59e0b', '#0ea5e9', '#ec4899', '#14b8a6', '#6366f1'];
 
 function statusBadgeClass(val) {
   const s = String(val || '').toLowerCase();
@@ -47,11 +82,14 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
   const [selectedUserId, setSelectedUserId] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [leadsView, setLeadsView] = useState('table'); // table | board
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   // Modals
   const [leadModalOpen, setLeadModalOpen] = useState(false);
+  const [leadStep, setLeadStep] = useState(1); // 1: Company, 2: Contact, 3: Deal & Follow-up
+  const [leadStepError, setLeadStepError] = useState('');
   const [editingLead, setEditingLead] = useState(null);
   const [leadForm, setLeadForm] = useState({});
 
@@ -62,6 +100,12 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
   const [trackerForm, setTrackerForm] = useState({});
 
   const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState('');
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3500);
+  };
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -101,6 +145,8 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
 
   const openNewLead = () => {
     setEditingLead(null);
+    setLeadStep(1);
+    setLeadStepError('');
     setLeadForm({
       company_name: '',
       country: '',
@@ -121,12 +167,28 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
 
   const openEditLead = (lead) => {
     setEditingLead(lead);
+    setLeadStep(1);
+    setLeadStepError('');
     setLeadForm({
       ...lead,
       estimated_deal_value: lead.estimated_deal_value ?? '',
       next_follow_up_date: lead.next_follow_up_date || '',
     });
     setLeadModalOpen(true);
+  };
+
+  const handleLeadNext = () => {
+    setLeadStepError('');
+    if (leadStep === 1 && !(leadForm.company_name || '').trim()) {
+      setLeadStepError('Please enter Company Name before moving to the next step.');
+      return;
+    }
+    setLeadStep((prev) => Math.min(3, prev + 1));
+  };
+
+  const handleLeadBack = () => {
+    setLeadStepError('');
+    setLeadStep((prev) => Math.max(1, prev - 1));
   };
 
   const handleSaveLead = async (e) => {
@@ -151,6 +213,7 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         });
       }
       setLeadModalOpen(false);
+      showToast(editingLead ? 'Lead updated successfully.' : 'New lead added to Leads Register.');
       await loadData();
     } catch (err) {
       setError(err.message || 'Failed to save lead.');
@@ -165,16 +228,45 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         method: 'PUT',
         body: JSON.stringify({ lead_status: nextStatus }),
       });
+      showToast(`${lead.lead_code} marked as ${nextStatus}! Dashboard updated.`);
       await loadData();
     } catch (err) {
       setError(err.message || 'Could not update lead status.');
     }
   };
 
+  const handleExportCsv = () => {
+    if (leads.length === 0) return;
+    const headers = ['Lead ID', 'Company', 'Contact', 'Email', 'Mobile', 'Source', 'Deal (USD)', 'Follow-up Date', 'Status'];
+    const rows = leads.map((l) => [
+      l.lead_code || '',
+      l.company_name || '',
+      l.contact_name || '',
+      l.email || '',
+      l.mobile_whatsapp || '',
+      l.source_type || '',
+      Number(l.estimated_deal_value || 0).toFixed(2),
+      l.next_follow_up_date || '',
+      l.lead_status || '',
+    ]);
+    const csv = [headers, ...rows]
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `leads-pipeline-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${leads.length} lead(s) to CSV.`);
+  };
+
   const handleDeleteLead = async (lead) => {
     if (!window.confirm(`Delete lead ${lead.lead_code} (${lead.company_name})?`)) return;
     try {
       await apiRequest(`/leads/${lead.id}`, { method: 'DELETE' });
+      showToast(`Lead ${lead.lead_code} deleted.`);
       await loadData();
     } catch (err) {
       setError(err.message || 'Failed to delete lead.');
@@ -206,6 +298,8 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         }),
       });
       setActivityModalOpen(false);
+      showToast('Follow-up logged! Added to Activities tab.');
+      setTab('activities');
       await loadData();
     } catch (err) {
       setError(err.message || 'Failed to log activity.');
@@ -268,31 +362,26 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         <span className="breadcrumb-current">Lead Generation</span>
       </div>
 
-      <div className="page-header">
-        <div className="page-header-left">
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              backgroundColor: 'var(--primary-soft)',
-              border: '1px solid #c7d2fe',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--primary)',
-            }}
-          >
-            <Filter size={18} />
+      <div className="lg-hero-card">
+        <div className="lg-hero-left">
+          <div className="lg-hero-icon">
+            <Filter size={22} />
           </div>
           <div>
-            <h1 className="page-title">
+            <span className="lg-hero-badge">
+              <Sparkles size={11} />
+              {isAdmin ? 'Team Pipeline Hub' : 'Live Sales Pipeline'}
+            </span>
+            <h1 className="lg-hero-title">
               Lead Generation {isAdmin ? '(All Team Leads)' : '(My Leads)'}
             </h1>
+            <p className="lg-hero-sub">
+              Track pipeline value, follow-up velocity, lead sources, and closed deals in real time.
+            </p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="lg-hero-actions">
           {isAdmin && teamUsers.length > 0 && (
             <select
               className="form-select"
@@ -309,6 +398,11 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
             </select>
           )}
 
+          <button type="button" className="btn btn-outline" onClick={loadData} disabled={loading} title="Refresh Data">
+            <RefreshCw size={14} className={loading ? 'spin' : ''} />
+            <span>Refresh</span>
+          </button>
+
           <button type="button" className="btn btn-outline" onClick={() => openNewActivity('')}>
             <MessageSquarePlus size={15} />
             <span>Log Follow-up</span>
@@ -322,30 +416,64 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
       </div>
 
       {error && <div className="alert-error">{error}</div>}
+      {toast && (
+        <div
+          style={{
+            marginBottom: 14,
+            padding: '10px 16px',
+            borderRadius: 11,
+            background: '#ecfdf5',
+            border: '1px solid #a7f3d0',
+            color: '#047857',
+            fontSize: 13.5,
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+          }}
+        >
+          <CheckCircle2 size={16} />
+          <span>{toast}</span>
+        </div>
+      )}
 
       {/* Top Tabs */}
-      <div className="surface-card" style={{ marginBottom: 18 }}>
-        <div className="strategy-tabs-bar">
-          <div className="strategy-tabs">
+      <div className="lg-tabs-shell">
+        <div className="lg-tabs-bar">
+          <div className="lg-tabs-list">
             {[
-              { key: 'dashboard', label: 'Dashboard' },
-              { key: 'leads', label: `Leads Register (${leads.length})` },
-              { key: 'activities', label: `Activities (${activities.length})` },
-              { key: 'tracker', label: `Daily Tracker (${trackers.length})` },
-            ].map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                className={`strategy-tab-btn ${tab === t.key ? 'active' : ''}`}
-                onClick={() => setTab(t.key)}
-              >
-                {t.label}
-              </button>
-            ))}
+              { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, count: null },
+              { key: 'leads', label: 'Leads Register', icon: Users, count: leads.length },
+              { key: 'activities', label: 'Activities', icon: Activity, count: activities.length },
+              { key: 'tracker', label: 'Daily Tracker', icon: CalendarClock, count: trackers.length },
+            ].map((t) => {
+              const TabIcon = t.icon;
+              return (
+                <button
+                  key={t.key}
+                  type="button"
+                  className={`lg-tab-btn ${tab === t.key ? 'active' : ''}`}
+                  onClick={() => {
+                    const routeByTab = {
+                      dashboard: '/lead-generation/dashboard',
+                      leads: '/lead-generation/leads',
+                      activities: '/lead-generation/activities',
+                      tracker: '/lead-generation/tracker',
+                    };
+                    setTab(t.key);
+                    if (routeByTab[t.key]) navigate(routeByTab[t.key], { replace: true });
+                  }}
+                >
+                  <TabIcon size={15} />
+                  <span>{t.label}</span>
+                  {t.count !== null && <span className="lg-tab-count">{t.count}</span>}
+                </button>
+              );
+            })}
           </div>
 
           {tab === 'leads' && (
-            <div style={{ display: 'flex', gap: 8, padding: '8px 0' }}>
+            <div style={{ display: 'flex', gap: 8, padding: '4px 0', flexWrap: 'wrap', alignItems: 'center' }}>
               <div style={{ position: 'relative' }}>
                 <Search size={14} style={{ position: 'absolute', left: 10, top: 11, color: 'var(--text-muted)' }} />
                 <input
@@ -354,25 +482,46 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
                   placeholder="Search company, contact, ID..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  style={{ height: 34, paddingLeft: 30, width: 210 }}
+                  style={{ height: 34, paddingLeft: 30, width: 225 }}
                 />
               </div>
               <select
                 className="form-select"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                style={{ height: 34, width: 165 }}
+                style={{ height: 34, width: 178 }}
               >
                 <option value="">All Lead Statuses</option>
                 {(lists.lead_statuses || []).map((st) => (
                   <option key={st} value={st}>{st}</option>
                 ))}
               </select>
+              <div className="lg-view-toggle" role="group" aria-label="View mode">
+                <button type="button" className={leadsView === 'table' ? 'active' : ''} onClick={() => setLeadsView('table')}>
+                  <List size={13} />
+                  <span>Table</span>
+                </button>
+                <button type="button" className={leadsView === 'board' ? 'active' : ''} onClick={() => setLeadsView('board')}>
+                  <Columns3 size={13} />
+                  <span>Pipeline</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ height: 34, padding: '0 11px', fontSize: 12 }}
+                onClick={handleExportCsv}
+                disabled={leads.length === 0}
+                title="Export leads as CSV"
+              >
+                <Download size={13} />
+                <span>CSV</span>
+              </button>
             </div>
           )}
 
           {tab === 'tracker' && (
-            <button type="button" className="btn btn-outline" style={{ height: 32 }} onClick={openNewTracker}>
+            <button type="button" className="btn btn-outline" style={{ height: 34 }} onClick={openNewTracker}>
               <Plus size={14} />
               <span>Add Daily Entry</span>
             </button>
@@ -380,81 +529,337 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         </div>
 
         {/* TAB 1: DASHBOARD */}
-        {tab === 'dashboard' && (
-          <div style={{ padding: 20 }}>
-            <div className="strategy-stats-grid">
-              <div className="strategy-stat-card">
-                <div className="strategy-stat-label">Total Leads</div>
-                <div className="strategy-stat-value">{summary?.total_leads ?? 0}</div>
-              </div>
-              <div className="strategy-stat-card">
-                <div className="strategy-stat-label">Open Leads</div>
-                <div className="strategy-stat-value">{summary?.open_leads ?? 0}</div>
-              </div>
-              <div className="strategy-stat-card">
-                <div className="strategy-stat-label">Follow-ups Due</div>
-                <div className="strategy-stat-value" style={{ color: '#d97706' }}>
-                  {summary?.follow_ups_due ?? 0}
+        {tab === 'dashboard' && (() => {
+          const totalLeadsCount = Number(summary?.total_leads || 0);
+          const openLeadsCount = Number(summary?.open_leads || 0);
+          const followUpsDueCount = Number(summary?.follow_ups_due || 0);
+          const dealsWonCount = Number(summary?.deals_won || 0);
+          const pipelineVal = Number(summary?.pipeline_value || 0);
+          const wonVal = Number(summary?.won_value || 0);
+          const winRate = totalLeadsCount > 0 ? ((dealsWonCount / totalLeadsCount) * 100).toFixed(1) : '0.0';
+          const totalVal = pipelineVal + wonVal;
+          const valueRealized = totalVal > 0 ? ((wonVal / totalVal) * 100).toFixed(1) : '0.0';
+          const maxStatusCount = Math.max(1, ...byStatus.map((r) => Number(r.count || 0)));
+          const totalStatusCount = byStatus.reduce((acc, r) => acc + Number(r.count || 0), 0);
+          const maxSourceCount = Math.max(1, ...bySource.map((r) => Number(r.count || 0)));
+          const totalSourceCount = bySource.reduce((acc, r) => acc + Number(r.count || 0), 0);
+
+          return (
+            <div className="lg-dash-body">
+              {/* 6 Premium Category-Coded KPI Widgets */}
+              <div className="lg-kpi-grid">
+                <div className="lg-kpi-card lg-kpi-blue">
+                  <div className="lg-kpi-top">
+                    <span className="lg-kpi-label">Total Leads</span>
+                    <span className="lg-kpi-icon"><Users size={18} /></span>
+                  </div>
+                  <div className="lg-kpi-value">{totalLeadsCount}</div>
+                  <div className="lg-kpi-foot">
+                    <span>Captured records</span>
+                    <span className="lg-kpi-chip">{openLeadsCount} open</span>
+                  </div>
+                </div>
+
+                <div className="lg-kpi-card lg-kpi-indigo">
+                  <div className="lg-kpi-top">
+                    <span className="lg-kpi-label">Open Leads</span>
+                    <span className="lg-kpi-icon"><Target size={18} /></span>
+                  </div>
+                  <div className="lg-kpi-value">{openLeadsCount}</div>
+                  <div className="lg-kpi-foot">
+                    <span>Active in pipeline</span>
+                    <span className="lg-kpi-chip">
+                      {totalLeadsCount > 0 ? `${((openLeadsCount / totalLeadsCount) * 100).toFixed(0)}% active` : '0% active'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg-kpi-card lg-kpi-amber">
+                  <div className="lg-kpi-top">
+                    <span className="lg-kpi-label">Follow-ups Due</span>
+                    <span className="lg-kpi-icon"><Clock size={18} /></span>
+                  </div>
+                  <div className="lg-kpi-value">{followUpsDueCount}</div>
+                  <div className="lg-kpi-foot">
+                    <span>Needs outreach</span>
+                    <span className="lg-kpi-chip">{followUpsDueCount > 0 ? 'Action due' : 'All clear'}</span>
+                  </div>
+                </div>
+
+                <div className="lg-kpi-card lg-kpi-emerald">
+                  <div className="lg-kpi-top">
+                    <span className="lg-kpi-label">Deals Won</span>
+                    <span className="lg-kpi-icon"><Award size={18} /></span>
+                  </div>
+                  <div className="lg-kpi-value">{dealsWonCount}</div>
+                  <div className="lg-kpi-foot">
+                    <span>Closed successfully</span>
+                    <span className="lg-kpi-chip">{winRate}% win rate</span>
+                  </div>
+                </div>
+
+                <div className="lg-kpi-card lg-kpi-violet">
+                  <div className="lg-kpi-top">
+                    <span className="lg-kpi-label">Pipeline Value (USD)</span>
+                    <span className="lg-kpi-icon"><TrendingUp size={18} /></span>
+                  </div>
+                  <div className="lg-kpi-value">
+                    ${pipelineVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </div>
+                  <div className="lg-kpi-foot">
+                    <span>Estimated deal total</span>
+                    <span className="lg-kpi-chip">USD</span>
+                  </div>
+                </div>
+
+                <div className="lg-kpi-card lg-kpi-teal">
+                  <div className="lg-kpi-top">
+                    <span className="lg-kpi-label">Won Value (USD)</span>
+                    <span className="lg-kpi-icon"><DollarSign size={18} /></span>
+                  </div>
+                  <div className="lg-kpi-value">
+                    ${wonVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </div>
+                  <div className="lg-kpi-foot">
+                    <span>Realized revenue</span>
+                    <span className="lg-kpi-chip">{valueRealized}% of total value</span>
+                  </div>
                 </div>
               </div>
-              <div className="strategy-stat-card">
-                <div className="strategy-stat-label">Deals Won</div>
-                <div className="strategy-stat-value" style={{ color: 'var(--success)' }}>
-                  {summary?.deals_won ?? 0}
+
+              {/* Pipeline Quick Activity Snapshot */}
+              <div className="lg-snapshot-strip">
+                <div className="lg-snapshot-metrics">
+                  <div className="lg-snapshot-item">
+                    <div className="lg-snapshot-dot"><Activity size={16} /></div>
+                    <div>
+                      <div className="lg-snapshot-label">Activities Logged</div>
+                      <div className="lg-snapshot-val">{activities.length}</div>
+                    </div>
+                  </div>
+                  <div className="lg-snapshot-item">
+                    <div className="lg-snapshot-dot"><CalendarClock size={16} /></div>
+                    <div>
+                      <div className="lg-snapshot-label">Daily Tracker Entries</div>
+                      <div className="lg-snapshot-val">{trackers.length}</div>
+                    </div>
+                  </div>
+                  <div className="lg-snapshot-item">
+                    <div className="lg-snapshot-dot"><CheckCircle2 size={16} /></div>
+                    <div>
+                      <div className="lg-snapshot-label">Conversion Rate</div>
+                      <div className="lg-snapshot-val">{winRate}%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button type="button" className="btn btn-outline" style={{ height: 34 }} onClick={() => setTab('leads')}>
+                    View Leads Register
+                  </button>
+                  <button type="button" className="btn btn-primary" style={{ height: 34 }} onClick={openNewLead}>
+                    <Plus size={14} />
+                    <span>Quick Add Lead</span>
+                  </button>
                 </div>
               </div>
-              <div className="strategy-stat-card">
-                <div className="strategy-stat-label">Pipeline Value (USD)</div>
-                <div className="strategy-stat-value">
-                  ${Number(summary?.pipeline_value || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+
+              {/* Interactive Progress Breakdown Widgets */}
+              <div className="lg-breakdown-grid">
+                <div className="lg-widget-card">
+                  <div className="lg-widget-header">
+                    <div className="lg-widget-title-wrap">
+                      <div className="lg-widget-icon"><BarChart3 size={16} /></div>
+                      <div>
+                        <h3 className="lg-widget-title">Leads by Status</h3>
+                        <p className="lg-widget-sub">Click any stage to filter your Leads Register</p>
+                      </div>
+                    </div>
+                    <span className="lg-widget-pill">{totalStatusCount} Total</span>
+                  </div>
+
+                  <div className="lg-widget-list">
+                    {byStatus.length === 0 ? (
+                      <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '20px 0', fontSize: 13 }}>
+                        {loading ? 'Loading status breakdown...' : 'No status data yet.'}
+                      </div>
+                    ) : (
+                      byStatus.map((row) => {
+                        const count = Number(row.count || 0);
+                        const pct = totalStatusCount > 0 ? Math.round((count / totalStatusCount) * 100) : 0;
+                        const barWidth = count > 0 ? Math.max(4, Math.round((count / maxStatusCount) * 100)) : 0;
+                        const color = getStatusColor(row.label);
+                        return (
+                          <div
+                            key={row.label}
+                            className="lg-bar-row is-clickable"
+                            onClick={() => {
+                              setStatusFilter(row.label);
+                              setTab('leads');
+                            }}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                setStatusFilter(row.label);
+                                setTab('leads');
+                              }
+                            }}
+                          >
+                            <div className="lg-bar-meta">
+                              <span className="lg-bar-label">
+                                <span className="lg-bar-dot" style={{ backgroundColor: color }} />
+                                {row.label}
+                              </span>
+                              <span className="lg-bar-numbers">
+                                <span className="lg-bar-count">{count}</span>
+                                <span className="lg-bar-pct">{pct}%</span>
+                              </span>
+                            </div>
+                            <div className="lg-bar-track">
+                              <div className="lg-bar-fill" style={{ width: `${barWidth}%`, backgroundColor: color }} />
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
                 </div>
-              </div>
-              <div className="strategy-stat-card">
-                <div className="strategy-stat-label">Won Value (USD)</div>
-                <div className="strategy-stat-value" style={{ color: 'var(--success)' }}>
-                  ${Number(summary?.won_value || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+
+                <div className="lg-widget-card">
+                  <div className="lg-widget-header">
+                    <div className="lg-widget-title-wrap">
+                      <div className="lg-widget-icon" style={{ background: '#ede9fe', color: '#6d28d9' }}>
+                        <Globe size={16} />
+                      </div>
+                      <div>
+                        <h3 className="lg-widget-title">Leads by Source</h3>
+                        <p className="lg-widget-sub">Channel distribution across your pipeline</p>
+                      </div>
+                    </div>
+                    <span className="lg-widget-pill" style={{ background: '#f5f3ff', color: '#6d28d9', borderColor: '#ddd6fe' }}>
+                      {bySource.length} Channels
+                    </span>
+                  </div>
+
+                  <div className="lg-widget-list">
+                    {bySource.length === 0 ? (
+                      <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '20px 0', fontSize: 13 }}>
+                        {loading ? 'Loading source breakdown...' : 'No source data yet.'}
+                      </div>
+                    ) : (
+                      bySource.map((row, idx) => {
+                        const count = Number(row.count || 0);
+                        const pct = totalSourceCount > 0 ? Math.round((count / totalSourceCount) * 100) : 0;
+                        const barWidth = count > 0 ? Math.max(4, Math.round((count / maxSourceCount) * 100)) : 0;
+                        const color = SOURCE_COLORS[idx % SOURCE_COLORS.length];
+                        return (
+                          <div key={row.label} className="lg-bar-row">
+                            <div className="lg-bar-meta">
+                              <span className="lg-bar-label">
+                                <span className="lg-bar-dot" style={{ backgroundColor: color }} />
+                                {row.label}
+                              </span>
+                              <span className="lg-bar-numbers">
+                                <span className="lg-bar-count">{count}</span>
+                                <span className="lg-bar-pct">{pct}%</span>
+                              </span>
+                            </div>
+                            <div className="lg-bar-track">
+                              <div className="lg-bar-fill" style={{ width: `${barWidth}%`, backgroundColor: color }} />
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
+          );
+        })()}
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
-              <div className="surface-card" style={{ overflow: 'hidden' }}>
-                <div style={{ padding: '12px 16px', fontWeight: 600, borderBottom: '1px solid var(--border-color)', background: '#f8fafc' }}>
-                  LEADS BY STATUS
-                </div>
-                <table className="strategy-table">
-                  <tbody>
-                    {byStatus.map((row) => (
-                      <tr key={row.label}>
-                        <td>{row.label}</td>
-                        <td style={{ textAlign: 'right', fontWeight: 600 }}>{row.count}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="surface-card" style={{ overflow: 'hidden' }}>
-                <div style={{ padding: '12px 16px', fontWeight: 600, borderBottom: '1px solid var(--border-color)', background: '#f8fafc' }}>
-                  LEADS BY SOURCE
-                </div>
-                <table className="strategy-table">
-                  <tbody>
-                    {bySource.map((row) => (
-                      <tr key={row.label}>
-                        <td>{row.label}</td>
-                        <td style={{ textAlign: 'right', fontWeight: 600 }}>{row.count}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+        {/* TAB 2: LEADS REGISTER (TABLE OR KANBAN PIPELINE BOARD) */}
+        {tab === 'leads' && leadsView === 'board' && (() => {
+          const stages = ['New', 'Contacted', 'Qualified', 'Proposal Sent', 'Negotiation', 'Won'];
+          return (
+            <div className="lg-kanban-wrap">
+              {stages.map((stage) => {
+                const colLeads = leads.filter((l) => String(l.lead_status || '').toLowerCase() === stage.toLowerCase());
+                const colSum = colLeads.reduce((acc, l) => acc + Number(l.estimated_deal_value || 0), 0);
+                const stageColor = getStatusColor(stage);
+                return (
+                  <div key={stage} className="lg-kanban-col">
+                    <div className="lg-kanban-col-head" style={{ borderBottomColor: stageColor }}>
+                      <span className="lg-kanban-col-title">
+                        <span className="lg-bar-dot" style={{ backgroundColor: stageColor }} />
+                        {stage}
+                      </span>
+                      <span className="lg-kanban-col-count">{colLeads.length}</span>
+                    </div>
+                    <div className="lg-kanban-col-sum">
+                      ${colSum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </div>
+                    {colLeads.length === 0 ? (
+                      <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', padding: '18px 6px' }}>
+                        No leads in {stage}
+                      </div>
+                    ) : (
+                      colLeads.map((lead) => (
+                        <div key={lead.id} className="lg-kanban-card">
+                          <div className="lg-kanban-card-top">
+                            <span className="code-pill">{lead.lead_code}</span>
+                            <span className="lg-kanban-value">
+                              ${Number(lead.estimated_deal_value || 0).toLocaleString('en-US')}
+                            </span>
+                          </div>
+                          <div className="lg-kanban-company">{lead.company_name}</div>
+                          <div className="lg-kanban-contact">
+                            {lead.contact_name || lead.email || lead.mobile_whatsapp || 'No contact'}
+                          </div>
+                          <div className="lg-kanban-actions">
+                            <button
+                              type="button"
+                              className="btn btn-outline"
+                              style={{ height: 26, padding: '0 8px', fontSize: 11 }}
+                              onClick={() => openNewActivity(lead.id)}
+                            >
+                              Follow-up
+                            </button>
+                            <div style={{ display: 'inline-flex', gap: 4 }}>
+                              {stage !== 'Won' && (
+                                <button
+                                  type="button"
+                                  className="btn btn-ghost"
+                                  style={{ height: 26, padding: '0 6px', fontSize: 11, color: '#059669' }}
+                                  title="Mark Won"
+                                  onClick={() => handleQuickStatus(lead, 'Won')}
+                                >
+                                  <CheckCircle2 size={13} />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className="btn btn-ghost"
+                                style={{ height: 26, padding: '0 6px' }}
+                                title="Edit Lead"
+                                onClick={() => openEditLead(lead)}
+                              >
+                                <Edit2 size={12} />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          </div>
-        )}
+          );
+        })()}
 
-        {/* TAB 2: LEADS REGISTER */}
-        {tab === 'leads' && (
+        {tab === 'leads' && leadsView === 'table' && (
           <div className="strategy-table-wrap">
             {loading ? (
               <div style={{ padding: 32, textAlign: 'center', color: 'var(--text-muted)' }}>Loading leads...</div>
@@ -478,7 +883,17 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {leads.map((lead) => (
+                  {leads.map((lead) => {
+                    const todayIso = new Date().toISOString().slice(0, 10);
+                    const isClosed = ['Won', 'Lost'].includes(lead.lead_status);
+                    const dueState = !isClosed && lead.next_follow_up_date
+                      ? lead.next_follow_up_date < todayIso
+                        ? 'overdue'
+                        : lead.next_follow_up_date === todayIso
+                          ? 'today'
+                          : null
+                      : null;
+                    return (
                     <tr key={lead.id}>
                       <td><span className="code-pill">{lead.lead_code}</span></td>
                       <td>
@@ -497,8 +912,16 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
                         <div>{lead.source_type || '—'}</div>
                         <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{lead.lead_type || ''}</div>
                       </td>
-                      <td>${Number(lead.estimated_deal_value || 0).toLocaleString('en-US')}</td>
-                      <td>{lead.next_follow_up_date || '—'}</td>
+                      <td style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
+                        ${Number(lead.estimated_deal_value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, alignItems: 'flex-start' }}>
+                          <span>{lead.next_follow_up_date || '—'}</span>
+                          {dueState === 'overdue' && <span className="lg-followup-badge lg-followup-overdue">Overdue</span>}
+                          {dueState === 'today' && <span className="lg-followup-badge lg-followup-today">Due Today</span>}
+                        </div>
+                      </td>
                       <td>
                         <span className={`status-pill ${statusBadgeClass(lead.lead_status)}`}>
                           {lead.lead_status}
@@ -528,16 +951,17 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
                               <span>Won</span>
                             </button>
                           )}
-                          <button type="button" className="btn btn-ghost" style={{ height: 28, padding: '0 8px' }} onClick={() => openEditLead(lead)}>
+                          <button type="button" className="btn btn-ghost" style={{ height: 28, padding: '0 8px' }} onClick={() => openEditLead(lead)} title="Edit Lead" aria-label="Edit Lead">
                             <Edit2 size={13} />
                           </button>
-                          <button type="button" className="btn btn-ghost" style={{ height: 28, padding: '0 8px', color: 'var(--danger)' }} onClick={() => handleDeleteLead(lead)}>
+                          <button type="button" className="btn btn-ghost" style={{ height: 28, padding: '0 8px', color: 'var(--danger)' }} onClick={() => handleDeleteLead(lead)} title="Delete Lead" aria-label="Delete Lead">
                             <Trash2 size={13} />
                           </button>
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             )}
@@ -595,8 +1019,16 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         {tab === 'tracker' && (
           <div className="strategy-table-wrap">
             {trackers.length === 0 ? (
-              <div style={{ padding: 36, textAlign: 'center', color: 'var(--text-muted)' }}>
-                No daily tracker entries yet. Click <strong>Add Daily Entry</strong> to log today&apos;s work.
+              <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>
+                <div style={{ width: 48, height: 48, borderRadius: 14, background: '#eff6ff', color: '#2563eb', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
+                  <CalendarClock size={22} />
+                </div>
+                <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: 4 }}>No daily tracker entries yet</div>
+                <div style={{ fontSize: 13, marginBottom: 14 }}>Log your daily calls, messages, follow-ups, and closed deals.</div>
+                <button type="button" className="btn btn-primary" style={{ height: 34 }} onClick={openNewTracker}>
+                  <Plus size={14} />
+                  <span>Add Daily Entry</span>
+                </button>
               </div>
             ) : (
               <table className="strategy-table">
@@ -634,112 +1066,260 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
         )}
       </div>
 
-      {/* ADD / EDIT LEAD MODAL */}
+      {/* ADD / EDIT LEAD — PREMIUM 3-STEP WIZARD MODAL */}
       {leadModalOpen && (
-        <div className="modal-backdrop">
-          <div className="modal-card">
-            <div className="modal-header">
-              <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>
-                {editingLead ? `Edit Lead (${editingLead.lead_code})` : 'Add New Lead'}
-              </h2>
-              <button type="button" className="header-icon-btn" onClick={() => setLeadModalOpen(false)}>
+        <div className="lg-wizard-backdrop">
+          <div className="lg-wizard-card" role="dialog" aria-modal="true" aria-labelledby="lg-lead-modal-title">
+            <div className="lg-wizard-header">
+              <div className="lg-wizard-header-left">
+                <div className="lg-wizard-header-icon">
+                  {leadStep === 1 ? <Building2 size={20} /> : leadStep === 2 ? <UserCheck size={20} /> : <DollarSign size={20} />}
+                </div>
+                <div>
+                  <h2 id="lg-lead-modal-title" className="lg-wizard-title">
+                    {editingLead ? `Edit Lead (${editingLead.lead_code})` : 'Add New Lead'}
+                  </h2>
+                  <p className="lg-wizard-sub">
+                    Step {leadStep} of 3 — {leadStep === 1 ? 'Company & location details' : leadStep === 2 ? 'Primary contact information' : 'Deal value, source & follow-up'}
+                  </p>
+                </div>
+              </div>
+              <button type="button" className="lg-wizard-close" onClick={() => setLeadModalOpen(false)} aria-label="Close modal">
                 <X size={16} />
               </button>
             </div>
-            <form onSubmit={handleSaveLead} style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-              <div className="modal-body">
-                <div className="form-group">
-                  <label className="form-label">Company Name</label>
-                  <input
-                    className="form-input"
-                    placeholder="e.g. Acme Healthcare Tech"
-                    value={leadForm.company_name || ''}
-                    onChange={(e) => setLeadForm({ ...leadForm, company_name: e.target.value })}
-                    required
-                  />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-                  <div className="form-group">
-                    <label className="form-label">Country</label>
-                    <input className="form-input" placeholder="e.g. USA" value={leadForm.country || ''} onChange={(e) => setLeadForm({ ...leadForm, country: e.target.value })} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">State</label>
-                    <input className="form-input" placeholder="e.g. California" value={leadForm.state || ''} onChange={(e) => setLeadForm({ ...leadForm, state: e.target.value })} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">City</label>
-                    <input className="form-input" placeholder="e.g. Austin" value={leadForm.city || ''} onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })} />
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <div className="form-group">
-                    <label className="form-label">Lead Type</label>
-                    <select className="form-select" value={leadForm.lead_type || ''} onChange={(e) => setLeadForm({ ...leadForm, lead_type: e.target.value })}>
-                      <option value="" disabled>Select lead type</option>
-                      {(lists.lead_types || []).map((lt) => (
-                        <option key={lt} value={lt}>{lt}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Industry</label>
-                    <select className="form-select" value={leadForm.industry || ''} onChange={(e) => setLeadForm({ ...leadForm, industry: e.target.value })}>
-                      <option value="" disabled>Select industry</option>
-                      {(lists.industries || []).map((ind) => (
-                        <option key={ind} value={ind}>{ind}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-                  <div className="form-group">
-                    <label className="form-label">Contact Name</label>
-                    <input className="form-input" placeholder="e.g. John Carter" value={leadForm.contact_name || ''} onChange={(e) => setLeadForm({ ...leadForm, contact_name: e.target.value })} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Email</label>
-                    <input type="email" className="form-input" placeholder="e.g. john@acme.com" value={leadForm.email || ''} onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Mobile / WhatsApp</label>
-                    <input className="form-input" placeholder="e.g. +1 555 234 5678" value={leadForm.mobile_whatsapp || ''} onChange={(e) => setLeadForm({ ...leadForm, mobile_whatsapp: e.target.value })} />
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <div className="form-group">
-                    <label className="form-label">Source Type</label>
-                    <select className="form-select" value={leadForm.source_type || ''} onChange={(e) => setLeadForm({ ...leadForm, source_type: e.target.value })}>
-                      <option value="" disabled>Select lead source</option>
-                      {(lists.source_types || []).map((src) => (
-                        <option key={src} value={src}>{src}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Lead Status</label>
-                    <select className="form-select" value={leadForm.lead_status || ''} onChange={(e) => setLeadForm({ ...leadForm, lead_status: e.target.value })} required>
-                      <option value="" disabled>Select lead status</option>
-                      {(lists.lead_statuses || []).map((st) => (
-                        <option key={st} value={st}>{st}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <div className="form-group">
-                    <label className="form-label">Estimated Deal Value (USD)</label>
-                    <input type="number" step="0.01" className="form-input" placeholder="e.g. 2500" value={leadForm.estimated_deal_value ?? ''} onChange={(e) => setLeadForm({ ...leadForm, estimated_deal_value: e.target.value })} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Next Follow-up Date</label>
-                    <input type="date" className="form-input" placeholder="Select follow-up date" value={leadForm.next_follow_up_date || ''} onChange={(e) => setLeadForm({ ...leadForm, next_follow_up_date: e.target.value })} />
-                  </div>
-                </div>
+
+            {/* Interactive Stepper */}
+            <div className="lg-stepper">
+              {[
+                { num: 1, title: 'Company', sub: 'Step 1' },
+                { num: 2, title: 'Contact', sub: 'Step 2' },
+                { num: 3, title: 'Deal & Schedule', sub: 'Step 3' },
+              ].map((st) => {
+                const isActive = leadStep === st.num;
+                const isDone = leadStep > st.num;
+                return (
+                  <button
+                    key={st.num}
+                    type="button"
+                    className={`lg-step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}`}
+                    onClick={() => {
+                      if (st.num > 1 && !(leadForm.company_name || '').trim()) {
+                        setLeadStepError('Please enter Company Name before moving ahead.');
+                        return;
+                      }
+                      setLeadStepError('');
+                      setLeadStep(st.num);
+                    }}
+                  >
+                    <span className="lg-step-circle">
+                      {isDone ? <Check size={14} strokeWidth={2.8} /> : st.num}
+                    </span>
+                    <span className="lg-step-meta">
+                      <span className="lg-step-num" style={{ display: 'block' }}>{st.sub}</span>
+                      <span className="lg-step-label" style={{ display: 'block' }}>{st.title}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="lg-wizard-progress-track">
+              <div className="lg-wizard-progress-fill" style={{ width: `${(leadStep / 3) * 100}%` }} />
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                if (leadStep < 3) {
+                  e.preventDefault();
+                  handleLeadNext();
+                  return;
+                }
+                handleSaveLead(e);
+              }}
+              style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}
+            >
+              <div key={leadStep} className="lg-wizard-body">
+                {leadStepError && <div className="lg-wizard-error">{leadStepError}</div>}
+
+                {leadStep === 1 && (
+                  <>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label className="form-label">Company Name <span style={{ color: '#dc2626' }}>*</span></label>
+                      <input
+                        className="form-input"
+                        placeholder="e.g. Acme Healthcare Tech"
+                        value={leadForm.company_name || ''}
+                        onChange={(e) => {
+                          setLeadStepError('');
+                          setLeadForm({ ...leadForm, company_name: e.target.value });
+                        }}
+                        autoFocus
+                        required
+                      />
+                    </div>
+
+                    <div className="lg-wizard-grid-2">
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">City</label>
+                        <input
+                          className="form-input"
+                          placeholder="e.g. Mumbai / Austin"
+                          value={leadForm.city || ''}
+                          onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Lead Type</label>
+                        <select className="form-select" value={leadForm.lead_type || ''} onChange={(e) => setLeadForm({ ...leadForm, lead_type: e.target.value })}>
+                          <option value="">Select lead type (optional)</option>
+                          {(lists.lead_types || []).map((lt) => (
+                            <option key={lt} value={lt}>{lt}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {leadStep === 2 && (
+                  <>
+                    <div className="lg-wizard-preview">
+                      <span><strong>Company:</strong> {leadForm.company_name || '—'}</span>
+                      <span>{[leadForm.city, leadForm.state, leadForm.country].filter(Boolean).join(', ') || leadForm.industry || 'No location yet'}</span>
+                    </div>
+
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label className="form-label">Contact Name</label>
+                      <input
+                        className="form-input"
+                        placeholder="e.g. John Carter"
+                        value={leadForm.contact_name || ''}
+                        onChange={(e) => setLeadForm({ ...leadForm, contact_name: e.target.value })}
+                        autoFocus
+                      />
+                    </div>
+
+                    <div className="lg-wizard-grid-2">
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Email Address</label>
+                        <input
+                          type="email"
+                          className="form-input"
+                          placeholder="e.g. john@acme.com"
+                          value={leadForm.email || ''}
+                          onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Mobile / WhatsApp</label>
+                        <input
+                          className="form-input"
+                          placeholder="e.g. +1 555 234 5678"
+                          value={leadForm.mobile_whatsapp || ''}
+                          onChange={(e) => setLeadForm({ ...leadForm, mobile_whatsapp: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {leadStep === 3 && (
+                  <>
+                    <div className="lg-wizard-preview">
+                      <span><strong>Company:</strong> {leadForm.company_name || '—'}</span>
+                      <span><strong>Contact:</strong> {leadForm.contact_name || leadForm.email || leadForm.mobile_whatsapp || 'Not added'}</span>
+                    </div>
+
+                    <div className="lg-wizard-grid-2">
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Source Type</label>
+                        <select className="form-select" value={leadForm.source_type || ''} onChange={(e) => setLeadForm({ ...leadForm, source_type: e.target.value })}>
+                          <option value="" disabled>Select lead source</option>
+                          {(lists.source_types || []).map((src) => (
+                            <option key={src} value={src}>{src}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Lead Status <span style={{ color: '#dc2626' }}>*</span></label>
+                        <select className="form-select" value={leadForm.lead_status || ''} onChange={(e) => setLeadForm({ ...leadForm, lead_status: e.target.value })} required>
+                          <option value="" disabled>Select lead status</option>
+                          {(lists.lead_statuses || []).map((st) => (
+                            <option key={st} value={st}>{st}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="lg-wizard-grid-2">
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Estimated Deal Value (USD)</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          className="form-input"
+                          placeholder="e.g. 2500"
+                          value={leadForm.estimated_deal_value ?? ''}
+                          onChange={(e) => setLeadForm({ ...leadForm, estimated_deal_value: e.target.value })}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Next Follow-up Date</label>
+                        <input
+                          type="date"
+                          className="form-input"
+                          placeholder="Select follow-up date"
+                          value={leadForm.next_follow_up_date || ''}
+                          onChange={(e) => setLeadForm({ ...leadForm, next_follow_up_date: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
-              <div className="modal-footer">
-                <button type="button" className="btn btn-ghost" onClick={() => setLeadModalOpen(false)}>Cancel</button>
-                <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saving...' : 'Save Lead'}</button>
+
+              <div className="lg-wizard-footer">
+                <button type="button" className="btn btn-ghost" onClick={() => setLeadModalOpen(false)}>
+                  Cancel
+                </button>
+                <div className="lg-wizard-footer-right">
+                  {leadStep > 1 && (
+                    <button type="button" className="btn btn-outline" onClick={handleLeadBack}>
+                      <ArrowLeft size={14} />
+                      <span>Back</span>
+                    </button>
+                  )}
+                  {leadStep < 3 ? (
+                    <button
+                      key="lead-wizard-next"
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleLeadNext();
+                      }}
+                    >
+                      <span>Next Step</span>
+                      <ArrowRight size={14} />
+                    </button>
+                  ) : (
+                    <button
+                      key="lead-wizard-save"
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={saving}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleSaveLead(e);
+                      }}
+                    >
+                      <Check size={14} />
+                      <span>{saving ? 'Saving...' : (editingLead ? 'Update Lead' : 'Save Lead')}</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </form>
           </div>
