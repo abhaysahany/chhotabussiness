@@ -186,6 +186,11 @@ function DirectIncomePage({ user, onNavigate }) {
   const totalDistributions = Number(metrics.total_distributions_count ?? metrics.totalDistributionsCount ?? 0);
   const completionPercentage = Number(metrics.completion_percentage ?? metrics.completionPercentage ?? (totalExpected > 0 ? Math.min(100, Math.round((totalReceived / totalExpected) * 100)) : 0));
 
+  const plan = data?.commission_plan || data?.commissionPlan || null;
+  const directPctText = plan
+    ? `${Number(plan.direct_percent ?? 0).toFixed(2).replace(/\.00$/, '')}%`
+    : null;
+
   const orders = data?.orders || data?.data || [];
   const pagination = data?.pagination || {
     current_page: 1,
@@ -223,7 +228,9 @@ function DirectIncomePage({ user, onNavigate }) {
               Direct Commission
             </h1>
             <p className="van-catalog-hero-desc">
-              Track your Direct Commission received from customer orders, direct referral accounts (40% cut), and installment-wise distributions.
+              {directPctText
+                ? `Track your Direct Commission received from customer orders (${plan?.plan_name || 'Associate'} plan: ${directPctText} direct rate), and installment-wise distributions.`
+                : 'Track your Direct Commission received from customer orders, direct referral accounts, and installment-wise distributions.'}
             </p>
           </div>
         </div>
@@ -376,7 +383,9 @@ function DirectIncomePage({ user, onNavigate }) {
               boxShadow: '0 4px 14px rgba(56, 189, 248, 0.15)',
             }}
           >
-            Direct Referral Account (40% Cut)
+            {directPctText
+              ? `Direct Referral (${plan?.plan_name || 'Associate'} • ${directPctText})`
+              : 'Direct Referral Account'}
           </span>
         </div>
       </div>
@@ -455,7 +464,7 @@ function DirectIncomePage({ user, onNavigate }) {
               Max eligible direct entitlement
             </span>
             <span className="van-card-badge-pill blue">
-              40% Cap
+              {directPctText ? `${directPctText} Rate` : 'Active Rate'}
             </span>
           </div>
         </div>
@@ -772,7 +781,9 @@ function DirectIncomePage({ user, onNavigate }) {
           {/* Right: Quick Entitlement Note */}
           <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 650 }}>
             <span>Real-time calculation: </span>
-            <strong style={{ color: '#2563EB' }}>40% Commission Cut</strong>
+            <strong style={{ color: '#2563EB' }}>
+              {directPctText ? `${directPctText} Commission Cut (${plan?.plan_name || 'Associate'})` : 'Dynamic Commission Cut'}
+            </strong>
           </div>
         </div>
       </div>
@@ -983,7 +994,7 @@ function DirectIncomePage({ user, onNavigate }) {
           • <strong>Order Consolidation:</strong> Each confirmed customer order appears as strictly one consolidated Order Card, regardless of how many installment payments are made.
         </div>
         <div>
-          • <strong>Direct Referral Formula:</strong> Direct Commission is calculated as exactly 40% of the verified Admin Commission Cut on every collected installment payment.
+          • <strong>Direct Referral Formula:</strong> Direct Commission is calculated dynamically according to your active plan rate{directPctText ? ` (${plan?.plan_name}: ${directPctText})` : ''} of the verified Admin Commission Cut on every collected installment payment.
         </div>
         <div>
           • <strong>Dump Write-Offs:</strong> Approved dump write-offs represent bad debt adjustments or canceled balances. They reduce pending entitlements and do not generate cash wallet credits.

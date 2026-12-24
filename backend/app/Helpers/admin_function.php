@@ -109,58 +109,55 @@ function levelIncome(
         return [];
     }
 
-    // 2. Resolve Level 2 payout amount from the active Global Commission Settings snapshot (only Level 2 generates Level Income)
-    if ($perLevelAmounts === null) {
-        $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
-        $totalLevelPercent = (float) $configSnapshot['level_total_percent'];
-        if ($totalLevelPercent <= 0) {
-            return [];
-        }
-
-        $lvl2Pct = (float) ($configSnapshot['level_percents_map'][2] ?? 0.0);
-        $level2Amount = $lvl2Pct > 0
-            ? round($levelIncomePool * ($lvl2Pct / $totalLevelPercent), 2)
-            : 0.0;
-    } else {
-        $level2Amount = round((float) ($perLevelAmounts[2] ?? 0.0), 2);
-    }
-
-    if ($level2Amount <= 0) {
-        return [];
-    }
-
+    // 2. Walk Levels 1..5 up the sponsor chain:
+    //    Level 1 = Direct Income (skipped here), Level 2 = all users, Levels 3..5 = strictly users with staff_status = 1.
     $distributed = [];
+    $visitedIds = [$buyer->id];
     $currSponsorCode = $buyer->sponsor_id;
 
-    // 3. Walk strictly to Level 2 (Level 1 receives Direct Income; Levels 3+ do not receive Level Income)
-    $level1Sponsor = null;
-    if (!empty($currSponsorCode) && strtolower(trim((string) $currSponsorCode)) !== 'root') {
-        $level1Sponsor = User::where('user_code', $currSponsorCode)
+    for ($level = 1; $level <= 5; $level++) {
+        if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
+            break;
+        }
+
+        $upline = User::where('user_code', $currSponsorCode)
             ->orWhere('id', $currSponsorCode)
             ->first();
-    }
 
-    if (!$level1Sponsor) {
-        return [];
-    }
+        if (!$upline || in_array($upline->id, $visitedIds, true)) {
+            break;
+        }
 
-    $currSponsorCode = $level1Sponsor->sponsor_id;
-    if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
-        return [];
-    }
+        $visitedIds[] = $upline->id;
+        $currSponsorCode = $upline->sponsor_id;
 
-    $upline = User::where('user_code', $currSponsorCode)
-        ->orWhere('id', $currSponsorCode)
-        ->first();
+        if ($level === 1) {
+            continue;
+        }
 
-    if (!$upline) {
-        return [];
-    }
+        // Levels 3, 4, and 5 are strictly restricted to users with staff_status = 1
+        if ($level >= 3 && (int) ($upline->staff_status ?? 0) !== 1) {
+            continue;
+        }
 
-    $level = 2;
-    $incomeAmount = $level2Amount;
+        if ($perLevelAmounts === null) {
+            $configSnapshot = CommissionSetting::getValidatedSnapshotForUser($upline);
+            $totalLevelPercent = (float) ($configSnapshot['level_total_percent'] ?? 0.0);
+            if ($totalLevelPercent <= 0) {
+                continue;
+            }
+            $lvlPct = (float) ($configSnapshot['level_percents_map'][$level] ?? 0.0);
+            $incomeAmount = $lvlPct > 0
+                ? round($levelIncomePool * ($lvlPct / $totalLevelPercent), 2)
+                : 0.0;
+        } else {
+            $incomeAmount = round((float) ($perLevelAmounts[$level] ?? 0.0), 2);
+        }
 
-    if ($incomeAmount > 0) {
+        if ($incomeAmount <= 0) {
+            continue;
+        }
+
         // Rule: If this is the same project, find and update the existing total_level_incomes record.
         // If it is a new project arriving from an entity, create a new total_level_incomes record.
         $existingTLI = null;
@@ -216,7 +213,7 @@ function levelIncome(
             if ($order && (float) ($order->gross_amount ?? 0) > 0) {
                 $commRate = (float) ($order->admin_commission_percent ?: 15.0);
                 $orderCut = (float) ($order->admin_commission_cut > 0 ? $order->admin_commission_cut : round(($order->gross_amount * $commRate) / 100, 2));
-                $cfgSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
+                $cfgSnapshot = CommissionSetting::getValidatedSnapshotForUser($upline);
                 $configuredPct = (float) ($cfgSnapshot['level_percents_map'][$level] ?? 0.0);
                 if ($configuredPct > 0) {
                     $expectedLvlAmount = round(($orderCut * $configuredPct) / 100, 2);
@@ -242,7 +239,7 @@ function levelIncome(
             $totalLevelRecord->save();
         }
 
-        // 2. Insert distribution record into level_incomes table with the correct amount
+        // 3. Insert distribution record into level_incomes table with the correct amount
         $distributionRecord = new LevelIncome();
         $distributionRecord->user_code = $upline->user_code;
         $distributionRecord->level_id = $buyer->user_code ?: (string) $buyerUserCode;
@@ -260,13 +257,13 @@ function levelIncome(
         }
         $distributionRecord->save();
 
-        // 3. Update recipient wallet balance
+        // 4. Update recipient wallet balance
         $oldWallet = (float) $upline->commission_balance;
         $newWallet = round($oldWallet + $incomeAmount, 2);
         $upline->commission_balance = $newWallet;
         $upline->save();
 
-        // 4. Record in wallet_transfers
+        // 5. Record in wallet_transfers
         walletTransfer(
             $upline->user_code,
             $incomeAmount,

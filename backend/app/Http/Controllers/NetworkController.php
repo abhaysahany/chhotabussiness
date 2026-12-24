@@ -24,20 +24,28 @@ class NetworkController extends Controller
     }
 
     /**
-     * Level Commission Percentages resolved dynamically from database CommissionSetting.
-     * Only Level 2 generates Level Income; Levels 3+ return 0%.
+     * Level Commission Percentages resolved dynamically from database CommissionSetting
+     * according to the user's user_type ('Normal' | 'Advertiser') and staff_status.
+     * Level 2 applies to all users; Levels 3, 4, and 5 apply exclusively when staff_status === 1.
      */
-    private function getLevelCommissionPct($level)
+    private function getLevelCommissionPct($level, ?User $user = null)
     {
-        if ((int) $level !== 2) {
+        $lvl = (int) $level;
+        if (!in_array($lvl, CommissionSetting::ACTIVE_LEVEL_NUMBERS, true)) {
             return '0%';
         }
 
-        $setting = CommissionSetting::getGlobalRecord();
+        if (in_array($lvl, CommissionSetting::STAFF_ONLY_LEVEL_NUMBERS, true) && (!$user || (int) ($user->staff_status ?? 0) !== 1)) {
+            return '0%';
+        }
+
+        $settingKey = CommissionSetting::resolveSettingKey($user?->user_type);
+        $setting = CommissionSetting::getRecordByKey($settingKey) ?: CommissionSetting::getGlobalRecord();
         if (!$setting) {
             return '0%';
         }
-        $pct = (float) ($setting->level_2_percent ?? 0);
+        $col = "level_{$lvl}_percent";
+        $pct = (float) ($setting->{$col} ?? 0);
         return (round($pct, 2) == round($pct, 0) ? (int) $pct : round($pct, 2)) . '%';
     }
 
@@ -188,14 +196,15 @@ class NetworkController extends Controller
             ],
         ];
 
-        // 2-Level traversal from MySQL users table (Max Level 2)
-        for ($level = 1; $level <= 2; $level++) {
+        // Level 2 for normal users; up to Level 5 when user has staff_status = 1
+        $maxLevel = (int) ($user->staff_status ?? 0) === 1 ? 5 : 2;
+        for ($level = 1; $level <= $maxLevel; $level++) {
             if (empty($currentParentCodes)) {
                 $levelStats[$level] = [
                     'level' => $level,
                     'count' => 0,
                     'activeCount' => 0,
-                    'commissionRate' => $this->getLevelCommissionPct($level),
+                    'commissionRate' => $this->getLevelCommissionPct($level, $user),
                     'totalPv' => 0,
                     'totalGroupPv' => 0,
                 ];
@@ -227,7 +236,7 @@ class NetworkController extends Controller
                     'name' => $m->name,
                     'avatar' => $m->avatar ?: null,
                     'level' => $level,
-                    'levelCommissionPct' => $this->getLevelCommissionPct($level),
+                    'levelCommissionPct' => $this->getLevelCommissionPct($level, $user),
                     'sponsorId' => $m->sponsor_id ?: $user->user_code,
                     'sponsorName' => $parentInfo['name'],
                     'rank' => $m->rank ?: 'Member',
@@ -250,7 +259,7 @@ class NetworkController extends Controller
                 'level' => $level,
                 'count' => $members->count(),
                 'activeCount' => $levelActive,
-                'commissionRate' => $this->getLevelCommissionPct($level),
+                'commissionRate' => $this->getLevelCommissionPct($level, $user),
                 'totalPv' => $levelPv,
                 'totalBv' => $levelPv,
                 'totalGroupPv' => $levelGroupPv,
@@ -287,8 +296,9 @@ class NetworkController extends Controller
     /**
      * Recursive builder for Genealogy Tree nodes
      */
-    private function buildTreeNode($user, $level, $maxDepth, $parentName = 'System Root')
+    private function buildTreeNode($user, $level, $maxDepth, $parentName = 'System Root', ?User $rootUser = null)
     {
+        $rootUser = $rootUser ?? $user;
         $node = [
             'id' => $user->user_code ?? ('VAN' . (100000 + $user->id)),
             'db_id' => $user->id,
@@ -296,7 +306,7 @@ class NetworkController extends Controller
             'rank' => $user->rank ?: 'Member',
             'rankClass' => $this->getRankBadgeClass($user->rank),
             'level' => $level,
-            'overridePct' => $level === 0 ? 'N/A (Root)' : $this->getLevelCommissionPct($level),
+            'overridePct' => $level === 0 ? 'N/A (Root)' : $this->getLevelCommissionPct($level, $rootUser),
             'avatar' => $user->avatar ?: null,
             'personalPv' => (int) ($user->personal_pv ?? 0),
             'personalBv' => (int) ($user->personal_pv ?? 0),
@@ -321,7 +331,7 @@ class NetworkController extends Controller
 
         if ($level < $maxDepth) {
             foreach ($childrenUsers as $child) {
-                $node['children'][] = $this->buildTreeNode($child, $level + 1, $maxDepth, "{$user->name} ({$user->user_code})");
+                $node['children'][] = $this->buildTreeNode($child, $level + 1, $maxDepth, "{$user->name} ({$user->user_code})", $rootUser);
             }
         }
 
@@ -343,8 +353,9 @@ class NetworkController extends Controller
             ], 404);
         }
 
-        $depth = (int)$request->input('depth', 2);
-        if ($depth < 1 || $depth > 2) $depth = 2;
+        $maxDepth = (int) ($user->staff_status ?? 0) === 1 ? 5 : 2;
+        $depth = (int) $request->input('depth', $maxDepth);
+        if ($depth < 1 || $depth > $maxDepth) $depth = $maxDepth;
 
         $treeData = $this->buildTreeNode($user, 0, $depth, $user->sponsor_id ?: 'Platform Root');
 

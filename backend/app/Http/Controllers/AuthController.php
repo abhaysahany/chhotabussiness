@@ -23,6 +23,16 @@ use RuntimeException;
 
 class AuthController extends Controller
 {
+    private function isRootSponsor(?User $sponsor): bool
+    {
+        if (!$sponsor) {
+            return false;
+        }
+
+        return strtoupper((string) ($sponsor->user_code ?? '')) === 'VAN100001'
+            || strcasecmp((string) ($sponsor->sponsor_id ?? ''), 'Root') === 0;
+    }
+
     /**
      * Verify Sponsor ID from Database
      */
@@ -63,6 +73,17 @@ class AuthController extends Controller
                 'message' => 'Invalid Sponsor ID. Sponsor does not exist.',
                 'verified' => false,
             ], 404);
+        }
+
+        if ($this->isRootSponsor($sponsor)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Direct registration under Root ID is not allowed.',
+                'verified' => false,
+                'errors' => [
+                    'sponsor_id' => ['Direct registration under Root ID is not allowed.'],
+                ],
+            ], 422);
         }
 
         return response()->json([
@@ -221,6 +242,16 @@ class AuthController extends Controller
                 'message' => 'Invalid Sponsor ID. Sponsor does not exist.',
                 'errors' => [
                     'sponsor_id' => ['Invalid Sponsor ID. Sponsor does not exist.'],
+                ],
+            ], 422);
+        }
+
+        if ($this->isRootSponsor($sponsor)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Direct registration under Root ID is not allowed.',
+                'errors' => [
+                    'sponsor_id' => ['Direct registration under Root ID is not allowed.'],
                 ],
             ], 422);
         }
@@ -554,6 +585,16 @@ class AuthController extends Controller
             ], 422);
         }
 
+        if ($this->isRootSponsor($sponsor)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Direct registration under Root ID is not allowed.',
+                'errors' => [
+                    'sponsor_id' => ['Direct registration under Root ID is not allowed.'],
+                ],
+            ], 422);
+        }
+
         // 2. Verify Email OTP
         $challengeKey = 'reg_otp_challenge_' . $email;
         $challenge = Cache::get($challengeKey);
@@ -714,6 +755,16 @@ class AuthController extends Controller
                 ], 422);
             }
 
+            if ($this->isRootSponsor($sponsor)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Direct registration under Root ID is not allowed.',
+                    'errors' => [
+                        'sponsor_id' => ['Direct registration under Root ID is not allowed.'],
+                    ],
+                ], 422);
+            }
+
             // Create new social user (Google/Facebook emails are pre-verified)
             $userOrResponse = $this->persistNewMember([
                 'name' => $request->name,
@@ -825,6 +876,16 @@ class AuthController extends Controller
                 return response()->json([
                     'status' => 'error',
                     'message' => 'Invalid Sponsor ID. Sponsor does not exist.',
+                ], 422);
+            }
+
+            if ($this->isRootSponsor($sponsor)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Direct registration under Root ID is not allowed.',
+                    'errors' => [
+                        'sponsor_id' => ['Direct registration under Root ID is not allowed.'],
+                    ],
                 ], 422);
             }
         }
@@ -1075,6 +1136,16 @@ class AuthController extends Controller
                 'message' => 'Invalid Sponsor ID. Sponsor does not exist.',
                 'errors' => [
                     'sponsor_id' => ['Invalid Sponsor ID. Sponsor does not exist.'],
+                ],
+            ], 422);
+        }
+
+        if ($this->isRootSponsor($sponsor)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Direct registration under Root ID is not allowed.',
+                'errors' => [
+                    'sponsor_id' => ['Direct registration under Root ID is not allowed.'],
                 ],
             ], 422);
         }

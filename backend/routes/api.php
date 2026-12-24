@@ -294,11 +294,15 @@ Route::post('/user/notifications/read-all', [NotificationController::class, 'mar
 // Dedicated Admin & Entity Route Aliases
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AdminStaffController;
 
 Route::get('/admin/dashboard-stats', [AdminDashboardController::class, 'getDashboardStats']);
 Route::get('/admin/users', [AdminUserController::class, 'index']);
 Route::put('/admin/users/{id}', [AdminUserController::class, 'update']);
 Route::post('/admin/users/{id}/toggle-status', [AdminUserController::class, 'toggleStatus']);
+Route::get('/admin/staff/root-sponsor', [AdminStaffController::class, 'rootSponsorInfo']);
+Route::get('/admin/staff', [AdminStaffController::class, 'index']);
+Route::post('/admin/staff/register', [AdminStaffController::class, 'register']);
 // Admin Orders Canonical Endpoints & Legacy Sales Aliases
 use App\Http\Controllers\Admin\IncomeAllocationController;
 

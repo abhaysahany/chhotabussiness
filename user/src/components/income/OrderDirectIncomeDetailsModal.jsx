@@ -86,6 +86,10 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
   if (!isOpen) return null;
 
   const order = data?.order || {};
+  const plan = data?.commission_plan || data?.commissionPlan || null;
+  const directPctText = plan
+    ? `${Number(plan.direct_percent ?? 0).toFixed(2).replace(/\.00$/, '')}%`
+    : null;
   const distributions = data?.distributions || [];
   const pendingInstallments = data?.pending_installments || [];
   const dumpRecords = data?.dump_records || [];
@@ -458,7 +462,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                   </div>
 
                   <div style={{ marginTop: '0.75rem', paddingTop: '0.65rem', borderTop: '1px solid #eff6ff', fontSize: '0.7rem', color: '#64748b' }}>
-                    ✓ 40% Direct Commission formula: Expected ({formatINR(expectedDirect)}) = Received ({formatINR(receivedDirect)}) + Pending ({formatINR(pendingDirect)}) + Dump ({formatINR(dumpDirect)})
+                    ✓ {directPctText ? `${directPctText} Direct Commission` : 'Direct Commission'} formula: Expected ({formatINR(expectedDirect)}) = Received ({formatINR(receivedDirect)}) + Pending ({formatINR(pendingDirect)}) + Dump ({formatINR(dumpDirect)})
                   </div>
                 </div>
               </div>
@@ -514,7 +518,9 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
                         <th style={{ padding: '0.75rem 0.9rem' }}>Payment Date</th>
                         <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Collected Amount</th>
                         <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Admin Cut</th>
-                        <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>Direct Commission (40%)</th>
+                        <th style={{ padding: '0.75rem 0.9rem', textAlign: 'right' }}>
+                          Direct Commission{directPctText ? ` (${directPctText})` : ''}
+                        </th>
                         <th style={{ padding: '0.75rem 0.9rem', textAlign: 'center' }}>Status</th>
                         <th style={{ padding: '0.75rem 0.9rem' }}>Distributed At</th>
                       </tr>
@@ -761,7 +767,7 @@ function OrderDirectIncomeDetailsModal({ orderId, isOpen, onClose }) {
           }}
         >
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-            Direct Commission reflects 40% Admin Cut allocation per approved payment receipt.
+            Direct Commission reflects your {plan?.plan_name || 'Associate'} plan{directPctText ? ` (${directPctText})` : ''} Admin Cut allocation per approved payment receipt.
           </div>
           <button
             type="button"

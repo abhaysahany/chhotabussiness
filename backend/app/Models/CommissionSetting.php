@@ -12,7 +12,9 @@ class CommissionSetting extends Model
     use HasFactory;
 
     public const GLOBAL_SETTING_KEY = 'global';
-    public const ACTIVE_LEVEL_NUMBERS = [2];
+    public const ADVERTISER_SETTING_KEY = 'advertiser';
+    public const ACTIVE_LEVEL_NUMBERS = [2, 3, 4, 5];
+    public const STAFF_ONLY_LEVEL_NUMBERS = [3, 4, 5];
 
     protected $table = 'commission_settings';
 
@@ -20,7 +22,7 @@ class CommissionSetting extends Model
 
     /**
      * Discover active Level Income percentage columns from the database schema.
-     * Level 1 uses Direct Income; Levels 3, 4, and 5 are removed, leaving only Level 2.
+     * Level 1 uses Direct Income; Level 2 applies to all eligible users; Levels 3, 4, and 5 apply only to users with staff_status = 1.
      *
      * @return array<int, array{level: int, key: string, label: string}>
      */
@@ -81,17 +83,117 @@ class CommissionSetting extends Model
     }
 
     /**
-     * Retrieve the single global CommissionSetting row.
+     * Return allowed Level Income tiers for a user based on staff_status.
+     * Level 2 is always visible/active; Levels 3, 4, and 5 are strictly for staff_status = 1.
+     *
+     * @return int[]
      */
-    public static function getGlobalRecord(bool $lockForUpdate = false): ?self
+    public static function getAllowedLevelsForUser(?User $user): array
     {
-        $query = self::with('updatedByAdmin')->where('setting_key', self::GLOBAL_SETTING_KEY);
+        return ($user && (int) ($user->staff_status ?? 0) === 1)
+            ? self::ACTIVE_LEVEL_NUMBERS
+            : [2];
+    }
+
+    /**
+     * Return the active commission plan percentages (Associate vs Advertiser) for a user,
+     * with Levels 3..5 gated strictly by staff_status = 1.
+     */
+    public static function getUserPlanSummary(?User $user): array
+    {
+        $userType = ($user && strtolower(trim((string) $user->user_type)) === 'advertiser')
+            ? 'Advertiser'
+            : 'Associate';
+        $isStaff = $user && (int) ($user->staff_status ?? 0) === 1;
+        $allowedLevels = self::getAllowedLevelsForUser($user);
+
+        $settingKey = self::resolveSettingKey($userType);
+        $record = self::getRecordByKey($settingKey) ?: self::getGlobalRecord();
+
+        if (!$record) {
+            return [
+                'plan_name' => $userType,
+                'staff_status' => $isStaff ? 1 : 0,
+                'allowed_levels' => $allowedLevels,
+                'direct_percent' => 0.0,
+                'level_2_percent' => 0.0,
+                'level_total_percent' => 0.0,
+                'reward_level_1_percent' => 0.0,
+                'reward_level_2_percent' => 0.0,
+                'levels' => [],
+                'level_percents_map' => [],
+            ];
+        }
+
+        $normalized = $record->toNormalizedArray(self::getLevelColumns());
+        $visibleLevels = array_values(array_filter(
+            $normalized['levels'],
+            fn ($lvl) => in_array((int) $lvl['level'], $allowedLevels, true)
+        ));
+
+        $visibleLevelMap = [];
+        $visibleLevelTotal = 0.0;
+        foreach ($visibleLevels as $lvl) {
+            $lvlNum = (int) $lvl['level'];
+            $pct = (float) $lvl['percent'];
+            $visibleLevelMap[$lvlNum] = $pct;
+            $visibleLevelTotal += $pct;
+        }
+
+        return [
+            'plan_name' => $userType,
+            'staff_status' => $isStaff ? 1 : 0,
+            'allowed_levels' => $allowedLevels,
+            'direct_percent' => (float) $normalized['direct_percent'],
+            'level_2_percent' => (float) ($visibleLevelMap[2] ?? 0.0),
+            'level_total_percent' => round($visibleLevelTotal, 2),
+            'reward_level_1_percent' => (float) ($normalized['reward_level_1_percent'] ?? 0.0),
+            'reward_level_2_percent' => (float) ($normalized['reward_level_2_percent'] ?? 0.0),
+            'levels' => $visibleLevels,
+            'level_percents_map' => $visibleLevelMap,
+        ];
+    }
+
+    /**
+     * Map a UI/API profile string ('normal' | 'global' | 'advertiser') to a setting_key.
+     */
+    public static function normalizeProfileKey(?string $profile): string
+    {
+        return strtolower(trim((string) $profile)) === self::ADVERTISER_SETTING_KEY
+            ? self::ADVERTISER_SETTING_KEY
+            : self::GLOBAL_SETTING_KEY;
+    }
+
+    /**
+     * Resolve setting_key from a user's user_type ('Normal' | 'Advertiser').
+     */
+    public static function resolveSettingKey(?string $userType): string
+    {
+        return strtolower(trim((string) $userType)) === 'advertiser'
+            ? self::ADVERTISER_SETTING_KEY
+            : self::GLOBAL_SETTING_KEY;
+    }
+
+    /**
+     * Retrieve a CommissionSetting row by setting_key.
+     */
+    public static function getRecordByKey(string $settingKey = self::GLOBAL_SETTING_KEY, bool $lockForUpdate = false): ?self
+    {
+        $query = self::with('updatedByAdmin')->where('setting_key', $settingKey);
 
         if ($lockForUpdate) {
             $query->lockForUpdate();
         }
 
         return $query->first();
+    }
+
+    /**
+     * Retrieve the single global CommissionSetting row (Normal User defaults).
+     */
+    public static function getGlobalRecord(bool $lockForUpdate = false): ?self
+    {
+        return self::getRecordByKey(self::GLOBAL_SETTING_KEY, $lockForUpdate);
     }
 
     /**
@@ -154,15 +256,24 @@ class CommissionSetting extends Model
     }
 
     /**
-     * Load and strictly validate the active global Commission Settings snapshot.
-     * Fails loudly if the configuration is missing or does not total 100%.
-     * Never returns fabricated hardcoded fallback percentages.
+     * Load and strictly validate the active Commission Settings snapshot for a setting_key.
+     * For 'advertiser', uses the 'advertiser' record when configured; falls back to 'global' if Admin hasn't saved Advertiser rates yet.
      *
      * @throws InvalidArgumentException
      */
-    public static function getValidatedGlobalSnapshot(bool $lockForUpdate = false): array
+    public static function getValidatedSnapshotByKey(string $settingKey = self::GLOBAL_SETTING_KEY, bool $lockForUpdate = false): array
     {
-        $setting = self::getGlobalRecord($lockForUpdate);
+        $resolvedKey = $settingKey === self::ADVERTISER_SETTING_KEY
+            ? self::ADVERTISER_SETTING_KEY
+            : self::GLOBAL_SETTING_KEY;
+
+        $setting = self::getRecordByKey($resolvedKey, $lockForUpdate);
+        $usedProfile = $resolvedKey === self::ADVERTISER_SETTING_KEY ? 'advertiser' : 'normal';
+
+        if (!$setting && $resolvedKey === self::ADVERTISER_SETTING_KEY) {
+            $setting = self::getRecordByKey(self::GLOBAL_SETTING_KEY, $lockForUpdate);
+            $usedProfile = 'normal';
+        }
 
         if (!$setting) {
             throw new InvalidArgumentException(
@@ -178,6 +289,7 @@ class CommissionSetting extends Model
         }
 
         $normalized = $setting->toNormalizedArray($levelColumns);
+        $normalized['setting_profile'] = $usedProfile;
 
         $fieldsToCheck = ['Direct Income' => $normalized['direct_percent']];
         foreach ($normalized['levels'] as $lvl) {
@@ -190,19 +302,40 @@ class CommissionSetting extends Model
         foreach ($fieldsToCheck as $label => $pct) {
             if (!is_numeric($pct) || $pct < 0 || $pct > 100) {
                 throw new InvalidArgumentException(
-                    "Invalid Global Commission Settings percentage for {$label}: {$pct}%. Each percentage must be between 0% and 100%."
+                    "Invalid Commission Settings percentage for {$label}: {$pct}%. Each percentage must be between 0% and 100%."
                 );
             }
             $totalBasisPoints += (int) round(((float) $pct) * 100);
         }
 
-        if ($totalBasisPoints !== 10000) {
+        if ($totalBasisPoints > 10000) {
             $actualTotal = round($totalBasisPoints / 100, 2);
             throw new InvalidArgumentException(
-                "Invalid Global Commission Settings configuration: total allocation is {$actualTotal}%, must equal exactly 100%."
+                "Invalid Commission Settings configuration ({$usedProfile}): total allocation is {$actualTotal}%, cannot exceed 100%."
             );
         }
 
         return $normalized;
+    }
+
+    /**
+     * Load validated Commission Settings snapshot for a specific User based on user_type ('Normal' | 'Advertiser').
+     *
+     * @throws InvalidArgumentException
+     */
+    public static function getValidatedSnapshotForUser(?User $user, bool $lockForUpdate = false): array
+    {
+        $settingKey = self::resolveSettingKey($user?->user_type);
+        return self::getValidatedSnapshotByKey($settingKey, $lockForUpdate);
+    }
+
+    /**
+     * Load and strictly validate the active global Commission Settings snapshot.
+     *
+     * @throws InvalidArgumentException
+     */
+    public static function getValidatedGlobalSnapshot(bool $lockForUpdate = false): array
+    {
+        return self::getValidatedSnapshotByKey(self::GLOBAL_SETTING_KEY, $lockForUpdate);
     }
 }

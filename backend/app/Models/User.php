@@ -57,7 +57,9 @@ class User extends Authenticatable
         'bio',
         'rank',
         'status',
+        'staff_status',
         'advertiser_status',
+        'user_type',
         'location',
         'personal_pv',
         'group_pv',
@@ -160,6 +162,7 @@ class User extends Authenticatable
             'bp_balance' => 'float',
             'personal_pv' => 'float',
             'group_pv' => 'float',
+            'staff_status' => 'integer',
         ];
     }
 

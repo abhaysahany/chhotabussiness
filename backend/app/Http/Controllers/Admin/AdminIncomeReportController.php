@@ -482,7 +482,7 @@ class AdminIncomeReportController extends Controller
         // 3. Resolve Direct Income Order Summary (Read-only; calculate in-memory if summary row absent)
         $summary = $order->directIncomeSummary;
         if (!$summary) {
-            $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
+            $configSnapshot = CommissionSetting::getValidatedSnapshotForUser($sponsor);
             $directPercent = (float) ($configSnapshot['direct_percent'] ?? 40.0);
             $orderGross = (float) ($order->gross_amount ?? 0);
             $orderCommissionRate = (float) ($order->admin_commission_percent ?: 15.0);
@@ -842,6 +842,29 @@ class AdminIncomeReportController extends Controller
     }
 
     /**
+     * Restrict Level Income queries so Level 2 is shown for all beneficiaries,
+     * while Levels 3, 4, and 5 are shown strictly when the beneficiary user has staff_status = 1.
+     */
+    private function applyStaffGatedLevelFilter($query, string $tablePrefix = '', string $userCodeCol = 'user_code')
+    {
+        $levelCol = $tablePrefix !== '' ? "{$tablePrefix}.level" : 'level';
+        $codeCol = $tablePrefix !== '' ? "{$tablePrefix}.{$userCodeCol}" : $userCodeCol;
+
+        return $query->where(function ($q) use ($levelCol, $codeCol) {
+            $q->where($levelCol, 2)
+              ->orWhere(function ($sq) use ($levelCol, $codeCol) {
+                  $sq->whereIn($levelCol, [3, 4, 5])
+                     ->whereExists(function ($uq) use ($codeCol) {
+                         $uq->select(DB::raw(1))
+                            ->from('users')
+                            ->whereColumn('users.user_code', $codeCol)
+                            ->where('users.staff_status', 1);
+                     });
+              });
+        });
+    }
+
+    /**
      * API 4 – Global Level Income Overview & Platform Reconciliation
      *
      * GET /api/admin/income/level-overview
@@ -854,9 +877,10 @@ class AdminIncomeReportController extends Controller
             return $admin;
         }
 
-        // Single-pass SQL aggregation across total_level_incomes table (Level 2 only)
-        $summaryStats = DB::table('total_level_incomes')
-            ->where('level', 2)
+        // Single-pass SQL aggregation across total_level_incomes (Level 2 all, Levels 3..5 staff_status = 1 only)
+        $summaryQuery = DB::table('total_level_incomes');
+        $this->applyStaffGatedLevelFilter($summaryQuery, 'total_level_incomes');
+        $summaryStats = $summaryQuery
             ->selectRaw("
                 COUNT(*) as total_records,
                 COUNT(DISTINCT order_id) as total_orders,
@@ -886,28 +910,40 @@ class AdminIncomeReportController extends Controller
             ? round(($totalDistributed / $totalExpected) * 100, 2)
             : 0.0;
 
-        // Authoritative ledger total from level_incomes table (Level 2 installments only)
-        $levelIncomesLedgerTotal = (float) round(
-            DB::table('level_incomes')->where('level', 2)->sum('amount'),
-            2
-        );
-        $totalDistributionsCount = (int) DB::table('level_incomes')->where('level', 2)->count();
+        // Authoritative ledger total from level_incomes table (Level 2 all, Levels 3..5 staff_status = 1 only)
+        $ledgerQuery = DB::table('level_incomes');
+        $this->applyStaffGatedLevelFilter($ledgerQuery, 'level_incomes');
+        $levelIncomesLedgerTotal = (float) round((clone $ledgerQuery)->sum('amount'), 2);
+        $totalDistributionsCount = (int) (clone $ledgerQuery)->count();
 
-        // Wallet transfers with walletType = 'Level Income' (excluding historical Level 3..5 particulars)
+        // Wallet transfers with walletType = 'Level Income' (Level 2 all, Levels 3..5 staff_status = 1 only)
         $walletTransfersCreditTotal = (float) round(
             DB::table('wallet_transfers')
                 ->where('walletType', 'Level Income')
                 ->where(function ($q) {
                     $q->where('particular', 'like', 'Level 2 %')
-                      ->orWhere('particular', 'not like', 'Level %');
+                      ->orWhere('particular', 'not like', 'Level %')
+                      ->orWhere(function ($sq) {
+                          $sq->where(function ($pq) {
+                              $pq->where('particular', 'like', 'Level 3 %')
+                                 ->orWhere('particular', 'like', 'Level 4 %')
+                                 ->orWhere('particular', 'like', 'Level 5 %');
+                          })->whereExists(function ($uq) {
+                              $uq->select(DB::raw(1))
+                                 ->from('users')
+                                 ->whereColumn('users.user_code', 'wallet_transfers.memberid')
+                                 ->where('users.staff_status', 1);
+                          });
+                      });
                 })
                 ->sum('credit'),
             2
         );
 
-        // Per-level breakdown (Level 2 only)
-        $levelBreakdownRaw = DB::table('total_level_incomes')
-            ->where('level', 2)
+        // Per-level breakdown (Level 2 all, Levels 3..5 staff_status = 1 only)
+        $breakdownQuery = DB::table('total_level_incomes');
+        $this->applyStaffGatedLevelFilter($breakdownQuery, 'total_level_incomes');
+        $levelBreakdownRaw = $breakdownQuery
             ->selectRaw("
                 level,
                 COUNT(*) as count,
@@ -1014,9 +1050,9 @@ class AdminIncomeReportController extends Controller
         $query = DB::table('total_level_incomes')
             ->leftJoin('orders', 'total_level_incomes.order_id', '=', 'orders.id')
             ->leftJoin('users as beneficiary', 'total_level_incomes.user_code', '=', 'beneficiary.user_code')
-            ->leftJoin('users as buyer', 'total_level_incomes.level_id', '=', 'buyer.user_code')
-            ->where('total_level_incomes.level', 2)
-            ->select([
+            ->leftJoin('users as buyer', 'total_level_incomes.level_id', '=', 'buyer.user_code');
+        $this->applyStaffGatedLevelFilter($query, 'total_level_incomes');
+        $query->select([
                 'total_level_incomes.*',
                 'orders.invoice_number as order_invoice_number',
                 'orders.date as order_date',
@@ -1232,9 +1268,11 @@ class AdminIncomeReportController extends Controller
             ->orWhere('invoice_number', $orderId)
             ->first();
 
-        // If not found by order id or invoice, check total_level_incomes.id (Level 2 only)
+        // If not found by order id or invoice, check total_level_incomes.id (staff-gated for Levels 3..5)
         if (!$order) {
-            $tli = DB::table('total_level_incomes')->where('id', $orderId)->where('level', 2)->first();
+            $tliQuery = DB::table('total_level_incomes')->where('id', $orderId);
+            $this->applyStaffGatedLevelFilter($tliQuery, 'total_level_incomes');
+            $tli = $tliQuery->first();
             if ($tli) {
                 $order = Order::with(['payments', 'dumpRequests'])->where('id', $tli->order_id)->first();
             }
@@ -1252,13 +1290,14 @@ class AdminIncomeReportController extends Controller
         $sponsorCode = $customer ? $customer->sponsor_id : $order->sponsor;
         $sponsor = $sponsorCode ? User::where('user_code', $sponsorCode)->orWhere('id', $sponsorCode)->first() : null;
 
-        // 3. Resolve Level 2 TotalLevelIncome records for this order
-        $levelSummaries = DB::table('total_level_incomes')
+        // 3. Resolve TotalLevelIncome records for this order (Level 2 all, Levels 3..5 staff_status = 1 only)
+        $levelSummariesQuery = DB::table('total_level_incomes')
             ->where(function ($q) use ($order) {
                 $q->where('order_id', $order->id)
                   ->orWhere('invoice_number', $order->invoice_number);
-            })
-            ->where('level', 2)
+            });
+        $this->applyStaffGatedLevelFilter($levelSummariesQuery, 'total_level_incomes');
+        $levelSummaries = $levelSummariesQuery
             ->orderBy('level', 'asc')
             ->get();
 
@@ -1302,13 +1341,14 @@ class AdminIncomeReportController extends Controller
             ];
         }
 
-        // 4. Resolve Level 2 installment payouts from level_incomes table
-        $installments = DB::table('level_incomes')
+        // 4. Resolve installment payouts from level_incomes table (Level 2 all, Levels 3..5 staff_status = 1 only)
+        $installmentsQuery = DB::table('level_incomes')
             ->where(function ($q) use ($order) {
                 $q->where('order_id', $order->id)
                   ->orWhere('invoice_number', $order->invoice_number);
-            })
-            ->where('level', 2)
+            });
+        $this->applyStaffGatedLevelFilter($installmentsQuery, 'level_incomes');
+        $installments = $installmentsQuery
             ->orderBy('created_at', 'desc')
             ->get()
             ->map(function ($rec) {

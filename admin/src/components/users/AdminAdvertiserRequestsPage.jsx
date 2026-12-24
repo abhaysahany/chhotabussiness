@@ -16,6 +16,13 @@ function AdminAdvertiserRequestsPage() {
   const [bannerError, setBannerError] = useState('');
   const [toastMsg, setToastMsg] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
+  const [trainingCheckedMap, setTrainingCheckedMap] = useState({});
+
+  const isTrainingChecked = (rowId) => Boolean(trainingCheckedMap[rowId]);
+  const setTrainingChecked = (rowId, checked) => {
+    setTrainingCheckedMap((prev) => ({ ...prev, [rowId]: Boolean(checked) }));
+    if (bannerError) setBannerError('');
+  };
 
   const showToast = (msg) => {
     setToastMsg(msg);
@@ -66,10 +73,19 @@ function AdminAdvertiserRequestsPage() {
   };
 
   const handleApprove = async (row) => {
+    if (!isTrainingChecked(row.id)) {
+      const msg = 'Please tick the "Training Completed" checkbox before approving.';
+      setBannerError(msg);
+      showToast(msg);
+      return;
+    }
+
     setActionLoading(true);
     setBannerError('');
     try {
-      const res = await api.post(`/admin/advertiser-requests/${row.id}/approve`);
+      const res = await api.post(`/admin/advertiser-requests/${row.id}/approve`, {
+        training_completed: true,
+      });
       if (res.data && res.data.status === 'success') {
         showToast(res.data.message || `✓ ${row.contact_name} is now an approved Advertiser!`);
         handleCloseModal();
@@ -145,7 +161,7 @@ function AdminAdvertiserRequestsPage() {
               Advertiser Requests
             </h1>
             <p style={{ color: '#e2e8f0', maxWidth: '720px', margin: 0 }}>
-              Review member requests to become an Advertiser. Approving a request upgrades their account role from Normal User to Verified Advertiser.
+              Review member requests to become an Advertiser. Approving a request upgrades their account role from Associate to Verified Advertiser.
             </p>
           </div>
 
@@ -268,11 +284,11 @@ function AdminAdvertiserRequestsPage() {
                         <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{r.email}</div>
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
-                        <span style={{ fontSize: '0.8rem', color: '#2563eb', fontWeight: 700 }}>{r.business_category}</span>
+                        <span style={{ fontSize: '0.8rem', color: '#2563eb', fontWeight: 700 }}>{r.business_category || '—'}</span>
                       </td>
                       <td style={{ padding: '0.85rem 1rem', maxWidth: '240px' }}>
                         <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.4, whiteSpace: 'normal' }}>
-                          {r.message}
+                          {r.message || '—'}
                         </div>
                         {r.status === 'rejected' && r.admin_note && (
                           <div style={{ fontSize: '0.74rem', color: '#b91c1c', marginTop: '0.25rem', fontWeight: 600 }}>
@@ -297,25 +313,54 @@ function AdminAdvertiserRequestsPage() {
                         </span>
                       </td>
                       <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
-                        <div style={{ display: 'inline-flex', gap: '0.4rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                        <div style={{ display: 'inline-flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center' }}>
                           {isPending && (
-                            <button
-                              type="button"
-                              onClick={() => handleApprove(r)}
-                              disabled={actionLoading}
-                              style={{
-                                background: '#16a34a',
-                                color: '#ffffff',
-                                border: 'none',
-                                padding: '0.35rem 0.75rem',
-                                borderRadius: '6px',
-                                fontSize: '0.76rem',
-                                fontWeight: 700,
-                                cursor: 'pointer',
-                              }}
-                            >
-                              ✓ Approve
-                            </button>
+                            <>
+                              <label
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.35rem',
+                                  fontSize: '0.75rem',
+                                  fontWeight: 700,
+                                  color: isTrainingChecked(r.id) ? '#047857' : '#475569',
+                                  background: isTrainingChecked(r.id) ? '#ecfdf5' : '#f8fafc',
+                                  border: `1px solid ${isTrainingChecked(r.id) ? '#a7f3d0' : '#cbd5e1'}`,
+                                  padding: '0.3rem 0.6rem',
+                                  borderRadius: '6px',
+                                  cursor: 'pointer',
+                                  userSelect: 'none',
+                                }}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={isTrainingChecked(r.id)}
+                                  onChange={(e) => setTrainingChecked(r.id, e.target.checked)}
+                                  disabled={actionLoading}
+                                  style={{ cursor: 'pointer', accentColor: '#16a34a' }}
+                                />
+                                <span>Training Completed</span>
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() => handleApprove(r)}
+                                disabled={actionLoading || !isTrainingChecked(r.id)}
+                                title={!isTrainingChecked(r.id) ? 'Tick Training Completed checkbox first' : 'Approve as Advertiser'}
+                                style={{
+                                  background: '#16a34a',
+                                  color: '#ffffff',
+                                  border: 'none',
+                                  padding: '0.35rem 0.75rem',
+                                  borderRadius: '6px',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 700,
+                                  opacity: actionLoading || !isTrainingChecked(r.id) ? 0.5 : 1,
+                                  cursor: actionLoading || !isTrainingChecked(r.id) ? 'not-allowed' : 'pointer',
+                                }}
+                              >
+                                ✓ Approve
+                              </button>
+                            </>
                           )}
                           <button
                             type="button"
@@ -331,7 +376,7 @@ function AdminAdvertiserRequestsPage() {
                               cursor: 'pointer',
                             }}
                           >
-                            Review
+                            {isPending ? 'Review' : 'View'}
                           </button>
                         </div>
                       </td>
@@ -359,7 +404,7 @@ function AdminAdvertiserRequestsPage() {
             padding: '1rem',
           }}
         >
-          <div style={{ background: '#ffffff', borderRadius: '12px', width: '100%', maxWidth: '540px', padding: '1.5rem', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div style={{ background: '#ffffff', borderRadius: '14px', width: 'min(100%, 500px)', padding: '1.35rem', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1rem' }}>
               <div>
                 <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Advertiser Request Review</span>
@@ -378,23 +423,59 @@ function AdminAdvertiserRequestsPage() {
             )}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.35rem' }}>
-                <span style={{ color: '#64748b' }}>Category:</span>
-                <strong>{selectedReq.business_category}</strong>
-              </div>
+              {selectedReq.business_category && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.35rem' }}>
+                  <span style={{ color: '#64748b' }}>Category:</span>
+                  <strong>{selectedReq.business_category}</strong>
+                </div>
+              )}
               <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.35rem' }}>
                 <span style={{ color: '#64748b' }}>Phone:</span>
                 <strong>{selectedReq.phone}</strong>
               </div>
-              <div>
-                <span style={{ color: '#64748b', display: 'block', marginBottom: '0.25rem' }}>Message / Advertising Goal:</span>
-                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem', color: '#334155', lineHeight: 1.45 }}>
-                  {selectedReq.message}
+              {selectedReq.message && (
+                <div>
+                  <span style={{ color: '#64748b', display: 'block', marginBottom: '0.25rem' }}>Message / Advertising Goal:</span>
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem', color: '#334155', lineHeight: 1.45 }}>
+                    {selectedReq.message}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
-            {isRejectingMode ? (
+            {(selectedReq.status || 'pending').toLowerCase() !== 'pending' ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div
+                  style={{
+                    padding: '0.85rem 1rem',
+                    borderRadius: '10px',
+                    fontSize: '0.84rem',
+                    fontWeight: 700,
+                    background: selectedReq.status === 'approved' ? '#ecfdf5' : '#fef2f2',
+                    border: `1px solid ${selectedReq.status === 'approved' ? '#a7f3d0' : '#fecaca'}`,
+                    color: selectedReq.status === 'approved' ? '#047857' : '#b91c1c',
+                  }}
+                >
+                  <div>
+                    {selectedReq.status === 'approved'
+                      ? '✓ This request has already been approved (User is now Advertiser).'
+                      : '✕ This request has already been rejected.'}
+                  </div>
+                  {selectedReq.status === 'rejected' && selectedReq.admin_note && (
+                    <div style={{ marginTop: '0.35rem', fontWeight: 600, fontSize: '0.8rem' }}>
+                      Reason: {selectedReq.admin_note}
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCloseModal}
+                  style={{ width: '100%', padding: '0.7rem', background: '#0f172a', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  Close
+                </button>
+              </div>
+            ) : isRejectingMode ? (
               <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '10px', padding: '1rem' }}>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#991b1b', marginBottom: '0.4rem' }}>
                   Rejection Reason *
@@ -421,7 +502,11 @@ function AdminAdvertiserRequestsPage() {
                   <button
                     type="button"
                     disabled={actionLoading}
-                    onClick={() => setIsRejectingMode(false)}
+                    onClick={() => {
+                      setIsRejectingMode(false);
+                      setBannerError('');
+                      setFormErrors({});
+                    }}
                     style={{ flex: 1, padding: '0.6rem', background: '#ffffff', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
                   >
                     Back
@@ -437,27 +522,66 @@ function AdminAdvertiserRequestsPage() {
                 </div>
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
-                {selectedReq.status !== 'rejected' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <label
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.6rem',
+                    padding: '0.75rem 0.95rem',
+                    borderRadius: '10px',
+                    background: isTrainingChecked(selectedReq.id) ? '#ecfdf5' : '#fffbeb',
+                    border: `1.5px solid ${isTrainingChecked(selectedReq.id) ? '#a7f3d0' : '#fde68a'}`,
+                    color: isTrainingChecked(selectedReq.id) ? '#047857' : '#92400e',
+                    fontSize: '0.84rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    userSelect: 'none',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isTrainingChecked(selectedReq.id)}
+                    onChange={(e) => setTrainingChecked(selectedReq.id, e.target.checked)}
+                    disabled={actionLoading}
+                    style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#16a34a' }}
+                  />
+                  <span>Training Completed (Required before approval)</span>
+                </label>
+
+                <div style={{ display: 'flex', gap: '0.75rem' }}>
                   <button
                     type="button"
                     disabled={actionLoading}
-                    onClick={() => setIsRejectingMode(true)}
+                    onClick={() => {
+                      setIsRejectingMode(true);
+                      setBannerError('');
+                      setFormErrors({});
+                    }}
                     style={{ flex: 1, padding: '0.72rem', background: '#fee2e2', color: '#b91c1c', border: '1px solid #fecdd3', borderRadius: '8px', fontWeight: 800, cursor: 'pointer' }}
                   >
                     ❌ Reject
                   </button>
-                )}
-                {selectedReq.status !== 'approved' && (
                   <button
                     type="button"
-                    disabled={actionLoading}
+                    disabled={actionLoading || !isTrainingChecked(selectedReq.id)}
+                    title={!isTrainingChecked(selectedReq.id) ? 'Tick Training Completed checkbox first' : 'Approve as Advertiser'}
                     onClick={() => handleApprove(selectedReq)}
-                    style={{ flex: 1.2, padding: '0.72rem', background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 800, cursor: 'pointer' }}
+                    style={{
+                      flex: 1.2,
+                      padding: '0.72rem',
+                      background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
+                      color: '#ffffff',
+                      border: 'none',
+                      borderRadius: '8px',
+                      fontWeight: 800,
+                      opacity: actionLoading || !isTrainingChecked(selectedReq.id) ? 0.55 : 1,
+                      cursor: actionLoading || !isTrainingChecked(selectedReq.id) ? 'not-allowed' : 'pointer',
+                    }}
                   >
                     {actionLoading ? 'Approving...' : '✓ Approve as Advertiser'}
                   </button>
-                )}
+                </div>
               </div>
             )}
           </div>

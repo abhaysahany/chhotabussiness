@@ -13,17 +13,148 @@ import {
 } from 'lucide-react';
 import { getAdvertiserRequestStatus, submitAdvertiserRequest } from '../api/userService';
 
-const BUSINESS_CATEGORIES = [
-  'Software & SaaS',
-  'E-Commerce & Retail',
-  'Education & Coaching',
-  'Real Estate & Property',
-  'Healthcare & Wellness',
-  'Finance & Consulting',
-  'Digital Marketing & Agency',
-  'Local Business / Services',
-  'Other',
-];
+function AdvertiserStatusCard({ variant }) {
+  const isApproved = variant === 'approved';
+  const Icon = isApproved ? BadgeCheck : Clock;
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        padding: '0.5rem 0 1.5rem',
+      }}
+    >
+      <div
+        className="van-profile-info-card"
+        style={{
+          width: 'min(100%, 440px)',
+          borderRadius: '14px',
+          border: isApproved ? '1.5px solid #a7f3d0' : '1.5px solid #fde68a',
+          background: '#ffffff',
+          boxShadow: isApproved
+            ? '0 16px 36px -10px rgba(16, 185, 129, 0.18), 0 4px 12px rgba(15, 23, 42, 0.04)'
+            : '0 16px 36px -10px rgba(245, 158, 11, 0.18), 0 4px 12px rgba(15, 23, 42, 0.04)',
+          overflow: 'hidden',
+          textAlign: 'center',
+        }}
+      >
+        {/* Top Accent Bar */}
+        <div
+          style={{
+            height: '5px',
+            background: isApproved
+              ? 'linear-gradient(90deg, #059669 0%, #10b981 50%, #34d399 100%)'
+              : 'linear-gradient(90deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%)',
+          }}
+        />
+
+        {/* Square-like Centered Main Body */}
+        <div
+          style={{
+            padding: '2.25rem 1.75rem 1.75rem',
+            background: isApproved
+              ? 'linear-gradient(180deg, rgba(236, 253, 245, 0.65) 0%, #ffffff 65%)'
+              : 'linear-gradient(180deg, rgba(255, 251, 235, 0.75) 0%, #ffffff 65%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '1rem',
+          }}
+        >
+          {/* 3D Icon Orb */}
+          <div
+            className={`van-3d-kpi-icon ${isApproved ? 'van-3d-icon-emerald' : 'van-3d-icon-amber'}`}
+            style={{
+              width: '72px',
+              height: '72px',
+              borderRadius: '16px',
+              boxShadow: isApproved
+                ? '0 12px 24px -6px rgba(16, 185, 129, 0.35)'
+                : '0 12px 24px -6px rgba(245, 158, 11, 0.35)',
+            }}
+          >
+            <Icon size={36} strokeWidth={2.2} />
+          </div>
+
+          {/* Status Pill */}
+          <span
+            className={`van-card-badge-pill ${isApproved ? 'green' : 'amber'}`}
+            style={{
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              padding: '0.35rem 0.95rem',
+              letterSpacing: '0.03em',
+            }}
+          >
+            {isApproved ? '✓ Advertiser Active' : '⏳ Pending Approval'}
+          </span>
+
+          {/* Title & Description */}
+          <div>
+            <h3
+              style={{
+                margin: '0 0 0.5rem 0',
+                fontSize: '1.25rem',
+                fontWeight: 850,
+                color: isApproved ? '#065f46' : '#92400e',
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {isApproved ? 'Approved Advertiser Account' : 'Advertiser Request Under Review'}
+            </h3>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.9rem',
+                lineHeight: 1.55,
+                color: isApproved ? '#047857' : '#b45309',
+                fontWeight: 600,
+                maxWidth: '340px',
+              }}
+            >
+              {isApproved
+                ? 'Your account has been upgraded from Associate to Verified Advertiser.'
+                : 'Your request has been sent to Admin. Once approved, your account will be upgraded to Verified Advertiser.'}
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Highlight Footer */}
+        <div
+          style={{
+            padding: '0.95rem 1.4rem',
+            background: isApproved ? '#f0fdf4' : '#fffbeb',
+            borderTop: isApproved ? '1px solid #dcfce7' : '1px solid #fef3c7',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.5rem',
+            fontSize: '0.8rem',
+            fontWeight: 700,
+            color: isApproved ? '#065f46' : '#92400e',
+          }}
+        >
+          <span
+            style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: isApproved ? '#10b981' : '#f59e0b',
+              display: 'inline-block',
+              flexShrink: 0,
+            }}
+          />
+          <span>
+            {isApproved
+              ? 'Full Verified Advertiser privileges are active'
+              : 'Admin review in progress — no further action needed'}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function AdvertiserRequestPage({ user, onUpdateUser }) {
   const [loading, setLoading] = useState(true);
@@ -34,12 +165,6 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
   const [latestRequest, setLatestRequest] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const [fieldErrors, setFieldErrors] = useState({});
-
-  const [formData, setFormData] = useState({
-    business_category: '',
-    message: '',
-  });
 
   const showToast = (msg) => {
     setToastMsg(msg);
@@ -73,66 +198,33 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
     loadStatus();
   }, [loadStatus]);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    setFieldErrors((prev) => ({ ...prev, [name]: null }));
-    setErrorMsg('');
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const errs = {};
-    if (!formData.business_category.trim()) {
-      errs.business_category = 'Please select your business category.';
-    }
-    if (!formData.message.trim() || formData.message.trim().length < 10) {
-      errs.message = 'Please enter at least 10 characters about your advertising goals.';
-    }
-
-    if (Object.keys(errs).length > 0) {
-      setFieldErrors(errs);
-      setErrorMsg('Please fix the highlighted errors before submitting.');
-      return;
-    }
-
     setSubmitting(true);
     setErrorMsg('');
-    setFieldErrors({});
     try {
-      const res = await submitAdvertiserRequest(formData);
+      const res = await submitAdvertiserRequest({});
       if (res && res.status === 'success') {
         setAdvertiserStatus('pending');
         setLatestRequest(res.latest_request || null);
         if (onUpdateUser && res.user) {
           onUpdateUser(res.user);
         }
-        setFormData({
-          business_category: '',
-          message: '',
-        });
         showToast(res.message || 'Advertiser request sent to Admin!');
       } else {
         setErrorMsg(res?.message || 'Failed to send advertiser request.');
       }
     } catch (err) {
       const data = err.response?.data;
-      if (data?.errors) {
-        const mapped = {};
-        Object.keys(data.errors).forEach((k) => {
-          mapped[k] = Array.isArray(data.errors[k]) ? data.errors[k][0] : data.errors[k];
-        });
-        setFieldErrors(mapped);
-      }
       setErrorMsg(data?.message || 'Failed to send advertiser request.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const isApproved = advertiserStatus === 'approved';
-  const isPending = advertiserStatus === 'pending';
-  const isRejected = advertiserStatus === 'rejected';
+  const isApproved = advertiserStatus === 'approved' || String(user?.user_type || '').toLowerCase() === 'advertiser';
+  const isPending = !isApproved && advertiserStatus === 'pending';
+  const isRejected = !isApproved && advertiserStatus === 'rejected';
 
   return (
     <div className="page-container van-profile-page-wrapper" style={{ maxWidth: '1280px', margin: '0 auto' }}>
@@ -156,7 +248,7 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
             </div>
             <h1 className="van-catalog-hero-title">Advertiser Request</h1>
             <p className="van-catalog-hero-desc">
-              Apply to upgrade your normal member account into a verified Advertiser account to promote products, offers, and business campaigns.
+              Apply to upgrade your Associate account into a verified Advertiser account to promote products, offers, and business campaigns.
             </p>
           </div>
         </div>
@@ -164,7 +256,7 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
         <div className="van-catalog-hero-stats">
           <div className="van-catalog-stat-chip">
             <div className="van-catalog-stat-chip-val" style={{ fontSize: '0.95rem', textTransform: 'capitalize' }}>
-              {isApproved ? 'Advertiser ✓' : isPending ? 'Pending' : isRejected ? 'Rejected' : 'Normal User'}
+              {isApproved ? 'Advertiser ✓' : isPending ? 'Pending' : isRejected ? 'Rejected' : 'Associate'}
             </div>
             <div className="van-catalog-stat-chip-lbl">Account Role</div>
           </div>
@@ -231,94 +323,12 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
           Loading your advertiser account status...
         </div>
       ) : isApproved ? (
-        /* APPROVED ADVERTISER VIEW */
-        <div className="van-profile-info-card" style={{ maxWidth: '820px' }}>
-          <div className="van-profile-card-header" style={{ background: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%)' }}>
-            <div className="van-profile-header-title-wrap">
-              <div className="van-3d-kpi-icon van-3d-icon-emerald" style={{ width: '42px', height: '42px', borderRadius: '10px' }}>
-                <BadgeCheck size={22} />
-              </div>
-              <div>
-                <h3 className="van-profile-card-h3" style={{ color: '#065f46' }}>
-                  Approved Advertiser Account
-                </h3>
-                <span style={{ fontSize: '0.78rem', color: '#047857' }}>
-                  Your account has been upgraded from Normal User to Verified Advertiser
-                </span>
-              </div>
-            </div>
-            <span className="van-card-badge-pill green">✓ Advertiser Active</span>
-          </div>
-
-          <div className="van-profile-card-body">
-            <div className="van-profile-field-list">
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Contact Person</span>
-                <span className="van-profile-field-val">{latestRequest?.contact_name || user?.name}</span>
-              </div>
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Category</span>
-                <span className="van-profile-field-val">{latestRequest?.business_category || 'Business Advertiser'}</span>
-              </div>
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Mobile Number</span>
-                <span className="van-profile-field-val">{latestRequest?.phone || user?.phone || 'Not Provided'}</span>
-              </div>
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Email</span>
-                <span className="van-profile-field-val">{latestRequest?.email || user?.email}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <AdvertiserStatusCard variant="approved" />
       ) : isPending ? (
-        /* PENDING REVIEW VIEW */
-        <div className="van-profile-info-card" style={{ maxWidth: '820px' }}>
-          <div className="van-profile-card-header" style={{ background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)' }}>
-            <div className="van-profile-header-title-wrap">
-              <div className="van-3d-kpi-icon van-3d-icon-amber" style={{ width: '42px', height: '42px', borderRadius: '10px' }}>
-                <Clock size={22} />
-              </div>
-              <div>
-                <h3 className="van-profile-card-h3" style={{ color: '#92400e' }}>
-                  Advertiser Request Under Review
-                </h3>
-                <span style={{ fontSize: '0.78rem', color: '#b45309' }}>
-                  Your request has been sent to Admin. Once approved, your account will be upgraded to Advertiser.
-                </span>
-              </div>
-            </div>
-            <span className="van-card-badge-pill amber">⏳ Pending Approval</span>
-          </div>
-
-          <div className="van-profile-card-body">
-            <div className="van-profile-field-list">
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Contact Person</span>
-                <span className="van-profile-field-val">{latestRequest?.contact_name || user?.name || '—'}</span>
-              </div>
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Business Category</span>
-                <span className="van-profile-field-val">{latestRequest?.business_category || '—'}</span>
-              </div>
-              <div className="van-profile-field-pod">
-                <span className="van-profile-field-lbl">Mobile Number</span>
-                <span className="van-profile-field-val">{latestRequest?.phone || user?.phone || '—'}</span>
-              </div>
-              {latestRequest?.message && (
-                <div className="van-profile-field-pod full-width">
-                  <span className="van-profile-field-lbl">Campaign / Advertising Details</span>
-                  <div className="van-profile-bio-box" style={{ marginTop: '0.35rem' }}>
-                    {latestRequest.message}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+        <AdvertiserStatusCard variant="pending" />
       ) : (
         /* ADVERTISER REQUEST FORM */
-        <div className="van-profile-info-card" style={{ maxWidth: '860px' }}>
+        <div className="van-profile-info-card" style={{ maxWidth: '760px' }}>
           <div className="van-profile-card-header">
             <div className="van-profile-header-title-wrap">
               <div className="van-3d-kpi-icon van-3d-icon-blue" style={{ width: '40px', height: '40px', borderRadius: '10px' }}>
@@ -327,7 +337,7 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
               <div>
                 <h3 className="van-profile-card-h3">Apply for Advertiser Account</h3>
                 <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                  Fill your campaign details below and click Send Request
+                  Confirm your account details below and click Send Request
                 </span>
               </div>
             </div>
@@ -384,46 +394,9 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
                   style={{ background: '#f8fafc', color: '#475569', cursor: 'not-allowed', fontWeight: 600 }}
                 />
               </div>
-
-              <div className="van-profile-input-group" style={{ gridColumn: '1 / -1' }}>
-                <label className="van-profile-input-label">
-                  Business Category <span style={{ color: '#ef4444' }}>*</span>
-                </label>
-                <select
-                  name="business_category"
-                  className="form-select"
-                  value={formData.business_category}
-                  onChange={handleChange}
-                >
-                  <option value="">Select category...</option>
-                  {BUSINESS_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>{cat}</option>
-                  ))}
-                </select>
-                {fieldErrors.business_category && (
-                  <span style={{ color: '#ef4444', fontSize: '0.75rem', fontWeight: 600 }}>{fieldErrors.business_category}</span>
-                )}
-              </div>
-
-              <div className="van-profile-input-group" style={{ gridColumn: '1 / -1' }}>
-                <label className="van-profile-input-label">
-                  What do you want to advertise? / Campaign Details <span style={{ color: '#ef4444' }}>*</span>
-                </label>
-                <textarea
-                  name="message"
-                  rows="4"
-                  className="form-textarea"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Describe your products, services, target audience, or promotional goals..."
-                />
-                {fieldErrors.message && (
-                  <span style={{ color: '#ef4444', fontSize: '0.75rem', fontWeight: 600 }}>{fieldErrors.message}</span>
-                )}
-              </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.25rem' }}>
               <button
                 type="submit"
                 disabled={submitting}

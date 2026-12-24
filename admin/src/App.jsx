@@ -134,6 +134,8 @@ function App() {
   const handleNavigate = (target) => {
     const routeMap = {
       dashboard: '/dashboard',
+      'staff-registration': '/staff/registration',
+      'staff-details': '/staff/details',
       'entities-categories': '/entities/categories',
       'entities-businesses': '/entities/businesses',
       businesses: '/entities/businesses',
@@ -273,6 +275,16 @@ function App() {
       <Route
         path="/leads"
         element={wrapProtected(<AdminCentralLeadsPage />)}
+      />
+
+      {/* Staff Registration Suite */}
+      <Route
+        path="/staff/registration"
+        element={wrapProtected(<AdminStaffRegistrationPage />)}
+      />
+      <Route
+        path="/staff/details"
+        element={wrapProtected(<AdminStaffDetailsPage />)}
       />
 
       {/* Business Entities Suite */}
