@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CentralLeadProxyController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ExternalApiKeyController;
@@ -90,6 +91,13 @@ Route::prefix('leads')->middleware('auth:sanctum')->group(function () {
 
     Route::get('/trackers', [LeadGenerationController::class, 'trackers']);
     Route::post('/trackers', [LeadGenerationController::class, 'storeTracker']);
+});
+
+// Centralized Lead Submission & Tracking (Forwarded securely to Main Admin Backend)
+Route::prefix('central-leads')->middleware('auth:sanctum')->group(function () {
+    Route::get('/', [CentralLeadProxyController::class, 'index']);
+    Route::post('/', [CentralLeadProxyController::class, 'store']);
+    Route::get('/{id}', [CentralLeadProxyController::class, 'show']);
 });
 
 // WhatsApp Marketing (All users view & customize; Root Admin creates categories/subcategories/templates)

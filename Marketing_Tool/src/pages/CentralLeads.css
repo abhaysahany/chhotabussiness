@@ -1,0 +1,367 @@
+/* ==========================================================================
+   CENTRALIZED LEAD MANAGEMENT SYSTEM — SHARED PREMIUM SaaS STYLES
+   Used across Marketing Panel (CentralLeadsPage)
+   ========================================================================== */
+
+.cl-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 18%, rgba(37, 99, 235, 0.14), transparent 44%),
+    linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
+  border: 1px solid #dbe6f6;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.cl-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cl-hero-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  flex-shrink: 0;
+}
+
+.cl-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.cl-hero-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.cl-hero-sub {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.cl-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cl-kpi-card {
+  background: #fff;
+  border: 1px solid #e2e8f5;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+  border-top: 3px solid #2563eb;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cl-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.cl-kpi-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.cl-kpi-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-shell {
+  background: #fff;
+  border: 1px solid #e2e8f5;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.cl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #f8fafd;
+  border-bottom: 1px solid #e6ecf5;
+}
+
+.cl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cl-cat-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cl-cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #dbe4f2;
+  background: #f8fafd;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.cl-cat-btn.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+}
+
+.cl-cat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #dbe4f2;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cl-cat-btn.active .cl-cat-icon {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.cl-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .cl-detail-grid,
+  .cl-cat-toggle {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cl-section-box {
+  background: #f8fafd;
+  border: 1px solid #e6ecf5;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.cl-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  margin-bottom: 8px;
+}
+
+.cl-kv {
+  font-size: 0.82rem;
+  color: #334155;
+  margin-bottom: 5px;
+  line-height: 1.45;
+}
+
+.cl-timeline-item {
+  border-left: 2.5px solid #2563eb;
+  padding: 4px 0 10px 12px;
+  margin-left: 4px;
+}
+
+/* ==========================================================================
+   CATEGORY PICKER & MULTI-STEP WIZARD STYLES
+   ========================================================================== */
+
+.cl-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 8px 0 4px;
+}
+
+@media (max-width: 560px) {
+  .cl-picker-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cl-picker-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px 20px;
+  border-radius: 16px;
+  border: 1.5px solid #dbe4f2;
+  background: linear-gradient(155deg, #ffffff 0%, #f8faff 100%);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cl-picker-card:hover {
+  transform: translateY(-3px);
+  border-color: #2563eb;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+}
+
+.cl-picker-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.cl-picker-icon-company {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.cl-picker-icon-individual {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+  box-shadow: 0 8px 18px rgba(109, 40, 217, 0.28);
+}
+
+.cl-picker-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.cl-picker-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.cl-picker-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-top: 2px;
+}
+
+.cl-wizard-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #f8fafd;
+  border-bottom: 1px solid #e6ecf5;
+}
+
+.cl-wizard-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.cl-wizard-step.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.cl-wizard-step.done {
+  color: #059669;
+}
+
+.cl-wizard-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #e2e8f0;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.cl-wizard-step.active .cl-wizard-dot {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+}
+
+.cl-wizard-step.done .cl-wizard-dot {
+  background: #10b981;
+  color: #fff;
+}
+
+.cl-wizard-progress {
+  height: 3px;
+  background: #eef2f9;
+}
+
+.cl-wizard-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  transition: width 0.25s ease;
+}

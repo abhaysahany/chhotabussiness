@@ -1591,7 +1591,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $frontendUrl = $this->resolveMarketingToolUrl('url', 'http://localhost:5175', $request);
+        $frontendUrl = $this->resolveMarketingToolUrl('url', 'http://127.0.0.1:5176', $request);
         $secret = (string) config('services.marketing_tool.sso_secret', '');
         $ttl = max(30, (int) config('services.marketing_tool.sso_ttl', 60));
 

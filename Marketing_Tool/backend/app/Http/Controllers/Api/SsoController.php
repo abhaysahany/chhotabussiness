@@ -223,7 +223,7 @@ class SsoController extends Controller
 
         $payload = rtrim(strtr(base64_encode(json_encode($payloadData)), '+/', '-_'), '=');
         $sig = hash_hmac('sha256', $payload, (string) config('sso.shared_secret'));
-        $frontendUrl = rtrim((string) config('sso.frontend_url', 'http://localhost:5173'), '/');
+        $frontendUrl = rtrim((string) config('sso.frontend_url', 'http://127.0.0.1:5176'), '/');
 
         return "{$frontendUrl}/sso-login?payload={$payload}&sig={$sig}";
     }

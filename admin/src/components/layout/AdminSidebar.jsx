@@ -193,52 +193,17 @@ function AdminSidebar({
             {!isCollapsed && <span className="menu-item-label">Dashboard</span>}
           </NavLink>
 
-          {/* Staff Registration Collapsible Section */}
-          <button
-            type="button"
-            className={`menu-item ${currentPath.startsWith('/staff') ? 'active' : ''}`}
-            onClick={(e) => {
-              e.preventDefault();
-              toggleSection('staff');
-            }}
+          <NavLink
+            to="/leads"
+            onClick={handleMobileNavClick}
+            className={({ isActive }) => `menu-item ${isActive ? 'active' : ''}`}
+            style={{ textDecoration: 'none' }}
           >
-            <div className="adm-nav-pod-3d adm-nav-pod-purple">
-              <UserPlus size={16} strokeWidth={2.4} />
+            <div className="adm-nav-pod-3d adm-nav-pod-indigo">
+              <ShieldCheck size={16} strokeWidth={2.4} />
             </div>
-            {!isCollapsed && <span className="menu-item-label">Staff Registration</span>}
-            {!isCollapsed && (
-              <ChevronDown
-                size={14}
-                strokeWidth={2.4}
-                className="menu-arrow"
-                style={{
-                  transform: staffOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.25s ease',
-                }}
-              />
-            )}
-          </button>
-
-          {!isCollapsed && staffOpen && (
-            <div className="submenu-list">
-              <NavLink
-                to="/staff/registration"
-                onClick={handleMobileNavClick}
-                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                Staff Registration
-              </NavLink>
-              <NavLink
-                to="/staff/details"
-                onClick={handleMobileNavClick}
-                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                Staff Details
-              </NavLink>
-            </div>
-          )}
+            {!isCollapsed && <span className="menu-item-label">Lead Management</span>}
+          </NavLink>
         </div>
 
         {/* BUSINESS GROUP */}
