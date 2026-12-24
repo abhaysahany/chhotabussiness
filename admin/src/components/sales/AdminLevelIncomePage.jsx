@@ -972,8 +972,11 @@ function AdminLevelIncomePage() {
               flexShrink: 0,
             }}
           >
-            <option value="all">All Records (Level 2)</option>
+            <option value="all">All Eligible Levels (2–5)</option>
             <option value="2">Level 2 Tier</option>
+            <option value="3">Level 3 Tier (Staff Only)</option>
+            <option value="4">Level 4 Tier (Staff Only)</option>
+            <option value="5">Level 5 Tier (Staff Only)</option>
           </select>
 
           {/* Entity Type Dropdown */}

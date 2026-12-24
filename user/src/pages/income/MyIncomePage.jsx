@@ -67,12 +67,28 @@ function MyIncomePage({ user, onNavigate }) {
     return formatDateTime(dateStr);
   };
 
+  const plan = data?.commission_plan || data?.commissionPlan || null;
+  const fmtPct = (v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '0%';
+    return `${n.toFixed(2).replace(/\.00$/, '')}%`;
+  };
+  const directPctText = plan ? fmtPct(plan.direct_percent) : 'Dynamic';
+  const levelPctText = plan
+    ? plan.staff_status === 1
+      ? `${fmtPct(plan.level_total_percent)} (L2–L5)`
+      : `${fmtPct(plan.level_2_percent)}`
+    : 'Dynamic';
+
   const getLevelBadgeStyle = (level) => {
-    switch (Number(level)) {
+    const lvl = Number(level);
+    const pct = plan?.level_percents_map?.[lvl];
+    const shareText = pct !== undefined ? `${fmtPct(pct)} rate` : 'Team tier';
+    switch (lvl) {
       case 2:
-        return { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe', share: '40% pool' };
+        return { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe', share: shareText };
       default:
-        return { bg: '#f1f5f9', text: '#334155', border: '#e2e8f0', share: 'Team tier' };
+        return { bg: '#f5f3ff', text: '#6d28d9', border: '#ddd6fe', share: shareText };
     }
   };
 
@@ -104,7 +120,9 @@ function MyIncomePage({ user, onNavigate }) {
               My Commission Hub
             </h1>
             <p className="van-catalog-hero-desc">
-              Unified real-time ledger for your Direct Commission (40%) and Level Commission (40% Pool at Level 2) allocations calculated dynamically from verified database records.
+              {plan
+                ? `Active Plan: ${plan.plan_name} — Direct Commission (${directPctText}) and Level Commission (${levelPctText}) calculated live from verified database records.`
+                : 'Unified real-time ledger for your Direct Commission and Level Commission allocations calculated dynamically from verified database records.'}
             </p>
           </div>
         </div>
@@ -426,12 +444,12 @@ function MyIncomePage({ user, onNavigate }) {
                 fontSize: '0.78rem',
               }}
             >
-              Direct Commission (40%)
+              Direct Commission {plan ? `(${directPctText})` : ''}
             </span>
             <div
               className="van-3d-kpi-icon van-3d-icon-cyan"
               style={{ animationDelay: '1.2s' }}
-              title="40% Direct Referral Account Cut"
+              title={plan ? `${plan.plan_name} Plan: ${directPctText} Direct Rate` : 'Direct Referral Share'}
             >
               <Coins size={22} strokeWidth={2.4} />
             </div>
@@ -441,10 +459,10 @@ function MyIncomePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Direct Sponsor Share
+              {plan ? `${plan.plan_name} Plan` : 'Direct Sponsor Share'}
             </span>
             <span className="van-card-badge-pill cyan">
-              Direct 40%
+              Direct {directPctText}
             </span>
           </div>
         </div>
@@ -477,10 +495,10 @@ function MyIncomePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Level 2 Team Pool
+              {plan?.staff_status === 1 ? 'Levels 2–5 Pool' : 'Level 2 Team Pool'}
             </span>
             <span className="van-card-badge-pill purple">
-              Level 40%
+              Level {levelPctText}
             </span>
           </div>
         </div>
@@ -1125,7 +1143,7 @@ function MyIncomePage({ user, onNavigate }) {
           <Info size={18} />
         </div>
         <div>
-          <strong style={{ color: '#1e293b' }}>Accounting Compliance Note:</strong> Direct Commission (40% Admin Cut) and Level Commission (40% pool distributed to Level 2) are calculated dynamically from verified database records. All records belong strictly to authenticated member <strong>{memberCode}</strong>.
+          <strong style={{ color: '#1e293b' }}>Accounting Compliance Note:</strong> Direct Commission{plan ? ` (${directPctText})` : ''} and Level Commission{plan ? ` (${levelPctText})` : ''} under your <strong>{plan?.plan_name || 'Member'}</strong> plan are calculated dynamically from verified database records. All records belong strictly to authenticated member <strong>{memberCode}</strong>.
         </div>
       </div>
     </div>

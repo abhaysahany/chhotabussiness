@@ -59,6 +59,9 @@ class UserIncomeController extends Controller
             ], 401);
         }
 
+        $planSummary = CommissionSetting::getUserPlanSummary($user);
+        $allowedLevels = $planSummary['allowed_levels'];
+
         // Query direct_incomes exclusively for the authenticated user by user_code
         $directIncomes = $user->user_code
             ? DirectIncome::where('user_code', $user->user_code)->orderBy('id', 'desc')->get()
@@ -146,7 +149,12 @@ class UserIncomeController extends Controller
                 'user_code' => $user->user_code,
                 'name' => $user->name,
                 'email' => $user->email,
+                'staff_status' => (int) ($user->staff_status ?? 0),
+                'allowed_levels' => $allowedLevels,
             ],
+            'allowed_levels' => $allowedLevels,
+            'commission_plan' => $planSummary,
+            'commissionPlan' => $planSummary,
             'summary' => $summary,
             'records' => $records,
         ], 200);
@@ -167,14 +175,18 @@ class UserIncomeController extends Controller
             ], 401);
         }
 
-        // Query Level 2 records in level_incomes by user_code
+        $planSummary = CommissionSetting::getUserPlanSummary($user);
+        $allowedLevels = $planSummary['allowed_levels'];
+        $allowedLevelStrings = array_map('strval', $allowedLevels);
+
+        // Query allowed level records in level_incomes by user_code (Level 2 for normal, Levels 2..5 for staff_status = 1)
         $records = $user->user_code
-            ? LevelIncome::where('user_code', $user->user_code)->where('level', 2)->orderBy('id', 'desc')->get()
+            ? LevelIncome::where('user_code', $user->user_code)->whereIn('level', $allowedLevels)->orderBy('id', 'desc')->get()
             : collect([]);
 
-        // Query Level 2 total_level_incomes summaries by user_code for order-level expected, paid, balance, and dump amounts
+        // Query allowed total_level_incomes summaries by user_code
         $totalLevelSummaries = $user->user_code
-            ? TotalLevelIncome::where('user_code', $user->user_code)->where('level', '2')->get()
+            ? TotalLevelIncome::where('user_code', $user->user_code)->whereIn('level', $allowedLevelStrings)->get()
             : collect([]);
 
         // Calculate cumulative totals across level records
@@ -196,17 +208,17 @@ class UserIncomeController extends Controller
 
         $recordsByLevel = $records->groupBy('level');
 
-        // Determine active level numbers dynamically (only Level 2 is active for Level Income)
+        // Determine active level numbers dynamically for this user (Level 2 only, or Levels 2..5 for staff_status = 1)
         $levelColumns = CommissionSetting::getLevelColumns();
         $levelNumbers = [];
         foreach ($levelColumns as $col) {
             $lvlNum = (int) $col['level'];
-            if ($lvlNum === 2) {
+            if (in_array($lvlNum, $allowedLevels, true)) {
                 $levelNumbers[] = $lvlNum;
             }
         }
         if (empty($levelNumbers)) {
-            $levelNumbers = [2];
+            $levelNumbers = $allowedLevels;
         }
 
         // Build per-level breakdown dynamically
@@ -332,7 +344,12 @@ class UserIncomeController extends Controller
                 'user_code' => $user->user_code,
                 'name' => $user->name,
                 'email' => $user->email,
+                'staff_status' => (int) ($user->staff_status ?? 0),
+                'allowed_levels' => $allowedLevels,
             ],
+            'allowed_levels' => $allowedLevels,
+            'commission_plan' => $planSummary,
+            'commissionPlan' => $planSummary,
             'summary' => $summary,
             'levels' => $levelsBreakdown,
             'records' => $mappedRecords,
@@ -355,10 +372,13 @@ class UserIncomeController extends Controller
         }
 
         $userCode = $user->user_code;
+        $planSummary = CommissionSetting::getUserPlanSummary($user);
+        $allowedLevels = $planSummary['allowed_levels'];
+        $allowedLevelStrings = array_map('strval', $allowedLevels);
 
         $directIncomes = $userCode ? DirectIncome::where('user_code', $userCode)->get() : collect([]);
-        $levelIncomes = $userCode ? LevelIncome::where('user_code', $userCode)->where('level', 2)->get() : collect([]);
-        $totalLevelSummaries = $userCode ? TotalLevelIncome::where('user_code', $userCode)->where('level', '2')->get() : collect([]);
+        $levelIncomes = $userCode ? LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->get() : collect([]);
+        $totalLevelSummaries = $userCode ? TotalLevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevelStrings)->get() : collect([]);
 
         $directTotal = (float) $directIncomes->sum('total_amount');
         $directPaid = (float) $directIncomes->sum('paid_amount');
@@ -493,6 +513,8 @@ class UserIncomeController extends Controller
                 'count' => $levelIncomes->count(),
                 'records' => $mappedLevelRecords,
             ],
+            'commission_plan' => $planSummary,
+            'commissionPlan' => $planSummary,
         ], 200);
     }
 
@@ -615,6 +637,7 @@ class UserIncomeController extends Controller
                 'user_code' => $user->user_code,
                 'name' => $user->name,
             ],
+            'commission_plan' => CommissionSetting::getUserPlanSummary($user),
             'summary' => $summaryData,
             'summary_metrics' => $summaryData,
             'orders' => $mappedOrders,
@@ -774,6 +797,7 @@ class UserIncomeController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'commission_plan' => CommissionSetting::getUserPlanSummary($user),
             'order' => [
                 'id' => $order->id,
                 'order_id' => $order->id,

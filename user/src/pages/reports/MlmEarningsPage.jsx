@@ -62,8 +62,10 @@ function MlmEarningsPage({ user }) {
       ]);
 
       if (teamRes && teamRes.status === 'success') {
-        const twoLevelMembers = (teamRes.teamMembers || []).filter((m) => Number(m.level) >= 1 && Number(m.level) <= 2);
-        setTeamMembers(twoLevelMembers);
+        const isStaff = Number((freshUser || user)?.staff_status ?? 0) === 1;
+        const maxLvl = isStaff ? 5 : 2;
+        const allowedMembers = (teamRes.teamMembers || []).filter((m) => Number(m.level) >= 1 && Number(m.level) <= maxLvl);
+        setTeamMembers(allowedMembers);
         setSummary(teamRes.summary || null);
       }
       if (directRes && directRes.status === 'success') {
@@ -987,9 +989,18 @@ function MlmEarningsPage({ user }) {
                   onChange={(e) => setSelectedLevel(e.target.value)}
                   aria-label="Filter by Level"
                 >
-                  <option value="all">All Levels (1 &amp; 2)</option>
+                  <option value="all">
+                    {Number((currentUser || user)?.staff_status ?? 0) === 1 ? 'All Levels (1–5)' : 'All Levels (1 & 2)'}
+                  </option>
                   <option value="1">Level 1 (Direct Team)</option>
                   <option value="2">Level 2 (Level Team)</option>
+                  {Number((currentUser || user)?.staff_status ?? 0) === 1 && (
+                    <>
+                      <option value="3">Level 3 (Staff Team)</option>
+                      <option value="4">Level 4 (Staff Team)</option>
+                      <option value="5">Level 5 (Staff Team)</option>
+                    </>
+                  )}
                 </select>
               </div>
             )}

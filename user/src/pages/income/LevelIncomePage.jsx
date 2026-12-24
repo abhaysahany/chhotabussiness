@@ -85,9 +85,27 @@ function LevelIncomePage({ user, onNavigate }) {
   const dumpAmount = Number(summary.dump_amount ?? summary.dumpAmount ?? 0);
   const totalPaid = Number(summary.paid_amount ?? summary.paidAmount ?? 0);
 
-  const allRecords = useMemo(
-    () => (data?.records || []).filter((rec) => Number(rec.level || rec.level_number || 2) <= 2),
+  const plan = data?.commission_plan || data?.commissionPlan || null;
+  const fmtPct = (v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '0%';
+    return `${n.toFixed(2).replace(/\.00$/, '')}%`;
+  };
+  const levelPoolText = plan
+    ? plan.staff_status === 1
+      ? `${fmtPct(plan.level_total_percent)} (L2–L5)`
+      : `${fmtPct(plan.level_2_percent)} (L2)`
+    : 'Dynamic Rate';
+  const levelScopeLabel = plan?.staff_status === 1 ? 'Levels 2–5 (Staff)' : 'Level 2 Only';
+
+  const allowedLevels = useMemo(
+    () => (Array.isArray(data?.allowed_levels) && data.allowed_levels.length > 0 ? data.allowed_levels.map(Number) : [2]),
     [data]
+  );
+
+  const allRecords = useMemo(
+    () => (data?.records || []).filter((rec) => allowedLevels.includes(Number(rec.level || rec.level_number || 2))),
+    [data, allowedLevels]
   );
 
   // Filter & Search Records
@@ -209,13 +227,15 @@ function LevelIncomePage({ user, onNavigate }) {
                 style={{ width: '7px', height: '7px', background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }}
               />
               <Sparkles size={13} />
-              <span>My Commission • Team Level 2 Dossier</span>
+              <span>My Commission • {plan?.plan_name || 'Associate'} {levelScopeLabel}</span>
             </div>
             <h1 className="van-catalog-hero-title">
               Level Commission
             </h1>
             <p className="van-catalog-hero-desc">
-              Track your indirect Level Commission received at Level 2 (40% Level Pool).
+              {plan
+                ? `Track your Level Commission under your ${plan.plan_name} plan (${(plan.levels || []).map((l) => `${l.label}: ${fmtPct(l.percent)}`).join(' • ')}).`
+                : 'Track your indirect Level Commission allocated dynamically from verified database rates.'}
             </p>
           </div>
         </div>
@@ -234,8 +254,8 @@ function LevelIncomePage({ user, onNavigate }) {
           {/* Top Row: Quick Stats Chips */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div className="van-catalog-stat-chip">
-              <div className="van-catalog-stat-chip-val">40% Pool</div>
-              <div className="van-catalog-stat-chip-lbl">Level 2 Only</div>
+              <div className="van-catalog-stat-chip-val">{levelPoolText}</div>
+              <div className="van-catalog-stat-chip-lbl">{levelScopeLabel}</div>
             </div>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
@@ -367,7 +387,7 @@ function LevelIncomePage({ user, onNavigate }) {
               boxShadow: '0 4px 14px rgba(99, 102, 241, 0.15)',
             }}
           >
-            Level 2 Team (40% Pool)
+            {plan ? `${plan.plan_name} • ${levelPoolText}` : levelScopeLabel}
           </span>
         </div>
       </div>
@@ -551,10 +571,10 @@ function LevelIncomePage({ user, onNavigate }) {
           </div>
           <div className="van-stat-card-bottom">
             <span style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
-              Level 2 Indirect Team
+              {plan?.staff_status === 1 ? 'Levels 2–5 Indirect Team' : 'Level 2 Indirect Team'}
             </span>
             <span className="van-card-badge-pill" style={{ background: '#F5F3FF', color: '#6D28D9', border: '1px solid #DDD6FE' }}>
-              Level 2
+              {levelScopeLabel}
             </span>
           </div>
         </div>
@@ -589,7 +609,7 @@ function LevelIncomePage({ user, onNavigate }) {
           <span style={{ color: '#CBD5E1' }}>•</span>
           <div>
             <span style={{ color: '#64748B', fontWeight: 650 }}>Active Pool: </span>
-            <strong style={{ color: '#4F46E5', fontWeight: 850 }}>Level 2 (40% Pool)</strong>
+            <strong style={{ color: '#4F46E5', fontWeight: 850 }}>{plan ? `${plan.plan_name} • ${levelPoolText}` : levelScopeLabel}</strong>
           </div>
         </div>
 
@@ -706,8 +726,14 @@ function LevelIncomePage({ user, onNavigate }) {
                 onChange={handleLevelChange}
                 aria-label="Filter by Level Tier"
               >
-                <option value="all">All Records (Level 2)</option>
-                <option value="2">Level 2 (40% Pool)</option>
+                <option value="all">
+                  {allowedLevels.length > 1 ? `All Allowed Levels (${allowedLevels.join(', ')})` : 'All Records (Level 2)'}
+                </option>
+                {allowedLevels.map((lvlNum) => (
+                  <option key={lvlNum} value={String(lvlNum)}>
+                    Level {lvlNum}{lvlNum >= 3 ? ' (Staff)' : ''}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -774,7 +800,7 @@ function LevelIncomePage({ user, onNavigate }) {
           {/* Right: Pool Distribution Note */}
           <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 650 }}>
             <span>Dynamic Team Override: </span>
-            <strong style={{ color: '#7C3AED' }}>40% Level Pool</strong>
+            <strong style={{ color: '#7C3AED' }}>{levelPoolText}</strong>
           </div>
         </div>
       </div>
@@ -874,6 +900,7 @@ function LevelIncomePage({ user, onNavigate }) {
             <OrderLevelIncomeCard
               key={record.id}
               record={record}
+              levelRatesMap={plan?.level_percents_map || null}
               onViewDetails={handleOpenDetails}
             />
           ))
@@ -982,7 +1009,7 @@ function LevelIncomePage({ user, onNavigate }) {
           <span>Vyapar Adnet Level Commission Accounting System</span>
         </div>
         <div>
-          • <strong>System Allocation:</strong> Level Commission represents the 40% Admin Cut pool distributed to Level 2 team uplines.
+          • <strong>System Allocation:</strong> Level Commission is calculated dynamically from your active <strong>{plan?.plan_name || 'Associate'}</strong> plan rates ({plan ? (plan.levels || []).map((l) => `${l.label}: ${fmtPct(l.percent)}`).join(', ') : 'database rates'}).
         </div>
         <div>
           • <strong>Direct Sponsor Exclusion:</strong> Direct sponsors receive Direct Commission (Level 1 excluded from the level pool).

@@ -42,11 +42,15 @@ class AdvertiserRequestController extends Controller
         if ($advertiserStatus === 'none' && $latest) {
             $advertiserStatus = strtolower((string) $latest->status);
         }
+        $userType = ($user->user_type && strtolower((string) $user->user_type) !== 'normal')
+            ? $user->user_type
+            : ($advertiserStatus === 'approved' ? 'Advertiser' : 'Associate');
 
         return response()->json([
             'status' => 'success',
             'advertiser_status' => $advertiserStatus,
-            'is_advertiser' => $advertiserStatus === 'approved',
+            'user_type' => $userType,
+            'is_advertiser' => $advertiserStatus === 'approved' || strtolower((string) $userType) === 'advertiser',
             'latest_request' => $latest,
             'requests' => $requests,
             'user' => $user,
@@ -83,12 +87,8 @@ class AdvertiserRequestController extends Controller
         }
 
         $validator = Validator::make($request->all(), [
-            'business_category' => 'required|string|min:2|max:120',
-            'message' => 'required|string|min:10|max:2000',
-        ], [
-            'business_category.required' => 'Please select your business category.',
-            'message.required' => 'Please describe what you want to advertise.',
-            'message.min' => 'Description must be at least 10 characters.',
+            'business_category' => 'nullable|string|max:120',
+            'message' => 'nullable|string|max:2000',
         ]);
 
         if ($validator->fails()) {
@@ -108,9 +108,9 @@ class AdvertiserRequestController extends Controller
                 'email' => trim((string) ($user->email ?: '')),
                 'phone' => trim((string) ($user->phone ?: 'N/A')),
                 'website_or_social' => null,
-                'business_category' => trim((string) $request->input('business_category')),
+                'business_category' => trim((string) $request->input('business_category', '')),
                 'ad_budget' => null,
-                'message' => trim((string) $request->input('message')),
+                'message' => trim((string) $request->input('message', '')),
                 'status' => 'pending',
             ]);
 
@@ -138,7 +138,7 @@ class AdvertiserRequestController extends Controller
         $approvedCount = AdvertiserRequest::where('status', 'approved')->count();
         $rejectedCount = AdvertiserRequest::where('status', 'rejected')->count();
 
-        $query = AdvertiserRequest::with('user:id,name,email,phone,user_code,advertiser_status,rank,status');
+        $query = AdvertiserRequest::with('user:id,name,email,phone,user_code,advertiser_status,user_type,rank,status');
 
         if ($request->filled('status') && $request->input('status') !== 'all') {
             $query->where('status', strtolower((string) $request->input('status')));
@@ -180,6 +180,28 @@ class AdvertiserRequestController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Advertiser request not found.'], 404);
         }
 
+        if (strtolower((string) $advRequest->status) !== 'pending') {
+            return response()->json([
+                'status' => 'error',
+                'message' => "This advertiser request has already been {$advRequest->status} and cannot be modified.",
+            ], 422);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'training_completed' => 'required|accepted',
+        ], [
+            'training_completed.required' => 'Training Completed checkbox must be ticked before approving this advertiser request.',
+            'training_completed.accepted' => 'Training Completed checkbox must be ticked before approving this advertiser request.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
         $admin = auth('admin')->user() ?: auth('sanctum')->user() ?: $request->user();
 
         DB::transaction(function () use ($advRequest, $request, $admin) {
@@ -192,6 +214,7 @@ class AdvertiserRequestController extends Controller
             $user = User::find($advRequest->user_id);
             if ($user) {
                 $user->advertiser_status = 'approved';
+                $user->user_type = 'Advertiser';
                 $user->save();
             }
         });
@@ -199,7 +222,7 @@ class AdvertiserRequestController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => "✓ {$advRequest->contact_name} ({$advRequest->user_code}) is now an approved Advertiser!",
-            'request' => $advRequest->fresh('user:id,name,email,phone,user_code,advertiser_status,rank,status'),
+            'request' => $advRequest->fresh('user:id,name,email,phone,user_code,advertiser_status,user_type,rank,status'),
         ]);
     }
 
@@ -228,6 +251,13 @@ class AdvertiserRequestController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Advertiser request not found.'], 404);
         }
 
+        if (strtolower((string) $advRequest->status) !== 'pending') {
+            return response()->json([
+                'status' => 'error',
+                'message' => "This advertiser request has already been {$advRequest->status} and cannot be modified.",
+            ], 422);
+        }
+
         $admin = auth('admin')->user() ?: auth('sanctum')->user() ?: $request->user();
 
         DB::transaction(function () use ($advRequest, $request, $admin) {
@@ -240,6 +270,7 @@ class AdvertiserRequestController extends Controller
             $user = User::find($advRequest->user_id);
             if ($user) {
                 $user->advertiser_status = 'rejected';
+                $user->user_type = 'Associate';
                 $user->save();
             }
         });
@@ -247,7 +278,7 @@ class AdvertiserRequestController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => "⚠️ Advertiser request rejected for {$advRequest->contact_name}.",
-            'request' => $advRequest->fresh('user:id,name,email,phone,user_code,advertiser_status,rank,status'),
+            'request' => $advRequest->fresh('user:id,name,email,phone,user_code,advertiser_status,user_type,rank,status'),
         ]);
     }
 }
