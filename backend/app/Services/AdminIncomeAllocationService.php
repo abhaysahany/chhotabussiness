@@ -69,8 +69,8 @@ class AdminIncomeAllocationService
             ? 0.0
             : max(0.0, round($paymentAdminCut - $previouslyAllocated, 2));
 
-        // 4. For pending payments, strictly load validated Global Commission Settings snapshot;
-        //    for historical completed payments, preserve stored immutable amounts.
+        // 4. For pending payments, strictly load validated Commission Settings snapshots
+        //    per recipient user_type ('Normal' | 'Advertiser'); for historical completed payments, preserve stored immutable amounts.
         $configSnapshot = null;
         $allocationBreakdown = [
             'direct_amount' => (float) ($payment->direct_income_amount ?? 0),
@@ -80,11 +80,11 @@ class AdminIncomeAllocationService
         ];
 
         if (!$isCompleted) {
-            $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
-            $allocationBreakdown = $this->calculateSplit($eligibleAdminCut, $configSnapshot);
+            $allocationBreakdown = $this->calculateSplitForOrder($eligibleAdminCut, $order);
+            $configSnapshot = $allocationBreakdown['rates'] ?? null;
         } else {
             try {
-                $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
+                $configSnapshot = $this->calculateSplitForOrder(0.0, $order)['rates'] ?? null;
             } catch (InvalidArgumentException $e) {
                 $configSnapshot = null;
             }
@@ -146,6 +146,8 @@ class AdminIncomeAllocationService
                 'reward_percent' => $configSnapshot['reward_percent'],
                 'diamond_conversion_rate' => $configSnapshot['diamond_conversion_rate'],
                 'levels' => $configSnapshot['levels'],
+                'direct_recipient_type' => $configSnapshot['direct_recipient_type'] ?? 'Associate',
+                'level2_recipient_type' => $configSnapshot['level2_recipient_type'] ?? 'Associate',
             ] : null,
             'order' => $order ? [
                 'id' => $order->id,
@@ -219,11 +221,10 @@ class AdminIncomeAllocationService
                 );
             }
 
-            // 4. Load ONE consistent Global Commission Settings snapshot for the entire transaction
-            $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot(true);
-
-            // 5. Calculate decimal-safe split using integer paise arithmetic
-            $split = $this->calculateSplit($paymentAdminCut, $configSnapshot);
+            // 4 & 5. Resolve Direct & Level 2 recipients and calculate decimal-safe split using each recipient's user_type rate
+            $split = $this->calculateSplitForOrder($paymentAdminCut, $order, true);
+            $directConfigSnapshot = $split['_direct_config'] ?? null;
+            $level2ConfigSnapshot = $split['_level2_config'] ?? null;
 
             // 6. Update the payment receipt row with its allocation amounts and completed status
             $payment->update([
@@ -268,7 +269,7 @@ class AdminIncomeAllocationService
                         $order->id,
                         $payment->id,
                         $order->customer_user_code,
-                        (float) $configSnapshot['direct_percent']
+                        (float) $split['rates']['direct_percent']
                     );
                 }
             }
@@ -297,10 +298,10 @@ class AdminIncomeAllocationService
             );
 
             // 12. Synchronize consolidated Order-wise Direct Income Summary atomically inside the transaction
-            $orderSummary = $this->syncOrderDirectIncomeSummary($order, $directRecord, $configSnapshot);
+            $orderSummary = $this->syncOrderDirectIncomeSummary($order, $directRecord, $directConfigSnapshot);
 
             // 13. Synchronize consolidated Order-wise Level Income Summaries atomically inside the transaction
-            $this->syncOrderLevelIncomeSummaries($order, $configSnapshot);
+            $this->syncOrderLevelIncomeSummaries($order);
 
             return [
                 'payment' => $payment->fresh(),
@@ -392,8 +393,8 @@ class AdminIncomeAllocationService
             return null;
         }
 
-        // 2. Resolve Active Commission Snapshot
-        $config = $configSnapshot ?? CommissionSetting::getValidatedGlobalSnapshot();
+        // 2. Resolve Active Commission Snapshot for this Direct Sponsor's user_type
+        $config = $configSnapshot ?? CommissionSetting::getValidatedSnapshotForUser($sponsor);
         $directPercent = (float) ($config['direct_percent'] ?? 40.0);
 
         // 3. Financial Metrics
@@ -504,7 +505,6 @@ class AdminIncomeAllocationService
             return collect();
         }
 
-        $config = $configSnapshot ?? CommissionSetting::getValidatedGlobalSnapshot();
         $orderGross = (float) ($order->gross_amount ?? 0);
         $orderCommissionRate = (float) ($order->admin_commission_percent ?: 15.0);
         $expectedOrderAdminCut = (float) ($order->admin_commission_cut > 0
@@ -521,86 +521,79 @@ class AdminIncomeAllocationService
             $totalApprovedDumpCut = round(($dumpGrossSum * $orderCommissionRate) / 100, 2);
         }
 
-        $lvl2Pct = (float) ($config['level_percents_map'][2] ?? 0.0);
-        if ($lvl2Pct <= 0) {
-            return collect();
-        }
-
         $latestPayment = SalePayment::where('sales_record_id', $order->id)->latest('id')->first();
         $paymentType = $latestPayment?->payment_type ?? 'advance';
 
-        // Resolve strictly to Level 2 (Level 1 uses Direct Income; Levels 3..5 removed)
-        $currSponsorCode = $customer->sponsor_id ?: $order->sponsor;
-        if (empty($currSponsorCode) || strtolower(trim((string) $currSponsorCode)) === 'root') {
-            return collect();
-        }
+        // Walk Levels 1..5 up the sponsor chain: Level 1 = Direct, Level 2 = all, Levels 3..5 = staff_status == 1 only
+        $recipients = $this->resolveOrderRecipients($order);
+        $levelSponsors = $recipients['level_sponsors'] ?? [];
+        $synced = collect();
 
-        $level1Sponsor = User::where('user_code', $currSponsorCode)->orWhere('id', $currSponsorCode)->first();
-        if (!$level1Sponsor) {
-            return collect();
-        }
+        foreach (CommissionSetting::ACTIVE_LEVEL_NUMBERS as $level) {
+            $upline = $levelSponsors[$level] ?? null;
+            if (!$this->isUserEligibleForLevel($upline, $level)) {
+                continue;
+            }
 
-        $level2SponsorCode = $level1Sponsor->sponsor_id;
-        if (empty($level2SponsorCode) || strtolower(trim((string) $level2SponsorCode)) === 'root') {
-            return collect();
-        }
+            $config = $configSnapshot ?? CommissionSetting::getValidatedSnapshotForUser($upline);
+            $lvlPct = (float) ($config['level_percents_map'][$level] ?? 0.0);
+            if ($lvlPct <= 0) {
+                continue;
+            }
 
-        $upline = User::where('user_code', $level2SponsorCode)->orWhere('id', $level2SponsorCode)->first();
-        if (!$upline) {
-            return collect();
-        }
+            $lvlExpected = round(($expectedOrderAdminCut * $lvlPct) / 100, 2);
 
-        $level = 2;
-        $lvlExpected = round(($expectedOrderAdminCut * $lvl2Pct) / 100, 2);
+            $lvlPaid = (float) round(
+                LevelIncome::where(function ($q) use ($order) {
+                    $q->where('order_id', $order->id)
+                      ->orWhere('invoice_number', $order->invoice_number);
+                })
+                ->where('user_code', $upline->user_code)
+                ->where('level', $level)
+                ->sum('amount'),
+                2
+            );
 
-        $lvlPaid = (float) round(
-            LevelIncome::where(function ($q) use ($order) {
-                $q->where('order_id', $order->id)
-                  ->orWhere('invoice_number', $order->invoice_number);
-            })
-            ->where('user_code', $upline->user_code)
-            ->where('level', $level)
-            ->sum('amount'),
-            2
-        );
+            $lvlDump = round(($totalApprovedDumpCut * $lvlPct) / 100, 2);
+            $lvlBalance = max(0.0, round($lvlExpected - $lvlPaid - $lvlDump, 2));
 
-        $lvlDump = round(($totalApprovedDumpCut * $lvl2Pct) / 100, 2);
-        $lvlBalance = max(0.0, round($lvlExpected - $lvlPaid - $lvlDump, 2));
-
-        $tli = TotalLevelIncome::lockForUpdate()
-            ->where('order_id', $order->id)
-            ->where('user_code', $upline->user_code)
-            ->where('level', (string) $level)
-            ->first();
-
-        if (!$tli && !empty($order->invoice_number)) {
             $tli = TotalLevelIncome::lockForUpdate()
-                ->where('invoice_number', $order->invoice_number)
+                ->where('order_id', $order->id)
                 ->where('user_code', $upline->user_code)
                 ->where('level', (string) $level)
                 ->first();
+
+            if (!$tli && !empty($order->invoice_number)) {
+                $tli = TotalLevelIncome::lockForUpdate()
+                    ->where('invoice_number', $order->invoice_number)
+                    ->where('user_code', $upline->user_code)
+                    ->where('level', (string) $level)
+                    ->first();
+            }
+
+            $data = [
+                'order_id' => $order->id,
+                'invoice_number' => $order->invoice_number,
+                'user_code' => $upline->user_code,
+                'level_id' => $customer->user_code,
+                'level' => (string) $level,
+                'payment_type' => $paymentType,
+                'total_amount' => $lvlExpected,
+                'paid_amount' => $lvlPaid,
+                'balance_amount' => $lvlBalance,
+                'dump_amount' => $lvlDump,
+            ];
+
+            if ($tli) {
+                $tli->update($data);
+            } else {
+                $tli = TotalLevelIncome::create($data);
+            }
+
+            $synced->push($tli->fresh());
         }
 
-        $data = [
-            'order_id' => $order->id,
-            'invoice_number' => $order->invoice_number,
-            'user_code' => $upline->user_code,
-            'level_id' => $customer->user_code,
-            'level' => (string) $level,
-            'payment_type' => $paymentType,
-            'total_amount' => $lvlExpected,
-            'paid_amount' => $lvlPaid,
-            'balance_amount' => $lvlBalance,
-            'dump_amount' => $lvlDump,
-        ];
-
-        if ($tli) {
-            $tli->update($data);
-        } else {
-            $tli = TotalLevelIncome::create($data);
-        }
-
-        return collect([$tli->fresh()]);
+        return $synced;
     }
 
     /**
@@ -628,8 +621,8 @@ class AdminIncomeAllocationService
         $orderDumpCut = (float) ($order->approved_dump_admin_cut ?? round(($orderDump * ($order->admin_commission_percent ?: 15)) / 100, 2));
         $remainingAdminCommission = max(0.0, round($expectedTotalCut - $paymentsSum - $orderDumpCut, 2));
 
-        $configSnapshot = CommissionSetting::getValidatedGlobalSnapshot();
-        $allocationBreakdown = $this->calculateSplit($eligibleAdminCut, $configSnapshot);
+        $allocationBreakdown = $this->calculateSplitForOrder($eligibleAdminCut, $order);
+        $configSnapshot = $allocationBreakdown['rates'];
         $status = $this->syncOrderIncomeDistributionStatus($order);
 
         return [
@@ -672,6 +665,8 @@ class AdminIncomeAllocationService
                 'reward_percent' => $configSnapshot['reward_percent'],
                 'diamond_conversion_rate' => $configSnapshot['diamond_conversion_rate'],
                 'levels' => $configSnapshot['levels'],
+                'direct_recipient_type' => $configSnapshot['direct_recipient_type'] ?? 'Associate',
+                'level2_recipient_type' => $configSnapshot['level2_recipient_type'] ?? 'Associate',
             ],
             'distribution_status' => $status,
             'income_distributed_at' => $order->income_distributed_at instanceof \DateTimeInterface
@@ -685,6 +680,200 @@ class AdminIncomeAllocationService
             ],
             'can_allocate' => ($eligibleAdminCut > 0),
             'payments' => $payments->map(fn($p) => $this->getPaymentAllocationDetails($p)),
+        ];
+    }
+
+    /**
+     * Level 2 is available to all users; Levels 3, 4, and 5 are strictly limited to users with staff_status = 1.
+     */
+    public function isUserEligibleForLevel(?User $user, int $level): bool
+    {
+        if (!$user) {
+            return false;
+        }
+        if (in_array($level, CommissionSetting::STAFF_ONLY_LEVEL_NUMBERS, true)) {
+            return (int) ($user->staff_status ?? 0) === 1;
+        }
+        return true;
+    }
+
+    /**
+     * Resolve Direct Sponsor (Level 1) and Level 2..5 Upline recipients for an Order.
+     *
+     * @return array{customer: ?User, direct_sponsor: ?User, level2_sponsor: ?User, level_sponsors: array<int, ?User>}
+     */
+    public function resolveOrderRecipients(Order $order): array
+    {
+        $customer = $order->customer_user_code
+            ? User::where('user_code', $order->customer_user_code)->first()
+            : null;
+
+        $levelSponsors = [];
+        $visitedIds = $customer ? [$customer->id] : [];
+        $nextSponsorCode = $customer ? $customer->sponsor_id : $order->sponsor;
+
+        for ($lvl = 1; $lvl <= 5; $lvl++) {
+            $upline = null;
+            if (
+                !empty($nextSponsorCode)
+                && strtolower(trim((string) $nextSponsorCode)) !== 'root'
+                && ($lvl > 1 || trim((string) $nextSponsorCode) !== trim((string) $order->customer_user_code))
+            ) {
+                $candidate = User::where('user_code', $nextSponsorCode)
+                    ->orWhere('id', $nextSponsorCode)
+                    ->first();
+                if ($candidate && !in_array($candidate->id, $visitedIds, true)) {
+                    $upline = $candidate;
+                    $visitedIds[] = $candidate->id;
+                }
+            }
+
+            $levelSponsors[$lvl] = $upline;
+            $nextSponsorCode = $upline ? $upline->sponsor_id : null;
+        }
+
+        return [
+            'customer' => $customer,
+            'direct_sponsor' => $levelSponsors[1] ?? null,
+            'level2_sponsor' => $levelSponsors[2] ?? null,
+            'level_sponsors' => $levelSponsors,
+        ];
+    }
+
+    /**
+     * Build composite rates metadata combining Direct Sponsor and Levels 2..5 recipients' user_type & staff_status.
+     */
+    protected function buildCompositeRatesMeta(
+        array $directConfig,
+        array $level2Config,
+        array $recipients,
+        ?array $effectiveLevels = null,
+        ?float $effectiveLevelTotalPercent = null
+    ): array {
+        $l1Pct = (float) ($directConfig['reward_level_1_percent'] ?? 0.0);
+        $l2Pct = (float) ($level2Config['reward_level_2_percent'] ?? 0.0);
+        $levels = $effectiveLevels ?? $level2Config['levels'];
+        $levelTotal = $effectiveLevelTotalPercent ?? (float) $level2Config['level_total_percent'];
+
+        return [
+            'direct_percent' => (float) $directConfig['direct_percent'],
+            'level_total_percent' => round($levelTotal, 2),
+            'reward_level_1_percent' => $l1Pct,
+            'reward_level_2_percent' => $l2Pct,
+            'reward_total_percent' => round($l1Pct + $l2Pct, 2),
+            'reward_percent' => round($l1Pct + $l2Pct, 2),
+            'diamond_conversion_rate' => (float) $directConfig['diamond_conversion_rate'],
+            'levels' => $levels,
+            'direct_recipient_type' => (strtolower((string) ($recipients['direct_sponsor']?->user_type ?? '')) === 'advertiser') ? 'Advertiser' : 'Associate',
+            'level2_recipient_type' => (strtolower((string) ($recipients['level2_sponsor']?->user_type ?? '')) === 'advertiser') ? 'Advertiser' : 'Associate',
+        ];
+    }
+
+    /**
+     * Calculate split for a specific Order resolving each recipient's Normal vs Advertiser rates
+     * and gating Levels 3, 4, and 5 exclusively to uplines with staff_status = 1.
+     */
+    public function calculateSplitForOrder(float $eligibleAdminCut, Order $order, bool $lockForUpdate = false): array
+    {
+        $recipients = $this->resolveOrderRecipients($order);
+        $levelSponsors = $recipients['level_sponsors'] ?? [];
+        $directConfig = CommissionSetting::getValidatedSnapshotForUser($levelSponsors[1] ?? null, $lockForUpdate);
+        $level2Config = CommissionSetting::getValidatedSnapshotForUser($levelSponsors[2] ?? null, $lockForUpdate);
+
+        $effectiveLevels = [];
+        $effectiveLevelTotalBasis = 0;
+
+        foreach ($level2Config['levels'] as $lvlMeta) {
+            $lvlNum = (int) $lvlMeta['level'];
+            $upline = $levelSponsors[$lvlNum] ?? null;
+            $isStaffOnly = in_array($lvlNum, CommissionSetting::STAFF_ONLY_LEVEL_NUMBERS, true);
+            $isEligible = $lvlNum === 2 || $this->isUserEligibleForLevel($upline, $lvlNum);
+
+            $lvlConfig = $lvlNum === 2
+                ? $level2Config
+                : ($isEligible ? CommissionSetting::getValidatedSnapshotForUser($upline, $lockForUpdate) : null);
+
+            $pct = ($isStaffOnly && !$isEligible)
+                ? 0.0
+                : (float) (($lvlConfig ?? $level2Config)['level_percents_map'][$lvlNum] ?? 0.0);
+
+            $effectiveLevelTotalBasis += (int) round($pct * 100);
+            $effectiveLevels[] = [
+                'level' => $lvlNum,
+                'key' => $lvlMeta['key'],
+                'label' => $lvlMeta['label'],
+                'percent' => round($pct, 2),
+                'staff_only' => $isStaffOnly,
+                'staff_eligible' => $isEligible,
+                'recipient_type' => (strtolower((string) ($upline?->user_type ?? '')) === 'advertiser') ? 'Advertiser' : 'Associate',
+            ];
+        }
+
+        $ratesMeta = $this->buildCompositeRatesMeta(
+            $directConfig,
+            $level2Config,
+            $recipients,
+            $effectiveLevels,
+            round($effectiveLevelTotalBasis / 100, 2)
+        );
+
+        $zeroLevels = [];
+        foreach ($effectiveLevels as $lvl) {
+            $zeroLevels[(int) $lvl['level']] = 0.0;
+        }
+
+        if ($eligibleAdminCut <= 0) {
+            return [
+                'direct_amount' => 0.0,
+                'level_amount' => 0.0,
+                'level_breakdown' => $zeroLevels,
+                'reward_level_1_amount' => 0.0,
+                'reward_level_2_amount' => 0.0,
+                'reward_level_1_diamonds' => 0.0,
+                'reward_level_2_diamonds' => 0.0,
+                'reward_amount' => 0.0,
+                'total_amount' => 0.0,
+                'rates' => $ratesMeta,
+                '_direct_config' => $directConfig,
+                '_level2_config' => $level2Config,
+            ];
+        }
+
+        $totalPaise = (int) round($eligibleAdminCut * 100);
+        $directPaise = (int) round(($totalPaise * (float) $directConfig['direct_percent']) / 100);
+        $rewardL1Paise = (int) round(($totalPaise * (float) ($directConfig['reward_level_1_percent'] ?? 0.0)) / 100);
+
+        $levelPaiseMap = [];
+        foreach ($effectiveLevels as $lvl) {
+            $lvlNum = (int) $lvl['level'];
+            $lvlPct = (float) $lvl['percent'];
+            $levelPaiseMap[$lvlNum] = (int) round(($totalPaise * $lvlPct) / 100);
+        }
+        $levelTotalPaise = array_sum($levelPaiseMap);
+        $rewardL2Paise = (int) round(($totalPaise * (float) ($level2Config['reward_level_2_percent'] ?? 0.0)) / 100);
+
+        $rewardPaise = $rewardL1Paise + $rewardL2Paise;
+        $rewardL1Amount = round($rewardL1Paise / 100, 2);
+        $rewardL2Amount = round($rewardL2Paise / 100, 2);
+
+        $levelBreakdown = [];
+        foreach ($levelPaiseMap as $lvlNum => $paise) {
+            $levelBreakdown[$lvlNum] = round($paise / 100, 2);
+        }
+
+        return [
+            'direct_amount' => round($directPaise / 100, 2),
+            'level_amount' => round($levelTotalPaise / 100, 2),
+            'level_breakdown' => $levelBreakdown,
+            'reward_level_1_amount' => $rewardL1Amount,
+            'reward_level_2_amount' => $rewardL2Amount,
+            'reward_level_1_diamonds' => (float) $this->diamondRewardService->convertInrToDiamonds($rewardL1Amount),
+            'reward_level_2_diamonds' => (float) $this->diamondRewardService->convertInrToDiamonds($rewardL2Amount),
+            'reward_amount' => round($rewardPaise / 100, 2),
+            'total_amount' => round(($directPaise + $levelTotalPaise + $rewardPaise) / 100, 2),
+            'rates' => $ratesMeta,
+            '_direct_config' => $directConfig,
+            '_level2_config' => $level2Config,
         ];
     }
 
@@ -736,10 +925,12 @@ class AdminIncomeAllocationService
         $rewardL2Percent = (float) ($config['reward_level_2_percent'] ?? 0.0);
 
         $directPaise = (int) round(($totalPaise * $directPercent) / 100);
+        $levelTotalPercent = 0.0;
         $levelPaiseMap = [];
         foreach ($config['levels'] as $lvl) {
             $lvlNum = (int) $lvl['level'];
             $lvlPct = (float) $lvl['percent'];
+            $levelTotalPercent += $lvlPct;
             $levelPaiseMap[$lvlNum] = (int) round(($totalPaise * $lvlPct) / 100);
         }
 
@@ -747,7 +938,9 @@ class AdminIncomeAllocationService
         $rewardL1Paise = (int) round(($totalPaise * $rewardL1Percent) / 100);
         $rewardL2Paise = (int) round(($totalPaise * $rewardL2Percent) / 100);
 
-        $diff = $totalPaise - $directPaise - $levelTotalPaise - $rewardL1Paise - $rewardL2Paise;
+        $configuredTotalPercent = $directPercent + $levelTotalPercent + $rewardL1Percent + $rewardL2Percent;
+        $expectedDistributedPaise = (int) round(($totalPaise * $configuredTotalPercent) / 100);
+        $diff = $expectedDistributedPaise - $directPaise - $levelTotalPaise - $rewardL1Paise - $rewardL2Paise;
         if ($diff !== 0) {
             // Absorb odd-paisa rounding residual deterministically onto a positive active percentage bucket
             if ($rewardL2Percent > 0 && ($rewardL2Percent >= $rewardL1Percent || $rewardL1Percent <= 0) && $rewardL2Paise + $diff >= 0) {

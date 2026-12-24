@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CommissionSetting;
 use App\Models\DirectIncome;
 use App\Models\LevelIncome;
 use App\Models\User;
@@ -42,11 +43,13 @@ class UserProfileController extends Controller
             $q->orWhere('sponsor_id', (string) $user->id);
         })->count();
 
+        $allowedLevels = CommissionSetting::getAllowedLevelsForUser($user);
+
         $directIncome = $userCode !== ''
             ? (float) DirectIncome::where('user_code', $userCode)->sum('total_amount')
             : 0.0;
         $levelIncome = $userCode !== ''
-            ? (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->sum('amount')
+            ? (float) LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->sum('amount')
             : 0.0;
         $totalIncome = round($directIncome + $levelIncome, 2);
 

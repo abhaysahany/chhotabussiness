@@ -1,16 +1,18 @@
 import api from './axios';
 
 /**
- * Fetch the single active Global Commission Settings configuration
- * and dynamic level column metadata.
+ * Fetch active Commission Settings configuration for a profile ('normal' | 'advertiser')
+ * along with dynamic level column metadata and both profiles' summary data.
  */
-export const getGlobalCommissionSettings = async () => {
-  const response = await api.get('/admin/commission-settings');
+export const getGlobalCommissionSettings = async (profile = 'normal') => {
+  const response = await api.get('/admin/commission-settings', {
+    params: { profile },
+  });
   return response.data;
 };
 
 /**
- * Update the single Global Commission Settings record.
+ * Update Commission Settings record for a profile ('normal' | 'advertiser').
  * Requires Admin authentication and exact 100% total distribution.
  */
 export const saveGlobalCommissionSettings = async (settingsData) => {

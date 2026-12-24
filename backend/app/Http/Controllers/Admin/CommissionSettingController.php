@@ -37,10 +37,37 @@ class CommissionSettingController extends Controller
         return null;
     }
 
+    private function emptyPayloadForKey(string $settingKey, array $levelColumns): array
+    {
+        return [
+            'id' => null,
+            'setting_key' => $settingKey,
+            'direct_percent' => null,
+            'reward_level_1_percent' => null,
+            'reward_level_2_percent' => null,
+            'reward_total_percent' => 0.0,
+            'reward_percent' => 0.0,
+            'diamond_conversion_rate' => (float) config('mlm.diamond_conversion_rate', 100.00),
+            'level_total_percent' => 0.0,
+            'total_percent' => 0.0,
+            'levels' => array_map(fn ($col) => [
+                'level' => $col['level'],
+                'key' => $col['key'],
+                'label' => $col['label'],
+                'percent' => null,
+            ], $levelColumns),
+            'level_percents_map' => [],
+            'updated_by_admin_id' => null,
+            'updated_by_admin_name' => null,
+            'updated_by_admin_email' => null,
+            'updated_at' => null,
+        ];
+    }
+
     /**
-     * Fetch the single active global Commission Settings configuration along with dynamic level schema metadata.
+     * Fetch Commission Settings for Normal ('global') and Advertiser ('advertiser') profiles.
      *
-     * GET /api/admin/commission-settings
+     * GET /api/admin/commission-settings?profile=normal|advertiser
      */
     public function index(Request $request): JsonResponse
     {
@@ -49,69 +76,53 @@ class CommissionSettingController extends Controller
         }
 
         $levelColumns = CommissionSetting::getLevelColumns();
-        $setting = CommissionSetting::getGlobalRecord();
+        $requestedKey = CommissionSetting::normalizeProfileKey($request->query('profile', 'normal'));
+        $requestedProfile = $requestedKey === CommissionSetting::ADVERTISER_SETTING_KEY ? 'advertiser' : 'normal';
 
-        if (!$setting) {
-            return response()->json([
-                'status' => 'success',
-                'exists' => false,
-                'message' => 'No global Commission Settings record has been saved yet.',
-                'data' => [
-                    'id' => null,
-                    'setting_key' => CommissionSetting::GLOBAL_SETTING_KEY,
-                    'direct_percent' => null,
-                    'reward_level_1_percent' => null,
-                    'reward_level_2_percent' => null,
-                    'reward_total_percent' => 0.0,
-                    'reward_percent' => 0.0,
-                    'diamond_conversion_rate' => (float) config('mlm.diamond_conversion_rate', 100.00),
-                    'level_total_percent' => 0.0,
-                    'total_percent' => 0.0,
-                    'levels' => array_map(fn ($col) => [
-                        'level' => $col['level'],
-                        'key' => $col['key'],
-                        'label' => $col['label'],
-                        'percent' => null,
-                    ], $levelColumns),
-                    'level_percents_map' => [],
-                    'updated_by_admin_id' => null,
-                    'updated_by_admin_name' => null,
-                    'updated_by_admin_email' => null,
-                    'updated_at' => null,
-                ],
-            ]);
-        }
+        $normalRecord = CommissionSetting::getRecordByKey(CommissionSetting::GLOBAL_SETTING_KEY);
+        $advertiserRecord = CommissionSetting::getRecordByKey(CommissionSetting::ADVERTISER_SETTING_KEY);
+
+        $profiles = [
+            'normal' => [
+                'exists' => (bool) $normalRecord,
+                'data' => $normalRecord
+                    ? $normalRecord->toNormalizedArray($levelColumns)
+                    : $this->emptyPayloadForKey(CommissionSetting::GLOBAL_SETTING_KEY, $levelColumns),
+            ],
+            'advertiser' => [
+                'exists' => (bool) $advertiserRecord,
+                'data' => $advertiserRecord
+                    ? $advertiserRecord->toNormalizedArray($levelColumns)
+                    : $this->emptyPayloadForKey(CommissionSetting::ADVERTISER_SETTING_KEY, $levelColumns),
+            ],
+        ];
+
+        $activeEntry = $profiles[$requestedProfile];
 
         return response()->json([
             'status' => 'success',
-            'exists' => true,
-            'data' => $setting->toNormalizedArray($levelColumns),
+            'profile' => $requestedProfile,
+            'exists' => $activeEntry['exists'],
+            'message' => $activeEntry['exists']
+                ? null
+                : "No {$requestedProfile} Commission Settings record has been saved yet.",
+            'data' => $activeEntry['data'],
+            'profiles' => $profiles,
         ]);
     }
 
     /**
-     * Save or update the single global Commission Settings configuration.
-     * Validates individual percentages (0..100) and requires exact sum of 100.00%.
-     *
-     * POST/PUT /api/admin/commission-settings
+     * Validate and build save payload for a single commission profile ('global' | 'advertiser').
+     * Individual percentages must be 0..100 and combined sum must be <= 100% (partial allocation allowed).
      */
-    public function save(Request $request): JsonResponse
-    {
-        if ($unauthorized = $this->verifyAdminAccess($request)) {
-            return $unauthorized;
-        }
-
-        /** @var Admin $admin */
-        $admin = $request->user();
-        $levelColumns = CommissionSetting::getLevelColumns();
-
-        if (empty($levelColumns)) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'No Level Income percentage columns were found in the commission_settings table.',
-            ], 500);
-        }
-
+    private function validateAndBuildProfilePayload(
+        array $input,
+        array $levelColumns,
+        Admin $admin,
+        string $targetSettingKey,
+        array $schemaColumns,
+        string $errorPrefix = ''
+    ): array {
         $rules = [
             'direct_percent' => ['required', 'numeric', 'min:0', 'max:100'],
             'reward_level_1_percent' => ['required', 'numeric', 'min:0', 'max:100'],
@@ -143,23 +154,22 @@ class CommissionSettingController extends Controller
             $messages["{$key}.max"] = "{$label} Income (%) cannot exceed 100%.";
         }
 
-        $validator = Validator::make($request->all(), $rules, $messages);
-
+        $validator = Validator::make($input, $rules, $messages);
         if ($validator->fails()) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Validation failed for Commission Settings percentages.',
-                'errors' => $validator->errors(),
-            ], 422);
+            $prefixedErrors = [];
+            foreach ($validator->errors()->toArray() as $field => $msgs) {
+                $prefixedErrors[$errorPrefix . $field] = $msgs;
+            }
+            return ['errors' => $prefixedErrors, 'message' => 'Validation failed for Commission Settings percentages.'];
         }
 
-        $directPercent = round((float) $request->input('direct_percent'), 2);
-        $rewardL1Percent = round((float) $request->input('reward_level_1_percent'), 2);
-        $rewardL2Percent = round((float) $request->input('reward_level_2_percent'), 2);
+        $directPercent = round((float) $input['direct_percent'], 2);
+        $rewardL1Percent = round((float) $input['reward_level_1_percent'], 2);
+        $rewardL2Percent = round((float) $input['reward_level_2_percent'], 2);
         $rewardTotalPercent = round(($rewardL1Percent + $rewardL2Percent), 2);
 
         $savePayload = [
-            'setting_key' => CommissionSetting::GLOBAL_SETTING_KEY,
+            'setting_key' => $targetSettingKey,
             'direct_percent' => $directPercent,
             'reward_level_1_percent' => $rewardL1Percent,
             'reward_level_2_percent' => $rewardL2Percent,
@@ -172,62 +182,179 @@ class CommissionSettingController extends Controller
             + (int) round($rewardL2Percent * 100);
         foreach ($levelColumns as $col) {
             $key = $col['key'];
-            $lvlPct = round((float) $request->input($key), 2);
+            $lvlPct = round((float) $input[$key], 2);
             $savePayload[$key] = $lvlPct;
             $totalBasisPoints += (int) round($lvlPct * 100);
         }
 
-        // Keep legacy inactive level columns (Level 1 and removed Levels 3..5) zeroed in DB
+        // Keep legacy inactive level columns zeroed in DB
         $activeLevelKeys = array_column($levelColumns, 'key');
-        $schemaColumns = Schema::connection((new CommissionSetting())->getConnectionName())->getColumnListing('commission_settings');
         foreach ($schemaColumns as $schemaCol) {
             if (preg_match('/^level_\d+_percent$/', $schemaCol) && !in_array($schemaCol, $activeLevelKeys, true)) {
                 $savePayload[$schemaCol] = 0.00;
             }
         }
 
-        if ($totalBasisPoints !== 10000) {
+        if ($totalBasisPoints > 10000) {
             $calculatedTotal = round($totalBasisPoints / 100, 2);
-            $remaining = round((10000 - $totalBasisPoints) / 100, 2);
+            $excess = round(($totalBasisPoints - 10000) / 100, 2);
+            $profileLabel = $targetSettingKey === CommissionSetting::ADVERTISER_SETTING_KEY ? 'Advertiser' : 'Associate';
+            $msg = "{$profileLabel}: Total distribution cannot exceed 100%. Current total is {$calculatedTotal}% (exceeds by {$excess}%).";
+            return [
+                'errors' => [$errorPrefix . 'total_percent' => [$msg]],
+                'message' => $msg,
+                'total_percent' => $calculatedTotal,
+            ];
+        }
 
+        return ['payload' => $savePayload];
+    }
+
+    /**
+     * Save or update Commission Settings for Normal User ('global') and/or Advertiser ('advertiser').
+     * Supports saving both profiles together via `profiles: { normal, advertiser }` or a single profile payload.
+     * Validates individual percentages (0..100) and requires combined total <= 100.00%.
+     *
+     * POST/PUT /api/admin/commission-settings
+     */
+    public function save(Request $request): JsonResponse
+    {
+        if ($unauthorized = $this->verifyAdminAccess($request)) {
+            return $unauthorized;
+        }
+
+        /** @var Admin $admin */
+        $admin = $request->user();
+        $levelColumns = CommissionSetting::getLevelColumns();
+
+        if (empty($levelColumns)) {
             return response()->json([
                 'status' => 'error',
-                'message' => "Total distribution must equal exactly 100%. Current total is {$calculatedTotal}% (remaining: {$remaining}%).",
-                'errors' => [
-                    'total_percent' => [
-                        "Total distribution must equal exactly 100%. Current total is {$calculatedTotal}%.",
-                    ],
-                ],
-                'total_percent' => $calculatedTotal,
-                'remaining_percent' => $remaining,
-            ], 422);
+                'message' => 'No Level Income percentage columns were found in the commission_settings table.',
+            ], 500);
+        }
+
+        $schemaColumns = Schema::connection((new CommissionSetting())->getConnectionName())->getColumnListing('commission_settings');
+        $payloadsToSave = [];
+
+        if ($request->has('profiles') && is_array($request->input('profiles'))) {
+            $profilesInput = $request->input('profiles');
+            $allErrors = [];
+            $firstMessage = null;
+
+            foreach (['normal' => CommissionSetting::GLOBAL_SETTING_KEY, 'advertiser' => CommissionSetting::ADVERTISER_SETTING_KEY] as $profileName => $settingKey) {
+                if (!isset($profilesInput[$profileName]) || !is_array($profilesInput[$profileName])) {
+                    continue;
+                }
+                $res = $this->validateAndBuildProfilePayload(
+                    $profilesInput[$profileName],
+                    $levelColumns,
+                    $admin,
+                    $settingKey,
+                    $schemaColumns,
+                    $profileName . '.'
+                );
+                if (!empty($res['errors'])) {
+                    $allErrors = array_merge($allErrors, $res['errors']);
+                    $firstMessage ??= $res['message'];
+                } else {
+                    $payloadsToSave[$settingKey] = $res['payload'];
+                }
+            }
+
+            if (!empty($allErrors)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => $firstMessage ?: 'Validation failed for Commission Settings percentages.',
+                    'errors' => $allErrors,
+                ], 422);
+            }
+
+            if (empty($payloadsToSave)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Please enter commission percentages for at least Associate or Advertiser.',
+                ], 422);
+            }
+        } else {
+            $targetSettingKey = CommissionSetting::normalizeProfileKey(
+                $request->input('profile', $request->query('profile', 'normal'))
+            );
+            $res = $this->validateAndBuildProfilePayload(
+                $request->all(),
+                $levelColumns,
+                $admin,
+                $targetSettingKey,
+                $schemaColumns,
+                ''
+            );
+            if (!empty($res['errors'])) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => $res['message'],
+                    'errors' => $res['errors'],
+                ], 422);
+            }
+            $payloadsToSave[$targetSettingKey] = $res['payload'];
         }
 
         try {
-            $setting = DB::transaction(function () use ($savePayload) {
-                $existing = CommissionSetting::where('setting_key', CommissionSetting::GLOBAL_SETTING_KEY)
-                    ->lockForUpdate()
-                    ->first();
+            $savedModels = DB::transaction(function () use ($payloadsToSave) {
+                $results = [];
+                foreach ($payloadsToSave as $settingKey => $savePayload) {
+                    $existing = CommissionSetting::where('setting_key', $settingKey)
+                        ->lockForUpdate()
+                        ->first();
 
-                if ($existing) {
-                    $existing->update($savePayload);
-                    return $existing->fresh(['updatedByAdmin']);
+                    if ($existing) {
+                        $existing->update($savePayload);
+                        $results[$settingKey] = $existing->fresh(['updatedByAdmin']);
+                    } else {
+                        $created = CommissionSetting::create($savePayload);
+                        $results[$settingKey] = $created->fresh(['updatedByAdmin']);
+                    }
                 }
-
-                $created = CommissionSetting::create($savePayload);
-                return $created->fresh(['updatedByAdmin']);
+                return $results;
             });
+
+            $normalRecord = CommissionSetting::getRecordByKey(CommissionSetting::GLOBAL_SETTING_KEY);
+            $advertiserRecord = CommissionSetting::getRecordByKey(CommissionSetting::ADVERTISER_SETTING_KEY);
+
+            $primaryModel = $savedModels[CommissionSetting::GLOBAL_SETTING_KEY]
+                ?? reset($savedModels);
+            $primaryProfile = ($primaryModel && $primaryModel->setting_key === CommissionSetting::ADVERTISER_SETTING_KEY)
+                ? 'advertiser'
+                : 'normal';
+
+            $message = count($savedModels) > 1
+                ? 'Associate & Advertiser Commission Settings updated successfully!'
+                : (($primaryProfile === 'advertiser' ? 'Advertiser' : 'Associate') . ' Commission Settings updated successfully!');
 
             return response()->json([
                 'status' => 'success',
-                'message' => 'Global Commission Settings updated successfully!',
-                'data' => $setting->toNormalizedArray($levelColumns),
+                'profile' => $primaryProfile,
+                'message' => $message,
+                'data' => $primaryModel->toNormalizedArray($levelColumns),
+                'profiles' => [
+                    'normal' => [
+                        'exists' => (bool) $normalRecord,
+                        'data' => $normalRecord
+                            ? $normalRecord->toNormalizedArray($levelColumns)
+                            : $this->emptyPayloadForKey(CommissionSetting::GLOBAL_SETTING_KEY, $levelColumns),
+                    ],
+                    'advertiser' => [
+                        'exists' => (bool) $advertiserRecord,
+                        'data' => $advertiserRecord
+                            ? $advertiserRecord->toNormalizedArray($levelColumns)
+                            : $this->emptyPayloadForKey(CommissionSetting::ADVERTISER_SETTING_KEY, $levelColumns),
+                    ],
+                ],
             ]);
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('Failed to save Global Commission Settings: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
+            \Illuminate\Support\Facades\Log::error('Failed to save Commission Settings: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
             return response()->json([
                 'status' => 'error',
-                'message' => 'Failed to save Global Commission Settings. Please try again shortly.',
+                'message' => 'Failed to save Commission Settings. Please try again shortly.',
             ], 500);
         }
     }

@@ -12,7 +12,7 @@ import {
 import { formatINR } from '../../utils/formatters';
 import { formatDateTime } from '../../utils/timezone';
 
-function OrderLevelIncomeCard({ record, onViewDetails }) {
+function OrderLevelIncomeCard({ record, levelRatesMap = null, onViewDetails }) {
   if (!record) return null;
 
   const recordId = record.id;
@@ -27,13 +27,17 @@ function OrderLevelIncomeCard({ record, onViewDetails }) {
   const paidAmount = Number(record.paid_amount ?? record.paidAmount ?? totalAmount);
   const balanceAmount = Number(record.balance_amount ?? record.balanceAmount ?? 0);
 
-  // Level Badge configuration (Level 2 only)
+  // Level Badge configuration resolved from dynamic plan rates
   const getLevelConfig = (lvl) => {
+    const rate = levelRatesMap?.[lvl];
+    const share = rate !== undefined && rate !== null
+      ? `${Number(rate).toFixed(2).replace(/\.00$/, '')}% Rate`
+      : 'Team Share';
     switch (lvl) {
       case 2:
-        return { label: 'Level 2', share: '40% Level Pool', bg: '#e0e7ff', text: '#4338ca', border: '#c7d2fe' };
+        return { label: 'Level 2', share, bg: '#e0e7ff', text: '#4338ca', border: '#c7d2fe' };
       default:
-        return { label: `Level ${lvl}`, share: 'Team Tier', bg: '#f1f5f9', text: '#334155', border: '#e2e8f0' };
+        return { label: `Level ${lvl}`, share, bg: '#f5f3ff', text: '#6d28d9', border: '#ddd6fe' };
     }
   };
 

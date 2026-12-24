@@ -202,12 +202,12 @@ function UserProductsServicesPage({ user, onNavigate }) {
             <div className="van-catalog-stat-chip-lbl">Total Items</div>
           </div>
           <div className="van-catalog-stat-chip">
-            <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>40%</div>
-            <div className="van-catalog-stat-chip-lbl">Max Direct Bonus</div>
+            <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>{counts.product}</div>
+            <div className="van-catalog-stat-chip-lbl">Products</div>
           </div>
           <div className="van-catalog-stat-chip">
-            <div className="van-catalog-stat-chip-val" style={{ color: '#93C5FD' }}>20 Lvls</div>
-            <div className="van-catalog-stat-chip-lbl">Team Diamonds</div>
+            <div className="van-catalog-stat-chip-val" style={{ color: '#93C5FD' }}>{counts.service}</div>
+            <div className="van-catalog-stat-chip-lbl">Services</div>
           </div>
         </div>
       </div>
@@ -480,10 +480,7 @@ function UserProductsServicesPage({ user, onNavigate }) {
                           <span className="van-incentive-title">Diamonds</span>
                         </div>
                         <div className="van-incentive-val">
-                          +{item.teamPointsBp}{' '}
-                          <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#6D28D9', opacity: 0.85 }}>
-                            (20 Lvls)
-                          </span>
+                          +{item.teamPointsBp}
                         </div>
                       </div>
                     </div>

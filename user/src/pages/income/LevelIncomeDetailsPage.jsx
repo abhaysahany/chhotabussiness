@@ -87,9 +87,14 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
   const remainingBalance = Number(summary.balance_amount ?? summary.balanceAmount ?? 0);
   const totalPaid = Number(summary.paid_amount ?? summary.paidAmount ?? 0);
 
-  const allRecords = useMemo(
-    () => (data?.records || []).filter((rec) => Number(rec.level || rec.level_number || 2) <= 2),
+  const allowedLevels = useMemo(
+    () => (Array.isArray(data?.allowed_levels) && data.allowed_levels.length > 0 ? data.allowed_levels.map(Number) : [2]),
     [data]
+  );
+
+  const allRecords = useMemo(
+    () => (data?.records || []).filter((rec) => allowedLevels.includes(Number(rec.level || rec.level_number || 2))),
+    [data, allowedLevels]
   );
 
   // Filter & Search Records
@@ -201,14 +206,29 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
     perPage !== 10
   );
 
-  // Level Badge configuration (Level 2 only)
+  const plan = data?.commission_plan || data?.commissionPlan || null;
+  const fmtPct = (v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '0%';
+    return `${n.toFixed(2).replace(/\.00$/, '')}%`;
+  };
+  const levelPoolText = plan
+    ? plan.staff_status === 1
+      ? `${fmtPct(plan.level_total_percent)} (L2–L5)`
+      : `${fmtPct(plan.level_2_percent)} (L2)`
+    : 'Dynamic Rate';
+  const levelScopeLabel = plan?.staff_status === 1 ? 'Levels 2–5 (Staff)' : 'Level 2 Only';
+
+  // Level Badge configuration resolved from active commission plan
   const getLevelBadge = (level) => {
     const lvl = Number(level);
+    const pct = plan?.level_percents_map?.[lvl];
+    const share = pct !== undefined ? `${fmtPct(pct)} Rate` : 'Team Pool';
     switch (lvl) {
       case 2:
-        return { label: 'Level 2', share: '40% Pool', bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' };
+        return { label: 'Level 2', share, bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' };
       default:
-        return { label: `Level ${lvl}`, share: 'Team Pool', bg: '#f1f5f9', text: '#334155', border: '#e2e8f0' };
+        return { label: `Level ${lvl}`, share, bg: '#f5f3ff', text: '#6d28d9', border: '#ddd6fe' };
     }
   };
 
@@ -234,7 +254,9 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
               Level Commission Full Details
             </h1>
             <p className="van-catalog-hero-desc">
-              Detailed transaction records for your Level 2 (40% Level Pool) allocations.
+              {plan
+                ? `Detailed transaction records under your ${plan.plan_name} plan (${(plan.levels || []).map((l) => `${l.label}: ${fmtPct(l.percent)}`).join(' • ')}).`
+                : 'Detailed transaction records for your indirect Level Commission allocations.'}
             </p>
           </div>
         </div>
@@ -253,8 +275,8 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           {/* Quick Stats Chips */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div className="van-catalog-stat-chip">
-              <div className="van-catalog-stat-chip-val">40% Pool</div>
-              <div className="van-catalog-stat-chip-lbl">Level 2 Only</div>
+              <div className="van-catalog-stat-chip-val">{levelPoolText}</div>
+              <div className="van-catalog-stat-chip-lbl">{levelScopeLabel}</div>
             </div>
             <div className="van-catalog-stat-chip">
               <div className="van-catalog-stat-chip-val" style={{ color: '#34D399' }}>
@@ -368,7 +390,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
             }}
           >
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#818cf8' }} />
-            Team Level Commission (40% Pool)
+            Team Level Commission ({levelPoolText})
           </span>
         </div>
       </div>
@@ -448,7 +470,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
               Cumulative team allocations
             </span>
             <span className="van-card-badge-pill indigo">
-              40% Pool
+              {levelPoolText}
             </span>
           </div>
         </div>
@@ -634,8 +656,14 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
               value={levelFilter}
               onChange={handleLevelChange}
             >
-              <option value="all">All Records (Level 2)</option>
-              <option value="2">Level 2 (40% Pool)</option>
+              <option value="all">
+                {allowedLevels.length > 1 ? `All Allowed Levels (${allowedLevels.join(', ')})` : 'All Records (Level 2)'}
+              </option>
+              {allowedLevels.map((lvlNum) => (
+                <option key={lvlNum} value={String(lvlNum)}>
+                  Level {lvlNum}{lvlNum >= 3 ? ' (Staff)' : ''}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -1095,7 +1123,7 @@ function LevelIncomeDetailsPage({ user, onNavigate }) {
           <Info size={18} />
         </div>
         <div>
-          <strong style={{ color: '#1e293b' }}>Accounting Note:</strong> Level Commission entries represent indirect team allocations distributed from the 40% Level Pool to Level 2 uplines. Level 1 members receive Direct Commission and are excluded from Level Commission pools. All rows reflect verified records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.
+          <strong style={{ color: '#1e293b' }}>Accounting Note:</strong> Level Commission entries represent indirect team allocations calculated from your active <strong>{plan?.plan_name || 'Associate'}</strong> plan rates ({plan ? (plan.levels || []).map((l) => `${l.label}: ${fmtPct(l.percent)}`).join(', ') : 'database rates'}). Level 1 members receive Direct Commission. All rows reflect verified records from the <code>level_incomes</code> database table for Member <strong>{summary.member_id}</strong>.
         </div>
       </div>
     </div>

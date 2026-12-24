@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\CommissionSetting;
 use App\Models\User;
 use App\Models\DirectIncome;
 use App\Models\LevelIncome;
@@ -68,15 +69,18 @@ class UserDashboardController extends Controller
         $levelIncomeTotal = 0.00;
         $todayLevelIncome = 0.00;
 
+        $planSummary = CommissionSetting::getUserPlanSummary($user);
+        $allowedLevels = $planSummary['allowed_levels'];
+
         if ($user && !empty($userCode)) {
             $directIncomeTotal = (float) DirectIncome::where('user_code', $userCode)->sum('total_amount');
             $todayDirectIncome = (float) DirectIncome::where('user_code', $userCode)
                 ->whereDate('created_at', Carbon::today('Asia/Kolkata'))
                 ->sum('total_amount');
 
-            $levelIncomeTotal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->sum('amount');
+            $levelIncomeTotal = (float) LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->sum('amount');
             $todayLevelIncome = (float) LevelIncome::where('user_code', $userCode)
-                ->where('level', 2)
+                ->whereIn('level', $allowedLevels)
                 ->whereDate('created_at', Carbon::today('Asia/Kolkata'))
                 ->sum('amount');
         }
@@ -125,7 +129,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$mStart, $mEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$mStart, $mEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->whereBetween('created_at', [$mStart, $mEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -139,7 +143,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$wStart, $wEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$wStart, $wEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->whereBetween('created_at', [$wStart, $wEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -154,7 +158,7 @@ class UserDashboardController extends Controller
                 $lVal = 0.0;
                 if ($userCode) {
                     $dVal = (float) DirectIncome::where('user_code', $userCode)->whereBetween('created_at', [$dStart, $dEnd])->sum('total_amount');
-                    $lVal = (float) LevelIncome::where('user_code', $userCode)->where('level', 2)->whereBetween('created_at', [$dStart, $dEnd])->sum('amount');
+                    $lVal = (float) LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->whereBetween('created_at', [$dStart, $dEnd])->sum('amount');
                 }
                 $directSeries[] = round($dVal, 2);
                 $levelSeries[] = round($lVal, 2);
@@ -252,7 +256,7 @@ class UserDashboardController extends Controller
                     'type' => 'income',
                 ];
             }
-            $recentLevels = LevelIncome::where('user_code', $userCode)->where('level', 2)->latest()->take(3)->get();
+            $recentLevels = LevelIncome::where('user_code', $userCode)->whereIn('level', $allowedLevels)->latest()->take(3)->get();
             foreach ($recentLevels as $rl) {
                 $activityFeed[] = [
                     'id' => 'li_' . $rl->id,
@@ -321,6 +325,8 @@ class UserDashboardController extends Controller
                 'todayDirectIncome' => $todayDirectIncome,
                 'todayLevelIncome' => $todayLevelIncome,
             ],
+            'commission_plan' => $planSummary,
+            'commissionPlan' => $planSummary,
             'charts' => [
                 'revenue' => $revenueChart,
                 'distribution' => $commissionDistribution,
