@@ -62,6 +62,8 @@ import AdminSettingsPage from './components/settings/AdminSettingsPage';
 import AdminProfilePage from './components/profile/AdminProfilePage';
 import AdminDashboardOverview from './components/dashboard/AdminDashboardOverview';
 import AdminCentralLeadsPage from './components/leads/AdminCentralLeadsPage';
+import AdminStaffRegistrationPage from './components/staff/AdminStaffRegistrationPage';
+import AdminStaffDetailsPage from './components/staff/AdminStaffDetailsPage';
 import { useBranding } from './utils/branding';
 
 function App() {
