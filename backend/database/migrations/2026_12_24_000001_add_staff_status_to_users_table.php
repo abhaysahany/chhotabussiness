@@ -10,11 +10,7 @@ return new class extends Migration
     {
         if (!Schema::hasColumn('users', 'staff_status')) {
             Schema::table('users', function (Blueprint $table) {
-                $afterCol = Schema::hasColumn('users', 'user_type') ? 'user_type' : 'status';
-                $table->tinyInteger('staff_status')
-                    ->default(0)
-                    ->after($afterCol)
-                    ->comment('1 = Special staff user eligible for Level 3, 4, and 5 income');
+                $table->tinyInteger('staff_status')->default(0)->after('status')->index();
             });
         }
     }

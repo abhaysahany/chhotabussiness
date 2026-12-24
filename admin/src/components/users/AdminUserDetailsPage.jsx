@@ -10,7 +10,7 @@ import {
   extractBackendErrors,
 } from '../../utils/validation';
 
-function AdminUserDetailsPage() {
+function AdminUserDetailsPage({ staffOnly = false }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -40,7 +40,7 @@ function AdminUserDetailsPage() {
   const loadUsers = async () => {
     setLoading(true);
     try {
-      const res = await getAdminUsers();
+      const res = await getAdminUsers(staffOnly ? { staff_status: 1 } : {});
       if (res?.status === 'success') {
         setUsers(res.users || []);
       }
@@ -53,7 +53,7 @@ function AdminUserDetailsPage() {
 
   useEffect(() => {
     loadUsers();
-  }, []);
+  }, [staffOnly]);
 
   // Edit User Modal State
   const [editingUser, setEditingUser] = useState(null);
@@ -188,11 +188,15 @@ function AdminUserDetailsPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div>
             <span style={{ background: 'rgba(255,255,255,0.15)', padding: '0.25rem 0.75rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#c7d2fe', display: 'inline-block', marginBottom: '0.75rem' }}>
-              👥 User Management & BP Ledger
+              {staffOnly ? '👥 Staff Management & BP Ledger' : '👥 User Management & BP Ledger'}
             </span>
-            <h1 style={{ fontWeight: '800', margin: '0 0 0.5rem 0', color: '#fff' }}>User Accounts & Wallets</h1>
+            <h1 style={{ fontWeight: '800', margin: '0 0 0.5rem 0', color: '#fff' }}>
+              {staffOnly ? 'Staff Accounts & Wallets' : 'User Accounts & Wallets'}
+            </h1>
             <p style={{ color: '#e0e7ff', margin: 0, maxWidth: '650px' }}>
-              Full database directory of all platform members, active Business Points (BP) balances, commission wallets, and account controls.
+              {staffOnly
+                ? 'Full database directory of all registered staff members, active Business Points (BP) balances, commission wallets, and account controls.'
+                : 'Full database directory of all platform members, active Business Points (BP) balances, commission wallets, and account controls.'}
             </p>
           </div>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -263,10 +267,14 @@ function AdminUserDetailsPage() {
                 <td colSpan="7" style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
                   <div style={{ fontSize: 'var(--adm-fs-emoji)', marginBottom: '0.75rem' }}>👥</div>
                   <div style={{ fontWeight: 800, fontSize: 'var(--adm-fs-h3)', color: '#0f172a', marginBottom: '0.35rem' }}>
-                    {loading ? 'Loading Users...' : 'No User Accounts Found'}
+                    {loading
+                      ? (staffOnly ? 'Loading Staff...' : 'Loading Users...')
+                      : (staffOnly ? 'No Staff Accounts Found' : 'No User Accounts Found')}
                   </div>
                   <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                    {loading ? 'Fetching active member records directly from MySQL database...' : 'No users match your active search and filter criteria.'}
+                    {loading
+                      ? 'Fetching active records directly from MySQL database...'
+                      : 'No accounts match your active search and filter criteria.'}
                   </div>
                 </td>
               </tr>
