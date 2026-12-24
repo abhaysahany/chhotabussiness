@@ -57,6 +57,7 @@ class User extends Authenticatable
         'bio',
         'rank',
         'status',
+        'staff_status',
         'advertiser_status',
         'location',
         'personal_pv',
