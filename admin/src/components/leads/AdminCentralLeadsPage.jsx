@@ -11,11 +11,15 @@ import {
   IndianRupee,
   Layers,
   MessageSquarePlus,
+  PauseCircle,
+  PhoneCall,
   RefreshCw,
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Trash2,
+  TrendingUp,
   User,
   Users,
   X,
@@ -335,16 +339,63 @@ export default function AdminCentralLeadsPage() {
   };
 
   const sum = analytics?.summary || {};
-  const kpis = [
-    { label: 'Total Leads', val: sum.total_leads ?? 0, color: '#2563eb' },
-    { label: 'New Leads', val: sum.new_leads ?? 0, color: '#3b82f6' },
-    { label: 'Pending Approvals', val: sum.pending_approvals ?? 0, color: '#d97706' },
-    { label: 'Approved Leads', val: sum.approved_leads ?? 0, color: '#059669' },
-    { label: 'Following Up', val: sum.following_up ?? 0, color: '#7c3aed' },
-    { label: 'Successful', val: sum.success_leads ?? 0, color: '#10b981' },
-    { label: 'Cancelled', val: sum.cancelled_leads ?? 0, color: '#dc2626' },
-    { label: 'Hold', val: sum.hold_leads ?? 0, color: '#f59e0b' },
-    { label: 'Conversion Rate', val: `${sum.conversion_rate ?? 0}%`, color: '#0d9488' },
+  const totalLeads = Number(sum.total_leads ?? 0);
+  const pctOfTotal = (n) => (totalLeads > 0 ? Math.min(100, Math.round((Number(n || 0) / totalLeads) * 100)) : 0);
+  const convRate = Number(sum.conversion_rate ?? 0);
+
+  const heroKpis = [
+    {
+      label: 'Total Leads',
+      val: totalLeads,
+      meta: 'All submitted requests',
+      pct: 100,
+      color: '#2563eb',
+      iconBg: '#eff6ff',
+      border: '#bfdbfe',
+      glow: 'rgba(37, 99, 235, 0.16)',
+      Icon: Users,
+    },
+    {
+      label: 'Pending Approvals',
+      val: sum.pending_approvals ?? 0,
+      meta: `${pctOfTotal(sum.pending_approvals)}% awaiting review`,
+      pct: pctOfTotal(sum.pending_approvals),
+      color: '#d97706',
+      iconBg: '#fffbeb',
+      border: '#fde68a',
+      glow: 'rgba(245, 158, 11, 0.18)',
+      Icon: Clock,
+    },
+    {
+      label: 'Successful',
+      val: sum.success_leads ?? 0,
+      meta: `${pctOfTotal(sum.success_leads)}% converted leads`,
+      pct: pctOfTotal(sum.success_leads),
+      color: '#059669',
+      iconBg: '#ecfdf5',
+      border: '#a7f3d0',
+      glow: 'rgba(16, 185, 129, 0.18)',
+      Icon: CheckCircle2,
+    },
+    {
+      label: 'Conversion Rate',
+      val: `${convRate}%`,
+      meta: `${sum.success_leads ?? 0} of ${sum.approved_leads ?? 0} approved`,
+      pct: Math.min(100, Math.max(0, convRate)),
+      color: '#0d9488',
+      iconBg: '#f0fdfa',
+      border: '#99f6e4',
+      glow: 'rgba(20, 184, 166, 0.18)',
+      Icon: TrendingUp,
+    },
+  ];
+
+  const miniKpis = [
+    { label: 'New Leads', val: sum.new_leads ?? 0, color: '#2563eb', iconBg: '#eff6ff', border: '#bfdbfe', Icon: Sparkles },
+    { label: 'Approved Leads', val: sum.approved_leads ?? 0, color: '#059669', iconBg: '#ecfdf5', border: '#a7f3d0', Icon: ShieldCheck },
+    { label: 'Following Up', val: sum.following_up ?? 0, color: '#7c3aed', iconBg: '#f5f3ff', border: '#ddd6fe', Icon: PhoneCall },
+    { label: 'Hold', val: sum.hold_leads ?? 0, color: '#d97706', iconBg: '#fffbeb', border: '#fde68a', Icon: PauseCircle },
+    { label: 'Cancelled', val: sum.cancelled_leads ?? 0, color: '#dc2626', iconBg: '#fef2f2', border: '#fecaca', Icon: XCircle },
   ];
 
   const renderLeadTable = (showApprovalActions = false) => (
@@ -499,7 +550,7 @@ export default function AdminCentralLeadsPage() {
           type="button"
           onClick={fetchAll}
           disabled={loading}
-          style={{ padding: '0.5rem 1rem', borderRadius: '10px', border: '1px solid #bfdbfe', background: '#fff', color: '#1d4ed8', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+          className="acl-refresh-btn"
         >
           <RefreshCw size={14} className={loading ? 'spin' : ''} /> Refresh Data
         </button>
@@ -535,14 +586,64 @@ export default function AdminCentralLeadsPage() {
         })}
       </div>
 
-      {/* 10 Real-Time KPI Cards */}
-      <div className="acl-kpi-grid">
-        {kpis.map((k) => (
-          <div key={k.label} className="acl-kpi" style={{ borderTopColor: k.color }}>
-            <div className="acl-kpi-label">{k.label}</div>
-            <div className="acl-kpi-val" style={{ color: k.color }}>{k.val}</div>
-          </div>
-        ))}
+      {/* Balanced Premium KPI Cards: 4 Executive Hero Cards + 5 Compact Status Strip Cards */}
+      <div className="acl-kpi-hero-grid">
+        {heroKpis.map((k) => {
+          const Icon = k.Icon;
+          return (
+            <div
+              key={k.label}
+              className="acl-kpi-card"
+              style={{
+                '--kpi-color': k.color,
+                '--kpi-icon-bg': k.iconBg,
+                '--kpi-border': k.border,
+                '--kpi-glow': k.glow,
+              }}
+            >
+              <div className="acl-kpi-card-top">
+                <div>
+                  <div className="acl-kpi-label">{k.label}</div>
+                  <div className="acl-kpi-val">{k.val}</div>
+                </div>
+                <div className="acl-kpi-icon">
+                  <Icon size={19} />
+                </div>
+              </div>
+              <div className="acl-kpi-meta">
+                <span>{k.meta}</span>
+              </div>
+              <div className="acl-kpi-track">
+                <div className="acl-kpi-fill" style={{ width: `${k.pct}%` }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="acl-kpi-mini-grid">
+        {miniKpis.map((k) => {
+          const Icon = k.Icon;
+          return (
+            <div
+              key={k.label}
+              className="acl-kpi-mini"
+              style={{
+                '--kpi-color': k.color,
+                '--kpi-icon-bg': k.iconBg,
+                '--kpi-border': k.border,
+              }}
+            >
+              <div className="acl-kpi-mini-icon">
+                <Icon size={16} />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div className="acl-kpi-mini-label">{k.label}</div>
+                <div className="acl-kpi-mini-val">{k.val}</div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {/* Shared Filters Bar */}
@@ -551,26 +652,27 @@ export default function AdminCentralLeadsPage() {
           <div className="acl-filters">
             {tab !== 'analytics' && (
               <div style={{ position: 'relative' }}>
-                <Search size={14} style={{ position: 'absolute', left: '0.65rem', top: '0.6rem', color: '#64748b' }} />
+                <Search size={14} style={{ position: 'absolute', left: '0.7rem', top: '0.68rem', color: '#64748b' }} />
                 <input
                   type="text"
                   placeholder="Search ID, company, phone..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  style={{ height: '34px', paddingLeft: '2rem', paddingRight: '0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.8rem', width: '215px' }}
+                  className="acl-filter-control"
+                  style={{ paddingLeft: '2.1rem', width: '220px' }}
                 />
               </div>
             )}
-            <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} style={{ height: '34px', padding: '0 0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.8rem' }}>
+            <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="acl-filter-control">
               <option value="">All Categories</option>
               <option value="company">Company / Business</option>
               <option value="individual">Individual</option>
             </select>
-            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ height: '34px', padding: '0 0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.8rem' }}>
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="acl-filter-control">
               <option value="">All Statuses</option>
               {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
-            <select value={userFilter} onChange={(e) => setUserFilter(e.target.value)} style={{ height: '34px', padding: '0 0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.8rem' }}>
+            <select value={userFilter} onChange={(e) => setUserFilter(e.target.value)} className="acl-filter-control">
               <option value="">All Marketing Users</option>
               {(analytics?.marketing_users || []).map((u) => (
                 <option key={u.marketing_user_code} value={u.marketing_user_code}>
@@ -578,8 +680,8 @@ export default function AdminCentralLeadsPage() {
                 </option>
               ))}
             </select>
-            <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} title="From date" style={{ height: '34px', padding: '0 0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.78rem' }} />
-            <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} title="To date" style={{ height: '34px', padding: '0 0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.78rem' }} />
+            <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} title="From date" className="acl-filter-control" />
+            <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} title="To date" className="acl-filter-control" />
           </div>
           {(search || categoryFilter || statusFilter || userFilter || dateFrom || dateTo) && (
             <button
