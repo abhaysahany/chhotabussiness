@@ -7,12 +7,13 @@ use App\Models\AppSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class SettingsController extends Controller
 {
     public function show(Request $request): JsonResponse
     {
-        $settings = AppSetting::getAllMap();
+        $settings = $this->normalizeBrandingUrls(AppSetting::getAllMap());
         $settings['main_panel_url'] = SsoController::resolveMainPanelUrl($request);
 
         return response()->json([
@@ -39,6 +40,11 @@ class SettingsController extends Controller
             'support_email' => trim($validated['support_email'] ?? ''),
         ];
 
+        $disk = Storage::disk('public');
+        if (! $disk->exists('branding')) {
+            $disk->makeDirectory('branding');
+        }
+
         if ($request->boolean('remove_logo')) {
             $this->deleteOldPublicFile($current['logo_url'] ?? '');
             $updates['logo_url'] = '';
@@ -47,7 +53,7 @@ class SettingsController extends Controller
         if ($request->hasFile('logo')) {
             $this->deleteOldPublicFile($current['logo_url'] ?? '');
             $path = $request->file('logo')->store('branding', 'public');
-            $updates['logo_url'] = '/storage/' . $path;
+            $updates['logo_url'] = '/api/media/branding/' . basename($path) . '?v=' . time();
         }
 
         if ($request->boolean('remove_favicon')) {
@@ -58,12 +64,12 @@ class SettingsController extends Controller
         if ($request->hasFile('favicon')) {
             $this->deleteOldPublicFile($current['favicon_url'] ?? '');
             $path = $request->file('favicon')->store('branding', 'public');
-            $updates['favicon_url'] = '/storage/' . $path;
+            $updates['favicon_url'] = '/api/media/branding/' . basename($path) . '?v=' . time();
         }
 
         AppSetting::setMany($updates);
 
-        $settings = AppSetting::getAllMap();
+        $settings = $this->normalizeBrandingUrls(AppSetting::getAllMap());
         $settings['main_panel_url'] = SsoController::resolveMainPanelUrl($request);
 
         return response()->json([
@@ -72,12 +78,54 @@ class SettingsController extends Controller
         ]);
     }
 
+    /**
+     * Serve uploaded branding logo/favicon directly through Laravel API
+     * so images always load even when public/storage symlink is missing on shared hosting.
+     */
+    public function serveBrandingMedia(string $filename): BinaryFileResponse
+    {
+        $safeName = basename($filename);
+        $base = realpath(storage_path('app/public/branding'));
+        $fullPath = $base ? realpath($base . DIRECTORY_SEPARATOR . $safeName) : false;
+
+        abort_unless(
+            $base && $fullPath && str_starts_with($fullPath, $base . DIRECTORY_SEPARATOR) && is_file($fullPath),
+            404
+        );
+
+        return response()->file($fullPath, [
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
+    private function normalizeBrandingUrls(array $settings): array
+    {
+        foreach (['logo_url', 'favicon_url'] as $key) {
+            $url = (string) ($settings[$key] ?? '');
+            if ($url === '') {
+                continue;
+            }
+            $cleanPath = explode('?', $url, 2)[0];
+            $query = str_contains($url, '?') ? '?' . explode('?', $url, 2)[1] : '';
+            if (str_starts_with($cleanPath, '/storage/branding/')) {
+                $settings[$key] = '/api/media/branding/' . basename($cleanPath) . $query;
+            }
+        }
+
+        return $settings;
+    }
+
     private function deleteOldPublicFile(string $url): void
     {
-        if (! str_starts_with($url, '/storage/')) {
-            return;
+        $cleanPath = explode('?', $url, 2)[0];
+        $relative = '';
+
+        if (str_starts_with($cleanPath, '/storage/')) {
+            $relative = substr($cleanPath, strlen('/storage/'));
+        } elseif (str_starts_with($cleanPath, '/api/media/branding/')) {
+            $relative = 'branding/' . basename($cleanPath);
         }
-        $relative = substr($url, strlen('/storage/'));
+
         if ($relative && Storage::disk('public')->exists($relative)) {
             Storage::disk('public')->delete($relative);
         }

@@ -11,7 +11,7 @@ class CentralLeadProxyController extends Controller
 {
     private function mainApiBase(): string
     {
-        return rtrim((string) env('MAIN_PANEL_API_URL', 'http://127.0.0.1:8000/api'), '/');
+        return rtrim((string) config('sso.main_panel_api_url', 'http://127.0.0.1:8000/api'), '/');
     }
 
     private function secret(): string
