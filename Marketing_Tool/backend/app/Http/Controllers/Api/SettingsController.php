@@ -27,6 +27,8 @@ class SettingsController extends Controller
             'project_name' => ['required', 'string', 'max:80'],
             'project_tagline' => ['nullable', 'string', 'max:220'],
             'support_email' => ['nullable', 'email', 'max:120'],
+            'header_brand_mode' => ['nullable', 'in:logo,text,both'],
+            'header_brand_text' => ['nullable', 'string', 'max:80'],
             'logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:4096'],
             'favicon' => ['nullable', 'file', 'mimes:png,jpg,jpeg,svg,ico,webp', 'max:2048'],
             'remove_logo' => ['nullable', 'boolean'],
@@ -38,6 +40,8 @@ class SettingsController extends Controller
             'project_name' => trim($validated['project_name']),
             'project_tagline' => trim($validated['project_tagline'] ?? ''),
             'support_email' => trim($validated['support_email'] ?? ''),
+            'header_brand_mode' => $validated['header_brand_mode'] ?? ($current['header_brand_mode'] ?? 'logo'),
+            'header_brand_text' => trim($validated['header_brand_text'] ?? ($current['header_brand_text'] ?? '')),
         ];
 
         $disk = Storage::disk('public');

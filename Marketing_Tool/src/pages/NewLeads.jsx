@@ -136,7 +136,7 @@ export default function NewLeads() {
         <ChevronRight size={12} />
         <span>Lead Generation</span>
         <ChevronRight size={12} />
-        <span className="breadcrumb-current">New Leads</span>
+        <span className="breadcrumb-current">Leads Details</span>
       </div>
 
       <div className="lg-hero-card">
@@ -149,7 +149,7 @@ export default function NewLeads() {
               <Sparkles size={11} />
               Inbound Website Leads
             </span>
-            <h1 className="lg-hero-title">New Leads ({leads.length})</h1>
+            <h1 className="lg-hero-title">Leads Details ({leads.length})</h1>
             <p className="lg-hero-sub">
               {isAdmin
                 ? 'All inbound leads received from external websites (matched by User ID).'

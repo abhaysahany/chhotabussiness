@@ -39,6 +39,11 @@ class MtSavedContent extends Model
         return $value;
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(MtCategory::class, 'category_id');

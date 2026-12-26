@@ -11,7 +11,9 @@ import {
   Search,
   Send,
   Sparkles,
+  Trash2,
   Users,
+  Wand2,
   X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -82,11 +84,14 @@ export default function WhatsappMarketing() {
       ]);
 
       setCategories(catRes.categories || []);
-      setItems(
+      const loaded =
         contentType === 'video'
           ? contentRes.contents || []
-          : contentRes.items || [],
-      );
+          : (contentRes.items || []).filter((it) => {
+              const st = it.meta?.approval_status;
+              return !st || st === 'approved';
+            });
+      setItems(loaded);
     } catch (err) {
       setError(err.message || 'Failed to load WhatsApp marketing content.');
     } finally {
@@ -129,6 +134,20 @@ export default function WhatsappMarketing() {
       setMessageText(`${item.title}\n\nWatch Video: ${shareUrl}`);
     } else {
       setMessageText(item.title || '');
+    }
+  };
+
+  const handleDeleteItem = async (item, e) => {
+    e.stopPropagation();
+    if (!window.confirm(`Delete "${item.title}"?`)) return;
+    setError('');
+    try {
+      const endpoint = contentType === 'video' ? `/mt/contents/${item.id}` : `/mt/library/${item.id}`;
+      await apiRequest(endpoint, { method: 'DELETE' });
+      setNotice(`Deleted "${item.title}".`);
+      await loadContent();
+    } catch (err) {
+      setError(err.message || 'Could not delete this item.');
     }
   };
 
@@ -280,23 +299,33 @@ export default function WhatsappMarketing() {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="btn btn-outline"
-          style={
-            waGateway.status === 'connected'
-              ? { borderColor: '#16a34a', color: '#15803d', backgroundColor: '#f0fdf4' }
-              : {}
-          }
-          onClick={() => setQrModalOpen(true)}
-        >
-          <QrCode size={15} />
-          <span>
-            {waGateway.status === 'connected'
-              ? `WhatsApp Connected (+${waGateway.phone})`
-              : 'Connect WhatsApp QR'}
-          </span>
-        </button>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => navigate('/marketing-tools/content-hub')}
+          >
+            <Wand2 size={14} />
+            <span>Manage in Content Hub</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline"
+            style={
+              waGateway.status === 'connected'
+                ? { borderColor: '#16a34a', color: '#15803d', backgroundColor: '#f0fdf4' }
+                : {}
+            }
+            onClick={() => setQrModalOpen(true)}
+          >
+            <QrCode size={15} />
+            <span>
+              {waGateway.status === 'connected'
+                ? `WhatsApp Connected (+${waGateway.phone})`
+                : 'Connect WhatsApp QR'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {error && <div className="alert-error" style={{ marginBottom: 14 }}>{error}</div>}
@@ -470,18 +499,29 @@ export default function WhatsappMarketing() {
                       {item.category?.name || 'General'}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    style={{ width: '100%', backgroundColor: '#16a34a', fontSize: 12.5 }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelectContent(item);
-                    }}
-                  >
-                    <Send size={13} />
-                    <span>Send on WhatsApp</span>
-                  </button>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      style={{ flex: 1, backgroundColor: '#16a34a', fontSize: 12.5 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelectContent(item);
+                      }}
+                    >
+                      <Send size={13} />
+                      <span>Send on WhatsApp</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      style={{ height: 36, padding: '0 10px', color: '#dc2626', borderColor: '#fecaca' }}
+                      onClick={(e) => handleDeleteItem(item, e)}
+                      title="Delete old content"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

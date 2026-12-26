@@ -23,6 +23,12 @@ export default function AdminSettings() {
   const [projectName, setProjectName] = useState(settings.project_name || '');
   const [projectTagline, setProjectTagline] = useState(settings.project_tagline || '');
   const [supportEmail, setSupportEmail] = useState(settings.support_email || '');
+  const [headerBrandMode, setHeaderBrandMode] = useState(
+    settings.header_brand_mode === 'text' ? 'text' : 'logo'
+  );
+  const [headerBrandText, setHeaderBrandText] = useState(
+    settings.header_brand_text || ''
+  );
 
   const [logoFile, setLogoFile] = useState(null);
   const [logoPreview, setLogoPreview] = useState(settings.logo_url || '');
@@ -40,6 +46,8 @@ export default function AdminSettings() {
     setProjectName(settings.project_name || '');
     setProjectTagline(settings.project_tagline || '');
     setSupportEmail(settings.support_email || '');
+    setHeaderBrandMode(settings.header_brand_mode === 'text' ? 'text' : 'logo');
+    setHeaderBrandText(settings.header_brand_text || '');
     setLogoPreview(settings.logo_url || '');
     setFaviconPreview(settings.favicon_url || '');
   }, [settings]);
@@ -71,6 +79,8 @@ export default function AdminSettings() {
       formData.append('project_name', projectName.trim());
       formData.append('project_tagline', projectTagline.trim());
       formData.append('support_email', supportEmail.trim());
+      formData.append('header_brand_mode', headerBrandMode);
+      formData.append('header_brand_text', headerBrandText.trim());
       if (logoFile) formData.append('logo', logoFile);
       if (faviconFile) formData.append('favicon', faviconFile);
       if (removeLogo) formData.append('remove_logo', '1');
@@ -170,20 +180,34 @@ export default function AdminSettings() {
         <form className="surface-card" style={{ padding: 22 }} onSubmit={handleSubmit}>
           <h2 style={{ margin: '0 0 14px', fontSize: 15, fontWeight: 600 }}>Project Identity &amp; Logos</h2>
 
-          <div className="form-group">
-            <label className="form-label">Project / Brand Name *</label>
-            <input
-              type="text"
-              className="form-input"
-              placeholder="e.g. Acme Marketing Suite"
-              value={projectName}
-              onChange={(e) => setProjectName(e.target.value)}
-              required
-              maxLength={80}
-            />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div className="form-group" style={{ marginBottom: 12 }}>
+              <label className="form-label">Project / Brand Name *</label>
+              <input
+                type="text"
+                className="form-input"
+                placeholder="e.g. Vyapar AdNET"
+                value={projectName}
+                onChange={(e) => setProjectName(e.target.value)}
+                required
+                maxLength={80}
+              />
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 12 }}>
+              <label className="form-label">Support Email (Optional)</label>
+              <input
+                type="email"
+                className="form-input"
+                placeholder="support@yourcompany.com"
+                value={supportEmail}
+                onChange={(e) => setSupportEmail(e.target.value)}
+                maxLength={120}
+              />
+            </div>
           </div>
 
-          <div className="form-group">
+          <div className="form-group" style={{ marginBottom: 12 }}>
             <label className="form-label">Project Tagline (shown on Login &amp; Register)</label>
             <textarea
               className="form-textarea"
@@ -196,15 +220,47 @@ export default function AdminSettings() {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Support / Contact Email (Optional)</label>
-            <input
-              type="email"
-              className="form-input"
-              placeholder="e.g. support@yourcompany.com"
-              value={supportEmail}
-              onChange={(e) => setSupportEmail(e.target.value)}
-              maxLength={120}
-            />
+            <label className="form-label">Header Display (Choose One)</label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              {[
+                { key: 'logo', label: 'Show Logo', desc: 'Display uploaded logo in header' },
+                { key: 'text', label: 'Show Text', desc: 'Display custom text in header' },
+              ].map((opt) => {
+                const active = headerBrandMode === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setHeaderBrandMode(opt.key)}
+                    style={{
+                      textAlign: 'left',
+                      padding: '11px 14px',
+                      borderRadius: 9,
+                      border: `1.5px solid ${active ? '#2563eb' : 'var(--border-color)'}`,
+                      background: active ? '#eff6ff' : '#fff',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <div style={{ fontSize: 13, fontWeight: 700, color: active ? '#1d4ed8' : '#0f172a' }}>{opt.label}</div>
+                    <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>{opt.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {headerBrandMode === 'text' && (
+              <div style={{ marginTop: 10 }}>
+                <label className="form-label">Custom Header Text (Optional)</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Optional custom header text..."
+                  value={headerBrandText}
+                  onChange={(e) => setHeaderBrandText(e.target.value)}
+                  maxLength={80}
+                />
+              </div>
+            )}
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 8 }}>
@@ -364,20 +420,21 @@ export default function AdminSettings() {
               marginBottom: 16,
             }}
           >
-            {logoPreview ? (
+            {headerBrandMode === 'text' ? (
+              <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--text-primary)' }}>
+                {headerBrandText || projectName || 'Marketing Suite'}
+              </span>
+            ) : logoPreview ? (
               <img
                 src={logoPreview}
                 alt="Header preview logo"
-                style={{ width: 'auto', maxWidth: 145, height: 32, objectFit: 'contain', borderRadius: 6 }}
+                style={{ width: 'auto', maxWidth: 185, height: 32, objectFit: 'contain', borderRadius: 6 }}
               />
             ) : (
               <span className="header-brand-icon">
                 <Sparkles size={15} strokeWidth={2.2} />
               </span>
             )}
-            <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--text-primary)' }}>
-              {projectName || 'Marketing Suite'}
-            </span>
           </div>
 
           <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>Login Page Caption Preview</div>

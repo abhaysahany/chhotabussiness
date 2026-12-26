@@ -52,7 +52,10 @@ export default function AdminApprovals() {
   }, [loadApprovals]);
 
   const handleApprove = async (item) => {
-    await apiRequest(`/mt/approvals/${item.id}/approve`, { method: 'POST' });
+    const endpoint = item.record_source === 'saved'
+      ? `/mt/approvals/saved/${item.id}/approve`
+      : `/mt/approvals/${item.id}/approve`;
+    await apiRequest(endpoint, { method: 'POST' });
     setPreviewItem(null);
     await loadApprovals();
   };
@@ -60,7 +63,10 @@ export default function AdminApprovals() {
   const handleReject = async (item) => {
     const reason = window.prompt('Optional rejection reason:', 'Does not meet quality guidelines');
     if (reason === null) return;
-    await apiRequest(`/mt/approvals/${item.id}/reject`, {
+    const endpoint = item.record_source === 'saved'
+      ? `/mt/approvals/saved/${item.id}/reject`
+      : `/mt/approvals/${item.id}/reject`;
+    await apiRequest(endpoint, {
       method: 'POST',
       body: JSON.stringify({ rejection_reason: reason }),
     });

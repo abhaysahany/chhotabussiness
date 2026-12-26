@@ -6,6 +6,8 @@ const DEFAULT_SETTINGS = {
   project_tagline:
     'Top-quality lead generation, personalized lead nurturing, and higher conversion',
   support_email: '',
+  header_brand_mode: 'logo',
+  header_brand_text: '',
   logo_url: '',
   favicon_url: '',
   main_panel_url: '',

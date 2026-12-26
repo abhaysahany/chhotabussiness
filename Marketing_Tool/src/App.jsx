@@ -21,6 +21,7 @@ import AdminApprovals from './pages/marketing-tools/AdminApprovals';
 import AdminCategories from './pages/marketing-tools/AdminCategories';
 import AdminSubcategories from './pages/marketing-tools/AdminSubcategories';
 import AdminUploadContent from './pages/marketing-tools/AdminUploadContent';
+import ContentHub from './pages/marketing-tools/ContentHub';
 import GenerateContent from './pages/marketing-tools/GenerateContent';
 import TemplateLibrary from './pages/marketing-tools/TemplateLibrary';
 import TextLibrary from './pages/marketing-tools/TextLibrary';
@@ -91,13 +92,10 @@ function App() {
             }
           />
 
+          {/* Marketing Planner temporarily disabled (kept for future use) */}
           <Route
             path="/planner"
-            element={
-              <ProtectedRoute>
-                <MarketingPlanner />
-              </ProtectedRoute>
-            }
+            element={<Navigate to="/dashboard" replace />}
           />
 
           <Route
@@ -247,6 +245,14 @@ function App() {
             }
           />
 
+          <Route
+            path="/marketing-tools/content-hub"
+            element={
+              <ProtectedRoute>
+                <ContentHub />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/marketing-tools/generate"
             element={

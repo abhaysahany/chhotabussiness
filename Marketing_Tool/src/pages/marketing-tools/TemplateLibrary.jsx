@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronRight, Download, Home, Image as ImageIcon, Search, Share2, Trash2, Wand2 } from 'lucide-react';
+import { ChevronRight, Clock, Download, Home, Image as ImageIcon, Lock, Search, Share2, Trash2, Wand2, XCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import AppLayout from '../../components/layout/AppLayout';
 import MultiChannelShareModal from '../../components/marketing/MultiChannelShareModal';
@@ -122,7 +122,11 @@ export default function TemplateLibrary() {
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 16 }}>
-            {items.map((item) => (
+            {items.map((item) => {
+              const apStatus = item.meta?.approval_status || 'approved';
+              const isApproved = apStatus === 'approved';
+              const isRejected = apStatus === 'rejected';
+              return (
               <div key={item.id} className="surface-card" style={{ overflow: 'hidden' }}>
                 <img
                   src={item.image_path}
@@ -130,10 +134,34 @@ export default function TemplateLibrary() {
                   style={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{ padding: 12 }}>
-                  <div style={{ fontWeight: 600, fontSize: 13 }}>{item.title}</div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
+                    <div style={{ fontWeight: 600, fontSize: 13 }}>{item.title}</div>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 3,
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                        whiteSpace: 'nowrap',
+                        background: isApproved ? '#ecfdf5' : isRejected ? '#fef2f2' : '#fffbeb',
+                        color: isApproved ? '#047857' : isRejected ? '#b91c1c' : '#b45309',
+                        border: `1px solid ${isApproved ? '#a7f3d0' : isRejected ? '#fecaca' : '#fde68a'}`,
+                      }}
+                    >
+                      {isApproved ? 'Approved' : isRejected ? <><XCircle size={10} /> Rejected</> : <><Clock size={10} /> Pending</>}
+                    </span>
+                  </div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>
                     {item.category?.name || 'Custom'}
                   </div>
+                  {isRejected && item.meta?.rejection_reason && (
+                    <div style={{ fontSize: 11, color: '#b91c1c', marginTop: 4 }}>
+                      Reason: {item.meta.rejection_reason}
+                    </div>
+                  )}
                   <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
                     <a
                       href={item.image_path}
@@ -146,13 +174,20 @@ export default function TemplateLibrary() {
                     </a>
                     <button
                       type="button"
-                      className="btn btn-primary"
-                      style={{ height: 30, padding: '0 10px', fontSize: 12 }}
-                      onClick={() => setShareItem(item)}
-                      title="Share to WhatsApp, Facebook, Instagram, Telegram"
+                      className={isApproved ? 'btn btn-primary' : 'btn btn-outline'}
+                      disabled={!isApproved}
+                      style={{
+                        height: 30,
+                        padding: '0 10px',
+                        fontSize: 12,
+                        opacity: isApproved ? 1 : 0.65,
+                        cursor: isApproved ? 'pointer' : 'not-allowed',
+                      }}
+                      onClick={() => isApproved && setShareItem(item)}
+                      title={isApproved ? 'Share to WhatsApp, Facebook, Instagram, Telegram' : 'Admin approval required before sharing'}
                     >
-                      <Share2 size={13} />
-                      <span>Share</span>
+                      {isApproved ? <Share2 size={13} /> : <Lock size={12} />}
+                      <span>{isApproved ? 'Share' : 'Locked'}</span>
                     </button>
                     <button
                       type="button"
@@ -165,7 +200,8 @@ export default function TemplateLibrary() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
