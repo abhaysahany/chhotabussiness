@@ -98,6 +98,27 @@ class SettingsController extends Controller
         ]);
     }
 
+    /**
+     * Serve ANY file from storage/app/public via Laravel API (/api/media/public/{path})
+     * so templates, uploaded library media, and videos ALWAYS load online even without storage:link.
+     */
+    public function servePublicMedia(string $path): BinaryFileResponse
+    {
+        $relative = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, ltrim($path, '/\\'));
+        $base = realpath(storage_path('app/public'));
+        $fullPath = $base ? realpath($base . DIRECTORY_SEPARATOR . $relative) : false;
+
+        abort_unless(
+            $base && $fullPath && str_starts_with($fullPath, $base . DIRECTORY_SEPARATOR) && is_file($fullPath),
+            404
+        );
+
+        return response()->file($fullPath, [
+            'Cache-Control' => 'public, max-age=86400',
+            'Access-Control-Allow-Origin' => '*',
+        ]);
+    }
+
     private function normalizeBrandingUrls(array $settings): array
     {
         foreach (['logo_url', 'favicon_url'] as $key) {

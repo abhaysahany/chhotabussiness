@@ -11,7 +11,7 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import AdvancedImageEditor from '../../components/editor/AdvancedImageEditor';
 import AppLayout from '../../components/layout/AppLayout';
 import { apiRequest } from '../../services/api';
@@ -20,6 +20,9 @@ import './GenerateContent.css';
 
 export default function GenerateContent({ modeFilter = '' }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const openEditorDirect = searchParams.get('editor') === '1' && modeFilter === 'image';
+  const [autoOpened, setAutoOpened] = useState(false);
 
   const [categories, setCategories] = useState([]);
   const [contents, setContents] = useState([]);
@@ -42,6 +45,7 @@ export default function GenerateContent({ modeFilter = '' }) {
   useEffect(() => {
     setContentTypeFilter(modeFilter);
     setEditingItem(null);
+    setAutoOpened(false);
   }, [modeFilter]);
 
   const loadBrowseData = useCallback(async () => {
@@ -69,6 +73,22 @@ export default function GenerateContent({ modeFilter = '' }) {
   useEffect(() => {
     loadBrowseData();
   }, [loadBrowseData]);
+
+  // Auto-open the image editor directly when coming from Template Library "Generate New Content"
+  useEffect(() => {
+    if (!openEditorDirect || loading || autoOpened || editingItem) return;
+    const firstImage = contents.find((c) => c.content_type === 'image');
+    const initial = firstImage || {
+      id: null,
+      category_id: categories[0]?.id ?? null,
+      subcategory_id: null,
+      content_type: 'image',
+      title: 'New Design',
+    };
+    setEditingItem(initial);
+    setSavedTitle(firstImage ? `${firstImage.title} (Custom)` : 'New Design');
+    setAutoOpened(true);
+  }, [openEditorDirect, loading, autoOpened, editingItem, contents, categories]);
 
   const activeCategory = categories.find((c) => String(c.id) === String(selectedCategoryId));
   const visibleSubcategories = activeCategory?.subcategories || [];
@@ -167,7 +187,13 @@ export default function GenerateContent({ modeFilter = '' }) {
           <AdvancedImageEditor
             initialTemplate={editingItem}
             templates={contents}
-            onBack={() => setEditingItem(null)}
+            onBack={() => {
+              if (openEditorDirect) {
+                navigate('/library/templates');
+              } else {
+                setEditingItem(null);
+              }
+            }}
             onSaveToLibrary={handleSaveImageDesign}
             saving={saving}
           />

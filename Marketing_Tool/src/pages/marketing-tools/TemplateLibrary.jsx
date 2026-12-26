@@ -78,7 +78,7 @@ export default function TemplateLibrary() {
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => navigate('/marketing-tools/generate')}
+          onClick={() => navigate('/marketing-tools/generate-image?editor=1')}
         >
           <Wand2 size={15} />
           <span>Generate New Content</span>

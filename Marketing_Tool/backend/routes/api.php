@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/settings', [SettingsController::class, 'show']);
 Route::get('/media/branding/{filename}', [SettingsController::class, 'serveBrandingMedia'])
     ->where('filename', '[A-Za-z0-9._-]+');
+Route::get('/media/public/{path}', [SettingsController::class, 'servePublicMedia'])
+    ->where('path', '.*');
 
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);

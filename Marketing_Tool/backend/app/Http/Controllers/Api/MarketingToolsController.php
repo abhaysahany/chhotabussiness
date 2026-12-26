@@ -325,13 +325,22 @@ class MarketingToolsController extends Controller
         $imagePath = $validated['image_path'] ?? null;
 
         if ($validated['content_type'] === 'image' && ! empty($validated['image_data'])) {
-            if (preg_match('/^data:image\/(\w+);base64,/', $validated['image_data'], $matches)) {
-                $ext = strtolower($matches[1]) === 'jpeg' ? 'jpg' : strtolower($matches[1]);
+            if (preg_match('/^data:image\/([a-zA-Z0-9+.-]+);base64,/', $validated['image_data'], $matches)) {
+                $rawMime = strtolower($matches[1]);
+                $ext = match ($rawMime) {
+                    'jpeg' => 'jpg',
+                    'svg+xml' => 'svg',
+                    default => $rawMime,
+                };
                 $binary = base64_decode(substr($validated['image_data'], strpos($validated['image_data'], ',') + 1));
                 if ($binary !== false) {
+                    $disk = Storage::disk('public');
+                    if (! $disk->exists('mt-saved')) {
+                        $disk->makeDirectory('mt-saved');
+                    }
                     $fileName = 'mt-saved/'.Str::uuid().'.'.$ext;
-                    Storage::disk('public')->put($fileName, $binary);
-                    $imagePath = '/storage/'.$fileName;
+                    $disk->put($fileName, $binary);
+                    $imagePath = '/api/media/public/'.$fileName;
                 }
             }
         }
@@ -376,8 +385,13 @@ class MarketingToolsController extends Controller
             abort(403, 'Forbidden.');
         }
 
-        if ($savedContent->image_path && str_starts_with($savedContent->image_path, '/storage/')) {
-            Storage::disk('public')->delete(substr($savedContent->image_path, strlen('/storage/')));
+        if ($savedContent->image_path) {
+            $rawPath = (string) $savedContent->getRawOriginal('image_path');
+            if (str_starts_with($rawPath, '/storage/')) {
+                Storage::disk('public')->delete(substr($rawPath, strlen('/storage/')));
+            } elseif (str_starts_with($rawPath, '/api/media/public/')) {
+                Storage::disk('public')->delete(substr($rawPath, strlen('/api/media/public/')));
+            }
         }
         $savedContent->delete();
 

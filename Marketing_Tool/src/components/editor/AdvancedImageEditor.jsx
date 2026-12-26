@@ -44,9 +44,11 @@ import {
   Canvas,
   Circle,
   FabricImage,
+  Gradient,
   IText,
   Line,
   Rect,
+  Shadow,
   Triangle,
   cache,
   filters,
@@ -91,6 +93,22 @@ export default function AdvancedImageEditor({
   const [libraryItems, setLibraryItems] = useState([]);
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [mediaNotice, setMediaNotice] = useState('');
+  const [isDragOverCanvas, setIsDragOverCanvas] = useState(false);
+  const [brokenThumbs, setBrokenThumbs] = useState({});
+  const stageRef = useRef(null);
+
+  // Advanced Frame Controls
+  const [frameColor, setFrameColor] = useState('#5b6be1');
+  const [frameWidth, setFrameWidth] = useState(14);
+  const [frameRadius, setFrameRadius] = useState(0);
+  const [frameStyle, setFrameStyle] = useState('solid'); // solid | dashed | double
+  const [activeFramePreset, setActiveFramePreset] = useState('none');
+
+  // Advanced Object Effects
+  const [objShadow, setObjShadow] = useState('none'); // none | soft | hard | glow
+  const [objRadius, setObjRadius] = useState(0);
 
   const [bizName, setBizName] = useState(user?.business_name || '');
   const [contactPerson, setContactPerson] = useState(user?.name || '');
@@ -263,6 +281,11 @@ export default function AdvancedImageEditor({
     if (!canvas) return;
     setCanvasSize(preset);
     canvas.setDimensions({ width: preset.width, height: preset.height });
+    if (activeFramePreset !== 'none' && frameWidth > 0) {
+      renderFrameOnCanvas(canvas, frameColor, frameWidth, frameRadius, frameStyle);
+    } else {
+      canvas.clipPath = null;
+    }
     canvas.renderAll();
     pushHistory();
   };
@@ -354,43 +377,195 @@ export default function AdvancedImageEditor({
     canvas.renderAll();
   };
 
-  const applyFrame = (strokeColor, strokeWidth) => {
-    const canvas = fabricRef.current;
-    if (!canvas) return;
+  const renderFrameOnCanvas = (canvas, strokeColor, strokeWidth, radius = 0, style = 'solid') => {
     const existing = canvas.getObjects().filter((o) => o.customFrame);
     existing.forEach((o) => canvas.remove(o));
 
-    if (strokeWidth > 0) {
-      const frame = new Rect({
-        left: strokeWidth / 2,
-        top: strokeWidth / 2,
-        width: canvas.width - strokeWidth,
-        height: canvas.height - strokeWidth,
-        fill: 'transparent',
-        stroke: strokeColor,
-        strokeWidth,
-        selectable: false,
-        evented: false,
-        customFrame: true,
+    if (!strokeWidth || strokeWidth <= 0 || strokeColor === 'transparent') {
+      canvas.clipPath = null;
+      return;
+    }
+
+    const w = Math.max(2, Math.min(36, Math.round(strokeWidth)));
+    const r = Math.max(0, Math.min(48, Math.round(radius)));
+
+    // Clip entire canvas smoothly when corner radius > 0 so corners never poke outside
+    if (r > 0) {
+      canvas.clipPath = new Rect({
+        left: 0,
+        top: 0,
+        originX: 'left',
+        originY: 'top',
+        width: canvas.width,
+        height: canvas.height,
+        rx: r,
+        ry: r,
+        absolutePositioned: true,
       });
-      canvas.add(frame);
-      canvas.bringObjectToFront(frame);
+    } else {
+      canvas.clipPath = null;
+    }
+
+    const baseProps = {
+      fill: 'transparent',
+      originX: 'left',
+      originY: 'top',
+      selectable: false,
+      evented: false,
+      strokeUniform: true,
+      strokeLineJoin: 'round',
+      customFrame: true,
+    };
+
+    if (style === 'double') {
+      const outerW = Math.max(2, Math.round(w * 0.45));
+      const gap = Math.max(4, Math.round(w * 0.4));
+      const innerW = Math.max(2, Math.round(w * 0.28));
+
+      const outerInset = outerW / 2;
+      const outer = new Rect({
+        ...baseProps,
+        left: outerInset,
+        top: outerInset,
+        width: Math.max(10, canvas.width - outerW),
+        height: Math.max(10, canvas.height - outerW),
+        stroke: strokeColor,
+        strokeWidth: outerW,
+        rx: r > 0 ? Math.max(2, r - outerInset) : 0,
+        ry: r > 0 ? Math.max(2, r - outerInset) : 0,
+      });
+
+      const innerOffset = outerW + gap + innerW / 2;
+      const inner = new Rect({
+        ...baseProps,
+        left: innerOffset,
+        top: innerOffset,
+        width: Math.max(10, canvas.width - innerOffset * 2),
+        height: Math.max(10, canvas.height - innerOffset * 2),
+        stroke: strokeColor,
+        strokeWidth: innerW,
+        rx: r > 0 ? Math.max(0, r - innerOffset) : 0,
+        ry: r > 0 ? Math.max(0, r - innerOffset) : 0,
+      });
+
+      canvas.add(outer, inner);
+      canvas.bringObjectToFront(outer);
+      canvas.bringObjectToFront(inner);
+      return;
+    }
+
+    const dashedOffset = style === 'dashed' ? Math.max(6, Math.round(w * 0.8)) : 0;
+    const inset = w / 2 + dashedOffset;
+    const rect = new Rect({
+      ...baseProps,
+      left: inset,
+      top: inset,
+      width: Math.max(10, canvas.width - inset * 2),
+      height: Math.max(10, canvas.height - inset * 2),
+      stroke: strokeColor,
+      strokeWidth: w,
+      strokeDashArray: style === 'dashed' ? [w * 1.6, w * 1.1] : null,
+      strokeLineCap: style === 'dashed' ? 'round' : 'butt',
+      rx: r > 0 ? Math.max(0, r - inset) : 0,
+      ry: r > 0 ? Math.max(0, r - inset) : 0,
+    });
+
+    canvas.add(rect);
+    canvas.bringObjectToFront(rect);
+  };
+
+  const applyFrame = (strokeColor, strokeWidth, radius = 0, style = 'solid', presetKey = 'custom', skipHistory = false) => {
+    const canvas = fabricRef.current;
+    if (!canvas) return;
+
+    setActiveFramePreset(presetKey);
+    if (strokeWidth > 0 && strokeColor !== 'transparent') {
+      setFrameColor(strokeColor);
+      setFrameWidth(strokeWidth);
+      setFrameRadius(radius);
+      setFrameStyle(style);
+    }
+
+    renderFrameOnCanvas(canvas, strokeColor, strokeWidth, radius, style);
+    canvas.renderAll();
+    if (!skipHistory) {
+      pushHistory();
+    }
+  };
+
+  const applyBgGradient = (c1, c2) => {
+    const canvas = fabricRef.current;
+    if (!canvas) return;
+    const grad = new Gradient({
+      type: 'linear',
+      coords: { x1: 0, y1: 0, x2: canvas.width, y2: canvas.height },
+      colorStops: [
+        { offset: 0, color: c1 },
+        { offset: 1, color: c2 },
+      ],
+    });
+    canvas.backgroundColor = grad;
+    canvas.renderAll();
+    pushHistory();
+  };
+
+  const applyObjectShadow = (preset) => {
+    const canvas = fabricRef.current;
+    const active = canvas?.getActiveObject();
+    if (!active) return;
+    setObjShadow(preset);
+    if (preset === 'none') {
+      active.set('shadow', null);
+    } else if (preset === 'soft') {
+      active.set('shadow', new Shadow({ color: 'rgba(15,23,42,0.32)', blur: 18, offsetX: 0, offsetY: 8 }));
+    } else if (preset === 'hard') {
+      active.set('shadow', new Shadow({ color: 'rgba(15,23,42,0.65)', blur: 0, offsetX: 5, offsetY: 5 }));
+    } else if (preset === 'glow') {
+      active.set('shadow', new Shadow({ color: active.fill || '#3b82f6', blur: 24, offsetX: 0, offsetY: 0 }));
     }
     canvas.renderAll();
     pushHistory();
   };
 
-  const handleUploadMedia = (e) => {
-    const file = e.target.files?.[0];
-    if (!file || !fabricRef.current) return;
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const img = await FabricImage.fromURL(String(reader.result));
-      const canvas = fabricRef.current;
-      const scale = Math.min(220 / img.width, 220 / img.height, 1);
+  const addPromoBadge = (label, bgHex, textHex = '#ffffff') => {
+    const canvas = fabricRef.current;
+    if (!canvas) return;
+    const pill = new Rect({
+      left: canvas.width / 2 - 58,
+      top: canvas.height / 2 - 20,
+      width: 116,
+      height: 40,
+      rx: 20,
+      ry: 20,
+      fill: bgHex,
+      shadow: new Shadow({ color: 'rgba(15,23,42,0.22)', blur: 12, offsetY: 4 }),
+    });
+    const txt = new IText(label, {
+      left: canvas.width / 2,
+      top: canvas.height / 2,
+      originX: 'center',
+      originY: 'center',
+      fontSize: 16,
+      fontWeight: 'bold',
+      fontFamily: 'Inter',
+      fill: textHex,
+    });
+    canvas.add(pill, txt);
+    canvas.setActiveObject(txt);
+    canvas.renderAll();
+    pushHistory();
+  };
+
+  const addImageUrlToCanvas = useCallback(async (url, dropX = null, dropY = null) => {
+    const canvas = fabricRef.current;
+    if (!canvas || !url) return;
+    try {
+      const img = await FabricImage.fromURL(url, { crossOrigin: 'anonymous' });
+      const maxDim = Math.min(canvas.width, canvas.height) * 0.55;
+      const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
       img.set({
-        left: canvas.width / 2,
-        top: canvas.height / 2,
+        left: dropX !== null ? dropX : canvas.width / 2,
+        top: dropY !== null ? dropY : canvas.height / 2,
         originX: 'center',
         originY: 'center',
         scaleX: scale,
@@ -399,8 +574,123 @@ export default function AdvancedImageEditor({
       canvas.add(img);
       canvas.setActiveObject(img);
       canvas.renderAll();
-    };
-    reader.readAsDataURL(file);
+      pushHistory();
+    } catch {
+      // ignore unloadable cross-origin image
+    }
+  }, [pushHistory]);
+
+  const handleUploadMedia = async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+
+    setUploadingMedia(true);
+    setMediaNotice('');
+
+    const readAsDataUrl = (file) =>
+      new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.readAsDataURL(file);
+      });
+
+    let addedCount = 0;
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) continue;
+      const dataUrl = await readAsDataUrl(file);
+      const baseTitle = file.name.replace(/\.[^.]+$/, '') || 'Uploaded Media';
+
+      try {
+        const res = await apiRequest('/mt/library', {
+          method: 'POST',
+          body: JSON.stringify({
+            source_content_id: null,
+            category_id: initialTemplate?.category_id ?? null,
+            subcategory_id: initialTemplate?.subcategory_id ?? null,
+            content_type: 'image',
+            title: baseTitle,
+            image_data: dataUrl,
+          }),
+        });
+        const savedItem = res.item || {
+          id: `local-${Date.now()}-${Math.random()}`,
+          title: baseTitle,
+          image_path: dataUrl,
+          isLocal: !res.item,
+        };
+        setLibraryItems((prev) => [savedItem, ...prev]);
+        addedCount += 1;
+      } catch {
+        setLibraryItems((prev) => [
+          {
+            id: `local-${Date.now()}-${Math.random()}`,
+            title: baseTitle,
+            image_path: dataUrl,
+            isLocal: true,
+          },
+          ...prev,
+        ]);
+        addedCount += 1;
+      }
+    }
+
+    setUploadingMedia(false);
+    if (addedCount > 0) {
+      setRailTab('library');
+      setMediaNotice(`${addedCount} image(s) added to Library! Click or drag onto canvas to use.`);
+      setTimeout(() => setMediaNotice(''), 5000);
+    }
+  };
+
+  const handleDeleteLibraryItem = async (item, e) => {
+    e.stopPropagation();
+    setLibraryItems((prev) => prev.filter((x) => x.id !== item.id));
+    if (!item.isLocal && typeof item.id === 'number') {
+      try {
+        await apiRequest(`/mt/library/${item.id}`, { method: 'DELETE' });
+      } catch {
+        // ignore network error
+      }
+    }
+  };
+
+  const handleFitCanvas = () => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const availW = Math.max(240, stage.clientWidth - 64);
+    const availH = Math.max(240, stage.clientHeight - 108);
+    const ratio = Math.min(availW / canvasSize.width, availH / canvasSize.height, 1);
+    setZoom(Math.max(0.4, +ratio.toFixed(2)));
+  };
+
+  const handleCanvasDragOver = (e) => {
+    e.preventDefault();
+    if (!isDragOverCanvas) setIsDragOverCanvas(true);
+  };
+
+  const handleCanvasDragLeave = (e) => {
+    if (e.currentTarget === e.target) {
+      setIsDragOverCanvas(false);
+    }
+  };
+
+  const handleCanvasDrop = async (e) => {
+    e.preventDefault();
+    setIsDragOverCanvas(false);
+    const raw = e.dataTransfer.getData('application/x-studio-asset');
+    if (!raw || !canvasElRef.current) return;
+    try {
+      const data = JSON.parse(raw);
+      const rect = canvasElRef.current.getBoundingClientRect();
+      const dropX = rect.width ? ((e.clientX - rect.left) / rect.width) * canvasSize.width : null;
+      const dropY = rect.height ? ((e.clientY - rect.top) / rect.height) * canvasSize.height : null;
+      if (data.url) {
+        await addImageUrlToCanvas(data.url, dropX, dropY);
+      }
+    } catch {
+      // ignore invalid drag payload
+    }
   };
 
   const applyImageFilter = (type) => {
@@ -410,8 +700,10 @@ export default function AdvancedImageEditor({
     active.filters = [];
     if (type === 'grayscale') active.filters.push(new filters.Grayscale());
     if (type === 'sepia') active.filters.push(new filters.Sepia());
-    if (type === 'bright') active.filters.push(new filters.Brightness({ brightness: 0.15 }));
-    if (type === 'contrast') active.filters.push(new filters.Contrast({ contrast: 0.2 }));
+    if (type === 'bright') active.filters.push(new filters.Brightness({ brightness: 0.16 }));
+    if (type === 'contrast') active.filters.push(new filters.Contrast({ contrast: 0.24 }));
+    if (type === 'invert') active.filters.push(new filters.Invert());
+    if (type === 'blur') active.filters.push(new filters.Blur({ blur: 0.18 }));
     active.applyFilters();
     canvas.renderAll();
     pushHistory();
@@ -627,50 +919,111 @@ export default function AdvancedImageEditor({
           {railTab === 'templates' && (
             <>
               <div className="studio-panel-title">Post Media Templates</div>
+              <p style={{ fontSize: 11.5, color: '#94a3b8', marginTop: -8, marginBottom: 12 }}>
+                Click to load or drag any template onto the canvas.
+              </p>
               <div className="studio-tool-grid">
                 {templates
                   .filter((t) => t.content_type === 'image')
-                  .map((tpl) => (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      className="studio-tool-card"
-                      style={{ padding: 0, overflow: 'hidden' }}
-                      onClick={() => loadTemplateOntoCanvas(tpl)}
-                    >
-                      <img
-                        src={tpl.image_path}
-                        alt={tpl.title}
-                        style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block' }}
-                      />
-                    </button>
-                  ))}
+                  .map((tpl) => {
+                    const isBroken = Boolean(brokenThumbs[`tpl-${tpl.id}`]);
+                    return (
+                      <div
+                        key={tpl.id}
+                        className="studio-lib-card"
+                        draggable
+                        onDragStart={(e) => {
+                          e.dataTransfer.setData(
+                            'application/x-studio-asset',
+                            JSON.stringify({ url: tpl.image_path, title: tpl.title })
+                          );
+                        }}
+                        onClick={() => loadTemplateOntoCanvas(tpl)}
+                        title="Click to apply or drag onto canvas"
+                      >
+                        {isBroken ? (
+                          <div className="studio-broken-thumb">
+                            <ImageIcon size={18} />
+                            <span>{tpl.title}</span>
+                          </div>
+                        ) : (
+                          <img
+                            src={tpl.image_path}
+                            alt={tpl.title}
+                            onError={() => setBrokenThumbs((prev) => ({ ...prev, [`tpl-${tpl.id}`]: true }))}
+                            style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block' }}
+                          />
+                        )}
+                        <div className="studio-lib-caption">{tpl.title}</div>
+                      </div>
+                    );
+                  })}
               </div>
             </>
           )}
 
           {railTab === 'library' && (
             <>
-              <div className="studio-panel-title">Your Saved Library</div>
+              <div className="studio-panel-title">
+                <span>Your Media Library</span>
+                <button
+                  type="button"
+                  className="studio-back-btn"
+                  style={{ padding: '3px 8px', fontSize: 11 }}
+                  onClick={() => setRailTab('media')}
+                >
+                  + Upload
+                </button>
+              </div>
+              {mediaNotice && <div className="studio-toast">{mediaNotice}</div>}
+              <p style={{ fontSize: 11.5, color: '#94a3b8', marginTop: -4, marginBottom: 12 }}>
+                <strong>Drag onto canvas</strong> at any spot, or click to insert.
+              </p>
               {libraryItems.length === 0 ? (
-                <p style={{ fontSize: 12, color: '#94a3b8' }}>No saved images yet.</p>
+                <p style={{ fontSize: 12, color: '#94a3b8' }}>No media in your library yet. Click <strong>+ Upload</strong> to add images first.</p>
               ) : (
                 <div className="studio-tool-grid">
-                  {libraryItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className="studio-tool-card"
-                      style={{ padding: 0, overflow: 'hidden' }}
-                      onClick={() => loadTemplateOntoCanvas(item)}
-                    >
-                      <img
-                        src={item.image_path}
-                        alt={item.title}
-                        style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block' }}
-                      />
-                    </button>
-                  ))}
+                  {libraryItems.map((item) => {
+                    const isBroken = Boolean(brokenThumbs[`lib-${item.id}`]);
+                    return (
+                      <div
+                        key={item.id}
+                        className="studio-lib-card"
+                        draggable
+                        onDragStart={(e) => {
+                          e.dataTransfer.setData(
+                            'application/x-studio-asset',
+                            JSON.stringify({ url: item.image_path, title: item.title })
+                          );
+                        }}
+                        onClick={() => addImageUrlToCanvas(item.image_path)}
+                        title="Drag onto canvas or click to add"
+                      >
+                        <button
+                          type="button"
+                          className="studio-lib-remove"
+                          title="Remove from Library"
+                          onClick={(e) => handleDeleteLibraryItem(item, e)}
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                        {isBroken ? (
+                          <div className="studio-broken-thumb">
+                            <ImageIcon size={18} />
+                            <span>{item.title}</span>
+                          </div>
+                        ) : (
+                          <img
+                            src={item.image_path}
+                            alt={item.title}
+                            onError={() => setBrokenThumbs((prev) => ({ ...prev, [`lib-${item.id}`]: true }))}
+                            style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block' }}
+                          />
+                        )}
+                        <div className="studio-lib-caption">{item.title}</div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </>
@@ -712,18 +1065,34 @@ export default function AdvancedImageEditor({
 
           {railTab === 'media' && (
             <>
-              <div className="studio-panel-title">Upload Logo / Photo</div>
-              <div className="form-group">
-                <label className="form-label">Add Image to Canvas</label>
+              <div className="studio-panel-title">Upload to Media Library</div>
+              <p style={{ fontSize: 11.5, color: '#94a3b8', marginTop: -6, marginBottom: 12, lineHeight: 1.45 }}>
+                Uploaded photos &amp; logos are saved into your <strong>Library</strong> first — then drag or click them onto the canvas anytime.
+              </p>
+              <label className="studio-upload-zone">
+                <Upload size={22} color="#60a5fa" />
+                <span style={{ fontSize: 12.5, fontWeight: 600 }}>
+                  {uploadingMedia ? 'Uploading to Library...' : 'Click to Upload Image(s)'}
+                </span>
+                <span style={{ fontSize: 11, color: '#94a3b8' }}>PNG, JPG, WEBP, SVG • Multi-select supported</span>
                 <input
                   type="file"
                   accept="image/*"
-                  className="form-input"
-                  style={{ paddingTop: 6 }}
-                  placeholder="Choose image or logo"
+                  multiple
+                  disabled={uploadingMedia}
                   onChange={handleUploadMedia}
+                  style={{ display: 'none' }}
                 />
-              </div>
+              </label>
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ width: '100%', marginTop: 12, background: '#0f141c', color: '#e2e8f0', borderColor: '#2d3748' }}
+                onClick={() => setRailTab('library')}
+              >
+                <ImageIcon size={14} />
+                <span>Open Media Library ({libraryItems.length})</span>
+              </button>
             </>
           )}
 
@@ -749,6 +1118,34 @@ export default function AdvancedImageEditor({
                 </button>
               </div>
 
+              <div className="studio-panel-title" style={{ marginTop: 18 }}>Quick Promo Badges</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
+                <button type="button" className="studio-badge-chip" style={{ background: '#dc2626' }} onClick={() => addPromoBadge('SALE', '#dc2626')}>SALE</button>
+                <button type="button" className="studio-badge-chip" style={{ background: '#2563eb' }} onClick={() => addPromoBadge('NEW', '#2563eb')}>NEW</button>
+                <button type="button" className="studio-badge-chip" style={{ background: '#d97706' }} onClick={() => addPromoBadge('50% OFF', '#d97706')}>50% OFF</button>
+                <button type="button" className="studio-badge-chip" style={{ background: '#059669' }} onClick={() => addPromoBadge('LIMITED', '#059669')}>LIMITED</button>
+              </div>
+
+              <div className="studio-panel-title">Selected Object Effects</div>
+              <div className="studio-tool-grid" style={{ marginBottom: 18 }}>
+                {[
+                  { k: 'none', label: 'No Shadow' },
+                  { k: 'soft', label: 'Soft Shadow' },
+                  { k: 'hard', label: 'Hard Shadow' },
+                  { k: 'glow', label: 'Glow Effect' },
+                ].map((s) => (
+                  <button
+                    key={s.k}
+                    type="button"
+                    className={`studio-tool-card ${objShadow === s.k ? 'active' : ''}`}
+                    style={{ padding: '9px 6px', fontSize: 11.5 }}
+                    onClick={() => applyObjectShadow(s.k)}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="studio-panel-title">Add Contact Footer</div>
               <div className="form-group">
                 <label className="form-label">Business Name</label>
@@ -771,12 +1168,86 @@ export default function AdvancedImageEditor({
           {railTab === 'frames' && (
             <>
               <div className="studio-panel-title">Border Frames</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <button type="button" className="btn btn-ghost" style={{ background: '#0f141c', color: '#fff', borderColor: '#2d3748' }} onClick={() => applyFrame('transparent', 0)}>No Frame</button>
-                <button type="button" className="btn btn-ghost" style={{ background: '#0f141c', color: '#fff', borderColor: '#2d3748' }} onClick={() => applyFrame('#ffffff', 18)}>Clean White Frame</button>
-                <button type="button" className="btn btn-ghost" style={{ background: '#0f141c', color: '#fff', borderColor: '#2d3748' }} onClick={() => applyFrame('#5b6be1', 16)}>Indigo Brand Frame</button>
-                <button type="button" className="btn btn-ghost" style={{ background: '#0f141c', color: '#fff', borderColor: '#2d3748' }} onClick={() => applyFrame('#d97706', 14)}>Gold Accent Frame</button>
-                <button type="button" className="btn btn-ghost" style={{ background: '#0f141c', color: '#fff', borderColor: '#2d3748' }} onClick={() => applyFrame('#0f172a', 18)}>Dark Classic Frame</button>
+              <div className="studio-tool-grid" style={{ marginBottom: 16 }}>
+                {[
+                  { key: 'none', label: 'None', color: 'transparent', w: 0, r: 0, style: 'solid', preview: '2px dashed #475569' },
+                  { key: 'white', label: 'Clean White', color: '#ffffff', w: 16, r: 0, style: 'solid', preview: '5px solid #ffffff' },
+                  { key: 'indigo', label: 'Indigo Brand', color: '#5b6be1', w: 14, r: 10, style: 'solid', preview: '5px solid #5b6be1' },
+                  { key: 'gold', label: 'Gold Luxury', color: '#d97706', w: 14, r: 0, style: 'double', preview: '5px double #f59e0b' },
+                  { key: 'dark', label: 'Dark Classic', color: '#0f172a', w: 18, r: 0, style: 'solid', preview: '5px solid #334155' },
+                  { key: 'dashed', label: 'Dashed Promo', color: '#ec4899', w: 8, r: 14, style: 'dashed', preview: '3px dashed #ec4899' },
+                  { key: 'emerald', label: 'Emerald Soft', color: '#10b981', w: 12, r: 24, style: 'solid', preview: '4px solid #10b981' },
+                  { key: 'double-blue', label: 'Double Navy', color: '#1d4ed8', w: 12, r: 8, style: 'double', preview: '5px double #3b82f6' },
+                ].map((f) => (
+                  <button
+                    key={f.key}
+                    type="button"
+                    className={`studio-frame-card ${activeFramePreset === f.key ? 'active' : ''}`}
+                    onClick={() => applyFrame(f.color, f.w, f.r, f.style, f.key)}
+                  >
+                    <span
+                      className="studio-frame-preview"
+                      style={{
+                        border: f.preview,
+                        borderRadius: Math.min(10, Math.round(f.r / 2.2)),
+                      }}
+                    />
+                    <span>{f.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="studio-panel-title" style={{ marginTop: 6 }}>Customize Frame</div>
+              <div className="form-group">
+                <label className="form-label">Frame Color</label>
+                <input
+                  type="color"
+                  className="form-input"
+                  value={frameColor}
+                  onChange={(e) => applyFrame(e.target.value, frameWidth || 12, frameRadius, frameStyle, 'custom')}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Thickness: {frameWidth}px</label>
+                <input
+                  type="range"
+                  min="4"
+                  max="36"
+                  value={frameWidth}
+                  onChange={(e) => applyFrame(frameColor, Number(e.target.value), frameRadius, frameStyle, 'custom', true)}
+                  onMouseUp={() => pushHistory()}
+                  onTouchEnd={() => pushHistory()}
+                  style={{ width: '100%' }}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Corner Radius: {frameRadius}px</label>
+                <input
+                  type="range"
+                  min="0"
+                  max="48"
+                  value={frameRadius}
+                  onChange={(e) => applyFrame(frameColor, frameWidth || 12, Number(e.target.value), frameStyle, 'custom', true)}
+                  onMouseUp={() => pushHistory()}
+                  onTouchEnd={() => pushHistory()}
+                  style={{ width: '100%' }}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Line Style</label>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
+                  {['solid', 'dashed', 'double'].map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      className={`studio-tool-card ${frameStyle === st ? 'active' : ''}`}
+                      style={{ padding: '7px 4px', fontSize: 11, textTransform: 'capitalize' }}
+                      onClick={() => applyFrame(frameColor, frameWidth || 12, frameRadius, st, 'custom')}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
               </div>
             </>
           )}
@@ -891,13 +1362,38 @@ export default function AdvancedImageEditor({
                 />
               </div>
 
-              <div className="studio-panel-title" style={{ marginTop: 18 }}>Selected Image Filter</div>
+              <div className="form-group">
+                <label className="form-label">Gradient Backgrounds</label>
+                <div className="studio-grad-grid">
+                  {[
+                    ['#2563eb', '#7c3aed'],
+                    ['#0f172a', '#1e3a8a'],
+                    ['#f97316', '#ec4899'],
+                    ['#059669', '#0d9488'],
+                    ['#111827', '#b45309'],
+                    ['#eef2ff', '#fce7f3'],
+                  ].map(([c1, c2]) => (
+                    <button
+                      key={`${c1}-${c2}`}
+                      type="button"
+                      className="studio-grad-swatch"
+                      style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}
+                      onClick={() => applyBgGradient(c1, c2)}
+                      title={`Apply gradient ${c1} → ${c2}`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="studio-panel-title" style={{ marginTop: 16 }}>Selected Image Filter</div>
               <div className="studio-tool-grid" style={{ marginBottom: 14 }}>
                 <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('none')}>Normal</button>
                 <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('bright')}>Brighten</button>
                 <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('contrast')}>Contrast</button>
                 <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('grayscale')}>Grayscale</button>
                 <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('sepia')}>Sepia</button>
+                <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('invert')}>Invert</button>
+                <button type="button" className="studio-tool-card" onClick={() => applyImageFilter('blur')}>Soft Blur</button>
               </div>
 
               <button
@@ -1029,6 +1525,36 @@ export default function AdvancedImageEditor({
                 <button type="button" className="studio-obj-btn" onClick={() => alignObject('centerV')} title="Center Vertically">
                   <AlignVerticalJustifyCenter size={13} />
                 </button>
+                <button
+                  type="button"
+                  className="studio-obj-btn"
+                  onClick={() => {
+                    const nextAngle = ((selectedObj.angle || 0) + 90) % 360;
+                    updateSelectedProp('angle', nextAngle);
+                  }}
+                  title="Rotate 90°"
+                >
+                  <RotateCcw size={13} style={{ transform: 'scaleX(-1)' }} />
+                </button>
+                {selectedObj.type === 'rect' && (
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                    <span>R</span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="60"
+                      value={objRadius}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        setObjRadius(val);
+                        updateSelectedProp('rx', val);
+                        updateSelectedProp('ry', val);
+                      }}
+                      style={{ width: 48 }}
+                      title="Corner Radius"
+                    />
+                  </label>
+                )}
                 <button type="button" className="studio-obj-btn" onClick={() => updateSelectedProp('flipX', !selectedObj.flipX)} title="Flip Horizontal">
                   <FlipHorizontal size={13} />
                 </button>
@@ -1073,8 +1599,25 @@ export default function AdvancedImageEditor({
             )}
           </div>
 
-          <div className="studio-canvas-stage">
-            <div className="studio-canvas-frame" style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}>
+          <div
+            ref={stageRef}
+            className={`studio-canvas-stage ${isDragOverCanvas ? 'drag-over' : ''}`}
+            onDragOver={handleCanvasDragOver}
+            onDragLeave={handleCanvasDragLeave}
+            onDrop={handleCanvasDrop}
+          >
+            {isDragOverCanvas && (
+              <div className="studio-drop-overlay">Drop image here to place on canvas</div>
+            )}
+            <div
+              className="studio-canvas-frame"
+              style={{
+                width: canvasSize.width,
+                height: canvasSize.height,
+                transform: `scale(${zoom})`,
+                marginBottom: zoom > 1 ? Math.round(canvasSize.height * (zoom - 1)) : 0,
+              }}
+            >
               <canvas ref={canvasElRef} />
             </div>
 
@@ -1083,18 +1626,29 @@ export default function AdvancedImageEditor({
                 type="button"
                 className="header-icon-btn"
                 style={{ width: 24, height: 24 }}
-                onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.1).toFixed(1)))}
+                onClick={() => setZoom((z) => Math.max(0.4, +(z - 0.1).toFixed(2)))}
+                title="Zoom Out"
               >
                 <ZoomOut size={14} />
               </button>
-              <span>{Math.round(zoom * 100)}%</span>
+              <span style={{ minWidth: 38, textAlign: 'center' }}>{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
                 className="header-icon-btn"
                 style={{ width: 24, height: 24 }}
-                onClick={() => setZoom((z) => Math.min(1.5, +(z + 0.1).toFixed(1)))}
+                onClick={() => setZoom((z) => Math.min(1.8, +(z + 0.1).toFixed(2)))}
+                title="Zoom In"
               >
                 <ZoomIn size={14} />
+              </button>
+              <button
+                type="button"
+                className="studio-obj-btn"
+                style={{ height: 24, padding: '0 8px', fontSize: 11 }}
+                onClick={handleFitCanvas}
+                title="Fit canvas to screen"
+              >
+                Fit
               </button>
             </div>
           </div>
