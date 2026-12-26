@@ -19,15 +19,41 @@ import {
 function EntitySidebar({ activeTab, setActiveTab, collapsed, setCollapsed, mobileOpen, onCloseMobile, onLogout }) {
   const { appName, logoUrl } = useBranding();
   const [logoFailed, setLogoFailed] = useState(false);
-  const [salesOpen, setSalesOpen] = useState(true);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  const getActiveSection = (path, tab) => {
+    if (path.startsWith('/entity/orders') || path.startsWith('/entity/sales') || tab?.startsWith('orders') || tab?.startsWith('sales')) {
+      return 'sales';
+    }
+    if (path.startsWith('/entity/payments') || tab?.startsWith('payments')) {
+      return 'payments';
+    }
+    if (path.startsWith('/entity/payouts') || tab?.startsWith('payouts')) {
+      return 'payouts';
+    }
+    return null;
+  };
+
+  // All sections start collapsed on Dashboard/login; only the active subpage section opens automatically
+  const [openSection, setOpenSection] = useState(() => getActiveSection(currentPath, activeTab));
 
   React.useEffect(() => {
     setLogoFailed(false);
   }, [logoUrl]);
-  const [paymentsOpen, setPaymentsOpen] = useState(true);
-  const [payoutsOpen, setPayoutsOpen] = useState(true);
-  const navigate = useNavigate();
-  const location = useLocation();
+
+  React.useEffect(() => {
+    setOpenSection(getActiveSection(currentPath, activeTab));
+  }, [currentPath, activeTab]);
+
+  const salesOpen = openSection === 'sales';
+  const paymentsOpen = openSection === 'payments';
+  const payoutsOpen = openSection === 'payouts';
+
+  const toggleSection = (key) => {
+    setOpenSection((prev) => (prev === key ? null : key));
+  };
 
   const handleNav = (tab, path) => {
     if (setActiveTab) setActiveTab(tab);
@@ -35,7 +61,6 @@ function EntitySidebar({ activeTab, setActiveTab, collapsed, setCollapsed, mobil
     if (onCloseMobile) onCloseMobile();
   };
 
-  const currentPath = location.pathname;
   const currentEntity = JSON.parse(localStorage.getItem('entity_user') || 'null');
   const entityName = currentEntity?.name || currentEntity?.business_name || 'Partner Account';
   const entityType = currentEntity?.type === 'freelance' ? 'Freelance Pro' : 'Business Entity';
@@ -120,7 +145,7 @@ function EntitySidebar({ activeTab, setActiveTab, collapsed, setCollapsed, mobil
           {/* 2. Sales & Invoices Dropdown */}
           <button
             className={`menu-item ${currentPath.startsWith('/entity/orders') || currentPath.startsWith('/entity/sales') || activeTab?.startsWith('orders') || activeTab?.startsWith('sales') ? 'active-parent' : ''}`}
-            onClick={() => setSalesOpen(!salesOpen)}
+            onClick={() => toggleSection('sales')}
             title="Orders & Fulfilment"
           >
             <span className="menu-item-icon">
@@ -165,7 +190,7 @@ function EntitySidebar({ activeTab, setActiveTab, collapsed, setCollapsed, mobil
           {/* 3. Payment Desk Dropdown */}
           <button
             className={`menu-item ${currentPath.startsWith('/entity/payments') || activeTab?.startsWith('payments') ? 'active-parent' : ''}`}
-            onClick={() => setPaymentsOpen(!paymentsOpen)}
+            onClick={() => toggleSection('payments')}
             title="Payment Section"
           >
             <span className="menu-item-icon">
@@ -210,7 +235,7 @@ function EntitySidebar({ activeTab, setActiveTab, collapsed, setCollapsed, mobil
           {/* 4. Payout Desk Dropdown */}
           <button
             className={`menu-item ${currentPath.startsWith('/entity/payouts') || activeTab?.startsWith('payouts') ? 'active-parent' : ''}`}
-            onClick={() => setPayoutsOpen(!payoutsOpen)}
+            onClick={() => toggleSection('payouts')}
             title="Payout Desk & Settlements"
           >
             <span className="menu-item-icon">
