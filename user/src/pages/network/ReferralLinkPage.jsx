@@ -12,9 +12,13 @@ import {
   Send, 
   ArrowRight, 
   Share2, 
-  CheckCircle2 
+  CheckCircle2,
+  X,
+  Loader2,
+  AlertCircle,
+  ExternalLink
 } from 'lucide-react';
-import { getDirectConnections, getTeamConnections } from '../../api/userNetworkService';
+import { getDirectConnections, getTeamConnections, sendReferralEmailInvite } from '../../api/userNetworkService';
 import { formatNumberIN } from '../../utils/formatters';
 import { generateQRSvg, downloadQRPng } from '../../utils/qrCode';
 import './network.css';
@@ -23,9 +27,20 @@ function ReferralLinkPage({ user }) {
   const userCode = user?.user_code || user?.custom_user_id || user?.user_id || '';
   const baseUrl = window.location.origin || 'http://localhost:5174';
   const defaultLink = `${baseUrl}/register?ref=${userCode}`;
+  const isLocalOrigin = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname || '');
+  const onlineBaseUrl = isLocalOrigin
+    ? (import.meta.env.VITE_PUBLIC_URL || 'https://vyaparadnet.com')
+    : baseUrl;
+  const onlineInviteLink = `${onlineBaseUrl}/register?ref=${userCode}`;
 
   const [toastMessage, setToastMessage] = useState('');
   const [copied, setCopied] = useState(false);
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteName, setInviteName] = useState('');
+  const [inviteMessage, setInviteMessage] = useState('');
+  const [sendingInvite, setSendingInvite] = useState(false);
+  const [inviteError, setInviteError] = useState('');
   const [stats, setStats] = useState({
     directCount: 0,
     activeDirectCount: 0,
@@ -443,10 +458,16 @@ function ReferralLinkPage({ user }) {
               </a>
 
               {/* Email Card */}
-              <a
-                href={`mailto:?subject=${encodeURIComponent('Invitation to join Vyapar AdNET')}&body=${encodeURIComponent(`Register using my official referral link: ${defaultLink}`)}`}
+              <button
+                type="button"
+                onClick={() => {
+                  setInviteError('');
+                  setInviteMessage(`Register using my official referral link: ${onlineInviteLink}`);
+                  setShowEmailModal(true);
+                }}
                 className="van-channel-card-3d van-channel-card-email"
                 title="Send an email invitation"
+                style={{ textAlign: 'left', cursor: 'pointer', width: '100%' }}
               >
                 <div className="van-channel-card-top-shimmer" />
                 <div className="van-channel-card-head">
@@ -465,7 +486,7 @@ function ReferralLinkPage({ user }) {
                   <span>Send Invite</span>
                   <ArrowRight size={13} />
                 </div>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -552,6 +573,238 @@ function ReferralLinkPage({ user }) {
         </div>
 
       </div>
+
+      {/* Email Invitation Modal */}
+      {showEmailModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1200,
+            padding: '1rem',
+          }}
+          onClick={() => !sendingInvite && setShowEmailModal(false)}
+        >
+          <div
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '16px',
+              width: '100%',
+              maxWidth: '480px',
+              boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
+              border: '1px solid #E2E8F0',
+              overflow: 'hidden',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              style={{
+                background: 'linear-gradient(135deg, #4F46E5 0%, #2563EB 100%)',
+                padding: '1.15rem 1.4rem',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <Mail size={19} />
+                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>
+                  Send Email Invitation
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => !sendingInvite && setShowEmailModal(false)}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.16)',
+                  border: 'none',
+                  color: '#FFFFFF',
+                  width: '30px',
+                  height: '30px',
+                  borderRadius: '8px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setInviteError('');
+                const cleanEmail = inviteEmail.trim();
+                if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+                  setInviteError('Please enter a valid recipient email address.');
+                  return;
+                }
+                setSendingInvite(true);
+                try {
+                  const res = await sendReferralEmailInvite({
+                    recipient_email: cleanEmail,
+                    recipient_name: inviteName.trim() || null,
+                    message: inviteMessage.trim(),
+                    referral_link: onlineInviteLink,
+                    sender_code: userCode,
+                  });
+                  setShowEmailModal(false);
+                  setInviteEmail('');
+                  setInviteName('');
+                  setToastMessage(res?.message || `Invitation email sent to ${cleanEmail}!`);
+                  setTimeout(() => setToastMessage(''), 3500);
+                } catch (err) {
+                  setInviteError(
+                    err?.response?.data?.message || 'Failed to send email. You can use Open in Gmail below.'
+                  );
+                } finally {
+                  setSendingInvite(false);
+                }
+              }}
+              style={{ padding: '1.35rem 1.4rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            >
+              {inviteError && (
+                <div
+                  style={{
+                    background: '#FEF2F2',
+                    border: '1px solid #FECACA',
+                    color: '#B91C1C',
+                    borderRadius: '10px',
+                    padding: '0.7rem 0.9rem',
+                    fontSize: '0.83rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                  }}
+                >
+                  <AlertCircle size={16} style={{ flexShrink: 0 }} />
+                  <span>{inviteError}</span>
+                </div>
+              )}
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                  Recipient Email <span style={{ color: '#EF4444' }}>*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={inviteEmail}
+                  onChange={(e) => setInviteEmail(e.target.value)}
+                  placeholder="partner@example.com"
+                  style={{
+                    width: '100%',
+                    padding: '0.65rem 0.85rem',
+                    borderRadius: '10px',
+                    border: '1.5px solid #CBD5E1',
+                    fontSize: '0.88rem',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                  Recipient Name (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={inviteName}
+                  onChange={(e) => setInviteName(e.target.value)}
+                  placeholder="Enter partner name"
+                  style={{
+                    width: '100%',
+                    padding: '0.65rem 0.85rem',
+                    borderRadius: '10px',
+                    border: '1.5px solid #CBD5E1',
+                    fontSize: '0.88rem',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                  Invitation Message
+                </label>
+                <textarea
+                  rows={3}
+                  value={inviteMessage}
+                  onChange={(e) => setInviteMessage(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '0.65rem 0.85rem',
+                    borderRadius: '10px',
+                    border: '1.5px solid #CBD5E1',
+                    fontSize: '0.85rem',
+                    outline: 'none',
+                    resize: 'vertical',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.65rem', marginTop: '0.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <a
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inviteEmail.trim())}&su=${encodeURIComponent('Invitation to join Vyapar AdNET')}&body=${encodeURIComponent(inviteMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      padding: '0.55rem 0.85rem',
+                      borderRadius: '9px',
+                      border: '1px solid #E2E8F0',
+                      background: '#F8FAFC',
+                      color: '#334155',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                    }}
+                  >
+                    <ExternalLink size={13} />
+                    <span>Open Gmail</span>
+                  </a>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={sendingInvite}
+                  style={{
+                    padding: '0.65rem 1.3rem',
+                    borderRadius: '10px',
+                    border: 'none',
+                    background: sendingInvite ? '#93C5FD' : 'linear-gradient(135deg, #4F46E5 0%, #2563EB 100%)',
+                    color: '#FFFFFF',
+                    fontSize: '0.86rem',
+                    fontWeight: 800,
+                    cursor: sendingInvite ? 'not-allowed' : 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                  }}
+                >
+                  {sendingInvite ? <Loader2 size={16} className="spin" /> : <Send size={15} />}
+                  <span>{sendingInvite ? 'Sending...' : 'Send Email Invite'}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

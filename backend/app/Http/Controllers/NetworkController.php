@@ -6,6 +6,9 @@ use App\Models\CommissionSetting;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 
 class NetworkController extends Controller
 {
@@ -382,5 +385,95 @@ class NetworkController extends Controller
                 'maxDepth' => $depth,
             ],
         ]);
+    }
+
+    /**
+     * Send a referral invitation email via configured SMTP mailer.
+     */
+    public function sendEmailInvite(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'recipient_email' => 'required|email|max:255',
+            'recipient_name' => 'nullable|string|max:150',
+            'message' => 'nullable|string|max:2000',
+            'referral_link' => 'nullable|url|max:500',
+            'sender_code' => 'nullable|string|max:50',
+        ], [
+            'recipient_email.required' => 'Recipient email address is required.',
+            'recipient_email.email' => 'Please enter a valid recipient email address.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $sender = $request->user();
+        if (!$sender && $request->filled('sender_code')) {
+            $sender = User::where('user_code', trim((string) $request->input('sender_code')))->first();
+        }
+
+        $senderName = $sender?->name ?: 'Vyapar AdNET Member';
+        $senderCode = $sender?->user_code ?: trim((string) $request->input('sender_code', ''));
+        $recipientEmail = strtolower(trim((string) $request->input('recipient_email')));
+        $recipientName = trim((string) $request->input('recipient_name', ''));
+        $referralLink = trim((string) $request->input('referral_link', ''));
+        $isLocalLink = $referralLink === '' || preg_match('/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?/i', $referralLink);
+        if ($isLocalLink && $senderCode !== '') {
+            $appUrl = (string) config('app.url', 'https://vyaparadnet.com');
+            $publicBase = preg_match('/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?/i', $appUrl)
+                ? 'https://vyaparadnet.com'
+                : rtrim($appUrl, '/');
+            $referralLink = $publicBase . '/register?ref=' . urlencode($senderCode);
+        }
+
+        $customMessage = trim((string) $request->input('message', ''));
+        $greeting = $recipientName !== '' ? "Hello {$recipientName}," : 'Hello,';
+        $bodyLines = [
+            $greeting,
+            '',
+            "{$senderName}" . ($senderCode !== '' ? " (Sponsor ID: {$senderCode})" : '') . ' has invited you to join Vyapar AdNET.',
+            '',
+        ];
+
+        if ($customMessage !== '') {
+            $bodyLines[] = $customMessage;
+            $bodyLines[] = '';
+        }
+
+        if ($referralLink !== '' && !str_contains($customMessage, $referralLink)) {
+            $bodyLines[] = "Register using this official referral link: {$referralLink}";
+            $bodyLines[] = '';
+        }
+
+        $bodyLines[] = 'Regards,';
+        $bodyLines[] = config('app.name', 'Vyapar AdNET');
+
+        $subject = "Invitation to join Vyapar AdNET from {$senderName}";
+        $body = implode("\n", $bodyLines);
+
+        try {
+            Mail::raw($body, function ($mail) use ($recipientEmail, $subject) {
+                $mail->to($recipientEmail)->subject($subject);
+            });
+
+            return response()->json([
+                'status' => 'success',
+                'message' => "Invitation email sent to {$recipientEmail}!",
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Failed to send referral email invite: ' . $e->getMessage(), [
+                'recipient_email' => $recipientEmail,
+                'sender_code' => $senderCode,
+            ]);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Could not send email via mail server. You can use Open in Gmail instead.',
+            ], 500);
+        }
     }
 }

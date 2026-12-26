@@ -23,3 +23,8 @@ export const getGenealogyTree = async (params = {}) => {
   const response = await api.get('/user/network/genealogy', { params });
   return response.data;
 };
+
+export const sendReferralEmailInvite = async (payload) => {
+  const response = await api.post('/user/network/send-email-invite', payload);
+  return response.data;
+};

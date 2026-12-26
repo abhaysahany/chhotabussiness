@@ -189,6 +189,7 @@ use App\Http\Controllers\NetworkController;
 Route::get('/user/network/direct', [NetworkController::class, 'getDirectConnections']);
 Route::get('/user/network/team', [NetworkController::class, 'getTeamConnections']);
 Route::get('/user/network/genealogy', [NetworkController::class, 'getGenealogyTree']);
+Route::post('/user/network/send-email-invite', [NetworkController::class, 'sendEmailInvite']);
 
 
 
