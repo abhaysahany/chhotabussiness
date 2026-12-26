@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -27,6 +29,7 @@ class User extends Authenticatable
         'password',
         'user_code',
         'sponsor_id',
+        'downline',
         'sponsor_onboarding_status',
         'commission_balance',
         'bp_balance',
@@ -133,6 +136,95 @@ class User extends Authenticatable
                 $user->user_code = app(\App\Services\MemberIdGeneratorService::class)->generateUniqueCode();
             }
         });
+
+        static::created(function (User $user) {
+            $sponsorId = self::resolveSponsorUserId($user->sponsor_id, (int) $user->id);
+            if ($sponsorId) {
+                self::adjustDownlineCount($sponsorId, 1);
+            }
+        });
+
+        static::updated(function (User $user) {
+            if (!$user->wasChanged('sponsor_id')) {
+                return;
+            }
+
+            $oldSponsorId = self::resolveSponsorUserId($user->getOriginal('sponsor_id'), (int) $user->id);
+            $newSponsorId = self::resolveSponsorUserId($user->sponsor_id, (int) $user->id);
+
+            if ($oldSponsorId === $newSponsorId) {
+                return;
+            }
+
+            if ($oldSponsorId) {
+                self::adjustDownlineCount($oldSponsorId, -1);
+            }
+            if ($newSponsorId) {
+                self::adjustDownlineCount($newSponsorId, 1);
+            }
+        });
+
+        static::deleted(function (User $user) {
+            $sponsorId = self::resolveSponsorUserId($user->sponsor_id, (int) $user->id);
+            if ($sponsorId) {
+                self::adjustDownlineCount($sponsorId, -1);
+            }
+        });
+    }
+
+    /**
+     * Resolve sponsor's primary user ID from a sponsor reference (user_code, numeric id, or email).
+     */
+    private static function resolveSponsorUserId(?string $sponsorKey, int $excludeUserId): ?int
+    {
+        $trimmed = trim((string) ($sponsorKey ?? ''));
+        if ($trimmed === '' || strcasecmp($trimmed, 'root') === 0) {
+            return null;
+        }
+
+        $lower = strtolower($trimmed);
+
+        $sponsor = DB::table('users')
+            ->select('id')
+            ->where(function ($q) use ($trimmed, $lower) {
+                $q->whereRaw('LOWER(user_code) = ?', [$lower])
+                    ->orWhereRaw('LOWER(email) = ?', [$lower]);
+                if (ctype_digit($trimmed)) {
+                    $q->orWhere('id', (int) $trimmed);
+                }
+            })
+            ->where('id', '!=', $excludeUserId)
+            ->first();
+
+        return $sponsor ? (int) $sponsor->id : null;
+    }
+
+    /**
+     * Atomically adjust a sponsor's cached downline column without allowing underflow.
+     */
+    private static function adjustDownlineCount(int $sponsorUserId, int $delta): void
+    {
+        if ($delta === 0 || !Schema::hasColumn('users', 'downline')) {
+            return;
+        }
+
+        if ($delta > 0) {
+            DB::table('users')->where('id', $sponsorUserId)->increment('downline', $delta);
+            return;
+        }
+
+        $absDelta = abs($delta);
+        $updated = DB::table('users')
+            ->where('id', $sponsorUserId)
+            ->where('downline', '>=', $absDelta)
+            ->decrement('downline', $absDelta);
+
+        if ($updated === 0) {
+            DB::table('users')
+                ->where('id', $sponsorUserId)
+                ->where('downline', '>', 0)
+                ->update(['downline' => 0]);
+        }
     }
 
     /**
@@ -163,6 +255,7 @@ class User extends Authenticatable
             'personal_pv' => 'float',
             'group_pv' => 'float',
             'staff_status' => 'integer',
+            'downline' => 'integer',
         ];
     }
 

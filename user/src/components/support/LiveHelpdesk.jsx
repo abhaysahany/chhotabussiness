@@ -51,7 +51,7 @@ function LiveHelpdesk({ user }) {
       const lower = text.toLowerCase();
 
       if (lower.includes('payout') || lower.includes('withdrawal') || lower.includes('pending')) {
-        botReplyText = "Please check the Payouts » Current Payouts or Payout History page in your portal to view your live database withdrawal status.";
+        botReplyText = "Please check the Payouts » Payout History page in your portal to view your live database withdrawal status.";
       } else if (lower.includes('kyc') || lower.includes('approval') || lower.includes('document')) {
         botReplyText = `Your current KYC status in the database is: ${(user?.kyc_status || 'unverified').toUpperCase()}. Please visit Profile » KYC Verification for details or document uploads.`;
       } else if (lower.includes('human') || lower.includes('agent') || lower.includes('speak')) {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/axios';
-import { getAdminUsers, updateAdminUser, toggleAdminUserStatus } from '../../api/adminService';
+import { getAdminUsers, updateAdminUser, toggleAdminUserStatus, impersonateAdminUser } from '../../api/adminService';
 import {
   isRequired,
   isValidEmail,
@@ -18,6 +18,7 @@ function AdminUserDetailsPage({ staffOnly = false }) {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [impersonatingUserId, setImpersonatingUserId] = useState(null);
   const [editErrors, setEditErrors] = useState({});
   const [modalBannerError, setModalBannerError] = useState('');
 
@@ -142,6 +143,52 @@ function AdminUserDetailsPage({ staffOnly = false }) {
       setToastMsg('Failed to update user in database.');
     } finally {
       setSaving(false);
+      setTimeout(() => setToastMsg(''), 3500);
+    }
+  };
+
+  const getUserPanelBaseUrl = () => {
+    const envUrl = import.meta.env.VITE_USER_PANEL_URL;
+    if (envUrl) {
+      return String(envUrl).replace(/\/+$/, '');
+    }
+    if (typeof window !== 'undefined' && window.location) {
+      if (window.location.port === '5173') {
+        return `${window.location.protocol}//${window.location.hostname}:5174`;
+      }
+      return window.location.origin;
+    }
+    return '';
+  };
+
+  const handleOpenUserPanel = async (userObj) => {
+    const targetId = userObj?.dbId || userObj?.id;
+    if (!targetId || impersonatingUserId === targetId) return;
+
+    const popup = window.open('about:blank', '_blank');
+    setImpersonatingUserId(targetId);
+
+    try {
+      const res = await impersonateAdminUser(targetId);
+      if (res?.status === 'success' && res?.code) {
+        const targetUrl = `${getUserPanelBaseUrl()}/impersonate?code=${encodeURIComponent(res.code)}`;
+        if (popup) {
+          popup.opener = null;
+          popup.location.href = targetUrl;
+        } else {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }
+        setToastMsg(`Opening ${userObj.name}'s User Panel in a new tab...`);
+      } else {
+        if (popup) popup.close();
+        setToastMsg(res?.message || 'Unable to generate direct login session.');
+      }
+    } catch (err) {
+      if (popup) popup.close();
+      console.error('Error impersonating user:', err);
+      setToastMsg(err.response?.data?.message || 'Failed to open User Panel session.');
+    } finally {
+      setImpersonatingUserId(null);
       setTimeout(() => setToastMsg(''), 3500);
     }
   };
@@ -339,6 +386,26 @@ function AdminUserDetailsPage({ staffOnly = false }) {
                         style={{ background: u.status === 'Active' ? '#fef3c7' : '#dcfce7', color: u.status === 'Active' ? '#b45309' : '#15803d', border: 'none', padding: '0.35rem 0.65rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer' }}
                       >
                         {u.status === 'Active' ? '🔒 Suspend' : '🔓 Activate'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenUserPanel(u)}
+                        disabled={impersonatingUserId === (u.dbId || u.id)}
+                        title={`Open ${u.name}'s User Panel in a new tab`}
+                        style={{
+                          background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
+                          color: '#ffffff',
+                          border: 'none',
+                          padding: '0.35rem 0.7rem',
+                          borderRadius: '6px',
+                          fontSize: '0.75rem',
+                          fontWeight: '700',
+                          cursor: impersonatingUserId === (u.dbId || u.id) ? 'not-allowed' : 'pointer',
+                          opacity: impersonatingUserId === (u.dbId || u.id) ? 0.7 : 1,
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {impersonatingUserId === (u.dbId || u.id) ? 'Opening...' : '↗ Login'}
                       </button>
                     </div>
                   </td>

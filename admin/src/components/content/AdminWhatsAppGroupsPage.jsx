@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Check,
   Ban,
+  Lock,
 } from 'lucide-react';
 import {
   getAdminWhatsAppGroups,
@@ -221,6 +222,10 @@ export default function AdminWhatsAppGroupsPage() {
 
   const handleStatusDecision = async (group, nextStatus) => {
     if (!group?.id || processingAction.id === group.id) return;
+    if (normalizeStatusKey(group.status) !== 'pending') {
+      showToast('error', 'Status is locked once a request has been approved or rejected.');
+      return;
+    }
     setProcessingAction({ id: group.id, status: nextStatus });
     try {
       const res = await updateAdminWhatsAppGroup(group.id, { status: nextStatus });
@@ -289,13 +294,19 @@ export default function AdminWhatsAppGroupsPage() {
 
     if (!validateForm()) return;
 
+    const isEditingStatusLocked = editingGroup
+      ? normalizeStatusKey(editingGroup.status) !== 'pending'
+      : false;
+
     setIsSaving(true);
     try {
       const payload = {
         group_name: formData.group_name.trim(),
         member_count: Number(formData.member_count),
-        status: formData.status,
       };
+      if (!isEditingStatusLocked) {
+        payload.status = formData.status;
+      }
       const res = await updateAdminWhatsAppGroup(editingGroup.id, payload);
       if (res && res.status === 'success') {
         setEditingGroup(null);
@@ -919,75 +930,85 @@ export default function AdminWhatsAppGroupsPage() {
 
                       <td style={{ padding: '0.95rem 1.05rem', verticalAlign: 'middle', textAlign: 'right' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
-                          <button
-                            type="button"
-                            onClick={() => handleStatusDecision(group, 'verified')}
-                            disabled={isProcessingThis || statusMeta.key === 'verified'}
-                            aria-label={`Approve group ${group.group_name}`}
-                            title={statusMeta.key === 'verified' ? 'Already Verified' : 'Approve & Verify'}
-                            style={{
-                              padding: '0.42rem 0.78rem',
-                              borderRadius: '8px',
-                              border: '1.5px solid #86efac',
-                              background:
-                                statusMeta.key === 'verified'
-                                  ? '#f0fdf4'
-                                  : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                              color: statusMeta.key === 'verified' ? '#15803d' : '#ffffff',
-                              fontSize: '0.76rem',
-                              fontWeight: 800,
-                              cursor:
-                                isProcessingThis || statusMeta.key === 'verified'
-                                  ? 'not-allowed'
-                                  : 'pointer',
-                              opacity: statusMeta.key === 'verified' ? 0.6 : 1,
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.3rem',
-                            }}
-                          >
-                            <Check size={13} />
-                            <span>
-                              {isProcessingThis && processingAction.status === 'verified'
-                                ? 'Approving...'
-                                : 'Approve'}
-                            </span>
-                          </button>
+                          {statusMeta.key === 'pending' ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleStatusDecision(group, 'verified')}
+                                disabled={isProcessingThis}
+                                aria-label={`Approve group ${group.group_name}`}
+                                title="Approve & Verify"
+                                style={{
+                                  padding: '0.42rem 0.78rem',
+                                  borderRadius: '8px',
+                                  border: '1.5px solid #86efac',
+                                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                                  color: '#ffffff',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 800,
+                                  cursor: isProcessingThis ? 'not-allowed' : 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.3rem',
+                                }}
+                              >
+                                <Check size={13} />
+                                <span>
+                                  {isProcessingThis && processingAction.status === 'verified'
+                                    ? 'Approving...'
+                                    : 'Approve'}
+                                </span>
+                              </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handleStatusDecision(group, 'rejected')}
-                            disabled={isProcessingThis || statusMeta.key === 'rejected'}
-                            aria-label={`Reject group ${group.group_name}`}
-                            title={statusMeta.key === 'rejected' ? 'Already Rejected' : 'Reject Group'}
-                            style={{
-                              padding: '0.42rem 0.78rem',
-                              borderRadius: '8px',
-                              border: '1.5px solid #fecaca',
-                              background:
-                                statusMeta.key === 'rejected'
-                                  ? '#fef2f2'
-                                  : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                              color: statusMeta.key === 'rejected' ? '#b91c1c' : '#ffffff',
-                              fontSize: '0.76rem',
-                              fontWeight: 800,
-                              cursor:
-                                isProcessingThis || statusMeta.key === 'rejected'
-                                  ? 'not-allowed'
-                                  : 'pointer',
-                              opacity: statusMeta.key === 'rejected' ? 0.6 : 1,
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.3rem',
-                            }}
-                          >
-                            <Ban size={13} />
-                            <span>
-                              {isProcessingThis && processingAction.status === 'rejected'
-                                ? 'Rejecting...'
-                                : 'Reject'}
+                              <button
+                                type="button"
+                                onClick={() => handleStatusDecision(group, 'rejected')}
+                                disabled={isProcessingThis}
+                                aria-label={`Reject group ${group.group_name}`}
+                                title="Reject Group"
+                                style={{
+                                  padding: '0.42rem 0.78rem',
+                                  borderRadius: '8px',
+                                  border: '1.5px solid #fecaca',
+                                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                                  color: '#ffffff',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 800,
+                                  cursor: isProcessingThis ? 'not-allowed' : 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.3rem',
+                                }}
+                              >
+                                <Ban size={13} />
+                                <span>
+                                  {isProcessingThis && processingAction.status === 'rejected'
+                                    ? 'Rejecting...'
+                                    : 'Reject'}
+                                </span>
+                              </button>
+                            </>
+                          ) : (
+                            <span
+                              title="Decision finalized — status cannot be changed"
+                              style={{
+                                padding: '0.38rem 0.72rem',
+                                borderRadius: '8px',
+                                border: `1px solid ${statusMeta.border}`,
+                                backgroundColor: statusMeta.bg,
+                                color: statusMeta.color,
+                                fontSize: '0.74rem',
+                                fontWeight: 800,
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.3rem',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              <Lock size={12} />
+                              <span>{statusMeta.label} • Locked</span>
                             </span>
-                          </button>
+                          )}
 
                           <button
                             type="button"
@@ -1357,6 +1378,7 @@ export default function AdminWhatsAppGroupsPage() {
                     id="admin-edit-status"
                     name="status"
                     value={formData.status}
+                    disabled={normalizeStatusKey(editingGroup.status) !== 'pending'}
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, status: e.target.value }))
                     }
@@ -1367,7 +1389,18 @@ export default function AdminWhatsAppGroupsPage() {
                       border: '1.5px solid #cbd5e1',
                       fontSize: '0.86rem',
                       fontWeight: 700,
-                      backgroundColor: '#ffffff',
+                      backgroundColor:
+                        normalizeStatusKey(editingGroup.status) !== 'pending'
+                          ? '#f1f5f9'
+                          : '#ffffff',
+                      color:
+                        normalizeStatusKey(editingGroup.status) !== 'pending'
+                          ? '#64748b'
+                          : '#0f172a',
+                      cursor:
+                        normalizeStatusKey(editingGroup.status) !== 'pending'
+                          ? 'not-allowed'
+                          : 'pointer',
                       outline: 'none',
                       boxSizing: 'border-box',
                       ...getInputErrorStyle(!!formErrors.status),
@@ -1377,6 +1410,11 @@ export default function AdminWhatsAppGroupsPage() {
                     <option value="verified">Verified</option>
                     <option value="rejected">Rejected</option>
                   </select>
+                  {normalizeStatusKey(editingGroup.status) !== 'pending' && (
+                    <div style={{ fontSize: '0.71rem', color: '#64748b', fontWeight: 600, marginTop: '0.3rem' }}>
+                      Status locked once approved or rejected.
+                    </div>
+                  )}
                   <FieldError error={formErrors.status} />
                 </div>
               </div>

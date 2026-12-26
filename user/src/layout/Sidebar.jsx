@@ -33,7 +33,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
     income: Boolean(path?.includes('income') || page?.startsWith('income-') || page?.startsWith('user-income-') || page === 'my-income'),
     rewards: Boolean(path?.startsWith('/payments/reward') || path?.startsWith('/available-rewards') || page?.startsWith('reward') || page === 'rewards' || page === 'reward-details' || page === 'rewards-claimed' || page === 'available-rewards'),
     payments: Boolean(path?.startsWith('/payments/transaction') || path === '/payments' || page?.startsWith('payment-transaction') || page === 'payment-transactions'),
-    payouts: Boolean(path?.startsWith('/payouts') || page?.startsWith('payout') || page === 'current-payouts'),
+    payouts: Boolean(path?.startsWith('/payouts') || page?.startsWith('payout')),
     settings: Boolean(path?.startsWith('/profile') || page?.startsWith('profile')),
     support: Boolean(path?.startsWith('/support') || path === '/notifications' || page?.startsWith('support')),
   });
@@ -608,11 +608,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Request Withdrawal</span>
               </button>
-              <button className={`sub-nav-link ${isPathActive('/payouts/current', ['current-payouts', 'payouts']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/current')}>
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Current Payouts</span>
-              </button>
-              <button className={`sub-nav-link ${isPathActive('/payouts/history', ['payout-history']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/history')}>
+              <button className={`sub-nav-link ${isPathActive('/payouts/history', ['payout-history', 'payouts/current', 'current-payouts']) ? 'active' : ''}`} onClick={() => handleNav('/payouts/history')}>
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Payout History</span>
               </button>

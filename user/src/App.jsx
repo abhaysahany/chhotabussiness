@@ -20,7 +20,6 @@ import SupportTickets from './components/support/SupportTickets';
 import LiveHelpdesk from './components/support/LiveHelpdesk';
 import KnowledgeBase from './components/support/KnowledgeBase';
 import ContactSupport from './components/support/ContactSupport';
-import CurrentPayouts from './components/payouts/CurrentPayouts';
 import PayoutHistory from './components/payouts/PayoutHistory';
 import RequestWithdrawal from './components/payouts/RequestWithdrawal';
 import RewardDetails from './components/payments/RewardDetails';
@@ -65,6 +64,7 @@ import {
   getCurrentUser,
   logoutUser,
   socialLoginUser,
+  exchangeAdminImpersonationCode,
 } from './api/userService';
 import { redirectToSocialProvider, handleSocialOAuthCallback } from './utils/socialOAuth';
 import sessionManager, {
@@ -138,6 +138,7 @@ export const pageToRouteMap = {
   'security-password': '/profile/security',
   'profile/kyc': '/profile/kyc',
   'profile-kyc': '/profile/kyc',
+  'kyc-verification': '/profile/kyc',
   kyc: '/profile/kyc',
   'profile/bank': '/profile/bank',
   'profile-bank': '/profile/bank',
@@ -145,8 +146,8 @@ export const pageToRouteMap = {
   'bank-accounts': '/profile/bank',
 
   // Payouts
-  'payouts/current': '/payouts/current',
-  'current-payouts': '/payouts/current',
+  'payouts/current': '/payouts/history',
+  'current-payouts': '/payouts/history',
   'payouts/history': '/payouts/history',
   'payout-history': '/payouts/history',
   'payouts/withdraw': '/payouts/withdraw',
@@ -348,9 +349,49 @@ function AppContent() {
     navigate(target);
   };
 
-  // Check auth status & Social OAuth Redirect Callback on mount
+  // Check auth status, Admin Impersonation Code, & Social OAuth Redirect Callback on mount
   useEffect(() => {
+    let isMounted = true;
+
     const initAuth = async () => {
+      try {
+        if (window.location.pathname.startsWith('/impersonate')) {
+          const params = new URLSearchParams(window.location.search);
+          const code = params.get('code');
+          if (code) {
+            try {
+              const res = await exchangeAdminImpersonationCode(code);
+              if (!isMounted) return;
+              if (res?.token && res?.user) {
+                initSession(res.token, { rememberMe: false });
+                setToken(res.token);
+                setUser(res.user);
+                startSessionWatchdog(() => {
+                  setUser(null);
+                  setToken(null);
+                });
+                const isPending =
+                  res.requires_sponsor_onboarding ||
+                  res.user?.sponsor_onboarding_status === 'pending' ||
+                  res.user?.has_pending_sponsor_onboarding;
+                navigate(isPending ? '/onboarding/sponsor' : '/dashboard', { replace: true });
+                setLoading(false);
+                return;
+              }
+            } catch (impErr) {
+              console.error('Direct login exchange failed:', impErr);
+            }
+          }
+          if (isMounted) {
+            navigate('/login', { replace: true });
+            setLoading(false);
+          }
+          return;
+        }
+      } catch (impGuardErr) {
+        console.error('Impersonation guard error:', impGuardErr);
+      }
+
       try {
         const handled = await handleSocialOAuthCallback(handleSocialLogin, (errMsg) => {
           console.error('Social OAuth Callback Error:', errMsg);
@@ -389,9 +430,14 @@ function AppContent() {
           setToken(null);
         }
       }
-      setLoading(false);
+      if (isMounted) {
+        setLoading(false);
+      }
     };
     initAuth();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Capture and persist referral code across navigation (?ref=, ?sponsor=, ?code=)
@@ -692,6 +738,9 @@ function AppContent() {
         />
       </Route>
 
+      {/* Direct Admin-to-User Login Exchange Route */}
+      <Route path="/impersonate" element={<LoadingScreen appName={appName} />} />
+
       {/* Standalone Sponsor ID Onboarding Route */}
       <Route
         path="/onboarding/sponsor"
@@ -789,6 +838,7 @@ function AppContent() {
           <Route path="/profile/kyc" element={<KycVerification user={user} onNavigate={handleNavigate} />} />
           <Route path="/kyc" element={<Navigate to="/profile/kyc" replace />} />
           <Route path="/profile-kyc" element={<Navigate to="/profile/kyc" replace />} />
+          <Route path="/kyc-verification" element={<Navigate to="/profile/kyc" replace />} />
 
           <Route path="/profile/bank" element={<BankAccounts user={user} onNavigate={handleNavigate} />} />
           <Route path="/bank" element={<Navigate to="/profile/bank" replace />} />
@@ -796,8 +846,8 @@ function AppContent() {
           <Route path="/profile-bank" element={<Navigate to="/profile/bank" replace />} />
 
           {/* 5. Payouts & Withdrawals */}
-          <Route path="/payouts/current" element={<CurrentPayouts user={user} onNavigate={handleNavigate} />} />
-          <Route path="/current-payouts" element={<Navigate to="/payouts/current" replace />} />
+          <Route path="/payouts/current" element={<Navigate to="/payouts/history" replace />} />
+          <Route path="/current-payouts" element={<Navigate to="/payouts/history" replace />} />
 
           <Route path="/payouts/history" element={<PayoutHistory user={user} onNavigate={handleNavigate} />} />
           <Route path="/payout-history" element={<Navigate to="/payouts/history" replace />} />

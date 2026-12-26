@@ -66,8 +66,9 @@ api.interceptors.request.use(
       }
     }
 
+    const isExchangeRequest = (config.url || '').includes('/impersonate/exchange');
     const token = localStorage.getItem(TOKEN_KEY);
-    if (token && !config.headers.Authorization) {
+    if (token && !config.headers.Authorization && !isExchangeRequest) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -86,10 +87,14 @@ api.interceptors.response.use(
       requestUrl.includes('/register') ||
       requestUrl.includes('/send-otp') ||
       requestUrl.includes('/verify-otp') ||
+      requestUrl.includes('/impersonate') ||
       requestUrl.includes('/auth/');
 
     const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
-    const isAuthPage = currentPath === '/login' || currentPath === '/register';
+    const isAuthPage =
+      currentPath === '/login' ||
+      currentPath === '/register' ||
+      currentPath.startsWith('/impersonate');
 
     if (error.response?.status === 401 && !isAuthRequest && !isAuthPage) {
       const expiryType = error.response.data?.expiry_type || 'idle';

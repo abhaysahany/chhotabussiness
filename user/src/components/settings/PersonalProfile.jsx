@@ -233,6 +233,9 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    if (name === "email" || name === "phone") {
+      return;
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
     setFieldErrors((prev) => ({ ...prev, [name]: null }));
   };
@@ -343,22 +346,6 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
       newErrors.name = "Full name must be at least 2 characters long.";
     }
 
-    const trimmedEmail = (formData.email || "").trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!trimmedEmail) {
-      newErrors.email = "Email address is required.";
-    } else if (!emailRegex.test(trimmedEmail)) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-
-    if (formData.phone) {
-      const cleanPhone = formData.phone.replace(/[\s-+]/g, "");
-      if (cleanPhone && !/^[6-9]\d{9}$/.test(cleanPhone)) {
-        newErrors.phone =
-          "Phone number must be a valid 10-digit mobile number.";
-      }
-    }
-
     if (formData.dob) {
       const dobDate = new Date(formData.dob);
       if (isNaN(dobDate.getTime()) || dobDate > new Date()) {
@@ -398,10 +385,9 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
         }
       }
 
-      // 2. Persist personal details to backend
+      // 2. Persist personal details to backend (email and phone remain locked)
       const payload = {
         name: formData.name,
-        phone: formData.phone || null,
         dob: formData.dob || null,
         gender: formData.gender || null,
         address: formData.address || null,
@@ -784,7 +770,6 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                   >
                     {profileStats.teamVolumeBv.toLocaleString("en-IN")} BV
                   </strong>
-                  <span className="van-cred-card-sub">Group PV</span>
                 </div>
               </div>
             </div>
@@ -840,245 +825,6 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
         <div
           style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}
         >
-          {/* 4 Executive KPI Metric Cards in 1 Row */}
-          <div className="van-profile-metrics-row">
-            {/* Metric 1: Direct Downlines */}
-            <div className="van-profile-kpi-card purple">
-              <div
-                className="van-profile-kpi-accent-bar"
-                style={{
-                  background: "linear-gradient(90deg, #C084FC, #7C3AED)",
-                }}
-              />
-              <div>
-                <div className="van-profile-kpi-top">
-                  <span
-                    className="van-profile-kpi-lbl"
-                    style={{ color: "#7C3AED" }}
-                  >
-                    DIRECT DOWNLINES
-                  </span>
-                  <div
-                    className="van-3d-kpi-icon van-3d-icon-purple"
-                    title="Direct Downlines"
-                  >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                    >
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="9" cy="7" r="4"></circle>
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                  </div>
-                </div>
-                <div className="van-profile-kpi-val">
-                  <span>{profileStats.directDownlines}</span>
-                  <span
-                    style={{
-                      fontSize: "var(--van-fs-body)",
-                      fontWeight: 700,
-                      color: "#64748B",
-                    }}
-                  >
-                    Direct
-                  </span>
-                </div>
-              </div>
-              <div className="van-profile-kpi-bottom">
-                <span className="van-profile-kpi-desc">
-                  Level 1 direct team
-                </span>
-                <span className="van-card-badge-pill purple">Level 1</span>
-              </div>
-            </div>
-
-            {/* Metric 2: Total Earnings */}
-            <div className="van-profile-kpi-card emerald">
-              <div
-                className="van-profile-kpi-accent-bar"
-                style={{
-                  background: "linear-gradient(90deg, #34D399, #059669)",
-                }}
-              />
-              <div>
-                <div className="van-profile-kpi-top">
-                  <span
-                    className="van-profile-kpi-lbl"
-                    style={{ color: "#059669" }}
-                  >
-                    TOTAL INCOME
-                  </span>
-                  <div
-                    className="van-3d-kpi-icon van-3d-icon-emerald"
-                    title="Total Income"
-                  >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                    >
-                      <line x1="12" y1="1" x2="12" y2="23"></line>
-                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                    </svg>
-                  </div>
-                </div>
-                <div
-                  className="van-profile-kpi-val"
-                  style={{ color: "#059669" }}
-                >
-                  <span>
-                    ₹
-                    {profileStats.totalEarnings.toLocaleString("en-IN", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
-              </div>
-              <div className="van-profile-kpi-bottom">
-                <span className="van-profile-kpi-desc">
-                  Direct + Level income
-                </span>
-                <span className="van-card-badge-pill green">Ledger</span>
-              </div>
-            </div>
-
-            {/* Metric 3: Account Activity */}
-            <div className="van-profile-kpi-card blue">
-              <div
-                className="van-profile-kpi-accent-bar"
-                style={{
-                  background: "linear-gradient(90deg, #60A5FA, #2563EB)",
-                }}
-              />
-              <div>
-                <div className="van-profile-kpi-top">
-                  <span
-                    className="van-profile-kpi-lbl"
-                    style={{ color: "#2563EB" }}
-                  >
-                    ACCOUNT STATUS
-                  </span>
-                  <div
-                    className="van-3d-kpi-icon van-3d-icon-blue"
-                    title="Account Status"
-                  >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                    >
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                  </div>
-                </div>
-                <div
-                  className="van-profile-kpi-val"
-                  style={{ color: "#0F172A" }}
-                >
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.45rem",
-                    }}
-                  >
-                    <span
-                      className="van-profile-dot-pulse"
-                      style={{
-                        background:
-                          profileStats.accountStatus === "inactive"
-                            ? "#EF4444"
-                            : "#3B82F6",
-                        boxShadow:
-                          profileStats.accountStatus === "inactive"
-                            ? "0 0 0 2px rgba(239, 68, 68, 0.35)"
-                            : "0 0 0 2px rgba(59, 130, 246, 0.35)",
-                      }}
-                    ></span>
-                    {accountStatusLabel}
-                  </span>
-                </div>
-              </div>
-              <div className="van-profile-kpi-bottom">
-                <span className="van-profile-kpi-desc">
-                  {profileStats.synced ? "Synced with MySQL" : "Session data"}
-                </span>
-                <span className="van-card-badge-pill sky">
-                  {profileStats.synced ? "Live Sync" : "Cached"}
-                </span>
-              </div>
-            </div>
-
-            {/* Metric 4: Profile Health */}
-            <div className="van-profile-kpi-card cyan">
-              <div
-                className="van-profile-kpi-accent-bar"
-                style={{
-                  background: "linear-gradient(90deg, #38BDF8, #0284C7)",
-                }}
-              />
-              <div>
-                <div className="van-profile-kpi-top">
-                  <span
-                    className="van-profile-kpi-lbl"
-                    style={{ color: "#0284C7" }}
-                  >
-                    PROFILE HEALTH
-                  </span>
-                  <div
-                    className="van-3d-kpi-icon van-3d-icon-cyan"
-                    title="Profile Health"
-                  >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                    >
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                    </svg>
-                  </div>
-                </div>
-                <div
-                  className="van-profile-kpi-val"
-                  style={{ color: "#0284C7" }}
-                >
-                  <span>{profileHealthPercent}% Complete</span>
-                </div>
-              </div>
-              <div className="van-profile-kpi-bottom">
-                <span className="van-profile-kpi-desc">
-                  KYC {kycDisplayText} •{" "}
-                  {totalPayoutMethods > 0 ? "Bank linked" : "No bank linked"}
-                </span>
-                <span
-                  className={`van-card-badge-pill ${isKycVerified && totalPayoutMethods > 0 ? "green" : "amber"}`}
-                >
-                  {isKycVerified && totalPayoutMethods > 0
-                    ? "Verified"
-                    : "Incomplete"}
-                </span>
-              </div>
-            </div>
-          </div>
-
           {/* Detailed Info Cards Grid */}
           <div className="van-profile-details-grid">
             {/* Card 1: Personal Credentials & Bio */}
@@ -1291,391 +1037,9 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
                 </div>
               </div>
             </div>
-
-            {/* Card 3: Affiliate & Binary Placement Network */}
-            <div className="van-profile-info-card">
-              <div className="van-profile-card-header">
-                <div className="van-profile-header-title-wrap">
-                  <div
-                    className="van-3d-kpi-icon van-3d-icon-emerald"
-                    style={{
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "10px",
-                    }}
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                    >
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </div>
-                  <h3 className="van-profile-card-h3">
-                    Affiliate & Network Credentials
-                  </h3>
-                </div>
-              </div>
-
-              <div className="van-profile-card-body">
-                <div className="van-profile-field-list">
-                  <div className="van-profile-field-pod">
-                    <span className="van-profile-field-lbl">
-                      Network Volume (BV)
-                    </span>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.45rem",
-                        marginTop: "0.15rem",
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: "8px",
-                          height: "8px",
-                          borderRadius: "50%",
-                          background: "#0284c7",
-                          flexShrink: 0,
-                        }}
-                      ></span>
-                      <span className="van-profile-field-val">
-                        {profileStats.teamVolumeBv.toLocaleString("en-IN")} BV
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="van-profile-field-pod">
-                    <span className="van-profile-field-lbl">Active Rank</span>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.45rem",
-                        marginTop: "0.15rem",
-                      }}
-                    >
-                      <span
-                        className="van-profile-field-val"
-                        style={{ color: "#92400e", fontWeight: 800 }}
-                      >
-                        {profileStats.rank} ⭐
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="van-profile-field-pod">
-                    <span className="van-profile-field-lbl">
-                      Direct Partners
-                    </span>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.45rem",
-                        marginTop: "0.15rem",
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: "8px",
-                          height: "8px",
-                          borderRadius: "50%",
-                          background: "#10b981",
-                          flexShrink: 0,
-                        }}
-                      ></span>
-                      <span
-                        style={{ fontWeight: 800 }}
-                        className="van-profile-field-val"
-                      >
-                        {profileStats.directDownlines} Direct Associate
-                        {profileStats.directDownlines === 1 ? "" : "s"}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="van-profile-field-pod">
-                    <span className="van-profile-field-lbl">
-                      Account Status
-                    </span>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.45rem",
-                        marginTop: "0.15rem",
-                      }}
-                    >
-                      <span
-                        className={`van-card-badge-pill ${profileStats.accountStatus === "inactive" ? "amber" : "green"}`}
-                        style={{
-                          fontSize: "0.72rem",
-                          padding: "0.15rem 0.55rem",
-                        }}
-                      >
-                        {accountStatusLabel}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 4: Statutory KYC & Compliance Gateway */}
-            <div className="van-profile-info-card">
-              <div className="van-profile-card-header">
-                <div className="van-profile-header-title-wrap">
-                  <div
-                    className="van-3d-kpi-icon van-3d-icon-cyan"
-                    style={{
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "10px",
-                    }}
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                    >
-                      <rect
-                        x="3"
-                        y="11"
-                        width="18"
-                        height="11"
-                        rx="2"
-                        ry="2"
-                      ></rect>
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                  </div>
-                  <h3 className="van-profile-card-h3">
-                    Statutory KYC & Security Gateway
-                  </h3>
-                </div>
-                <span className="van-card-badge-pill green">Shield Active</span>
-              </div>
-
-              <div className="van-profile-card-body">
-                <div className="van-compliance-row-grid">
-                  {/* Item 1: PAN & Aadhaar KYC */}
-                  <div className="van-security-vault-tile">
-                    <div className="van-security-vault-left">
-                      <div className="van-vault-micro-icon purple">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.3"
-                        >
-                          <rect
-                            x="2"
-                            y="3"
-                            width="20"
-                            height="14"
-                            rx="2"
-                            ry="2"
-                          ></rect>
-                          <line x1="8" y1="21" x2="16" y2="21"></line>
-                          <line x1="12" y1="17" x2="12" y2="21"></line>
-                        </svg>
-                      </div>
-                      <div>
-                        <div className="van-security-tile-title-row">
-                          <span className="van-compliance-name">
-                            PAN & Aadhaar Identification
-                          </span>
-                          <span
-                            className={`van-security-status-badge ${isKycVerified ? "verified" : ""}`}
-                            style={
-                              !isKycVerified
-                                ? {
-                                    background: isKycRejected
-                                      ? "#fef2f2"
-                                      : "#fffbeb",
-                                    color: isKycRejected
-                                      ? "#dc2626"
-                                      : "#d97706",
-                                    border: `1px solid ${isKycRejected ? "#fecaca" : "#fde68a"}`,
-                                  }
-                                : undefined
-                            }
-                          >
-                            {isKycVerified
-                              ? "✓ Verified"
-                              : isKycPending
-                                ? "⏳ Pending"
-                                : isKycRejected
-                                  ? "✕ Rejected"
-                                  : "Unverified"}
-                          </span>
-                        </div>
-                        <div className="van-compliance-desc">
-                          Section 194H TDS compliant tax records
-                        </div>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="van-vault-action-btn"
-                      onClick={() =>
-                        onNavigate
-                          ? onNavigate("/profile/kyc")
-                          : window.location.assign("/profile/kyc")
-                      }
-                    >
-                      <span>KYC Desk</span>
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                      >
-                        <path d="M5 12h14"></path>
-                        <path d="M12 5l7 7-7 7"></path>
-                      </svg>
-                    </button>
-                  </div>
-
-                  {/* Item 2: Bank & UPI Accounts */}
-                  <div className="van-security-vault-tile">
-                    <div className="van-security-vault-left">
-                      <div className="van-vault-micro-icon emerald">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.3"
-                        >
-                          <path d="M3 21h18"></path>
-                          <path d="M3 10h18"></path>
-                          <path d="M5 6l7-3 7 3"></path>
-                          <path d="M4 10v11"></path>
-                          <path d="M20 10v11"></path>
-                          <path d="M8 14v4"></path>
-                          <path d="M12 14v4"></path>
-                          <path d="M16 14v4"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <div className="van-security-tile-title-row">
-                          <span className="van-compliance-name">
-                            Bank & UPI Settlement Vault
-                          </span>
-                          <span
-                            className={`van-security-status-badge ${totalPayoutMethods > 0 ? "linked" : ""}`}
-                            style={
-                              totalPayoutMethods === 0
-                                ? {
-                                    background: "#f8fafc",
-                                    color: "#64748b",
-                                    border: "1px solid #e2e8f0",
-                                  }
-                                : undefined
-                            }
-                          >
-                            {totalPayoutMethods > 0
-                              ? `✓ ${totalPayoutMethods} Linked`
-                              : "Not Linked"}
-                          </span>
-                        </div>
-                        <div className="van-compliance-desc">
-                          Registered payout destinations for commission
-                          withdrawals
-                        </div>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="van-vault-action-btn"
-                      onClick={() =>
-                        onNavigate
-                          ? onNavigate("/profile/bank")
-                          : window.location.assign("/profile/bank")
-                      }
-                    >
-                      <span>Bank Vault</span>
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                      >
-                        <path d="M5 12h14"></path>
-                        <path d="M12 5l7 7-7 7"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Callout Banner at Bottom */}
-          <div className="van-profile-callout-bar">
-            <div className="van-profile-callout-left">
-              <div className="van-3d-kpi-icon van-3d-icon-cyan van-callout-3d-icon">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.3"
-                >
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="8.5" cy="7" r="4"></circle>
-                  <polyline points="17 11 19 13 23 9"></polyline>
-                </svg>
-              </div>
-              <div className="van-callout-text-wrap">
-                <h4 className="van-callout-heading">
-                  Need to update contact numbers, picture or residential
-                  address?
-                </h4>
-                <p className="van-callout-desc">
-                  Keep your personal profile details updated to ensure seamless
-                  bank disbursements and official notifications.
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="van-callout-action-btn"
-              onClick={() => setActiveTab("edit")}
-            >
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.3"
-              >
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-              <span>Edit Profile Details</span>
-            </button>
-          </div>
         </div>
       )}
 
@@ -1983,64 +1347,46 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
 
                 <div className="van-profile-input-group">
                   <label className="van-profile-input-label">
-                    Email Address <span style={{ color: "#ef4444" }}>*</span>
+                    Email Address{" "}
+                    <span style={{ fontSize: "0.72rem", color: "#64748b" }}>
+                      (Locked)
+                    </span>
                   </label>
                   <input
                     type="email"
                     name="email"
-                    required
-                    className="form-input"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    placeholder="name@example.com"
+                    disabled
+                    readOnly
+                    className="form-input disabled-input"
+                    value={formData.email || "Not Provided"}
                     style={{
-                      border: fieldErrors.email
-                        ? "2px solid #ef4444"
-                        : undefined,
+                      background: "#f8fafc",
+                      color: "#64748b",
+                      cursor: "not-allowed",
                     }}
                   />
-                  {fieldErrors.email && (
-                    <span
-                      style={{
-                        color: "#ef4444",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                      }}
-                    >
-                      ⚠️ {fieldErrors.email}
-                    </span>
-                  )}
                 </div>
 
                 <div className="van-profile-input-group">
                   <label className="van-profile-input-label">
-                    Phone Number <span style={{ color: "#ef4444" }}>*</span>
+                    Phone Number{" "}
+                    <span style={{ fontSize: "0.72rem", color: "#64748b" }}>
+                      (Locked)
+                    </span>
                   </label>
                   <input
                     type="tel"
                     name="phone"
-                    required
-                    className="form-input"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="10-digit mobile number"
+                    disabled
+                    readOnly
+                    className="form-input disabled-input"
+                    value={formData.phone || "Not Provided"}
                     style={{
-                      border: fieldErrors.phone
-                        ? "2px solid #ef4444"
-                        : undefined,
+                      background: "#f8fafc",
+                      color: "#64748b",
+                      cursor: "not-allowed",
                     }}
                   />
-                  {fieldErrors.phone && (
-                    <span
-                      style={{
-                        color: "#ef4444",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                      }}
-                    >
-                      ⚠️ {fieldErrors.phone}
-                    </span>
-                  )}
                 </div>
 
                 <div className="van-profile-input-group">

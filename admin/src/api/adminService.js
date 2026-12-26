@@ -91,3 +91,8 @@ export const toggleAdminUserStatus = async (id) => {
   const response = await api.post(`/admin/users/${id}/toggle-status`);
   return response.data;
 };
+
+export const impersonateAdminUser = async (id) => {
+  const response = await api.post(`/admin/users/${id}/impersonate`);
+  return response.data;
+};

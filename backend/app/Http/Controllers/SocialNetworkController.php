@@ -484,13 +484,48 @@ class SocialNetworkController extends Controller
             ], 422);
         }
 
+        $currentNormalizedStatus = match (strtolower(trim((string) ($group->status ?? BusinessGroup::STATUS_PENDING)))) {
+            BusinessGroup::STATUS_VERIFIED, 'active' => BusinessGroup::STATUS_VERIFIED,
+            BusinessGroup::STATUS_REJECTED, 'inactive' => BusinessGroup::STATUS_REJECTED,
+            default => BusinessGroup::STATUS_PENDING,
+        };
+
+        if (
+            $currentNormalizedStatus !== BusinessGroup::STATUS_PENDING
+            && array_key_exists('status', $payload)
+            && $payload['status'] !== null
+            && $payload['status'] !== ''
+        ) {
+            $requestedNormalizedStatus = match ($payload['status']) {
+                BusinessGroup::STATUS_VERIFIED, 'active' => BusinessGroup::STATUS_VERIFIED,
+                BusinessGroup::STATUS_REJECTED, 'inactive' => BusinessGroup::STATUS_REJECTED,
+                default => BusinessGroup::STATUS_PENDING,
+            };
+
+            if ($requestedNormalizedStatus !== $currentNormalizedStatus || !$request->hasAny(['group_name', 'member_count'])) {
+                $lockedLabel = $currentNormalizedStatus === BusinessGroup::STATUS_VERIFIED ? 'Verified' : 'Rejected';
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "This WhatsApp Group request is already {$lockedLabel} and its status cannot be changed.",
+                    'errors' => [
+                        'status' => ["This WhatsApp Group request is already {$lockedLabel} and its status cannot be changed."],
+                    ],
+                ], 422);
+            }
+        }
+
         if (array_key_exists('group_name', $payload)) {
             $group->group_name = $payload['group_name'];
         }
         if (array_key_exists('member_count', $payload)) {
             $group->member_count = (int) $payload['member_count'];
         }
-        if (array_key_exists('status', $payload) && $payload['status'] !== null && $payload['status'] !== '') {
+        if (
+            $currentNormalizedStatus === BusinessGroup::STATUS_PENDING
+            && array_key_exists('status', $payload)
+            && $payload['status'] !== null
+            && $payload['status'] !== ''
+        ) {
             $group->status = $payload['status'];
         }
         $group->save();
