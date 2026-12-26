@@ -403,15 +403,6 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
             <span>Refresh</span>
           </button>
 
-          <button type="button" className="btn btn-outline" onClick={() => openNewActivity('')}>
-            <MessageSquarePlus size={15} />
-            <span>Log Follow-up</span>
-          </button>
-
-          <button type="button" className="btn btn-primary" onClick={openNewLead}>
-            <Plus size={15} />
-            <span>Add Lead</span>
-          </button>
         </div>
       </div>
 
@@ -657,10 +648,6 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
                   <button type="button" className="btn btn-outline" style={{ height: 34 }} onClick={() => setTab('leads')}>
                     View Leads Register
                   </button>
-                  <button type="button" className="btn btn-primary" style={{ height: 34 }} onClick={openNewLead}>
-                    <Plus size={14} />
-                    <span>Quick Add Lead</span>
-                  </button>
                 </div>
               </div>
 
@@ -865,7 +852,7 @@ export default function LeadGeneration({ initialTab = 'dashboard' }) {
               <div style={{ padding: 32, textAlign: 'center', color: 'var(--text-muted)' }}>Loading leads...</div>
             ) : leads.length === 0 ? (
               <div style={{ padding: 36, textAlign: 'center', color: 'var(--text-muted)' }}>
-                No leads found. Click <strong>Add Lead</strong> to create your first lead.
+                No leads found. Submit new leads from <strong>New Lead Generation</strong>.
               </div>
             ) : (
               <table className="strategy-table">
