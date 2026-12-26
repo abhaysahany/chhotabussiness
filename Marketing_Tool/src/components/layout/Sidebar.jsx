@@ -139,6 +139,7 @@ export default function Sidebar({ isOpen, onClose }) {
       <nav className="sidebar-nav">
         {NAV_GROUPS.filter((group) => !group.adminOnly || isAdmin).map((group) => {
           const visibleItems = group.items.filter((item) => {
+            if (item.adminOnly && !isAdmin) return false;
             if (!search.trim()) return true;
             const q = search.toLowerCase();
             return (
