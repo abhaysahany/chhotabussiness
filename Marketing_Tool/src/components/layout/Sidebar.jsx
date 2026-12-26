@@ -44,9 +44,9 @@ const NAV_GROUPS = [
         label: 'Lead Generation',
         icon: Filter,
         children: [
-          { label: 'Submit & Track Leads', path: '/lead-generation/submit' },
           { label: 'Leads Dashboard', path: '/lead-generation/dashboard' },
-          { label: 'New Leads', path: '/lead-generation/new-leads' },
+          { label: 'New Lead Generation', path: '/lead-generation/submit' },
+          { label: 'Leads Details', path: '/lead-generation/new-leads' },
         ],
       },
       {
@@ -54,68 +54,39 @@ const NAV_GROUPS = [
         label: 'Marketing Strategy',
         icon: Target,
         children: [
-          { label: 'Strategies', path: '/strategy/strategies' },
-          { label: 'Campaigns', path: '/strategy/campaigns' },
-          { label: 'Tactics', path: '/strategy/tactics' },
+          { label: 'Strategies & Campaigns', path: '/strategy/strategies' },
           { label: 'Strategy Genealogy', path: '/strategy/genealogy' },
         ],
       },
     ],
   },
-  {
-    section: 'Campaigns & Growth',
-    items: [
-      {
-        key: 'whatsapp-marketing',
-        label: 'WhatsApp Marketing',
-        icon: MessageCircle,
-        path: '/campaigns/whatsapp',
-      },
-      {
-        key: 'digital-marketing',
-        label: 'Digital Marketing',
-        icon: Globe,
-        children: [
-          { label: 'Template Library', path: '/library/templates' },
-          { label: 'Text Library', path: '/library/texts' },
-          { label: 'Video Library', path: '/library/videos' },
-        ],
-      },
-      {
-        key: 'planner',
-        label: 'Marketing Planner',
-        icon: CalendarRange,
-        path: '/planner',
-      },
-      // { key: 'journeys', label: 'Journeys', icon: GitBranch, path: '/journeys' },
-      // { key: 'planner', label: 'Marketing Planner', icon: CalendarRange, path: '/planner' },
-      // {
-      //   key: 'campaigns',
-      //   label: 'Marketing Campaigns',
-      //   icon: Megaphone,
-      //   children: [
-      //     { label: 'Email', path: '/campaigns/email' },
-      //     { label: 'Social', path: '/campaigns/social' },
-      //     { label: 'SMS', path: '/campaigns/sms' },
-      //     { label: 'WhatsApp', path: '/campaigns/whatsapp' },
-      //     { label: 'Engagement Pop-Ups', path: '/campaigns/popups' },
-      //   ],
-      // },
-    ],
-  },
+  // Commented out for future use (Campaigns & Growth — Marketing Planner)
+  // {
+  //   section: 'Campaigns & Growth',
+  //   items: [
+  //     {
+  //       key: 'planner',
+  //       label: 'Marketing Planner',
+  //       icon: CalendarRange,
+  //       path: '/planner',
+  //     },
+  //   ],
+  // },
   {
     section: 'Marketing Tools',
     items: [
       {
-        key: 'marketing-tools',
-        label: 'Marketing Tools',
+        key: 'content-hub',
+        label: 'Content Hub (All)',
         icon: Wand2,
-        children: [
-          { label: 'Image Content', path: '/marketing-tools/generate-image' },
-          { label: 'Text Content', path: '/marketing-tools/generate-text' },
-          { label: 'Category', path: '/marketing-tools/categories', adminOnly: true },
-          { label: 'Upload Content', path: '/marketing-tools/upload-content' },
-        ],
+        path: '/marketing-tools/content-hub',
+      },
+      {
+        key: 'mt-categories',
+        label: 'Content Categories',
+        icon: Globe,
+        path: '/marketing-tools/categories',
+        adminOnly: true,
       },
       {
         key: 'link-tools',
@@ -168,6 +139,7 @@ export default function Sidebar({ isOpen, onClose }) {
       <nav className="sidebar-nav">
         {NAV_GROUPS.filter((group) => !group.adminOnly || isAdmin).map((group) => {
           const visibleItems = group.items.filter((item) => {
+            if (item.adminOnly && !isAdmin) return false;
             if (!search.trim()) return true;
             const q = search.toLowerCase();
             return (

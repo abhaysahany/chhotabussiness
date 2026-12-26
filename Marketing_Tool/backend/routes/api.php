@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/settings', [SettingsController::class, 'show']);
 Route::get('/media/branding/{filename}', [SettingsController::class, 'serveBrandingMedia'])
     ->where('filename', '[A-Za-z0-9._-]+');
+Route::get('/media/public/{path}', [SettingsController::class, 'servePublicMedia'])
+    ->where('path', '.*');
 
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
@@ -135,6 +137,8 @@ Route::prefix('mt')->middleware('auth:sanctum')->group(function () {
         Route::get('/approvals', [MarketingToolsController::class, 'approvals']);
         Route::post('/approvals/{content}/approve', [MarketingToolsController::class, 'approveContent']);
         Route::post('/approvals/{content}/reject', [MarketingToolsController::class, 'rejectContent']);
+        Route::post('/approvals/saved/{savedContent}/approve', [MarketingToolsController::class, 'approveSavedContent']);
+        Route::post('/approvals/saved/{savedContent}/reject', [MarketingToolsController::class, 'rejectSavedContent']);
 
         Route::post('/categories', [MarketingToolsController::class, 'storeCategory']);
         Route::delete('/categories/{category}', [MarketingToolsController::class, 'destroyCategory']);

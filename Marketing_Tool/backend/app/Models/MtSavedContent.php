@@ -28,6 +28,22 @@ class MtSavedContent extends Model
         ];
     }
 
+    public function getImagePathAttribute(?string $value): ?string
+    {
+        if (! $value) {
+            return $value;
+        }
+        if (str_starts_with($value, '/storage/')) {
+            return '/api/media/public/' . substr($value, strlen('/storage/'));
+        }
+        return $value;
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(MtCategory::class, 'category_id');

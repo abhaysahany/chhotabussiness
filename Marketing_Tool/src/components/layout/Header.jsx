@@ -49,40 +49,31 @@ export default function Header({ onToggleSidebar }) {
         </button>
 
         <div className="header-brand">
-          {settings.logo_url ? (
-            <img
-              src={settings.logo_url}
-              alt={settings.project_name || 'Logo'}
-              style={{
-                width: 'auto',
-                maxWidth: 145,
-                height: 32,
-                objectFit: 'contain',
-                borderRadius: 6,
-              }}
-            />
-          ) : (
-            <span className="header-brand-icon">
-              <Sparkles size={15} strokeWidth={2.2} />
-            </span>
-          )}
-          <span>{settings.project_name || 'Marketing Suite'}</span>
+          {(() => {
+            const mode = settings.header_brand_mode === 'text' ? 'text' : 'logo';
+            const displayText = settings.header_brand_text || settings.project_name || 'Marketing Suite';
+            if (mode === 'text') {
+              return <span>{displayText}</span>;
+            }
+            return settings.logo_url ? (
+              <img
+                src={settings.logo_url}
+                alt={displayText}
+                style={{
+                  width: 'auto',
+                  maxWidth: 185,
+                  height: 32,
+                  objectFit: 'contain',
+                  borderRadius: 6,
+                }}
+              />
+            ) : (
+              <span className="header-brand-icon">
+                <Sparkles size={15} strokeWidth={2.2} />
+              </span>
+            );
+          })()}
         </div>
-
-        <span className="header-divider" />
-
-        <button
-          type="button"
-          className="header-cmd-trigger"
-          onClick={() => navigate('/planner')}
-          title="Quick jump"
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-            <Search size={13} />
-            <span>Search tools &amp; campaigns...</span>
-          </span>
-          <span className="header-cmd-kbd">⌘K</span>
-        </button>
       </div>
 
       <div className="header-right">
@@ -99,16 +90,6 @@ export default function Header({ onToggleSidebar }) {
           <span className="header-badge-dot" />
           <span>{user?.main_panel_user_id ? 'SSO Linked' : 'Active'}</span>
         </span>
-
-        <button
-          type="button"
-          className="header-plus-btn"
-          title="New Campaign or Plan"
-          onClick={() => navigate('/planner')}
-        >
-          <Plus size={15} />
-          <span>Create</span>
-        </button>
 
         <button type="button" className="header-icon-btn" title="Notifications">
           <Bell size={16} />
@@ -158,18 +139,6 @@ export default function Header({ onToggleSidebar }) {
               >
                 <UserIcon size={15} />
                 <span>Workspace Overview</span>
-              </button>
-
-              <button
-                type="button"
-                className="header-dropdown-item"
-                onClick={() => {
-                  setMenuOpen(false);
-                  navigate('/planner');
-                }}
-              >
-                <LayoutGrid size={15} />
-                <span>Marketing Planner</span>
               </button>
 
               <div className="header-dropdown-sep" />

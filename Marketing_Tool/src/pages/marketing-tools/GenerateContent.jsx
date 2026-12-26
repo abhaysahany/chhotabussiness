@@ -10,16 +10,25 @@ import {
   Search,
   Sparkles,
   Wand2,
+  X,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import AdvancedImageEditor from '../../components/editor/AdvancedImageEditor';
 import AppLayout from '../../components/layout/AppLayout';
+import { useAuth } from '../../context/AuthContext';
 import { apiRequest } from '../../services/api';
 import '../WhatsappMarketing.css';
 import './GenerateContent.css';
 
 export default function GenerateContent({ modeFilter = '' }) {
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
+  const [searchParams] = useSearchParams();
+  const openEditorDirect = searchParams.get('editor') === '1' && modeFilter === 'image';
+  const [autoOpened, setAutoOpened] = useState(false);
+
+  // Save Details Modal state (opened when user clicks Save to Template Library in Image Editor)
+  const [saveModal, setSaveModal] = useState(null); // { dataUrl, title, categoryId, subcategoryId, caption }
 
   const [categories, setCategories] = useState([]);
   const [contents, setContents] = useState([]);
@@ -42,6 +51,7 @@ export default function GenerateContent({ modeFilter = '' }) {
   useEffect(() => {
     setContentTypeFilter(modeFilter);
     setEditingItem(null);
+    setAutoOpened(false);
   }, [modeFilter]);
 
   const loadBrowseData = useCallback(async () => {
@@ -70,6 +80,22 @@ export default function GenerateContent({ modeFilter = '' }) {
     loadBrowseData();
   }, [loadBrowseData]);
 
+  // Auto-open the image editor directly when coming from Template Library "Generate New Content"
+  useEffect(() => {
+    if (!openEditorDirect || loading || autoOpened || editingItem) return;
+    const firstImage = contents.find((c) => c.content_type === 'image');
+    const initial = firstImage || {
+      id: null,
+      category_id: categories[0]?.id ?? null,
+      subcategory_id: null,
+      content_type: 'image',
+      title: 'New Design',
+    };
+    setEditingItem(initial);
+    setSavedTitle(firstImage ? `${firstImage.title} (Custom)` : 'New Design');
+    setAutoOpened(true);
+  }, [openEditorDirect, loading, autoOpened, editingItem, contents, categories]);
+
   const activeCategory = categories.find((c) => String(c.id) === String(selectedCategoryId));
   const visibleSubcategories = activeCategory?.subcategories || [];
 
@@ -83,8 +109,30 @@ export default function GenerateContent({ modeFilter = '' }) {
     }
   };
 
-  const handleSaveImageDesign = async (title, dataUrl) => {
+  const handleSaveImageDesign = (title, dataUrl) => {
     if (!editingItem) return;
+    setError('');
+    setNotice('');
+    setSaveModal({
+      dataUrl,
+      title: title || editingItem.title || 'New Design',
+      categoryId: editingItem.category_id ? String(editingItem.category_id) : (categories[0]?.id ? String(categories[0].id) : ''),
+      subcategoryId: editingItem.subcategory_id ? String(editingItem.subcategory_id) : '',
+      caption: '',
+    });
+  };
+
+  const handleConfirmSaveImage = async (e) => {
+    e.preventDefault();
+    if (!saveModal || !editingItem) return;
+    if (!saveModal.title.trim()) {
+      setError('Please enter a template title.');
+      return;
+    }
+    if (!saveModal.categoryId) {
+      setError('Please select a category.');
+      return;
+    }
     setSaving(true);
     setError('');
     setNotice('');
@@ -93,16 +141,23 @@ export default function GenerateContent({ modeFilter = '' }) {
         method: 'POST',
         body: JSON.stringify({
           source_content_id: editingItem.id,
-          category_id: editingItem.category_id,
-          subcategory_id: editingItem.subcategory_id,
+          category_id: Number(saveModal.categoryId),
+          subcategory_id: saveModal.subcategoryId ? Number(saveModal.subcategoryId) : null,
           content_type: 'image',
-          title,
-          image_data: dataUrl,
+          title: saveModal.title.trim(),
+          text_body: saveModal.caption.trim() || null,
+          image_data: saveModal.dataUrl,
+          meta: saveModal.caption.trim() ? { share_caption: saveModal.caption.trim() } : {},
         }),
       });
-      setNotice('Saved! Your edited image is now in your Template Library.');
+      setSaveModal(null);
+      setNotice(
+        isAdmin
+          ? 'Saved & Approved! Your template is live in Content Hub and ready to share.'
+          : 'Submitted for Admin Approval! Once Root Admin approves it, you can share it anywhere.'
+      );
     } catch (err) {
-      setError(err.message || 'Could not save image.');
+      setError(err.message || 'Could not save template.');
     } finally {
       setSaving(false);
     }
@@ -167,10 +222,121 @@ export default function GenerateContent({ modeFilter = '' }) {
           <AdvancedImageEditor
             initialTemplate={editingItem}
             templates={contents}
-            onBack={() => setEditingItem(null)}
+            onBack={() => {
+              if (openEditorDirect) {
+                navigate('/marketing-tools/content-hub');
+              } else {
+                setEditingItem(null);
+              }
+            }}
             onSaveToLibrary={handleSaveImageDesign}
             saving={saving}
           />
+
+          {/* SAVE TEMPLATE DETAILS MODAL (Title, Category, Subcategory, Caption -> Approval) */}
+          {saveModal && (
+            <div className="modal-backdrop" onClick={() => !saving && setSaveModal(null)}>
+              <div className="modal-card" style={{ maxWidth: 540, maxHeight: '92vh' }} onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                  <div>
+                    <h2 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>
+                      {isAdmin ? 'Save & Publish Template' : 'Submit Template for Approval'}
+                    </h2>
+                    <p style={{ margin: '2px 0 0', fontSize: 12, color: '#64748b' }}>
+                      {isAdmin
+                        ? 'Add title, category & caption before saving to Content Hub.'
+                        : 'Root Admin will review & approve before you can share this design.'}
+                    </p>
+                  </div>
+                  <button type="button" className="header-icon-btn" onClick={() => !saving && setSaveModal(null)}>
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <form onSubmit={handleConfirmSaveImage}>
+                  <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 12, overflowY: 'auto' }}>
+                    <div style={{ display: 'flex', justifyContent: 'center', padding: 10, borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                      <img
+                        src={saveModal.dataUrl}
+                        alt="Design preview"
+                        style={{ maxHeight: 160, maxWidth: '100%', objectFit: 'contain', borderRadius: 6 }}
+                      />
+                    </div>
+
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label className="form-label">Template Title *</label>
+                      <input
+                        className="form-input"
+                        required
+                        value={saveModal.title}
+                        onChange={(e) => setSaveModal({ ...saveModal, title: e.target.value })}
+                        placeholder="e.g. Diwali Special Offer"
+                        maxLength={180}
+                      />
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Category *</label>
+                        <select
+                          className="form-select"
+                          required
+                          value={saveModal.categoryId}
+                          onChange={(e) => setSaveModal({ ...saveModal, categoryId: e.target.value, subcategoryId: '' })}
+                        >
+                          <option value="">Select category</option>
+                          {categories.map((c) => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label className="form-label">Subcategory (Optional)</label>
+                        <select
+                          className="form-select"
+                          value={saveModal.subcategoryId}
+                          onChange={(e) => setSaveModal({ ...saveModal, subcategoryId: e.target.value })}
+                        >
+                          <option value="">None</option>
+                          {(categories.find((c) => String(c.id) === String(saveModal.categoryId))?.subcategories || []).map((sc) => (
+                            <option key={sc.id} value={sc.id}>{sc.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label className="form-label">Caption / Description (Optional)</label>
+                      <textarea
+                        className="form-textarea"
+                        rows={2}
+                        value={saveModal.caption}
+                        onChange={(e) => setSaveModal({ ...saveModal, caption: e.target.value })}
+                        placeholder="Caption to use when sharing on WhatsApp or Social Media..."
+                      />
+                    </div>
+                  </div>
+
+                  <div className="modal-footer">
+                    <button type="button" className="btn btn-outline" disabled={saving} onClick={() => setSaveModal(null)}>
+                      Cancel
+                    </button>
+                    <button type="submit" className="btn btn-primary" disabled={saving}>
+                      <Save size={14} />
+                      <span>
+                        {saving
+                          ? 'Saving...'
+                          : isAdmin
+                            ? 'Save & Publish Template'
+                            : 'Submit for Admin Approval'}
+                      </span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
         </AppLayout>
       );
     }

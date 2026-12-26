@@ -236,19 +236,99 @@ class MarketingToolsController extends Controller
 
     public function approvals(Request $request): JsonResponse
     {
-        $query = MtContent::with(['category:id,name', 'subcategory:id,name', 'submitter:id,name,email'])
+        $statusFilter = $request->filled('status') ? (string) $request->string('status') : '';
+        $typeFilter = $request->filled('content_type') ? (string) $request->string('content_type') : '';
+
+        // 1. Submitted global content (mt_contents)
+        $contentQuery = MtContent::with(['category:id,name', 'subcategory:id,name', 'submitter:id,name,email'])
             ->whereNotNull('submitted_by')
             ->whereHas('submitter', fn ($q) => $q->where('is_admin', false))
             ->latest('id');
 
-        if ($request->filled('status')) {
-            $query->where('approval_status', $request->string('status'));
+        if ($statusFilter !== '') {
+            $contentQuery->where('approval_status', $statusFilter);
         }
-        if ($request->filled('content_type')) {
-            $query->where('content_type', $request->string('content_type'));
+        if ($typeFilter !== '') {
+            $contentQuery->where('content_type', $typeFilter);
         }
 
-        return response()->json(['approvals' => $query->get()]);
+        $contentItems = $contentQuery->get()->map(function ($item) {
+            $arr = $item->toArray();
+            $arr['record_source'] = 'content';
+            return $arr;
+        });
+
+        // 2. User-created/edited library designs (mt_saved_contents, excluding raw media assets)
+        $savedQuery = MtSavedContent::with(['category:id,name', 'subcategory:id,name', 'user:id,name,email'])
+            ->whereHas('user', fn ($q) => $q->where('is_admin', false))
+            ->where(function ($q) {
+                $q->whereNull('meta')
+                    ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(meta, '$.kind')) IS NULL")
+                    ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(meta, '$.kind')) != 'media_asset'");
+            })
+            ->latest('id');
+
+        if ($typeFilter !== '') {
+            $savedQuery->where('content_type', $typeFilter);
+        }
+
+        $savedItems = $savedQuery->get()->map(function ($item) {
+            $meta = is_array($item->meta) ? $item->meta : [];
+            $status = $meta['approval_status'] ?? 'approved';
+            return [
+                'id' => $item->id,
+                'record_source' => 'saved',
+                'category_id' => $item->category_id,
+                'subcategory_id' => $item->subcategory_id,
+                'category' => $item->category,
+                'subcategory' => $item->subcategory,
+                'content_type' => $item->content_type,
+                'title' => $item->title,
+                'text_body' => $item->text_body,
+                'image_path' => $item->image_path,
+                'approval_status' => $status,
+                'rejection_reason' => $meta['rejection_reason'] ?? null,
+                'submitter' => $item->user,
+                'created_at' => $item->created_at,
+                'updated_at' => $item->updated_at,
+            ];
+        })->filter(function ($item) use ($statusFilter) {
+            return $statusFilter === '' || $item['approval_status'] === $statusFilter;
+        })->values();
+
+        $merged = $contentItems->concat($savedItems)
+            ->sortByDesc('created_at')
+            ->values();
+
+        return response()->json(['approvals' => $merged]);
+    }
+
+    public function approveSavedContent(MtSavedContent $savedContent): JsonResponse
+    {
+        $meta = is_array($savedContent->meta) ? $savedContent->meta : [];
+        $meta['approval_status'] = 'approved';
+        $meta['rejection_reason'] = null;
+        $savedContent->update(['meta' => $meta]);
+
+        return response()->json([
+            'item' => $savedContent->load(['category:id,name', 'subcategory:id,name', 'user:id,name,email']),
+        ]);
+    }
+
+    public function rejectSavedContent(Request $request, MtSavedContent $savedContent): JsonResponse
+    {
+        $validated = $request->validate([
+            'rejection_reason' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $meta = is_array($savedContent->meta) ? $savedContent->meta : [];
+        $meta['approval_status'] = 'rejected';
+        $meta['rejection_reason'] = $validated['rejection_reason'] ?? 'Rejected by Admin.';
+        $savedContent->update(['meta' => $meta]);
+
+        return response()->json([
+            'item' => $savedContent->load(['category:id,name', 'subcategory:id,name', 'user:id,name,email']),
+        ]);
     }
 
     public function approveContent(MtContent $content): JsonResponse
@@ -294,6 +374,15 @@ class MarketingToolsController extends Controller
         if ($request->filled('content_type')) {
             $query->where('content_type', $request->string('content_type'));
         }
+        // Exclude raw editor media uploads from Template Library & WhatsApp Marketing
+        // unless the Image Editor explicitly asks for include_media=1.
+        if (! $request->boolean('include_media')) {
+            $query->where(function ($q) {
+                $q->whereNull('meta')
+                    ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(meta, '$.kind')) IS NULL")
+                    ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(meta, '$.kind')) != 'media_asset'");
+            });
+        }
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->integer('category_id'));
         }
@@ -325,15 +414,33 @@ class MarketingToolsController extends Controller
         $imagePath = $validated['image_path'] ?? null;
 
         if ($validated['content_type'] === 'image' && ! empty($validated['image_data'])) {
-            if (preg_match('/^data:image\/(\w+);base64,/', $validated['image_data'], $matches)) {
-                $ext = strtolower($matches[1]) === 'jpeg' ? 'jpg' : strtolower($matches[1]);
+            if (preg_match('/^data:image\/([a-zA-Z0-9+.-]+);base64,/', $validated['image_data'], $matches)) {
+                $rawMime = strtolower($matches[1]);
+                $ext = match ($rawMime) {
+                    'jpeg' => 'jpg',
+                    'svg+xml' => 'svg',
+                    default => $rawMime,
+                };
                 $binary = base64_decode(substr($validated['image_data'], strpos($validated['image_data'], ',') + 1));
                 if ($binary !== false) {
+                    $disk = Storage::disk('public');
+                    if (! $disk->exists('mt-saved')) {
+                        $disk->makeDirectory('mt-saved');
+                    }
                     $fileName = 'mt-saved/'.Str::uuid().'.'.$ext;
-                    Storage::disk('public')->put($fileName, $binary);
-                    $imagePath = '/storage/'.$fileName;
+                    $disk->put($fileName, $binary);
+                    $imagePath = '/api/media/public/'.$fileName;
                 }
             }
+        }
+
+        $incomingMeta = is_array($validated['meta'] ?? null) ? $validated['meta'] : [];
+        $isMediaAsset = ($incomingMeta['kind'] ?? null) === 'media_asset';
+        $isAdmin = (bool) $request->user()?->is_admin;
+
+        if (! $isMediaAsset) {
+            $incomingMeta['approval_status'] = $isAdmin ? 'approved' : 'pending';
+            $incomingMeta['rejection_reason'] = null;
         }
 
         $saved = MtSavedContent::create([
@@ -345,7 +452,7 @@ class MarketingToolsController extends Controller
             'title' => $validated['title'],
             'text_body' => $validated['text_body'] ?? null,
             'image_path' => $imagePath,
-            'meta' => $validated['meta'] ?? null,
+            'meta' => $incomingMeta,
         ])->load(['category:id,name', 'subcategory:id,name']);
 
         return response()->json(['item' => $saved], 201);
@@ -355,6 +462,14 @@ class MarketingToolsController extends Controller
     {
         if ($savedContent->user_id !== $request->user()->id && ! $request->user()->is_admin) {
             abort(403, 'Forbidden.');
+        }
+
+        $meta = is_array($savedContent->meta) ? $savedContent->meta : [];
+        $approvalStatus = $meta['approval_status'] ?? 'approved';
+        if (! $request->user()->is_admin && $approvalStatus !== 'approved') {
+            return response()->json([
+                'message' => 'This content must be approved by Admin before sharing anywhere.',
+            ], 403);
         }
 
         $validated = $request->validate([
@@ -376,8 +491,13 @@ class MarketingToolsController extends Controller
             abort(403, 'Forbidden.');
         }
 
-        if ($savedContent->image_path && str_starts_with($savedContent->image_path, '/storage/')) {
-            Storage::disk('public')->delete(substr($savedContent->image_path, strlen('/storage/')));
+        if ($savedContent->image_path) {
+            $rawPath = (string) $savedContent->getRawOriginal('image_path');
+            if (str_starts_with($rawPath, '/storage/')) {
+                Storage::disk('public')->delete(substr($rawPath, strlen('/storage/')));
+            } elseif (str_starts_with($rawPath, '/api/media/public/')) {
+                Storage::disk('public')->delete(substr($rawPath, strlen('/api/media/public/')));
+            }
         }
         $savedContent->delete();
 
