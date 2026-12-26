@@ -3,9 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin;
+use App\Models\PersonalAccessToken;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class AdminUserController extends Controller
 {
@@ -158,6 +162,132 @@ class AdminUserController extends Controller
             'status' => 'success',
             'message' => "User status updated to {$nextStatus}.",
             'current_status' => ucfirst($nextStatus),
+        ]);
+    }
+
+    /**
+     * Issue a short-lived, single-use impersonation code so an active Admin can
+     * open a user's User Panel in a new tab.
+     */
+    public function impersonate(Request $request, $id)
+    {
+        $actor = $request->user();
+
+        if (!$actor && $request->bearerToken() && class_exists(PersonalAccessToken::class)) {
+            $token = PersonalAccessToken::findToken($request->bearerToken());
+            if ($token && $token->tokenable) {
+                $actor = $token->tokenable;
+            }
+        }
+
+        if (!$actor) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthenticated. Please log in with admin credentials.',
+            ], 401);
+        }
+
+        if (!($actor instanceof Admin) && (!is_object($actor) || get_class($actor) !== 'App\\Models\\Admin')) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Forbidden. Admin credentials required.',
+            ], 403);
+        }
+
+        if (($actor->status ?? 'active') !== 'active') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Forbidden. Admin account is inactive.',
+            ], 403);
+        }
+
+        $targetUser = User::where('id', $id)
+            ->orWhere('user_code', $id)
+            ->first();
+
+        if (!$targetUser) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'User not found.',
+            ], 404);
+        }
+
+        $code = Str::random(64);
+        Cache::put("admin_user_impersonate:{$code}", [
+            'user_id' => $targetUser->id,
+            'admin_id' => $actor->id,
+        ], now()->addSeconds(60));
+
+        return response()->json([
+            'status' => 'success',
+            'code' => $code,
+            'expires_in' => 60,
+        ]);
+    }
+
+    /**
+     * Exchange a single-use admin impersonation code for a user Sanctum session token.
+     */
+    public function exchangeImpersonationCode(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'code' => 'required|string|min:32|max:128',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Invalid impersonation code.',
+            ], 422);
+        }
+
+        $code = trim((string) $request->input('code'));
+        $payload = Cache::pull("admin_user_impersonate:{$code}");
+
+        if (!$payload || empty($payload['user_id'])) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Impersonation link is invalid or has expired.',
+            ], 401);
+        }
+
+        $user = User::find($payload['user_id']);
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'User account not found.',
+            ], 404);
+        }
+
+        $newAccessToken = $user->createToken('admin_impersonated_user_token');
+        $newAccessToken->accessToken->forceFill(['last_activity_at' => now()])->save();
+        $token = $newAccessToken->plainTextToken;
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Direct login successful.',
+            'user' => [
+                'id' => $user->id,
+                'user_code' => $user->user_code,
+                'sponsor_id' => $user->sponsor_id,
+                'sponsor_onboarding_status' => $user->sponsor_onboarding_status ?? 'completed',
+                'has_pending_sponsor_onboarding' => $user->hasPendingSponsorOnboarding(),
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'user_type' => $user->user_type ?? 'Associate',
+                'advertiser_status' => $user->advertiser_status ?? 'none',
+                'staff_status' => (int) ($user->staff_status ?? 0),
+                'status' => $user->status ?? 'active',
+                'avatar' => $user->avatar,
+                'avatar_url' => $user->avatar_url,
+                'commission_balance' => (float) ($user->commission_balance ?? 0),
+                'bp_balance' => (float) ($user->bp_balance ?? 0),
+                'created_at' => $user->created_at,
+            ],
+            'token' => $token,
+            'token_type' => 'Bearer',
+            'requires_sponsor_onboarding' => $user->hasPendingSponsorOnboarding(),
         ]);
     }
 }

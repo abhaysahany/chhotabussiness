@@ -1181,7 +1181,106 @@ class AuthController extends Controller
     }
 
     /**
-     * Skip Sponsor Onboarding without assigning a sponsor relationship.
+     * Find the active staff member (staff_status = 1) with the fewest direct downlines.
+     * Tie-breaker when downlines are equal: earliest joining date (created_at ASC, id ASC).
+     */
+    private function findLeastDownlineStaffSponsor(?User $excludeUser = null): ?User
+    {
+        $query = User::where('staff_status', 1)
+            ->whereNotNull('user_code')
+            ->where('user_code', '!=', '')
+            ->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', 'active');
+            });
+
+        if ($excludeUser) {
+            $query->where('id', '!=', $excludeUser->id);
+        }
+
+        $staffMembers = $query->get();
+        if ($staffMembers->isEmpty()) {
+            return null;
+        }
+
+        $useCachedColumn = \Illuminate\Support\Facades\Schema::hasColumn('users', 'downline');
+        $countsByKey = [];
+
+        if (!$useCachedColumn) {
+            $rawCounts = DB::table('users')
+                ->select('sponsor_id', DB::raw('COUNT(*) as cnt'))
+                ->whereNotNull('sponsor_id')
+                ->where('sponsor_id', '!=', '')
+                ->groupBy('sponsor_id')
+                ->get();
+
+            foreach ($rawCounts as $row) {
+                $k = strtolower(trim((string) $row->sponsor_id));
+                $countsByKey[$k] = ($countsByKey[$k] ?? 0) + (int) $row->cnt;
+            }
+        }
+
+        $sorted = $staffMembers->sort(function (User $a, User $b) use ($useCachedColumn, $countsByKey) {
+            if ($useCachedColumn) {
+                $aCount = (int) ($a->downline ?? 0);
+                $bCount = (int) ($b->downline ?? 0);
+            } else {
+                $aCode = strtolower(trim((string) $a->user_code));
+                $bCode = strtolower(trim((string) $b->user_code));
+                $aId = (string) $a->id;
+                $bId = (string) $b->id;
+
+                $aCount = ($countsByKey[$aCode] ?? 0) + ($aId !== $aCode ? ($countsByKey[$aId] ?? 0) : 0);
+                $bCount = ($countsByKey[$bCode] ?? 0) + ($bId !== $bCode ? ($countsByKey[$bId] ?? 0) : 0);
+            }
+
+            if ($aCount !== $bCount) {
+                return $aCount <=> $bCount;
+            }
+
+            $aJoined = $a->created_at ? $a->created_at->getTimestamp() : PHP_INT_MAX;
+            $bJoined = $b->created_at ? $b->created_at->getTimestamp() : PHP_INT_MAX;
+            if ($aJoined !== $bJoined) {
+                return $aJoined <=> $bJoined;
+            }
+
+            return $a->id <=> $b->id;
+        });
+
+        return $sorted->first();
+    }
+
+    /**
+     * Check whether Sponsor Onboarding can be skipped (requires at least one active staff_status = 1 member).
+     */
+    public function getSponsorOnboardingOptions(Request $request)
+    {
+        $user = auth('sanctum')->user() ?: $request->user();
+
+        if (!$user && $request->bearerToken() && class_exists(\App\Models\PersonalAccessToken::class)) {
+            $token = \App\Models\PersonalAccessToken::findToken($request->bearerToken());
+            if ($token && $token->tokenable instanceof User) {
+                $user = $token->tokenable;
+            }
+        }
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthenticated. Please log in first.',
+            ], 401);
+        }
+
+        $hasAvailableStaff = (bool) $this->findLeastDownlineStaffSponsor($user);
+
+        return response()->json([
+            'status' => 'success',
+            'can_skip' => $hasAvailableStaff,
+        ], 200);
+    }
+
+    /**
+     * Skip Sponsor Onboarding by auto-assigning the active staff member (staff_status = 1)
+     * with the fewest direct downlines (tie-breaker: earliest joined staff member).
      */
     public function skipSponsorOnboarding(Request $request)
     {
@@ -1201,24 +1300,67 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Mark onboarding skipped without creating any fake sponsor relationship
-        $user->sponsor_onboarding_status = 'skipped';
-        $user->save();
+        $result = DB::transaction(function () use ($user) {
+            $lockedUser = User::lockForUpdate()->find($user->id);
+            if (!$lockedUser) {
+                return ['error' => 'User account not found.', 'code' => 404];
+            }
+
+            if (!empty($lockedUser->sponsor_id)) {
+                return [
+                    'error' => 'A sponsor relationship has already been established for this account and cannot be overwritten.',
+                    'code' => 400,
+                ];
+            }
+
+            $selectedStaff = $this->findLeastDownlineStaffSponsor($lockedUser);
+            if (!$selectedStaff) {
+                return [
+                    'error' => 'No staff member is currently available. Please enter a valid Sponsor ID.',
+                    'code' => 422,
+                ];
+            }
+
+            $lockedUser->sponsor_id = $selectedStaff->user_code ?: (string) $selectedStaff->id;
+            $lockedUser->sponsor_onboarding_status = 'completed';
+            $lockedUser->save();
+
+            return [
+                'user' => $lockedUser->fresh(),
+                'sponsor' => $selectedStaff,
+            ];
+        });
+
+        if (isset($result['error'])) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $result['error'],
+            ], $result['code']);
+        }
+
+        $updatedUser = $result['user'];
+        $sponsor = $result['sponsor'];
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Sponsor onboarding skipped successfully.',
+            'message' => 'Sponsor assigned automatically under our staff team!',
             'user' => [
-                'id' => $user->id,
-                'user_code' => $user->user_code,
-                'sponsor_id' => $user->sponsor_id,
-                'sponsor_onboarding_status' => $user->sponsor_onboarding_status,
+                'id' => $updatedUser->id,
+                'user_code' => $updatedUser->user_code,
+                'sponsor_id' => $updatedUser->sponsor_id,
+                'sponsor_onboarding_status' => $updatedUser->sponsor_onboarding_status,
                 'has_pending_sponsor_onboarding' => false,
-                'name' => $user->name,
-                'email' => $user->email,
-                'provider' => $user->provider,
-                'avatar' => $user->avatar,
-                'created_at' => $user->created_at,
+                'name' => $updatedUser->name,
+                'email' => $updatedUser->email,
+                'provider' => $updatedUser->provider,
+                'avatar' => $updatedUser->avatar,
+                'created_at' => $updatedUser->created_at,
+            ],
+            'sponsor' => [
+                'id' => $sponsor->id,
+                'user_code' => $sponsor->user_code,
+                'name' => $sponsor->name,
+                'email' => $sponsor->email,
             ],
             'requires_sponsor_onboarding' => false,
         ], 200);

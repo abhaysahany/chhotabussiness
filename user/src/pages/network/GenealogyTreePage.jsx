@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   GitFork, 
   Crown, 
@@ -8,6 +8,7 @@ import {
   ZoomIn, 
   ZoomOut, 
   RotateCcw, 
+  Maximize2,
   CheckCircle2, 
   Award, 
   Eye, 
@@ -33,6 +34,11 @@ function GenealogyTreePage({ user, onNavigate }) {
   const [searchNodeQuery, setSearchNodeQuery] = useState('');
   const [activeNodeModal, setActiveNodeModal] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
+  const [isDraggingCanvas, setIsDraggingCanvas] = useState(false);
+
+  const viewportRef = useRef(null);
+  const canvasRef = useRef(null);
+  const dragStateRef = useRef({ active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, moved: false });
 
   const fetchTree = async () => {
     try {
@@ -59,6 +65,66 @@ function GenealogyTreePage({ user, onNavigate }) {
     fetchTree();
   }, [user, treeDepth]);
 
+  useEffect(() => {
+    if (loading || !treeData || !viewportRef.current) return;
+    const el = viewportRef.current;
+    const raf = requestAnimationFrame(() => {
+      if (el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [loading, treeData]);
+
+  const handleFitTreeToViewport = () => {
+    const viewport = viewportRef.current;
+    const canvas = canvasRef.current;
+    if (!viewport || !canvas) return;
+    const currentFactor = Math.max(0.25, zoomLevel / 100);
+    const naturalWidth = canvas.getBoundingClientRect().width / currentFactor;
+    if (!naturalWidth) return;
+    const availableWidth = Math.max(320, viewport.clientWidth - 48);
+    const nextZoom = Math.max(25, Math.min(100, Math.floor((availableWidth / naturalWidth) * 100)));
+    setZoomLevel(nextZoom);
+  };
+
+  const handleCanvasMouseDown = (e) => {
+    if (e.button !== 0) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      scrollLeft: viewport.scrollLeft,
+      scrollTop: viewport.scrollTop,
+      moved: false,
+    };
+    setIsDraggingCanvas(true);
+  };
+
+  const handleCanvasMouseMove = (e) => {
+    const drag = dragStateRef.current;
+    const viewport = viewportRef.current;
+    if (!drag.active || !viewport) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      drag.moved = true;
+    }
+    viewport.scrollLeft = drag.scrollLeft - dx;
+    viewport.scrollTop = drag.scrollTop - dy;
+  };
+
+  const handleCanvasMouseUp = () => {
+    if (!dragStateRef.current.active) return;
+    dragStateRef.current.active = false;
+    setIsDraggingCanvas(false);
+    setTimeout(() => {
+      dragStateRef.current.moved = false;
+    }, 0);
+  };
+
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(''), 3000);
@@ -81,7 +147,10 @@ function GenealogyTreePage({ user, onNavigate }) {
       <div key={node.id} className={`tree-node-wrapper unilevel-node-lvl-${depth}`}>
         <div
           className={`tree-node-card ${node.status} ${isMatchSearch ? 'search-highlight' : ''}`}
-          onClick={() => setActiveNodeModal(node)}
+          onClick={() => {
+            if (dragStateRef.current.moved) return;
+            setActiveNodeModal(node);
+          }}
         >
           {/* Top accent tier bar */}
           <div className="node-top-shimmer" />
@@ -493,8 +562,8 @@ function GenealogyTreePage({ user, onNavigate }) {
             >
               <button
                 type="button"
-                disabled={zoomLevel <= 60}
-                onClick={() => setZoomLevel((z) => Math.max(60, z - 10))}
+                disabled={zoomLevel <= 25}
+                onClick={() => setZoomLevel((z) => Math.max(25, z - 10))}
                 title="Zoom Out"
                 style={{
                   width: '28px',
@@ -505,11 +574,11 @@ function GenealogyTreePage({ user, onNavigate }) {
                   color: '#334155',
                   fontWeight: 800,
                   fontSize: '1rem',
-                  cursor: zoomLevel <= 60 ? 'not-allowed' : 'pointer',
+                  cursor: zoomLevel <= 25 ? 'not-allowed' : 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  opacity: zoomLevel <= 60 ? 0.5 : 1,
+                  opacity: zoomLevel <= 25 ? 0.5 : 1,
                 }}
               >
                 -
@@ -541,6 +610,18 @@ function GenealogyTreePage({ user, onNavigate }) {
                 +
               </button>
             </div>
+
+            {treeData && (
+              <button
+                type="button"
+                className="van-dir-reset-btn"
+                onClick={handleFitTreeToViewport}
+                title="Zoom out to fit all directs inside the viewport"
+              >
+                <Maximize2 size={13} strokeWidth={2.4} />
+                <span>Fit All</span>
+              </button>
+            )}
 
             {zoomLevel !== 100 && (
               <button
@@ -609,16 +690,29 @@ function GenealogyTreePage({ user, onNavigate }) {
       {/* Main Interactive Genealogy Canvas View OR Zero-Overflow Empty Card */}
       {!loading && !error && (
         treeData ? (
-          <div className="genealogy-tree-viewport-card">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {directCount > 3 && (
+              <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', padding: '0 0.25rem' }}>
+                <span>Showing all {formatNumberIN(directCount)} direct legs — drag or scroll horizontally to view every node, or click <strong>Fit All</strong>.</span>
+              </div>
+            )}
             <div
-              className="tree-canvas-inner"
-              style={{
-                transform: `scale(${zoomLevel / 100})`,
-                transformOrigin: 'top center',
-                transition: 'transform 0.2s ease-out',
-              }}
+              ref={viewportRef}
+              className={`genealogy-tree-viewport-card ${isDraggingCanvas ? 'is-dragging' : ''}`}
+              onMouseDown={handleCanvasMouseDown}
+              onMouseMove={handleCanvasMouseMove}
+              onMouseUp={handleCanvasMouseUp}
+              onMouseLeave={handleCanvasMouseUp}
             >
-              {renderUnilevelNode(treeData, 0)}
+              <div
+                ref={canvasRef}
+                className="tree-canvas-inner"
+                style={{
+                  zoom: zoomLevel / 100,
+                }}
+              >
+                {renderUnilevelNode(treeData, 0)}
+              </div>
             </div>
           </div>
         ) : (

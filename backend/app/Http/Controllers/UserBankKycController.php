@@ -315,6 +315,15 @@ class UserBankKycController extends Controller
             return response()->json(['status' => 'error', 'message' => 'User not found.'], 404);
         }
 
+        $currentStatus = strtolower(trim((string) ($user->kyc_status ?? 'unverified')));
+        if (in_array($currentStatus, ['verified', 'approved', 'rejected'], true)) {
+            $lockedLabel = $currentStatus === 'rejected' ? 'rejected' : 'approved';
+            return response()->json([
+                'status' => 'error',
+                'message' => "This KYC request has already been {$lockedLabel} and its status cannot be changed.",
+            ], 422);
+        }
+
         $user->kyc_status = 'verified';
         if (Schema::hasColumn('users', 'kyc_rejection_reason')) {
             $user->kyc_rejection_reason = null;
@@ -352,6 +361,15 @@ class UserBankKycController extends Controller
         $user = User::find($id);
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'User not found.'], 404);
+        }
+
+        $currentStatus = strtolower(trim((string) ($user->kyc_status ?? 'unverified')));
+        if (in_array($currentStatus, ['verified', 'approved', 'rejected'], true)) {
+            $lockedLabel = $currentStatus === 'rejected' ? 'rejected' : 'approved';
+            return response()->json([
+                'status' => 'error',
+                'message' => "This KYC request has already been {$lockedLabel} and its status cannot be changed.",
+            ], 422);
         }
 
         $user->kyc_status = 'rejected';
@@ -611,24 +629,39 @@ class UserBankKycController extends Controller
 
         $bank->delete();
 
-        // If primary was deleted, assign first available as primary
-        $remaining = UserBankAccount::where('user_id', $user->id)->orderBy('id', 'asc')->get();
-        if ($remaining->isNotEmpty() && !$remaining->contains('is_primary', true)) {
-            $first = $remaining->first();
-            $first->is_primary = true;
-            $first->save();
+        $remainingQuery = UserBankAccount::where(function ($q) use ($user) {
+            $q->where('user_id', $user->id);
+            if (!empty($user->user_code)) {
+                $q->orWhere('user_code', $user->user_code);
+            }
+        });
 
-            $user->bank_name = $first->bank_name;
-            $user->account_number = $first->account_number;
-            $user->ifsc_code = $first->ifsc_code;
-            $user->account_holder_name = $first->account_holder_name;
+        $remaining = (clone $remainingQuery)->orderBy('is_primary', 'desc')->orderBy('id', 'asc')->get();
+
+        if ($remaining->isEmpty()) {
+            $user->bank_name = null;
+            $user->account_number = null;
+            $user->ifsc_code = null;
+            $user->account_holder_name = null;
             $user->save();
+        } else {
+            $primary = $remaining->firstWhere('is_primary', true) ?: $remaining->first();
+            if (!$primary->is_primary) {
+                $primary->is_primary = true;
+                $primary->save();
+            }
+            $user->bank_name = $primary->bank_name;
+            $user->account_number = $primary->account_number;
+            $user->ifsc_code = $primary->ifsc_code;
+            $user->account_holder_name = $primary->account_holder_name;
+            $user->save();
+            $remaining = (clone $remainingQuery)->orderBy('is_primary', 'desc')->orderBy('id', 'asc')->get();
         }
 
         return response()->json([
             'status' => 'success',
             'message' => 'Bank account deleted successfully from database.',
-            'bank_accounts' => UserBankAccount::where('user_id', $user->id)->orderBy('is_primary', 'desc')->get(),
+            'bank_accounts' => $remaining,
         ]);
     }
 
@@ -758,20 +791,33 @@ class UserBankKycController extends Controller
 
         $upi->delete();
 
-        $remaining = UserUpiAccount::where('user_id', $user->id)->get();
-        if ($remaining->isNotEmpty() && !$remaining->contains('is_primary', true)) {
-            $first = $remaining->first();
-            $first->is_primary = true;
-            $first->save();
+        $remainingQuery = UserUpiAccount::where(function ($q) use ($user) {
+            $q->where('user_id', $user->id);
+            if (!empty($user->user_code)) {
+                $q->orWhere('user_code', $user->user_code);
+            }
+        });
 
-            $user->upi_id = $first->upi_id;
+        $remaining = (clone $remainingQuery)->orderBy('is_primary', 'desc')->orderBy('id', 'asc')->get();
+
+        if ($remaining->isEmpty()) {
+            $user->upi_id = null;
             $user->save();
+        } else {
+            $primary = $remaining->firstWhere('is_primary', true) ?: $remaining->first();
+            if (!$primary->is_primary) {
+                $primary->is_primary = true;
+                $primary->save();
+            }
+            $user->upi_id = $primary->upi_id;
+            $user->save();
+            $remaining = (clone $remainingQuery)->orderBy('is_primary', 'desc')->orderBy('id', 'asc')->get();
         }
 
         return response()->json([
             'status' => 'success',
             'message' => 'UPI ID deleted successfully from database.',
-            'upi_accounts' => UserUpiAccount::where('user_id', $user->id)->orderBy('is_primary', 'desc')->get(),
+            'upi_accounts' => $remaining,
         ]);
     }
 

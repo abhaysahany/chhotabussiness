@@ -2504,10 +2504,22 @@ div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not
 div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background-color: rgb(255, 255, 255)"],
 div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background-color: #ffffff"],
 div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background: rgb(248, 250, 252)"] {
-  max-width: 100% !important;
+  max-width: calc(100vw - 2rem);
   max-height: calc(100dvh - 1.5rem) !important;
   overflow-y: auto !important;
   box-sizing: border-box !important;
+}
+
+@media (max-width: 767px) {
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background: #ffffff"],
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background:#ffffff"],
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background: white"],
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background: rgb(255, 255, 255)"],
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background-color: rgb(255, 255, 255)"],
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background-color: #ffffff"],
+  div[style*="position: fixed"]:not(.sidebar-container):not(.sidebar-backdrop):not(.topbar-header) > div[style*="background: rgb(248, 250, 252)"] {
+    max-width: calc(100vw - 1.5rem) !important;
+  }
 }
 
 /* ==========================================================================

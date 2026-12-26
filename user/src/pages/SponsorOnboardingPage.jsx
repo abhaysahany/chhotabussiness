@@ -15,7 +15,12 @@ import {
 } from 'lucide-react';
 import { useBranding } from '../utils/branding';
 import BrandLogo from '../components/common/BrandLogo';
-import { verifySponsor, completeSponsorOnboarding, skipSponsorOnboarding } from '../api/userService';
+import {
+  verifySponsor,
+  completeSponsorOnboarding,
+  skipSponsorOnboarding,
+  getSponsorOnboardingOptions,
+} from '../api/userService';
 import '../components/auth.css';
 
 /**
@@ -33,6 +38,24 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [submittingNext, setSubmittingNext] = useState(false);
   const [submittingSkip, setSubmittingSkip] = useState(false);
+  const [canSkip, setCanSkip] = useState(false);
+
+  // Check if active staff members exist (hide "Skip for now" if none available)
+  useEffect(() => {
+    let active = true;
+    getSponsorOnboardingOptions()
+      .then((res) => {
+        if (active && res && res.status === 'success') {
+          setCanSkip(Boolean(res.can_skip));
+        }
+      })
+      .catch(() => {
+        if (active) setCanSkip(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Debounced real-time sponsor verification as user types
   useEffect(() => {
@@ -70,7 +93,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
     const cleanId = sponsorId.trim();
 
     if (!cleanId) {
-      setErrorMessage('Please enter a Sponsor ID or click "Skip for now" to continue.');
+      setErrorMessage('Sponsor ID is required. Please enter a valid Sponsor ID.');
       return;
     }
 
@@ -176,7 +199,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
               </h2>
 
               <p className="cb-showcase-desc">
-                Connect with your referrer to unlock network mentorship and team placement, or skip this step to access your business dashboard immediately.
+                Connect with your referrer to unlock network mentorship and team placement{canSkip ? ', or skip to be placed automatically under an active staff mentor.' : '.'}
               </p>
 
               <div className="cb-showcase-features">
@@ -200,15 +223,17 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                   </div>
                 </div>
 
-                <div className="cb-showcase-feature-item">
-                  <div className="cb-showcase-feature-icon">
-                    <ShieldCheck size={18} />
+                {canSkip && (
+                  <div className="cb-showcase-feature-item">
+                    <div className="cb-showcase-feature-icon">
+                      <ShieldCheck size={18} />
+                    </div>
+                    <div className="cb-showcase-feature-text">
+                      <h4>Auto Staff Placement</h4>
+                      <p>Don&apos;t have a Sponsor ID? Click &quot;Skip for now&quot; to connect automatically under our staff team.</p>
+                    </div>
                   </div>
-                  <div className="cb-showcase-feature-text">
-                    <h4>Flexible Onboarding</h4>
-                    <p>Don&apos;t have a Sponsor ID right now? Click &quot;Skip for now&quot; anytime to continue safely.</p>
-                  </div>
-                </div>
+                )}
               </div>
             </div>
 
@@ -249,7 +274,7 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
             <div className="cb-form-header">
               <h1 className="cb-form-title">Complete Your Registration</h1>
               <p className="cb-form-subtitle">
-                Enter your Sponsor ID to continue. You can also skip this step.
+                Enter your Sponsor ID to continue.{canSkip ? ' If you don\'t have one, click "Skip for now".' : ''}
               </p>
             </div>
 
@@ -287,10 +312,14 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
             <form onSubmit={handleNext} noValidate>
               <div className="cb-form-group">
                 <label htmlFor="sponsorIdInput" className="cb-input-label">
-                  <span>Sponsor ID</span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>
-                    {verifyingSponsor ? 'Verifying...' : 'Optional'}
+                  <span>
+                    Sponsor ID <span style={{ color: '#EF4444' }}>*</span>
                   </span>
+                  {verifyingSponsor && (
+                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>
+                      Verifying...
+                    </span>
+                  )}
                 </label>
 
                 <div className="cb-input-wrapper">
@@ -365,21 +394,23 @@ export default function SponsorOnboardingPage({ user, onComplete, onLogout }) {
                   )}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleSkip}
-                  className="cb-btn-ghost"
-                  disabled={submittingNext || submittingSkip}
-                >
-                  {submittingSkip ? (
-                    <>
-                      <Loader2 size={16} className="cb-spin" />
-                      <span>Skipping...</span>
-                    </>
-                  ) : (
-                    <span>Skip for now</span>
-                  )}
-                </button>
+                {canSkip && (
+                  <button
+                    type="button"
+                    onClick={handleSkip}
+                    className="cb-btn-ghost"
+                    disabled={submittingNext || submittingSkip}
+                  >
+                    {submittingSkip ? (
+                      <>
+                        <Loader2 size={16} className="cb-spin" />
+                        <span>Assigning Staff Sponsor...</span>
+                      </>
+                    ) : (
+                      <span>Skip for now</span>
+                    )}
+                  </button>
+                )}
               </div>
             </form>
 

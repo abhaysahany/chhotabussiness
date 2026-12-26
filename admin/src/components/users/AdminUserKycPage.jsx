@@ -79,7 +79,18 @@ function AdminUserKycPage({ sectionStatus = 'pending' }) {
     fetchKycRequests();
   }, [fetchKycRequests]);
 
+  const isKycDecisionLocked = (kyc) => {
+    const s = String(kyc?.kyc_status || '').toLowerCase().trim();
+    return s === 'verified' || s === 'approved' || s === 'rejected';
+  };
+
   const handleApproveKyc = async (user) => {
+    if (isKycDecisionLocked(user)) {
+      const msg = 'KYC status is locked once approved or rejected.';
+      setFormBannerError(msg);
+      showToast(msg);
+      return;
+    }
     setActionLoading(true);
     try {
       const res = await api.post(`/admin/kyc/${user.id}/approve`);
@@ -114,6 +125,12 @@ function AdminUserKycPage({ sectionStatus = 'pending' }) {
   };
 
   const handleRejectKyc = async (user) => {
+    if (isKycDecisionLocked(user)) {
+      const msg = 'KYC status is locked once approved or rejected.';
+      setFormBannerError(msg);
+      showToast(msg);
+      return;
+    }
     const errs = {};
     const finalReason = rejectReason === 'Other' 
       ? customRejectNotes.trim() 
@@ -395,7 +412,7 @@ function AdminUserKycPage({ sectionStatus = 'pending' }) {
                             cursor: 'pointer',
                           }}
                         >
-                          Audit Details 👁️
+                          {isPendingUser ? 'Audit Details 👁️' : 'View Details 👁️'}
                         </button>
                       </td>
                     </tr>
@@ -494,8 +511,48 @@ function AdminUserKycPage({ sectionStatus = 'pending' }) {
               </div>
             </div>
 
-            {/* Rejection Form or Decision Actions */}
-            {isRejectingMode ? (
+            {/* Decision Locked Notice or Review Actions */}
+            {isKycDecisionLocked(selectedKyc) ? (
+              (() => {
+                const lockedStatus = String(selectedKyc.kyc_status || '').toLowerCase().trim();
+                const isApproved = lockedStatus === 'verified' || lockedStatus === 'approved';
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.5rem' }}>
+                    <div
+                      style={{
+                        background: isApproved ? '#f0fdf4' : '#fff1f2',
+                        border: isApproved ? '1.5px solid #bbf7d0' : '1.5px solid #fecdd3',
+                        borderRadius: '10px',
+                        padding: '0.9rem 1rem',
+                        fontSize: '0.84rem',
+                        color: isApproved ? '#166534' : '#9f1239',
+                      }}
+                    >
+                      <div style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <span>{isApproved ? '🔒 KYC Approved — Status Locked' : '🔒 KYC Rejected — Status Locked'}</span>
+                      </div>
+                      <div style={{ fontSize: '0.78rem', marginTop: '0.25rem', fontWeight: 600 }}>
+                        {isApproved
+                          ? 'This KYC request has already been approved and cannot be modified.'
+                          : 'This KYC request has been rejected and cannot be modified until the user submits a new request.'}
+                      </div>
+                      {!isApproved && selectedKyc.kyc_rejection_reason && (
+                        <div style={{ marginTop: '0.45rem', paddingTop: '0.45rem', borderTop: '1px dashed #fecdd3', fontSize: '0.78rem', color: '#881337' }}>
+                          <strong>Rejection Reason:</strong> {selectedKyc.kyc_rejection_reason}
+                        </div>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCloseAuditModal}
+                      style={{ width: '100%', padding: '0.7rem', background: '#0f172a', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}
+                    >
+                      Close
+                    </button>
+                  </div>
+                );
+              })()
+            ) : isRejectingMode ? (
               <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '12px', padding: '1.25rem', marginTop: '1rem' }}>
                 <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1rem', fontWeight: 800, color: '#991b1b' }}>
                   Specify Rejection Reason <span style={{ color: '#ef4444' }}>*</span>

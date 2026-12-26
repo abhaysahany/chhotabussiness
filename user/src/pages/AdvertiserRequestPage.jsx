@@ -10,6 +10,10 @@ import {
   Sparkles,
   BadgeCheck,
   RefreshCw,
+  User as UserIcon,
+  Mail,
+  ShieldCheck,
+  Lock,
 } from 'lucide-react';
 import { getAdvertiserRequestStatus, submitAdvertiserRequest } from '../api/userService';
 
@@ -327,87 +331,382 @@ function AdvertiserRequestPage({ user, onUpdateUser }) {
       ) : isPending ? (
         <AdvertiserStatusCard variant="pending" />
       ) : (
-        /* ADVERTISER REQUEST FORM */
-        <div className="van-profile-info-card" style={{ maxWidth: '760px' }}>
-          <div className="van-profile-card-header">
-            <div className="van-profile-header-title-wrap">
-              <div className="van-3d-kpi-icon van-3d-icon-blue" style={{ width: '40px', height: '40px', borderRadius: '10px' }}>
-                <FileText size={20} />
-              </div>
-              <div>
-                <h3 className="van-profile-card-h3">Apply for Advertiser Account</h3>
-                <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                  Confirm your account details below and click Send Request
-                </span>
-              </div>
-            </div>
-            <span className="van-card-badge-pill blue">Admin Approval</span>
-          </div>
+        /* ADVERTISER REQUEST APPLICATION CARD */
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            padding: '0.5rem 0 1.5rem',
+          }}
+        >
+          <div
+            className="van-profile-info-card"
+            style={{
+              width: 'min(100%, 520px)',
+              borderRadius: '14px',
+              border: '1.5px solid #bfdbfe',
+              background: '#ffffff',
+              boxShadow:
+                '0 18px 40px -12px rgba(37, 99, 235, 0.18), 0 4px 12px rgba(15, 23, 42, 0.04)',
+              overflow: 'hidden',
+            }}
+          >
+            {/* Top Accent Bar */}
+            <div
+              style={{
+                height: '5px',
+                background: 'linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%)',
+              }}
+            />
 
-          <form onSubmit={handleSubmit} className="van-profile-card-body" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-            {errorMsg && (
+            {/* Centered Hero Zone */}
+            <div
+              style={{
+                padding: '1.9rem 1.75rem 1.35rem',
+                background: 'linear-gradient(180deg, rgba(239, 246, 255, 0.85) 0%, #ffffff 78%)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                gap: '0.8rem',
+                borderBottom: '1px solid #f1f5f9',
+              }}
+            >
               <div
+                className="van-3d-kpi-icon van-3d-icon-blue"
                 style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  color: '#b91c1c',
-                  padding: '0.75rem 1rem',
-                  borderRadius: '8px',
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
+                  width: '64px',
+                  height: '64px',
+                  borderRadius: '16px',
+                  boxShadow: '0 12px 24px -6px rgba(37, 99, 235, 0.35)',
                 }}
               >
-                <AlertTriangle size={16} />
-                <span>{errorMsg}</span>
-              </div>
-            )}
-
-            <div className="van-profile-form-grid-2col">
-              <div className="van-profile-input-group">
-                <label className="van-profile-input-label">
-                  Contact Person Name <span style={{ fontSize: '0.7rem', color: '#64748b' }}>(Fixed)</span>
-                </label>
-                <input
-                  type="text"
-                  disabled
-                  readOnly
-                  className="form-input disabled-input"
-                  value={user?.name || 'Member'}
-                  style={{ background: '#f8fafc', color: '#475569', cursor: 'not-allowed', fontWeight: 600 }}
-                />
+                <Megaphone size={30} strokeWidth={2.2} />
               </div>
 
-              <div className="van-profile-input-group">
-                <label className="van-profile-input-label">
-                  <Phone size={13} style={{ marginRight: '0.35rem', verticalAlign: '-2px' }} />
-                  Contact Mobile Number <span style={{ fontSize: '0.7rem', color: '#64748b' }}>(Fixed)</span>
-                </label>
-                <input
-                  type="tel"
-                  disabled
-                  readOnly
-                  className="form-input disabled-input"
-                  value={user?.phone || 'Not Provided'}
-                  style={{ background: '#f8fafc', color: '#475569', cursor: 'not-allowed', fontWeight: 600 }}
-                />
+              <span
+                className="van-card-badge-pill blue"
+                style={{
+                  fontSize: '0.75rem',
+                  fontWeight: 800,
+                  padding: '0.32rem 0.85rem',
+                  letterSpacing: '0.03em',
+                }}
+              >
+                Admin Approval Required
+              </span>
+
+              <div>
+                <h3
+                  style={{
+                    margin: '0 0 0.35rem 0',
+                    fontSize: '1.22rem',
+                    fontWeight: 850,
+                    color: '#0f172a',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  Apply for Advertiser Account
+                </h3>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: '0.86rem',
+                    color: '#64748b',
+                    fontWeight: 500,
+                    lineHeight: 1.5,
+                    maxWidth: '380px',
+                  }}
+                >
+                  Review your locked account details below and submit your upgrade request to Admin.
+                </p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.25rem' }}>
+            {/* Form Body */}
+            <form
+              onSubmit={handleSubmit}
+              style={{
+                padding: '1.45rem 1.75rem 1.6rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.1rem',
+              }}
+            >
+              {errorMsg && (
+                <div
+                  style={{
+                    background: '#fef2f2',
+                    border: '1px solid #fecaca',
+                    color: '#b91c1c',
+                    padding: '0.75rem 1rem',
+                    borderRadius: '10px',
+                    fontSize: '0.83rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                  }}
+                >
+                  <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+
+              {/* Locked Profile Details Panel */}
+              <div
+                style={{
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '12px',
+                  padding: '0.95rem 1.05rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingBottom: '0.5rem',
+                    borderBottom: '1px dashed #cbd5e1',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.06em',
+                      color: '#475569',
+                    }}
+                  >
+                    Applicant Details
+                  </span>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.28rem',
+                      fontSize: '0.71rem',
+                      fontWeight: 700,
+                      color: '#2563eb',
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
+                      padding: '0.16rem 0.55rem',
+                      borderRadius: '9999px',
+                    }}
+                  >
+                    <Lock size={11} />
+                    <span>Fixed from Profile</span>
+                  </span>
+                </div>
+
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      padding: '0.7rem 0.85rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '34px',
+                        height: '34px',
+                        borderRadius: '8px',
+                        background: '#eff6ff',
+                        color: '#2563eb',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <UserIcon size={16} />
+                    </div>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b' }}>
+                        Contact Name
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.88rem',
+                          fontWeight: 800,
+                          color: '#0f172a',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {user?.name || 'Member'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      padding: '0.7rem 0.85rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '34px',
+                        height: '34px',
+                        borderRadius: '8px',
+                        background: '#ecfdf5',
+                        color: '#059669',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Phone size={16} />
+                    </div>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b' }}>
+                        Mobile Number
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.88rem',
+                          fontWeight: 800,
+                          color: '#0f172a',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {user?.phone || 'Not Provided'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {user?.email && (
+                  <div
+                    style={{
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      padding: '0.65rem 0.85rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '8px',
+                        background: '#f5f3ff',
+                        color: '#6d28d9',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Mail size={15} />
+                    </div>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: '0.69rem', fontWeight: 700, color: '#64748b' }}>
+                        Registered Email
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.84rem',
+                          fontWeight: 700,
+                          color: '#1e293b',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {user.email}
+                      </div>
+                    </div>
+                    {user?.user_code && (
+                      <span
+                        style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          color: '#1d4ed8',
+                          background: '#eff6ff',
+                          border: '1px solid #dbeafe',
+                          padding: '0.2rem 0.55rem',
+                          borderRadius: '6px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {user.user_code}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Compact Process Info */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.55rem',
+                  padding: '0.7rem 0.9rem',
+                  borderRadius: '10px',
+                  background: '#eff6ff',
+                  border: '1px solid #dbeafe',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: '#1e40af',
+                  lineHeight: 1.45,
+                }}
+              >
+                <ShieldCheck size={16} style={{ flexShrink: 0, marginTop: '1px', color: '#2563eb' }} />
+                <span>
+                  Once submitted, Admin will review your request and upgrade your role from <strong>Associate</strong> to <strong>Verified Advertiser</strong>.
+                </span>
+              </div>
+
               <button
                 type="submit"
                 disabled={submitting}
                 className="van-btn-profile-primary"
-                style={{ minWidth: '190px', justifyContent: 'center' }}
+                style={{
+                  width: '100%',
+                  justifyContent: 'center',
+                  padding: '0.85rem 1.25rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 800,
+                  borderRadius: '10px',
+                  boxShadow: '0 10px 22px -6px rgba(37, 99, 235, 0.45)',
+                }}
               >
-                <Send size={15} />
-                <span>{submitting ? 'Sending Request...' : 'Send Request'}</span>
+                <Send size={16} />
+                <span>{submitting ? 'Sending Request...' : 'Send Advertiser Request'}</span>
               </button>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
       )}
     </div>

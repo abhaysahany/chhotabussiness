@@ -207,6 +207,7 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 Route::post('/user/sponsor-onboarding', [AuthController::class, 'handleSponsorOnboarding']);
 Route::post('/user/complete-sponsor-onboarding', [AuthController::class, 'completeSponsorOnboarding']);
 Route::post('/user/skip-sponsor-onboarding', [AuthController::class, 'skipSponsorOnboarding']);
+Route::post('/user/impersonate/exchange', [\App\Http\Controllers\Admin\AdminUserController::class, 'exchangeImpersonationCode']);
 
 
 // Entity Authentication Routes
@@ -455,6 +456,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user/rewards/diamonds', [DiamondRewardController::class, 'index']);
 
     // User Sponsor ID Onboarding Routes
+    Route::get('/user/sponsor-onboarding/options', [AuthController::class, 'getSponsorOnboardingOptions']);
     Route::post('/user/sponsor-onboarding', [AuthController::class, 'handleSponsorOnboarding']);
     Route::post('/user/complete-sponsor-onboarding', [AuthController::class, 'completeSponsorOnboarding']);
     Route::post('/user/skip-sponsor-onboarding', [AuthController::class, 'skipSponsorOnboarding']);
@@ -485,6 +487,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Protected Admin Routes
     Route::get('/admin/me', [AdminAuthController::class, 'me']);
     Route::post('/admin/logout', [AdminAuthController::class, 'logout']);
+    Route::post('/admin/users/{id}/impersonate', [\App\Http\Controllers\Admin\AdminUserController::class, 'impersonate']);
 
     // Global MLM Income Commission Settings
     Route::get('/admin/commission-settings', [CommissionSettingController::class, 'index']);

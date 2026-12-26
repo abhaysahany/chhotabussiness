@@ -461,7 +461,7 @@ function PayoutHistory({ user, onNavigate }) {
               Payout History & Disbursement Ledger
             </h1>
             <p className="van-catalog-hero-desc">
-              Complete chronological ledger of all requested and disbursed commission payments, UTR transaction references, 5% statutory TDS deductions, and downloadable vouchers.
+              Complete chronological ledger of all requested and disbursed commission payments, UTR transaction references, 5% statutory TDS deductions, and downloadable receipts.
             </p>
           </div>
         </div>
@@ -968,7 +968,7 @@ function PayoutHistory({ user, onNavigate }) {
                 }}
               >
                 <Printer size={16} />
-                <span>Print Voucher</span>
+                <span>Print Receipt</span>
               </button>
               <button
                 type="button"

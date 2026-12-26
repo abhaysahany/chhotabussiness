@@ -112,9 +112,40 @@ export const completeSponsorOnboarding = async (sponsor_id) => {
   return response.data;
 };
 
+export const getSponsorOnboardingOptions = async () => {
+  const response = await api.get('/user/sponsor-onboarding/options');
+  return response.data;
+};
+
 export const skipSponsorOnboarding = async () => {
   const response = await api.post('/user/skip-sponsor-onboarding');
   return response.data;
+};
+
+const inFlightImpersonationExchanges = new Map();
+
+export const exchangeAdminImpersonationCode = async (code) => {
+  const cleanCode = String(code || '').trim();
+  if (!cleanCode) {
+    throw new Error('Missing impersonation code.');
+  }
+
+  if (inFlightImpersonationExchanges.has(cleanCode)) {
+    return inFlightImpersonationExchanges.get(cleanCode);
+  }
+
+  const promise = api
+    .post('/user/impersonate/exchange', { code: cleanCode })
+    .then((response) => response.data)
+    .finally(() => {
+      // Keep result briefly so React StrictMode double-mount reuses the resolved session
+      setTimeout(() => {
+        inFlightImpersonationExchanges.delete(cleanCode);
+      }, 2000);
+    });
+
+  inFlightImpersonationExchanges.set(cleanCode, promise);
+  return promise;
 };
 
 /**
