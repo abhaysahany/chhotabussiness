@@ -245,7 +245,7 @@ export default function AdvancedImageEditor({
   });
 
   useEffect(() => {
-    apiRequest('/mt/library?content_type=image')
+    apiRequest('/mt/library?content_type=image&include_media=1')
       .then((res) => setLibraryItems(res.items || []))
       .catch(() => {});
   }, []);
@@ -611,6 +611,7 @@ export default function AdvancedImageEditor({
             content_type: 'image',
             title: baseTitle,
             image_data: dataUrl,
+            meta: { kind: 'media_asset' },
           }),
         });
         const savedItem = res.item || {

@@ -294,6 +294,15 @@ class MarketingToolsController extends Controller
         if ($request->filled('content_type')) {
             $query->where('content_type', $request->string('content_type'));
         }
+        // Exclude raw editor media uploads from Template Library & WhatsApp Marketing
+        // unless the Image Editor explicitly asks for include_media=1.
+        if (! $request->boolean('include_media')) {
+            $query->where(function ($q) {
+                $q->whereNull('meta')
+                    ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(meta, '$.kind')) IS NULL")
+                    ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(meta, '$.kind')) != 'media_asset'");
+            });
+        }
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->integer('category_id'));
         }
