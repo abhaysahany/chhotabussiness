@@ -1,0 +1,967 @@
+/* ==========================================================================
+   VYAPAR ADNET — Premium Legal Documentation UI (Privacy Policy & Terms)
+   ========================================================================== */
+
+.van-legal-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(15, 76, 129, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(255, 122, 0, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 50% 60%, rgba(37, 99, 235, 0.05) 0%, transparent 55%),
+    linear-gradient(180deg, #e7f0fb 0%, #f3f7fc 46%, #faf5ee 100%) !important;
+  padding: 1.5rem 1rem 2.5rem 1rem;
+}
+
+.van-legal-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: rgba(15, 76, 129, 0.08);
+  z-index: 999;
+  pointer-events: none;
+}
+
+.van-legal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f4c81 0%, #2563eb 55%, #ff7a00 100%);
+  transition: width 0.12s ease-out;
+  border-radius: 0 4px 4px 0;
+}
+
+.van-legal-modern {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.5rem 0 3rem 0;
+  color: #0f172a;
+  font-family: inherit;
+}
+
+/* ---------- Hero Section ---------- */
+.van-legal-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 2.25rem 2.25rem 2rem 2.25rem;
+  margin-bottom: 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 24px 54px -18px rgba(8, 28, 58, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.van-legal-hero-card--privacy {
+  background:
+    radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 12% 90%, rgba(255, 122, 0, 0.16) 0%, transparent 45%),
+    linear-gradient(135deg, #071933 0%, #0f3a68 55%, #0c2344 100%);
+}
+
+.van-legal-hero-card--terms {
+  background:
+    radial-gradient(circle at 88% 15%, rgba(255, 122, 0, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.22) 0%, transparent 48%),
+    linear-gradient(135deg, #0b1630 0%, #132d58 55%, #0a1f3d 100%);
+}
+
+.van-legal-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.35rem;
+}
+
+.van-legal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e0f2fe;
+  backdrop-filter: blur(8px);
+  margin-bottom: 0.9rem;
+}
+
+.van-legal-badge--accent {
+  background: rgba(255, 122, 0, 0.2);
+  border-color: rgba(255, 169, 77, 0.35);
+  color: #fed7aa;
+}
+
+.van-legal-hero-title {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.65rem 0;
+  color: #ffffff;
+}
+
+.van-legal-hero-subtitle {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.88);
+  max-width: 700px;
+  margin: 0;
+}
+
+.van-legal-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.van-legal-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.van-legal-action-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.van-legal-action-btn--primary {
+  background: #ff7a00;
+  border-color: #ff7a00;
+  color: #ffffff;
+}
+
+.van-legal-action-btn--primary:hover {
+  background: #ea6c00;
+  border-color: #ea6c00;
+}
+
+/* Metadata Ribbon inside Hero */
+.van-legal-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.35rem 0 1.4rem 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(7, 20, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.van-legal-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.van-legal-meta-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.van-legal-meta-value {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.35;
+}
+
+/* Hero Search & Doc Switcher Row */
+.van-legal-hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.van-legal-search-wrap {
+  position: relative;
+  flex: 1 1 360px;
+  min-width: 240px;
+}
+
+.van-legal-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.van-legal-search-input {
+  width: 100%;
+  padding: 0.78rem 5.5rem 0.78rem 2.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.van-legal-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.van-legal-search-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.van-legal-search-clear {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  border: none;
+  border-radius: 8px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.van-legal-doc-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.van-legal-doc-tab {
+  padding: 0.45rem 0.85rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.van-legal-doc-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.van-legal-doc-tab.is-active {
+  background: #ffffff;
+  color: #0f4c81;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Top Executive Overview ("Sari Details Upar") ---------- */
+.van-legal-overview-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+  border-radius: 22px;
+  border: 1px solid #d8e4f3;
+  padding: 1.85rem;
+  margin-bottom: 2rem;
+  box-shadow:
+    0 20px 44px -22px rgba(15, 76, 129, 0.18),
+    0 4px 14px -6px rgba(15, 23, 42, 0.06);
+}
+
+.van-legal-overview-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0f4c81 0%, #2563eb 45%, #ff7a00 100%);
+}
+
+.van-legal-overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8eff8;
+}
+
+.van-legal-overview-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0b1f3f;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.van-legal-overview-sub {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.van-legal-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+  color: #15803d;
+  border: 1px solid #86efac;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(22, 163, 74, 0.22);
+}
+
+.van-legal-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-bottom: 1.4rem;
+}
+
+.van-legal-summary-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg, linear-gradient(180deg, #f8fafc 0%, #ffffff 100%));
+  border: 1px solid var(--card-border, #e2e8f0);
+  border-radius: 16px;
+  padding: 1.2rem 1.15rem 1.15rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  box-shadow: 0 8px 22px -14px rgba(15, 23, 42, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.van-legal-summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--card-accent, linear-gradient(90deg, #0f4c81, #2563eb));
+}
+
+.van-legal-summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -16px var(--card-glow, rgba(15, 76, 129, 0.28));
+  border-color: var(--card-hover-border, #93c5fd);
+}
+
+.van-legal-summary-card--blue {
+  --card-accent: linear-gradient(90deg, #0f4c81 0%, #2563eb 100%);
+  --card-bg: linear-gradient(180deg, #eef6ff 0%, #ffffff 68%);
+  --card-border: #cde2fc;
+  --card-hover-border: #60a5fa;
+  --card-glow: rgba(37, 99, 235, 0.26);
+  --card-dot: #1d4ed8;
+  --card-pill-bg: #dbeafe;
+  --card-pill-fg: #1e40af;
+}
+
+.van-legal-summary-card--amber {
+  --card-accent: linear-gradient(90deg, #ea580c 0%, #ff7a00 100%);
+  --card-bg: linear-gradient(180deg, #fff6ec 0%, #ffffff 68%);
+  --card-border: #fed7aa;
+  --card-hover-border: #fb923c;
+  --card-glow: rgba(234, 88, 12, 0.24);
+  --card-dot: #ea580c;
+  --card-pill-bg: #ffedd5;
+  --card-pill-fg: #9a3412;
+}
+
+.van-legal-summary-card--emerald {
+  --card-accent: linear-gradient(90deg, #059669 0%, #16a34a 100%);
+  --card-bg: linear-gradient(180deg, #ecfdf5 0%, #ffffff 68%);
+  --card-border: #bbf7d0;
+  --card-hover-border: #4ade80;
+  --card-glow: rgba(22, 163, 74, 0.24);
+  --card-dot: #15803d;
+  --card-pill-bg: #dcfce7;
+  --card-pill-fg: #166534;
+}
+
+.van-legal-summary-card--violet {
+  --card-accent: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  --card-bg: linear-gradient(180deg, #f5f3ff 0%, #ffffff 68%);
+  --card-border: #ddd6fe;
+  --card-hover-border: #a78bfa;
+  --card-glow: rgba(124, 58, 237, 0.24);
+  --card-dot: #6d28d9;
+  --card-pill-bg: #ede9fe;
+  --card-pill-fg: #5b21b6;
+}
+
+.van-legal-summary-card--rose {
+  --card-accent: linear-gradient(90deg, #be123c 0%, #ef4444 100%);
+  --card-bg: linear-gradient(180deg, #fff1f2 0%, #ffffff 68%);
+  --card-border: #fecdd3;
+  --card-hover-border: #fb7185;
+  --card-glow: rgba(225, 29, 72, 0.22);
+  --card-dot: #be123c;
+  --card-pill-bg: #ffe4e6;
+  --card-pill-fg: #9f1239;
+}
+
+.van-legal-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.van-legal-summary-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.van-legal-summary-num {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: var(--card-pill-bg, #e2e8f0);
+  color: var(--card-pill-fg, #334155);
+  letter-spacing: 0.04em;
+}
+
+.van-legal-summary-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.van-legal-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.van-legal-summary-list li {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #334155;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.van-legal-summary-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--card-dot, #0f4c81);
+  margin-top: 0.44rem;
+  flex-shrink: 0;
+}
+
+/* Official Contact & Ecosystem Strip at Top */
+.van-legal-contact-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  background: linear-gradient(135deg, #0b1f3f 0%, #103766 58%, #16447a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 1.05rem 1.25rem;
+  box-shadow: 0 12px 26px -14px rgba(11, 31, 63, 0.45);
+}
+
+.van-legal-contact-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.van-legal-contact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #fed7aa;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.van-legal-contact-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+  display: block;
+}
+
+.van-legal-contact-val {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.van-legal-contact-val:hover {
+  color: #fed7aa;
+  text-decoration: underline;
+}
+
+/* ---------- Main 2-Column Reading Layout ---------- */
+.van-legal-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.van-legal-sections-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.van-legal-clause-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 1.65rem 1.75rem;
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.08);
+  scroll-margin-top: 1.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.van-legal-clause-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px -14px rgba(15, 76, 129, 0.14);
+}
+
+.van-legal-clause-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.van-legal-clause-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.van-legal-clause-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.van-legal-clause-num--terms {
+  background: linear-gradient(135deg, #0f4c81 0%, #ff7a00 100%);
+}
+
+.van-legal-clause-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.van-legal-clause-tag {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.van-legal-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.van-legal-copy-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #0f4c81;
+}
+
+.van-legal-clause-intro {
+  margin: 0 0 0.9rem 0;
+  font-size: 0.91rem;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.van-legal-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.van-legal-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.van-legal-bullet-icon {
+  color: #0f4c81;
+  margin-top: 0.28rem;
+  flex-shrink: 0;
+}
+
+.van-legal-bullet-item strong {
+  color: #0f172a;
+}
+
+.van-legal-callout {
+  margin-top: 1rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.van-legal-callout--info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+.van-legal-callout--warn {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.van-legal-callout--success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* ---------- Right Sticky Sidebar ---------- */
+.van-legal-sidebar {
+  position: sticky;
+  top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.van-legal-toc-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 1.25rem;
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.08);
+}
+
+.van-legal-toc-heading {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #64748b;
+  margin: 0 0 0.85rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.van-legal-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.van-legal-toc-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 9px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.van-legal-toc-link:hover {
+  background: #f1f5f9;
+  color: #0f4c81;
+}
+
+.van-legal-toc-link.is-active {
+  background: #eff6ff;
+  color: #0f4c81;
+  border-left-color: #ff7a00;
+  font-weight: 700;
+}
+
+.van-legal-toc-idx {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #94a3b8;
+  min-width: 18px;
+}
+
+.van-legal-toc-link.is-active .van-legal-toc-idx {
+  color: #ff7a00;
+}
+
+.van-legal-side-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 1px solid #334155;
+}
+
+.van-legal-side-card h4 {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.van-legal-side-card p {
+  margin: 0 0 0.9rem 0;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+/* ---------- Footer / Acceptance CTA Cards ---------- */
+.van-legal-footer-cta {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.van-legal-accept-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 2px solid #dbeafe;
+  border-radius: 16px;
+  padding: 1.65rem 1.75rem;
+  box-shadow: 0 10px 26px -14px rgba(15, 76, 129, 0.16);
+}
+
+.van-legal-empty-state {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1080px) {
+  .van-legal-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .van-legal-contact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .van-legal-meta-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .van-legal-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .van-legal-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .van-legal-hero-card {
+    padding: 1.4rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .van-legal-overview-panel {
+    padding: 1.2rem 1rem;
+    border-radius: 16px;
+  }
+
+  .van-legal-summary-grid,
+  .van-legal-contact-strip,
+  .van-legal-meta-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .van-legal-clause-card {
+    padding: 1.25rem 1.1rem;
+    border-radius: 14px;
+  }
+
+  .van-legal-doc-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .van-legal-doc-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.45rem 0.5rem;
+  }
+}
+
+@media print {
+  .van-public-watermark-wrap,
+  .van-legal-progress-track,
+  .van-legal-topbar,
+  .van-legal-hero-actions,
+  .van-legal-hero-controls,
+  .van-legal-sidebar,
+  .van-legal-copy-btn,
+  .van-legal-footer-cta {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .van-public-shell,
+  .van-legal-shell,
+  .van-legal-hero-card,
+  .van-legal-overview-panel,
+  .van-legal-summary-card {
+    overflow: visible !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+
+  .van-legal-badge,
+  .van-legal-meta-strip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .van-legal-shell {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .van-legal-body-grid {
+    display: block !important;
+  }
+
+  .van-legal-summary-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .van-legal-clause-card,
+  .van-legal-summary-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .van-legal-hero-card {
+    background: #0f2c59 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
