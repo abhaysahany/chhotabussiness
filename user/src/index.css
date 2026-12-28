@@ -5498,7 +5498,6 @@ div[style*="fixed"]:has(img[alt="UPI QR Full"]) > div {
   background-image: none !important;
 }
 
-.van-public-shell .van-legal-shell,
 .van-public-shell .van-legal-page,
 .van-public-shell .terms-page-container,
 .van-public-shell .privacy-page-container {

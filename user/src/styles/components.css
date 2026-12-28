@@ -7151,7 +7151,7 @@
 }
 
 .van-legal-topbar {
-  max-width: 1000px;
+  max-width: 1180px;
   margin: 0 auto 1.25rem auto;
   display: flex;
   justify-content: space-between;
@@ -7168,9 +7168,9 @@
 }
 
 .van-legal-page {
-  max-width: 1000px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 1.25rem 1rem 2.5rem 1rem;
+  padding: 0.5rem 0.5rem 2.5rem 0.5rem;
   color: #0f172a;
 }
 
