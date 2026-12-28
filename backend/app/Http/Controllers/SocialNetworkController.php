@@ -374,19 +374,33 @@ class SocialNetworkController extends Controller
             return $admin;
         }
 
-        $query = BusinessGroup::with('user:id,name,email,user_code,phone')
+        $query = BusinessGroup::with('user:id,name,email,user_code,phone,user_type')
             ->orderByDesc('id');
+
+        $userTypeFilter = strtolower(trim((string) $request->query('user_type', '')));
+        if ($userTypeFilter !== '' && $userTypeFilter !== 'all') {
+            if ($userTypeFilter === 'associate') {
+                $query->whereHas('user', function ($uq) {
+                    $uq->whereRaw("LOWER(COALESCE(user_type, 'associate')) = ?", ['associate']);
+                });
+            } else {
+                $query->whereHas('user', function ($uq) use ($userTypeFilter) {
+                    $uq->whereRaw('LOWER(user_type) = ?', [$userTypeFilter]);
+                });
+            }
+        }
 
         $statusFilter = strtolower(trim((string) $request->query('status', '')));
         if (in_array($statusFilter, [
             BusinessGroup::STATUS_PENDING,
             BusinessGroup::STATUS_VERIFIED,
             BusinessGroup::STATUS_REJECTED,
+            'approved',
             'active',
             'inactive',
         ], true)) {
-            if ($statusFilter === BusinessGroup::STATUS_VERIFIED) {
-                $query->whereIn('status', [BusinessGroup::STATUS_VERIFIED, 'active']);
+            if ($statusFilter === BusinessGroup::STATUS_VERIFIED || $statusFilter === 'approved') {
+                $query->whereIn('status', [BusinessGroup::STATUS_VERIFIED, 'active', 'approved']);
             } elseif ($statusFilter === BusinessGroup::STATUS_REJECTED) {
                 $query->whereIn('status', [BusinessGroup::STATUS_REJECTED, 'inactive']);
             } else {

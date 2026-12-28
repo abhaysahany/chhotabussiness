@@ -34,7 +34,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
     rewards: Boolean(path?.startsWith('/payments/reward') || path?.startsWith('/available-rewards') || page?.startsWith('reward') || page === 'rewards' || page === 'reward-details' || page === 'rewards-claimed' || page === 'available-rewards'),
     payments: Boolean(path?.startsWith('/payments/transaction') || path === '/payments' || page?.startsWith('payment-transaction') || page === 'payment-transactions'),
     payouts: Boolean(path?.startsWith('/payouts') || page?.startsWith('payout')),
-    settings: Boolean(path?.startsWith('/profile') || page?.startsWith('profile')),
+    settings: Boolean(path?.startsWith('/profile') || path === '/advertiser-request' || page?.startsWith('profile') || page === 'advertiser-request'),
     support: Boolean(path?.startsWith('/support') || path === '/notifications' || page?.startsWith('support')),
   });
 
@@ -261,23 +261,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
           </button>
         </div>
 
-        {/* 2b. Advertiser Request */}
-        <div className="nav-item">
-          <button
-            className={`nav-link ${isPathActive('/advertiser-request', ['advertiser-request']) ? 'active' : ''}`}
-            onClick={() => handleNav('/advertiser-request')}
-            title="Advertiser Request"
-          >
-            <span className="nav-icon van-3d-icon-amber">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-            </span>
-            {!collapsed && <span className="nav-text">Advertiser Request</span>}
-          </button>
-        </div>
-
         {/* NETWORK GROUP */}
         <div className="nav-group-title">{!collapsed && 'NETWORK'}</div>
 
@@ -317,60 +300,6 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
               >
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Social Platform</span>
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* 3b. Connections Tab */}
-        <div className="nav-item">
-          <button
-            className={`nav-link ${openMenus.connections || currentPath.startsWith('/network') ? 'active-parent-pill' : ''}`}
-            onClick={() => toggleMenu('connections')}
-            title="Network & Connections"
-            aria-label="Network & Connections"
-          >
-            <span className="nav-icon van-3d-icon-cyan">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </span>
-            {!collapsed && <span className="nav-text">Network & Connections</span>}
-            {!collapsed && <span className="nav-arrow">{openMenus.connections ? <ChevronDown /> : <ChevronRight />}</span>}
-          </button>
-
-          {!collapsed && openMenus.connections && (
-            <div className="sub-nav-list">
-              <button
-                className={`sub-nav-link ${isPathActive('/network/direct', ['network-direct', 'connections-downlines']) ? 'active' : ''}`}
-                onClick={() => handleNav('/network/direct')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Direct Connections</span>
-              </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/network/team', ['network-team', 'connections-team']) ? 'active' : ''}`}
-                onClick={() => handleNav('/network/team')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Team Connections</span>
-              </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/network/genealogy', ['network-genealogy', 'network-tree', 'network', 'connections-sponsor']) ? 'active' : ''}`}
-                onClick={() => handleNav('/network/genealogy')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Genealogy Tree</span>
-              </button>
-              <button
-                className={`sub-nav-link ${isPathActive('/network/referral', ['network-referral', 'connections-referral']) ? 'active' : ''}`}
-                onClick={() => handleNav('/network/referral')}
-              >
-                <span className="sub-icon"><SubDot /></span>
-                <span className="sub-text">Referral Link</span>
               </button>
             </div>
           )}
@@ -459,6 +388,60 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
               <button className={`sub-nav-link ${isPathActive('/reports/mlm', ['reports-mlm', 'reports-team-performance']) ? 'active' : ''}`} onClick={() => handleNav('/reports/mlm')}>
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Network Commissions</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* 3b. Connections Tab */}
+        <div className="nav-item">
+          <button
+            className={`nav-link ${openMenus.connections || currentPath.startsWith('/network') ? 'active-parent-pill' : ''}`}
+            onClick={() => toggleMenu('connections')}
+            title="Network & Connections"
+            aria-label="Network & Connections"
+          >
+            <span className="nav-icon van-3d-icon-cyan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            {!collapsed && <span className="nav-text">Network & Connections</span>}
+            {!collapsed && <span className="nav-arrow">{openMenus.connections ? <ChevronDown /> : <ChevronRight />}</span>}
+          </button>
+
+          {!collapsed && openMenus.connections && (
+            <div className="sub-nav-list">
+              <button
+                className={`sub-nav-link ${isPathActive('/network/direct', ['network-direct', 'connections-downlines']) ? 'active' : ''}`}
+                onClick={() => handleNav('/network/direct')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Direct Connections</span>
+              </button>
+              <button
+                className={`sub-nav-link ${isPathActive('/network/team', ['network-team', 'connections-team']) ? 'active' : ''}`}
+                onClick={() => handleNav('/network/team')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Team Connections</span>
+              </button>
+              <button
+                className={`sub-nav-link ${isPathActive('/network/genealogy', ['network-genealogy', 'network-tree', 'network', 'connections-sponsor']) ? 'active' : ''}`}
+                onClick={() => handleNav('/network/genealogy')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Genealogy Tree</span>
+              </button>
+              <button
+                className={`sub-nav-link ${isPathActive('/network/referral', ['network-referral', 'connections-referral']) ? 'active' : ''}`}
+                onClick={() => handleNav('/network/referral')}
+              >
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Referral Link</span>
               </button>
             </div>
           )}
@@ -622,7 +605,7 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
         {/* 9. Settings Tab */}
         <div className="nav-item">
           <button
-            className={`nav-link ${openMenus.settings || currentPath.startsWith('/profile') ? 'active-parent-pill' : ''}`}
+            className={`nav-link ${openMenus.settings || currentPath.startsWith('/profile') || currentPath === '/advertiser-request' ? 'active-parent-pill' : ''}`}
             onClick={() => toggleMenu('settings')}
             title="Settings"
             aria-label="Settings"
@@ -654,6 +637,10 @@ function Sidebar({ collapsed, activePage, onNavigate, onCloseDrawer, onExpandSid
               <button className={`sub-nav-link ${isPathActive('/profile/bank', ['profile-bank', 'bank-accounts', 'bank']) ? 'active' : ''}`} onClick={() => handleNav('/profile/bank')}>
                 <span className="sub-icon"><SubDot /></span>
                 <span className="sub-text">Bank & Payout Accounts</span>
+              </button>
+              <button className={`sub-nav-link ${isPathActive('/advertiser-request', ['advertiser-request']) ? 'active' : ''}`} onClick={() => handleNav('/advertiser-request')}>
+                <span className="sub-icon"><SubDot /></span>
+                <span className="sub-text">Advertiser Request</span>
               </button>
             </div>
           )}

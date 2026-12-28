@@ -117,6 +117,7 @@ class UserProfileController extends Controller
 
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|min:2|max:100',
+            'phone' => 'nullable|digits_between:10,15',
             'dob' => 'nullable|date_format:Y-m-d',
             'gender' => 'nullable|string|in:Male,Female,Other',
             'address' => 'nullable|string|max:500',
@@ -136,6 +137,9 @@ class UserProfileController extends Controller
         }
 
         $user->name = trim($request->input('name'));
+        if ($request->has('phone')) {
+            $user->phone = $request->input('phone') ? trim((string) $request->input('phone')) : null;
+        }
         if ($request->has('dob')) {
             $user->dob = $request->input('dob');
         }
