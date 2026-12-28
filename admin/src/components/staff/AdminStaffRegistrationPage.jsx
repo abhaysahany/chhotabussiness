@@ -600,11 +600,14 @@ function AdminStaffRegistrationPage() {
                   />
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={15}
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 15))}
                     onFocus={() => setFocusedField("phone")}
                     onBlur={() => setFocusedField("")}
-                    placeholder="Optional mobile number"
+                    placeholder="Optional 10-digit mobile number"
                     style={inputStyle("phone")}
                   />
                 </div>

@@ -2404,7 +2404,7 @@ function AdminOrdersPage() {
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f1f5f9', padding: '0.65rem 0.85rem', borderRadius: '6px', marginTop: '0.5rem' }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>Total Allocated (100%):</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>Total Allocated:</span>
                     <strong style={{ fontSize: '1rem', color: '#0f172a' }}>₹{Number(paymentAllocationData.total_allocation).toLocaleString()}</strong>
                   </div>
                 </div>
@@ -2596,7 +2596,7 @@ function AdminOrdersPage() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '0.75rem' }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#475569', marginBottom: '0.3rem' }}>
-                        Direct Income Amount ({allocationData.rates?.direct_percent ?? 40}%)
+                        Direct Income Amount
                       </label>
                       <input
                         type="text"
@@ -2608,7 +2608,7 @@ function AdminOrdersPage() {
 
                     <div>
                       <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#475569', marginBottom: '0.3rem' }}>
-                        Level Income Amount ({allocationData.rates?.level_total_percent ?? 40}%)
+                        Level Income Amount
                       </label>
                       <input
                         type="text"
@@ -2620,7 +2620,7 @@ function AdminOrdersPage() {
 
                     <div>
                       <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#475569', marginBottom: '0.3rem' }}>
-                        Reward Income Amount ({allocationData.rates?.reward_percent ?? 20}%)
+                        Reward Income Amount
                       </label>
                       <input
                         type="text"
@@ -2632,7 +2632,7 @@ function AdminOrdersPage() {
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f1f5f9', padding: '0.65rem 0.85rem', borderRadius: '6px', marginTop: '0.5rem' }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>Total Allocated (100%):</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>Total Allocated:</span>
                     <strong style={{ fontSize: '1rem', color: '#0f172a' }}>₹{Number(allocationData.total_allocation).toLocaleString()}</strong>
                   </div>
                 </div>
