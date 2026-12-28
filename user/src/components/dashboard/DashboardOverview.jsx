@@ -66,6 +66,13 @@ function DashboardOverview({ user, onNavigate }) {
   const userEmail = data?.user?.email || user?.email || "";
   const userRank = data?.user?.rank || user?.rank || "Member";
   const kycStatus = data?.user?.kycStatus || user?.kyc_status || "unverified";
+  const rawUserType = data?.user?.user_type || user?.user_type || "Associate";
+  const rawAdvertiserStatus =
+    data?.user?.advertiser_status || user?.advertiser_status || "none";
+  const isAdvertiser =
+    String(rawUserType).toLowerCase() === "advertiser" ||
+    String(rawAdvertiserStatus).toLowerCase() === "approved";
+  const accountStatusLabel = isAdvertiser ? "Advertiser" : "Associate";
   const userInitial =
     userName
       .split(" ")
@@ -576,22 +583,21 @@ function DashboardOverview({ user, onNavigate }) {
                   />
                   <span>KYC {kycStatus}</span>
                 </span>
-                {(user?.user_type === "Advertiser" ||
-                  user?.advertiser_status === "approved") && (
-                  <span
-                    className="van-badge-3d"
-                    style={{
-                      fontSize: "0.74rem",
-                      padding: "0.28rem 0.75rem",
-                      background: "#ecfdf5",
-                      color: "#047857",
-                      border: "1px solid #a7f3d0",
-                    }}
-                  >
-                    <span>📢</span>
-                    <span>Advertiser</span>
-                  </span>
-                )}
+                <span
+                  className="van-badge-3d"
+                  style={{
+                    fontSize: "0.74rem",
+                    padding: "0.28rem 0.75rem",
+                    background: isAdvertiser ? "#ecfdf5" : "#eff6ff",
+                    color: isAdvertiser ? "#047857" : "#1d4ed8",
+                    border: isAdvertiser
+                      ? "1px solid #a7f3d0"
+                      : "1px solid #bfdbfe",
+                  }}
+                >
+                  <span>{isAdvertiser ? "📢" : "👤"}</span>
+                  <span>{accountStatusLabel}</span>
+                </span>
               </div>
             </div>
           </div>

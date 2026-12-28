@@ -340,7 +340,17 @@ function AdminUserDetailsPage({ staffOnly = false }) {
                       </div>
                       <div>
                         <div style={{ fontWeight: '800', color: '#0f172a' }}>{u.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>@{u.username} • <span style={{ color: '#475569', fontWeight: 600 }}>{u.role}</span></div>
+                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                          @{u.username} •{' '}
+                          <span
+                            style={{
+                              color: (u.userType || u.user_type) === 'Advertiser' ? '#047857' : '#1d4ed8',
+                              fontWeight: 700,
+                            }}
+                          >
+                            {u.userType || u.user_type || 'Associate'}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </td>

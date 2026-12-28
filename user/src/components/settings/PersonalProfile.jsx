@@ -233,10 +233,11 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    if (name === "email" || name === "phone") {
+    if (name === "email") {
       return;
     }
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const nextValue = name === "phone" ? value.replace(/\D/g, "").slice(0, 15) : value;
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
     setFieldErrors((prev) => ({ ...prev, [name]: null }));
   };
 
@@ -385,9 +386,10 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
         }
       }
 
-      // 2. Persist personal details to backend (email and phone remain locked)
+      // 2. Persist personal details to backend (email remains locked)
       const payload = {
         name: formData.name,
+        phone: formData.phone ? formData.phone.trim() : null,
         dob: formData.dob || null,
         gender: formData.gender || null,
         address: formData.address || null,
@@ -1369,22 +1371,20 @@ function PersonalProfile({ user, onNavigate, onUpdateUser }) {
 
                 <div className="van-profile-input-group">
                   <label className="van-profile-input-label">
-                    Phone Number{" "}
-                    <span style={{ fontSize: "0.72rem", color: "#64748b" }}>
-                      (Locked)
-                    </span>
+                    Phone Number
                   </label>
                   <input
                     type="tel"
                     name="phone"
-                    disabled
-                    readOnly
-                    className="form-input disabled-input"
-                    value={formData.phone || "Not Provided"}
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={15}
+                    className="form-input"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    placeholder="Enter 10-digit phone number"
                     style={{
-                      background: "#f8fafc",
-                      color: "#64748b",
-                      cursor: "not-allowed",
+                      border: fieldErrors.phone ? "2px solid #ef4444" : undefined,
                     }}
                   />
                 </div>

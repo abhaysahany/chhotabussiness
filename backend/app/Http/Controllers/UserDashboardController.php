@@ -294,6 +294,8 @@ class UserDashboardController extends Controller
                 'userCode' => $userCode,
                 'rank' => $user ? ($user->rank ?: 'Member') : 'Member',
                 'kycStatus' => $kycStatus,
+                'user_type' => $user ? ($user->user_type ?: 'Associate') : 'Associate',
+                'advertiser_status' => $user ? ($user->advertiser_status ?: 'none') : 'none',
                 'sponsor' => $user ? ($user->sponsor_id ?: 'Root System') : 'Root System',
                 'avatar' => $user ? $user->avatar : null,
             ],
