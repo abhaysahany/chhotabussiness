@@ -1,9 +1,10 @@
 import { Phone, Mail, Globe, MapPin, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useBranding } from '../../../utils/branding';
 import BrandLogo from '../../../components/common/BrandLogo';
 import { YouTubeIcon, InstagramIcon, FacebookIcon } from './SocialBrandIcons';
 
-function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrollToSection }) {
+function LandingFooter({ onScrollToSection }) {
   const { appName } = useBranding();
 
   const navLinks = [
@@ -103,51 +104,46 @@ function LandingFooter({ onLoginClick, onRegisterClick, onNavigateLegal, onScrol
             <h4>Legal &amp; Account</h4>
             <ul className="va-footer-list">
               <li>
-                <button
-                  type="button"
+                <Link
+                  to="/login"
                   className="va-footer-link"
                   style={{ color: '#0F4C81', fontWeight: 700 }}
-                  onClick={onLoginClick}
                 >
                   Partner Login ↗
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
+                <Link
+                  to="/register"
                   className="va-footer-link"
                   style={{ color: '#FF7A00', fontWeight: 700 }}
-                  onClick={onRegisterClick}
                 >
                   Get Started ↗
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
+                <Link
+                  to="/privacy"
                   className="va-footer-link"
-                  onClick={() => onNavigateLegal && onNavigateLegal('privacy')}
                 >
                   Privacy Policy
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
+                <Link
+                  to="/terms"
                   className="va-footer-link"
-                  onClick={() => onNavigateLegal && onNavigateLegal('terms')}
                 >
                   Terms &amp; Conditions
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
+                <Link
+                  to="/disclaimer"
                   className="va-footer-link"
-                  onClick={() => onNavigateLegal && onNavigateLegal('disclaimer')}
                 >
                   Disclaimer
-                </button>
+                </Link>
               </li>
             </ul>
           </div>

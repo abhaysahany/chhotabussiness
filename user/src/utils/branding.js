@@ -140,9 +140,6 @@ export function useBranding() {
         /ChhotaBusiness|Chhota Business|ChhotaBiz|userchhotabiz/gi,
         name
       );
-      if (!document.title.toLowerCase().includes(name.toLowerCase())) {
-        document.title = `${name} – Build Your Business Network From WhatsApp Groups`;
-      }
     }
   }, []);
 
