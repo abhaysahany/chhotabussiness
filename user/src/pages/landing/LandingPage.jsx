@@ -11,7 +11,7 @@ import ContactSection from './components/ContactSection';
 import LandingFooter from './components/LandingFooter';
 import './landing.css';
 
-function LandingPage({ onLoginClick, onRegisterClick, onNavigateLegal }) {
+function LandingPage({ onLoginClick, onRegisterClick }) {
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -64,12 +64,7 @@ function LandingPage({ onLoginClick, onRegisterClick, onNavigateLegal }) {
       </main>
 
       {/* Section 10: Premium Footer */}
-      <LandingFooter
-        onLoginClick={onLoginClick}
-        onRegisterClick={onRegisterClick}
-        onNavigateLegal={onNavigateLegal}
-        onScrollToSection={scrollToSection}
-      />
+      <LandingFooter onScrollToSection={scrollToSection} />
     </div>
   );
 }

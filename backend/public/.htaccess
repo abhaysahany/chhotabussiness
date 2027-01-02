@@ -68,6 +68,19 @@
     # --------------------------------------------------------------------------
     # 6. User Panel SPA Routing (Root Fallback)
     # --------------------------------------------------------------------------
+    # --------------------------------------------------------------------------
+    # SEO: prerendered public pages & noindex shell (built by user/scripts/prerender.mjs)
+    # Each rule applies only if the built file exists, so older builds keep working.
+    # --------------------------------------------------------------------------
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^(login|register|privacy|terms|disclaimer)/?$ $1.html [L]
+
+    # Everything else (member panel, profiles, unknown URLs) gets the noindex app shell
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/app.html -f
+    RewriteRule ^ app.html [L]
+
     # Fallback for all other non-existent paths to root User index.html
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

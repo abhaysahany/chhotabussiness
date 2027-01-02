@@ -38,7 +38,7 @@ function HeroSection({ onStartNetworkClick, onHowItWorksClick }) {
               <span>NOW CREATE YOUR BUSINESS FROM YOUR WHATSAPP GROUP!</span>
             </div>
 
-            <h1 className="va-hero-h1 va-hindi-text">
+            <h1 className="va-hero-h1 va-hindi-text" lang="hi">
               आपका <span className="va-highlight-blue">WhatsApp Group</span> बन सकता है आपका{' '}
               <span className="va-highlight-orange">Business Network!</span>
             </h1>
@@ -152,6 +152,7 @@ function HeroSection({ onStartNetworkClick, onHowItWorksClick }) {
                   alt="Confident Indian entrepreneur holding a smartphone representing Vyapar Adnet WhatsApp business network"
                   className="va-hero-portrait-img"
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   width="960"
                   height="960"

@@ -1,59 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
 import { useBranding } from './utils/branding';
-import LoginForm from './components/LoginForm';
-import RegisterForm from './components/RegisterForm';
 import Layout from './layout/Layout';
-import EmptyPage from './pages/EmptyPage';
-import DirectConnectionsPage from './pages/network/DirectConnectionsPage';
-import TeamConnectionsPage from './pages/network/TeamConnectionsPage';
-import GenealogyTreePage from './pages/network/GenealogyTreePage';
-import ReferralLinkPage from './pages/network/ReferralLinkPage';
-import WhatsAppGroupPage from './pages/social/WhatsAppGroupPage';
-import BusinessLinksPage from './pages/social/BusinessLinksPage';
-import PersonalProfile from './components/settings/PersonalProfile';
-import SecurityPassword from './components/settings/SecurityPassword';
-import KycVerification from './components/settings/KycVerification';
-import BankAccounts from './components/settings/BankAccounts';
-import SupportTickets from './components/support/SupportTickets';
-import LiveHelpdesk from './components/support/LiveHelpdesk';
-import KnowledgeBase from './components/support/KnowledgeBase';
-import ContactSupport from './components/support/ContactSupport';
-import PayoutHistory from './components/payouts/PayoutHistory';
-import RequestWithdrawal from './components/payouts/RequestWithdrawal';
-import RewardDetails from './components/payments/RewardDetails';
-import AvailableRewards from './components/payments/AvailableRewards';
-import RewardItemDetailPage from './components/payments/RewardItemDetailPage';
-import RewardsClaimed from './components/payments/RewardsClaimed';
-import BaseCommission from './components/payments/BaseCommission';
-import TeamCommission from './components/payments/TeamCommission';
-import PaymentTransactions from './components/payments/PaymentTransactions';
-import DashboardOverview from './components/dashboard/DashboardOverview';
-import BusinessReportsPage from './pages/BusinessReportsPage';
-import SalesReportPage from './pages/reports/SalesReportPage';
-import RevenueAnalyticsPage from './pages/reports/RevenueAnalyticsPage';
-import MlmEarningsPage from './pages/reports/MlmEarningsPage';
-import TaxLedgerPage from './pages/reports/TaxLedgerPage';
-import UserProductsServicesPage from './pages/UserProductsServicesPage';
-import UserSocialPlatformsPage from './pages/UserSocialPlatformsPage';
-import UserMediaContentPage from './pages/UserMediaContentPage';
-import UserContentSupportPage from './pages/UserContentSupportPage';
-import UserNotificationsPage from './pages/UserNotificationsPage';
-import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import DisclaimerPage from './pages/DisclaimerPage';
 import LandingPage from './pages/landing/LandingPage';
-import DirectIncomePage from './pages/income/DirectIncomePage';
-import MemberDirectIncomeDetailsPage from './pages/income/MemberDirectIncomeDetailsPage';
-import LevelIncomePage from './pages/income/LevelIncomePage';
-import LevelIncomeDetailsPage from './pages/income/LevelIncomeDetailsPage';
-import MyIncomePage from './pages/income/MyIncomePage';
-import SponsorOnboardingPage from './pages/SponsorOnboardingPage';
-import PublicUserProfilePage from './pages/PublicUserProfilePage';
-import AdvertiserRequestPage from './pages/AdvertiserRequestPage';
-import NotFoundPage from './pages/NotFoundPage';
 import CampaignUserResolver from './components/common/CampaignUserResolver';
+import RouteSeo from './seo/RouteSeo';
+import { normalizePath } from './seo/seoConfig';
 import { CAMPAIGNS } from './config/campaigns';
 import publicWatermarkLogo from './assets/vyapar-adnet.png';
 import {
@@ -75,6 +28,57 @@ import sessionManager, {
   initSession,
   TOKEN_KEY,
 } from './utils/sessionManager';
+
+// Loaded on demand so visitors to the public pages don't download the member panel
+const LoginForm = lazy(() => import('./components/LoginForm'));
+const RegisterForm = lazy(() => import('./components/RegisterForm'));
+const EmptyPage = lazy(() => import('./pages/EmptyPage'));
+const DirectConnectionsPage = lazy(() => import('./pages/network/DirectConnectionsPage'));
+const TeamConnectionsPage = lazy(() => import('./pages/network/TeamConnectionsPage'));
+const GenealogyTreePage = lazy(() => import('./pages/network/GenealogyTreePage'));
+const ReferralLinkPage = lazy(() => import('./pages/network/ReferralLinkPage'));
+const WhatsAppGroupPage = lazy(() => import('./pages/social/WhatsAppGroupPage'));
+const BusinessLinksPage = lazy(() => import('./pages/social/BusinessLinksPage'));
+const PersonalProfile = lazy(() => import('./components/settings/PersonalProfile'));
+const SecurityPassword = lazy(() => import('./components/settings/SecurityPassword'));
+const KycVerification = lazy(() => import('./components/settings/KycVerification'));
+const BankAccounts = lazy(() => import('./components/settings/BankAccounts'));
+const SupportTickets = lazy(() => import('./components/support/SupportTickets'));
+const LiveHelpdesk = lazy(() => import('./components/support/LiveHelpdesk'));
+const KnowledgeBase = lazy(() => import('./components/support/KnowledgeBase'));
+const ContactSupport = lazy(() => import('./components/support/ContactSupport'));
+const PayoutHistory = lazy(() => import('./components/payouts/PayoutHistory'));
+const RequestWithdrawal = lazy(() => import('./components/payouts/RequestWithdrawal'));
+const RewardDetails = lazy(() => import('./components/payments/RewardDetails'));
+const AvailableRewards = lazy(() => import('./components/payments/AvailableRewards'));
+const RewardItemDetailPage = lazy(() => import('./components/payments/RewardItemDetailPage'));
+const RewardsClaimed = lazy(() => import('./components/payments/RewardsClaimed'));
+const BaseCommission = lazy(() => import('./components/payments/BaseCommission'));
+const TeamCommission = lazy(() => import('./components/payments/TeamCommission'));
+const PaymentTransactions = lazy(() => import('./components/payments/PaymentTransactions'));
+const DashboardOverview = lazy(() => import('./components/dashboard/DashboardOverview'));
+const BusinessReportsPage = lazy(() => import('./pages/BusinessReportsPage'));
+const SalesReportPage = lazy(() => import('./pages/reports/SalesReportPage'));
+const RevenueAnalyticsPage = lazy(() => import('./pages/reports/RevenueAnalyticsPage'));
+const MlmEarningsPage = lazy(() => import('./pages/reports/MlmEarningsPage'));
+const TaxLedgerPage = lazy(() => import('./pages/reports/TaxLedgerPage'));
+const UserProductsServicesPage = lazy(() => import('./pages/UserProductsServicesPage'));
+const UserSocialPlatformsPage = lazy(() => import('./pages/UserSocialPlatformsPage'));
+const UserMediaContentPage = lazy(() => import('./pages/UserMediaContentPage'));
+const UserContentSupportPage = lazy(() => import('./pages/UserContentSupportPage'));
+const UserNotificationsPage = lazy(() => import('./pages/UserNotificationsPage'));
+const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
+const DirectIncomePage = lazy(() => import('./pages/income/DirectIncomePage'));
+const MemberDirectIncomeDetailsPage = lazy(() => import('./pages/income/MemberDirectIncomeDetailsPage'));
+const LevelIncomePage = lazy(() => import('./pages/income/LevelIncomePage'));
+const LevelIncomeDetailsPage = lazy(() => import('./pages/income/LevelIncomeDetailsPage'));
+const MyIncomePage = lazy(() => import('./pages/income/MyIncomePage'));
+const SponsorOnboardingPage = lazy(() => import('./pages/SponsorOnboardingPage'));
+const PublicUserProfilePage = lazy(() => import('./pages/PublicUserProfilePage'));
+const AdvertiserRequestPage = lazy(() => import('./pages/AdvertiserRequestPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Canonical route mapping for legacy keys and aliases
 export const pageToRouteMap = {
@@ -239,6 +243,8 @@ export const pageToRouteMap = {
   404: '/404',
 };
 
+const STATIC_PUBLIC_PATHS = new Set(['/', '/privacy', '/terms', '/disclaimer']);
+
 // Loading Screen Component
 function LoadingScreen({ appName }) {
   return (
@@ -323,20 +329,25 @@ function UserPanelLayout({ user, onLogout, onNavigate }) {
       user={user}
       onLogout={onLogout}
     >
-      <Outlet />
+      <Suspense fallback={null}>
+        <Outlet />
+      </Suspense>
     </Layout>
   );
 }
 
 // Main App Inner Router Component
-function AppContent() {
+export function AppContent() {
   const { appName, logoUrl } = useBranding();
   const navigate = useNavigate();
   const location = useLocation();
 
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('user_token'));
-  const [loading, setLoading] = useState(true);
+  // Static public pages render immediately for guests; everything else waits for the session check
+  const [loading, setLoading] = useState(
+    () => !STATIC_PUBLIC_PATHS.has(normalizePath(location.pathname)) || Boolean(localStorage.getItem(TOKEN_KEY))
+  );
   const [status, setStatus] = useState(null);
   const [userInfo, setUserInfo] = useState(null);
   const [error, setError] = useState(null);
@@ -548,6 +559,8 @@ function AppContent() {
   };
 
   return (
+    <Suspense fallback={<LoadingScreen appName={appName} />}>
+    <RouteSeo />
     <Routes>
       {/* ============================================================== */}
       {/* PUBLIC ROUTES (Landing, Login, Register)                      */}
@@ -567,15 +580,6 @@ function AppContent() {
               <LandingPage
                 onLoginClick={() => handleNavigate('/login')}
                 onRegisterClick={() => handleNavigate('/register')}
-                onNavigateLegal={(page) =>
-                  handleNavigate(
-                    page === 'terms' || page === 'terms-conditions'
-                      ? '/terms'
-                      : page === 'disclaimer'
-                        ? '/disclaimer'
-                        : '/privacy'
-                  )
-                }
               />
             )
           }
@@ -973,6 +977,7 @@ function AppContent() {
       {/* ============================================================== */}
       <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
+    </Suspense>
   );
 }
 
